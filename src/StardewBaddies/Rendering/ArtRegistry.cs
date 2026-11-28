@@ -54,6 +54,9 @@ internal sealed class ArtRegistry
         monitor.Log($"Loaded art for: {string.Join(", ", arts.Keys)}.", LogLevel.Trace);
     }
 
+    /// <summary>Effects shared by every boss (assets/art/shared.json).</summary>
+    public ArtDef? Shared => For("shared");
+
     public ArtDef? For(string? bossId) => bossId != null && arts.TryGetValue(bossId, out var a) ? a : null;
 
     public static string AssetName(StripDef strip) => AssetPrefix + strip.File;
@@ -80,7 +83,7 @@ internal sealed class ArtRegistry
     }
 
     /// <summary>Plays a one-shot strip at a world position for every player in the location (host only).</summary>
-    public void Broadcast(GameLocation location, ArtDef art, string stripName, Vector2 worldAnchor, bool flip = false)
+    public void Broadcast(GameLocation location, ArtDef art, string stripName, Vector2 worldAnchor, bool flip = false, Color? color = null)
     {
         if (!art.Strips.TryGetValue(stripName, out var strip) || strip.Frames == 0)
             return;
@@ -91,6 +94,7 @@ internal sealed class ArtRegistry
             interval, strip.Frames, 0, topLeft, false, flip)
         {
             scale = art.Scale,
+            color = color ?? Color.White,
             layerDepth = Math.Max(0f, (worldAnchor.Y + 4) / 10000f),
         };
         Game1.Multiplayer.broadcastSprites(location, sprite);

@@ -1,20 +1,50 @@
+using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewBaddies.Bosses;
 using StardewBaddies.Core.Bosses;
+using StardewBaddies.Core.Combat;
 using StardewBaddies.Rendering;
+using StardewModdingAPI;
 using StardewValley;
 using StardewValley.Menus;
 using StardewValley.Monsters;
 
 namespace StardewBaddies.UI;
 
-/// <summary>Boss name, health bar and thin stagger bar at the top of the screen while a boss is awake nearby.</summary>
+/// <summary>
+/// The boss HUD: an encounter banner when a boss wakes, then its name, health bar and stagger bar at the top of the
+/// screen while it's awake nearby. Uses the ui-* frames from the art batch (nine-slice, point-scaled); falls back to
+/// plain bars when they're missing. Everything is read from the boss's synced state, so farmhands see the same HUD.
+/// </summary>
 internal sealed class BossBar
 {
-    private readonly BossRegistry registry;
+    private const int BarScale = 3;
+    private const int BannerScale = 4;
+    private const double BannerMs = 3200;
+    private const double BannerFadeMs = 600;
 
-    public BossBar(BossRegistry registry) => this.registry = registry;
+    private readonly BossRegistry registry;
+    private readonly ArtRegistry arts;
+    private readonly ITranslationHelper translation;
+
+    /// <summary>When each boss was first seen awake on this screen (drives the banner).</summary>
+    private readonly ConditionalWeakTable<Monster, Box> wokeAt = new();
+    private sealed class Box { public double Ms; }
+
+    // Rects from artwork/review/shared-combat-01/ui/ui-layout.json.
+    private static readonly Rectangle HealthFrame = new(0, 0, 32, 16), HealthTrack = new(0, 18, 4, 6), HealthFill = new(4, 18, 4, 6), HealthRecovery = new(8, 18, 4, 6);
+    private static readonly Rectangle StaggerFrame = new(0, 0, 20, 9), StaggerTrack = new(0, 10, 4, 3), StaggerFill = new(4, 10, 4, 3);
+    private static readonly Rectangle BannerFrame = new(0, 0, 40, 24);
+
+    public BossBar(BossRegistry registry, ArtRegistry arts, ITranslationHelper translation)
+    {
+        this.registry = registry;
+        this.arts = arts;
+        this.translation = translation;
+    }
+
+    private static double Now => Game1.currentGameTime.TotalGameTime.TotalMilliseconds;
 
     public void Draw(SpriteBatch b)
     {
@@ -26,12 +56,14 @@ internal sealed class BossBar
                 continue;
             if (BossView.Read(m, registry) is not { } v || v.State is BossState.Asleep or BossState.Dead)
                 continue;
+            var seen = wokeAt.GetValue(m, _ => new Box { Ms = Now });
             DrawBar(b, v, m);
-            return; // one bar at a time
+            DrawBanner(b, v, Now - seen.Ms);
+            return; // one boss HUD at a time
         }
     }
 
-    private static void DrawBar(SpriteBatch b, BossView v, Monster m)
+    private void DrawBar(SpriteBatch b, BossView v, Monster m)
     {
         int screenW = Game1.uiViewport.Width;
         int width = Math.Min(640, screenW - 128);
@@ -42,11 +74,82 @@ internal sealed class BossBar
         Vector2 nameSize = Game1.dialogueFont.MeasureString(v.Def.Name);
         Utility.drawTextWithShadow(b, v.Def.Name, Game1.dialogueFont, new Vector2(centerX - nameSize.X / 2, y - nameSize.Y - 4), Game1.textColor);
 
-        IClickableMenu.drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), x - 12, y - 8, width + 24, 40, Color.White, drawShadow: false);
         double hp = Math.Clamp(m.Health / (double)Math.Max(1, v.MaxHealth), 0, 1);
+        double poise = Math.Clamp(v.Poise, 0, 1);
+        bool opening = v.Beat == Beat.Recovery || v.State == BossState.Staggered;
+
+        Texture2D? health = arts.TryTexture("ui-boss-health");
+        Texture2D? stagger = arts.TryTexture("ui-boss-stagger");
+        if (health == null || stagger == null)
+        {
+            DrawPlain(b, x, y, width, hp, poise, opening);
+            return;
+        }
+
+        // Health: frame border 8,5,8,5 (art px); the bar runs inside it.
+        var healthBox = new Rectangle(x, y, width, HealthFrame.Height * BarScale);
+        var inner = NineSlice(b, health, HealthFrame, 8, 5, 8, 5, healthBox, BarScale);
+        Bar(b, health, HealthTrack, opening ? HealthRecovery : HealthFill, inner, hp, BarScale);
+
+        // Stagger: thinner frame, border 4,3,4,3, just below.
+        int sw = width - 64;
+        var staggerBox = new Rectangle(centerX - sw / 2, healthBox.Bottom + 2, sw, StaggerFrame.Height * BarScale);
+        var sInner = NineSlice(b, stagger, StaggerFrame, 4, 3, 4, 3, staggerBox, BarScale);
+        Bar(b, stagger, StaggerTrack, StaggerFill, sInner, poise, BarScale);
+    }
+
+    private void DrawBanner(SpriteBatch b, BossView v, double shownMs)
+    {
+        if (shownMs > BannerMs)
+            return;
+        Texture2D? banner = arts.TryTexture("ui-encounter-banner");
+        if (banner == null)
+            return;
+        float alpha = shownMs > BannerMs - BannerFadeMs ? (float)((BannerMs - shownMs) / BannerFadeMs) : Math.Min(1f, (float)(shownMs / 200));
+
+        string text = translation.Get("banner.awakes", new { name = v.Def.Name.Split(',')[0] }).ToString().ToUpperInvariant();
+        Vector2 size = Game1.dialogueFont.MeasureString(text);
+        int width = Math.Max(BannerFrame.Width * BannerScale, (int)size.X + 2 * 14 * BannerScale);
+        int height = BannerFrame.Height * BannerScale;
+        var box = new Rectangle(Game1.uiViewport.Width / 2 - width / 2, (int)(Game1.uiViewport.Height * 0.2f), width, height);
+        NineSlice(b, banner, BannerFrame, 9, 6, 9, 6, box, BannerScale, alpha);
+        b.DrawString(Game1.dialogueFont, text, new Vector2(box.Center.X - size.X / 2, box.Center.Y - size.Y / 2 + 4), new Color(255, 240, 204) * alpha);
+    }
+
+    /// <summary>Draws a nine-slice frame into <paramref name="dest"/>; returns the inner (middle) area on screen.</summary>
+    private static Rectangle NineSlice(SpriteBatch b, Texture2D tex, Rectangle src, int l, int t, int r, int bt, Rectangle dest, int scale, float alpha = 1f)
+    {
+        int L = l * scale, T = t * scale, R = r * scale, B = bt * scale;
+        int[] sx = { src.X, src.X + l, src.Right - r, src.Right };
+        int[] sy = { src.Y, src.Y + t, src.Bottom - bt, src.Bottom };
+        int[] dx = { dest.X, dest.X + L, dest.Right - R, dest.Right };
+        int[] dy = { dest.Y, dest.Y + T, dest.Bottom - B, dest.Bottom };
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+            {
+                var s = new Rectangle(sx[i], sy[j], sx[i + 1] - sx[i], sy[j + 1] - sy[j]);
+                var d = new Rectangle(dx[i], dy[j], dx[i + 1] - dx[i], dy[j + 1] - dy[j]);
+                if (s.Width > 0 && s.Height > 0 && d.Width > 0 && d.Height > 0)
+                    b.Draw(tex, d, s, Color.White * alpha);
+            }
+        return new Rectangle(dx[1], dy[1], dx[2] - dx[1], dy[2] - dy[1]);
+    }
+
+    /// <summary>Track stretched across the inner area, then the fill cropped to the value.</summary>
+    private static void Bar(SpriteBatch b, Texture2D tex, Rectangle track, Rectangle fill, Rectangle inner, double value, int scale)
+    {
+        var bar = new Rectangle(inner.X, inner.Center.Y - track.Height * scale / 2, inner.Width, track.Height * scale);
+        b.Draw(tex, bar, track, Color.White);
+        int w = (int)Math.Round(bar.Width * value);
+        if (w > 0)
+            b.Draw(tex, new Rectangle(bar.X, bar.Y, w, bar.Height), fill, Color.White);
+    }
+
+    private static void DrawPlain(SpriteBatch b, int x, int y, int width, double hp, double poise, bool opening)
+    {
+        IClickableMenu.drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), x - 12, y - 8, width + 24, 40, Color.White, drawShadow: false);
         b.Draw(Game1.staminaRect, new Rectangle(x, y + 4, width, 16), new Color(60, 20, 20));
-        Color fill = v.Beat == StardewBaddies.Core.Combat.Beat.Recovery || v.State == BossState.Staggered ? new Color(240, 190, 60) : new Color(200, 40, 40);
-        b.Draw(Game1.staminaRect, new Rectangle(x, y + 4, (int)(width * hp), 16), fill);
-        b.Draw(Game1.staminaRect, new Rectangle(x, y + 22, (int)(width * Math.Clamp(v.Poise, 0, 1)), 4), Color.LightYellow);
+        b.Draw(Game1.staminaRect, new Rectangle(x, y + 4, (int)(width * hp), 16), opening ? new Color(240, 190, 60) : new Color(200, 40, 40));
+        b.Draw(Game1.staminaRect, new Rectangle(x, y + 22, (int)(width * poise), 4), Color.LightYellow);
     }
 }

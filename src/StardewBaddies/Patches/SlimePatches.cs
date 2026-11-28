@@ -78,14 +78,17 @@ internal static class SlimePatches
         return true;
     }
 
-    private static void TakeDamagePostfix(GreenSlime __instance, int __result, double __state)
+    private static void TakeDamagePostfix(GreenSlime __instance, int __result, double __state, Farmer who)
     {
         if (__result <= 0 || !BossRegistry.IsBoss(__instance))
             return;
-        manager.ControllerFor(__instance)?.OnHit();
-        if (__state > 1.01 && __instance.currentLocation != null)
-            Game1.Multiplayer.broadcastSprites(__instance.currentLocation,
-                new TemporaryAnimatedSprite(362, __instance.Position + new Vector2(0, -32), Color.Gold, 6) { interval = 50f, scale = 1.5f });
+        var c = manager.ControllerFor(__instance);
+        if (c == null)
+            return;
+        c.OnHit();
+        // Spark where the hit landed: on the body, on the side facing the player. Gold when the hit got a bonus
+        // (recovery or stagger), so players learn when to swing.
+        c.HitSpark(who, bonus: __state > 1.01);
     }
 
     private static bool DrawPrefix(GreenSlime __instance, SpriteBatch b)

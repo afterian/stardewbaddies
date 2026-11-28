@@ -19,7 +19,7 @@ public class ArtTests
     public void Art_file_is_valid_for_its_boss(string file)
     {
         var art = Load(file);
-        var boss = TestBosses.Load(art.Boss);
+        var boss = art.Boss == "shared" ? null : TestBosses.Load(art.Boss);
         Assert.Empty(ArtLoader.Validate(art, boss));
     }
 

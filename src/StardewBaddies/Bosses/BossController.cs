@@ -70,6 +70,20 @@ internal sealed class BossController
     /// <summary>Damage multiplier for a hit landing now (0 = invulnerable).</summary>
     public double DamageTakenMultiplier => Brain.DamageTakenMultiplier;
 
+    public void HitSpark(Farmer? who, bool bonus)
+    {
+        Vector2 body = BossRenderer.Ground(Monster) + new Vector2(0, -48);
+        if (who != null)
+        {
+            Vector2 d = who.getStandingPosition() - body;
+            if (d.LengthSquared() > 1) { d.Normalize(); body += d * 40; }
+        }
+        if (arts.Shared is { } shared)
+            arts.Broadcast(Location, shared, "hit-spark", body, color: bonus ? Color.Gold : null);
+        else if (bonus)
+            Game1.Multiplayer.broadcastSprites(Location, new TemporaryAnimatedSprite(362, Monster.Position + new Vector2(0, -32), Color.Gold, 6) { interval = 50f, scale = 1.5f });
+    }
+
     public void OnHit()
     {
         Brain.OnHit(1);
@@ -119,7 +133,8 @@ internal sealed class BossController
         {
             case BrainEventKind.Woke:
                 Location.playSound("slimeHit");
-                Game1.addHUDMessage(new HUDMessage(Def.Name) { noIcon = true });
+                if (arts.TryTexture("ui-encounter-banner") == null) // the banner says it otherwise
+                    Game1.addHUDMessage(new HUDMessage(Def.Name) { noIcon = true });
                 break;
 
             case BrainEventKind.AttackStarted:
@@ -153,6 +168,8 @@ internal sealed class BossController
             case BrainEventKind.Staggered:
                 zoneCenters.Clear();
                 Location.playSound("crit");
+                if (arts.Shared is { } shared)
+                    arts.Broadcast(Location, shared, "poise-break", BossRenderer.Ground(Monster) + new Vector2(0, -56));
                 break;
         }
     }
@@ -328,6 +345,8 @@ internal sealed class BossController
             Item item = ItemRegistry.Create(id, count);
             Game1.createItemDebris(item, at, random.Next(4), Location);
         }
+        if (arts.Shared is { } shared)
+            arts.Broadcast(Location, shared, "reward-glint", at + new Vector2(0, -24));
     }
 
     private void Write(bool force)

@@ -177,6 +177,10 @@ internal sealed class BossRenderer
         int frame = ArtTiming.FrameAt(strip, t, span);
         arts.DrawFrame(b, strip, frame, local + new Vector2(0, -lift), art.Scale, tint, false, lift > 0 ? 0.99f : depth);
 
+        // Recovery: a soft glint over the body says "now's your chance".
+        if (v.Beat == Beat.Recovery && arts.Shared is { } shared && shared.Strips.TryGetValue("recovery-glint", out var glint))
+            arts.DrawFrame(b, glint, ArtTiming.FrameAt(glint, Now), local + new Vector2(0, -lift - 30 * art.Scale), shared.Scale, Color.White, false, depth + 0.0001f);
+
         if (attackArt?.Projectile != null && v.Attack != null && v.Beat == Beat.Hold && art.Strips.TryGetValue(attackArt.Projectile, out var shot))
             DrawShots(b, art, shot, v, Ground(slime));
     }

@@ -42,6 +42,12 @@ internal sealed class BossManager
 
     public BossController? ControllerFor(Monster m) => live.FirstOrDefault(c => c.Monster == m);
 
+    /// <summary>The last few bosses that finished (died or left), so a test can still read what happened at the end.</summary>
+    private readonly List<BossController> recent = new();
+
+    /// <summary>The live controller, or one that just finished (its event log: "died", its drops).</summary>
+    public BossController? ControllerOrRecentFor(Monster m) => ControllerFor(m) ?? recent.LastOrDefault(c => c.Monster == m);
+
     /// <summary>Call every tick on the host.</summary>
     public void Update(int elapsedMs)
     {
@@ -59,7 +65,12 @@ internal sealed class BossManager
                 continue; // nobody watching: pause
             c.Update(elapsedMs);
             if (c.Finished)
+            {
                 live.Remove(c);
+                recent.Add(c);
+                if (recent.Count > 8)
+                    recent.RemoveAt(0);
+            }
         }
     }
 

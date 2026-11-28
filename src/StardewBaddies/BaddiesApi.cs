@@ -111,7 +111,7 @@ public interface IStardewBaddiesApi
     /// <summary>Stops (true) or restarts the boss's tide, if it has one.</summary>
     void SetTidePaused(Monster boss, bool paused);
 
-    /// <summary>What happened since the last call ("attack-start:belly-flop", "strike:...", "phase:1", "state:Held:rest", "grab" ...).</summary>
+    /// <summary>What happened since the last call ("attack-start:belly-flop", "strike:...", "phase:1", "state:Held:rest", "grab" ...). Still works for a moment after it died ("died", "drop:...").</summary>
     string[] TakeEvents(Monster boss);
 }
 
@@ -237,5 +237,5 @@ public sealed class BaddiesApi : IStardewBaddiesApi
 
     public void ClearGroundMarks(Monster boss) => C(boss)?.ClearMarks();
 
-    public string[] TakeEvents(Monster boss) => C(boss)?.TakeEvents() ?? Array.Empty<string>();
+    public string[] TakeEvents(Monster boss) => (boss == null ? null : manager.ControllerOrRecentFor(boss))?.TakeEvents() ?? Array.Empty<string>();
 }

@@ -81,6 +81,14 @@ internal static class Ids
     /// <summary>On a boss with a weather dial: "Rain+Storm;Wind;warn;percent" (on now, next, about to turn, progress).</summary>
     public const string KeyWeather = Prefix + "/Weather";
 
+    /// <summary>
+    /// For outside tools (Mod Master's fight bot): every tile the current attack will hit ("x,y;..."), empty when
+    /// there's no attack, and the beat with the ms left in it ("Hold,640"; "Done,0" when there's no attack). Keep
+    /// these names and formats stable.
+    /// </summary>
+    public const string KeyZoneTiles = Prefix + "/ZoneTiles";
+    public const string KeyBeat = Prefix + "/Beat";
+
     /// <summary>Hunter's kit items.</summary>
     public const string SnareItem = "(O)" + Prefix + "_Snare";
     public const string LureItem = "(O)" + Prefix + "_SmellyLure";

@@ -1844,6 +1844,11 @@ internal sealed partial class BossController
         if (tide != null)
             data[Ids.KeyTide] = FormattableString.Invariant($"{(tide.IsLow ? "low" : "high")},{(tide.Warning ? "warn" : "")},{(int)(tide.Progress(Brain.Phase) * 100)},{(int)(home.X / Tile)},{(int)(home.Y / Tile)}");
         data[Ids.KeyZoneSkip] = string.Join(";", zoneSkip.Select(t => $"{t.X},{t.Y}"));
+        bool striking = Brain.State is BossState.Attacking or BossState.Roaring && Brain.Current != null;
+        Beat beat = striking ? Brain.Beat : Beat.Done;
+        data[Ids.KeyZoneTiles] = striking && beat <= Beat.Strike ? string.Join(";", ZoneTiles(Brain.Current!).Distinct().Select(t => $"{t.X},{t.Y}")) : "";
+        int beatLeft = beat == Beat.Done ? 0 : Math.Max(0, AttackTimeline.StartOf(Brain.Current!, beat + 1, Brain.HoldScale) - elapsed);
+        data[Ids.KeyBeat] = $"{beat},{beatLeft}";
         data[Ids.KeyGrab] = grabbed?.UniqueMultiplayerID.ToString() ?? "";
         data[Ids.KeyRider] = riderId != 0 ? riderId.ToString() : "";
         data[Ids.KeyFlinchPart] = flinchPart;

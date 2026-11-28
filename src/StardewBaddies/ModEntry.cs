@@ -46,7 +46,7 @@ public sealed class ModEntry : Mod
         WeaponPatches.Apply(harmony, Monitor, arts, rewards, manager);
         HitBoxPatch.Apply(harmony, Monitor);
         new ItemInjector(helper, rewards).Register();
-        new DebugCommands(helper, Monitor, registry, manager, telegraphs).Register();
+        new DebugCommands(helper, Monitor, registry, manager, telegraphs, () => config).Register();
 
         helper.Events.GameLoop.GameLaunched += (_, _) => Monitor.Log(Helper.Translation.Get("loaded", new { version = ModManifest.Version.ToString() }), LogLevel.Info);
         helper.Events.GameLoop.UpdateTicked += OnUpdateTicked;

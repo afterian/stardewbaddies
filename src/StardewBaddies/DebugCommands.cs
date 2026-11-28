@@ -14,9 +14,11 @@ internal sealed class DebugCommands
     private readonly BossRegistry registry;
     private readonly BossManager manager;
     private readonly TelegraphRenderer telegraphs;
+    private readonly Func<ModConfig> config;
 
-    public DebugCommands(IModHelper helper, IMonitor monitor, BossRegistry registry, BossManager manager, TelegraphRenderer telegraphs)
+    public DebugCommands(IModHelper helper, IMonitor monitor, BossRegistry registry, BossManager manager, TelegraphRenderer telegraphs, Func<ModConfig> config)
     {
+        this.config = config;
         this.helper = helper;
         this.monitor = monitor;
         this.registry = registry;
@@ -37,6 +39,18 @@ internal sealed class DebugCommands
         });
         c.Add("baddies_spawn", "Spawns a boss next to you. Usage: baddies_spawn <boss id, e.g. mudmaw>", (_, args) => Spawn(args));
         c.Add("baddies_boss", "Changes the nearest live boss. Usage: baddies_boss hp <n> | baddies_boss reset [boss id]", (_, args) => Boss(args));
+        c.Add("baddies_difficulty", "Sets and saves the difficulty; bosses spawned from now on use it. Usage: baddies_difficulty <Relaxed|Normal|Souls>", (_, args) =>
+        {
+            var cfg = config();
+            if (args.Length == 0 || !Enum.TryParse(args[0], ignoreCase: true, out Core.Scaling.DifficultyLevel level) || !Enum.IsDefined(level))
+            {
+                monitor.Log($"Usage: baddies_difficulty <Relaxed|Normal|Souls>. Now: {cfg.Difficulty}.", LogLevel.Info);
+                return;
+            }
+            cfg.Difficulty = level;
+            helper.WriteConfig(cfg);
+            monitor.Log($"Difficulty set to {level} and saved. Bosses spawned from now on use it.", LogLevel.Info);
+        });
         c.Add("baddies_zones", "Toggles labels on danger zones (attack, beat, time).", (_, _) =>
         {
             telegraphs.Debug = !telegraphs.Debug;

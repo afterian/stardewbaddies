@@ -1,0 +1,81 @@
+// Warden's rewards (floor 110). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 80-120: Obsidian Edge / Lava Katana tier.
+{
+  "Boss": "Warden",
+  "Letter": "@,^The Obsidian Warden has finally stood down. Its eye still glows; I'd keep it facing a wall.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Warden's Eye",
+  "Items": [
+    {
+      "Key": "WardensEye",
+      "Kind": "Object",
+      "Name": "Warden's Eye",
+      "Price": 1800,
+      "Description": "The Warden's single glowing eye. It still keeps watch.",
+      "Sprite": "trophy-warden"
+    },
+    {
+      "Key": "ObsidianWatchblade",
+      "Kind": "Weapon",
+      "Name": "Obsidian Watchblade",
+      "Price": 3800,
+      "Description": "A glossy black blade with a violet eye in the guard. Hits mark a monster; marked monsters take more damage for a few seconds.",
+      "Sprite": "weapon-obsidian-watchblade",
+      "WeaponType": 3,
+      "MinDamage": 54,
+      "MaxDamage": 70,
+      "Speed": 0,
+      "Knockback": 1.0,
+      "CritChance": 0.04,
+      "CritMultiplier": 3,
+      "Effect": "violet-mark",
+      "Recipe": {
+        "WardensEye": 1,
+        "337": 3,
+        "575": 1,
+        "EliteEssence": 5
+      }
+    },
+    {
+      "Key": "ObsidianGreaves",
+      "Kind": "Boots",
+      "Name": "Obsidian Greaves",
+      "Price": 1700,
+      "Description": "Black glassy greaves with a violet shine.",
+      "Sprite": "boots-obsidian-greaves",
+      "Defense": 6,
+      "Immunity": 3,
+      "BootsColor": 6,
+      "Recipe": {
+        "WardensEye": 1,
+        "575": 1,
+        "337": 1
+      }
+    },
+    {
+      "Key": "SentinelVisor",
+      "Kind": "Hat",
+      "Name": "Sentinel Visor",
+      "Price": 500,
+      "Description": "A narrow obsidian visor with one glowing slit.",
+      "Sprite": "hat-sentinel-visor",
+      "Recipe": {
+        "WardensEye": 1,
+        "575": 1
+      }
+    },
+    {
+      "Key": "MountedWarden",
+      "Kind": "Furniture",
+      "Name": "Mounted Warden",
+      "Price": 2100,
+      "Description": "The Warden's head on a long plaque, eye still glowing.",
+      "Sprite": "wall-trophy-warden",
+      "Width": 3,
+      "Height": 2,
+      "Recipe": {
+        "WardensEye": 1,
+        "388": 30,
+        "575": 1
+      }
+    }
+  ]
+}

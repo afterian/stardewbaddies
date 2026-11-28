@@ -169,24 +169,19 @@ internal sealed class BossRenderer
                 }
                 break;
         }
-        stripName ??= v.Moving ? StateStrip(art, v, "Moving") ?? StateStrip(art, v, "Idle") : StateStrip(art, v, "Idle");
+        string? restName = v.Moving ? StateStrip(art, v, "Moving") ?? StateStrip(art, v, "Idle") : StateStrip(art, v, "Idle");
+        stripName ??= restName;
         // A short flinch strip on a hit, while it isn't doing anything bigger.
-        if (art.Hurt != null && slime.isInvincible() && v.State is BossState.Idle && art.Strips.ContainsKey(art.Hurt))
+        if (art.Hurt != null && slime.isInvincible() && v.State is BossState.Idle && (art.Strips.ContainsKey(art.Hurt) || v.Def.Members.Count > 0))
         {
             stripName = art.Hurt; t = Now; span = null;
         }
-        if (stripName == null || !art.Strips.TryGetValue(stripName, out var strip))
+        if (stripName == null)
             return;
 
-        // Facing: side strips face right (mirrored for left, also used facing up); front strips face down.
+        // Facing: side strips face right (mirrored for left, also used facing up unless there's an up strip);
+        // front strips face down.
         int facing = v.State is BossState.Attacking or BossState.Held ? v.Dir : v.Facing;
-        bool sideways = facing != 2;
-        bool flip = false;
-        if (sideways && strip.Side != null && art.Strips.TryGetValue(strip.Side, out var sideStrip))
-        {
-            strip = sideStrip;
-            flip = facing == 3;
-        }
 
         // Airborne belly-flop: the body hangs over the locked circle and comes down as it fills.
         Vector2 ground = Ground(slime);
@@ -194,7 +189,19 @@ internal sealed class BossRenderer
         bool diving = v.Attack is { Dive: true } && v.State == BossState.Attacking && v.Beat is Beat.Track or Beat.Hold;
         if (v.InAir && !diving && v.Zones.Count > 0 && v.Attack != null)
         {
-            ground = new Vector2(v.Zones[0].X * Game1.tileSize + 32, v.Zones[0].Y * Game1.tileSize + 48);
+            Vector2 zone = new(v.Zones[0].X * Game1.tileSize + 32, v.Zones[0].Y * Game1.tileSize + 48);
+            if (!decoy && attackArt?.AirStrip != null && art.Strips.TryGetValue(attackArt.AirStrip, out var air))
+            {
+                // The mound or shadow that shows where it is.
+                arts.DrawFrame(b, air, ArtTiming.FrameAt(air, Now), Game1.GlobalToLocal(Game1.viewport, zone), art.Scale, Color.White, false, Math.Max(0f, zone.Y / 10000f) - 0.0002f);
+            }
+            if (attackArt is { Hidden: true } || (attackArt?.AirStrip != null && v.Beat == Beat.Track))
+            {
+                if (!decoy)
+                    DrawTiles(b, art, attackArt, v);
+                return; // underground, or too high up to see
+            }
+            ground = zone;
             lift = v.Beat == Beat.Track ? AirHeight : (float)(AirHeight * (1 - AttackTimeline.ZoneFill(v.Attack, v.Elapsed, v.HoldScale)));
         }
         else if (attackArt is { Lift: > 0 } && v.Beat == Beat.Hold)
@@ -203,11 +210,14 @@ internal sealed class BossRenderer
             lift = attackArt.Lift * art.Scale * MathF.Sin(MathF.PI * (float)v.BeatProgress);
         }
 
+        if (!decoy)
+            DrawTiles(b, art, attackArt, v);
+
         Vector2 local = Game1.GlobalToLocal(Game1.viewport, ground);
         float depth = Math.Max(0f, ground.Y / 10000f);
         float shadow = Math.Max(1.5f, (v.Def.HitWidth > 0 ? (float)v.Def.HitWidth * 1.8f : 4f) - lift / 160f);
-        // Reflections have no shadow: that's how you tell them apart.
-        if (!decoy && !diving)
+        // Reflections have no shadow: that's how you tell them apart. Multi-body bosses get one per body below.
+        if (!decoy && !diving && v.Def.Members.Count == 0)
             b.Draw(Game1.shadowTexture, local, Game1.shadowTexture.Bounds, Color.White * 0.7f, 0f,
                 new Vector2(Game1.shadowTexture.Bounds.Center.X, Game1.shadowTexture.Bounds.Center.Y), shadow, SpriteEffects.None, depth - 0.0001f);
 
@@ -217,20 +227,43 @@ internal sealed class BossRenderer
 
         // A short red flash when it takes a hit (vanilla monsters flash the same way).
         Color tint = slime.isInvincible() ? Color.Lerp(Color.White, Color.Red, 0.35f) : Color.White;
-        int frame = ArtTiming.FrameAt(strip, t, span);
         float bodyDepth = lift > 0 ? 0.99f : depth;
         Vector2 at = local + new Vector2(0, -lift);
-        DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: true);
-        arts.DrawFrame(b, strip, frame, at, art.Scale, tint, flip, bodyDepth);
-        Vector2? alertAt = DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: false);
 
-        if (!decoy)
-            DrawExtras(b, art, v, strip, frame, local, at, attackArt, bodyDepth, flip);
+        if (v.Def.Members.Count > 0)
+        {
+            // Several bodies in a row, sharing one health bar. Only the one doing the attack plays it.
+            foreach (var m in v.Def.Members)
+            {
+                bool acting = string.IsNullOrEmpty(v.Lead) || string.Equals(v.Lead, m.Id, StringComparison.OrdinalIgnoreCase);
+                string name = acting ? stripName : restName ?? stripName;
+                double mt = acting ? t : Now + m.Offset * 137;
+                double? mspan = acting ? span : null;
+                if (!PickStrip(art, art.Resolve(name, m.Id), facing, out var ms, out bool mflip))
+                    continue;
+                Vector2 mat = at + new Vector2((float)(m.Offset * Game1.tileSize), 0);
+                b.Draw(Game1.shadowTexture, mat + new Vector2(0, lift), Game1.shadowTexture.Bounds, Color.White * 0.6f, 0f,
+                    new Vector2(Game1.shadowTexture.Bounds.Center.X, Game1.shadowTexture.Bounds.Center.Y), Math.Max(1.5f, 3f - lift / 160f), SpriteEffects.None, depth - 0.0001f);
+                arts.DrawFrame(b, ms, ArtTiming.FrameAt(ms, mt, mspan), mat, art.Scale, tint, mflip, bodyDepth + (float)(m.Offset * 0.000001));
+            }
+        }
+        else
+        {
+            if (!PickStrip(art, stripName, facing, out var strip, out bool flip))
+                return;
+            int frame = ArtTiming.FrameAt(strip, t, span);
+            DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: true);
+            arts.DrawFrame(b, strip, frame, at, art.Scale, tint, flip, bodyDepth);
+            Vector2? alertAt = DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: false);
 
-        // Gerald pops up with a "!" at the start of every attack while his nest is intact.
-        if (alertAt is { } nestTop && art.Alert != null && v.State == BossState.Attacking && v.Beat == Beat.Windup
-            && art.Strips.TryGetValue(art.Alert, out var alert))
-            arts.DrawFrame(b, alert, ArtTiming.FrameAt(alert, v.Elapsed), nestTop, art.Scale, Color.White, flip, bodyDepth + 0.0001f);
+            if (!decoy)
+                DrawExtras(b, art, v, strip, frame, local, at, attackArt, bodyDepth, flip);
+
+            // Gerald pops up with a "!" at the start of every attack while his nest is intact.
+            if (alertAt is { } nestTop && art.Alert != null && v.State == BossState.Attacking && v.Beat == Beat.Windup
+                && art.Strips.TryGetValue(art.Alert, out var alert))
+                arts.DrawFrame(b, alert, ArtTiming.FrameAt(alert, v.Elapsed), nestTop, art.Scale, Color.White, flip, bodyDepth + 0.0001f);
+        }
 
         // Caught in a snare: rope round his feet.
         if (v.State == BossState.Held && v.Held == "snare" && arts.Shared is { } kit && kit.Strips.TryGetValue("snare-hold", out var rope))
@@ -242,6 +275,39 @@ internal sealed class BossRenderer
 
         if (attackArt?.Projectile != null && v.Attack != null && v.Beat == Beat.Hold && art.Strips.TryGetValue(attackArt.Projectile, out var shot))
             DrawShots(b, art, shot, v, Ground(slime));
+    }
+
+    /// <summary>The strip to draw for a facing: the up or side version when there is one (side mirrored for left).</summary>
+    private static bool PickStrip(ArtDef art, string name, int facing, out StripDef strip, out bool flip)
+    {
+        flip = false;
+        if (!art.Strips.TryGetValue(name, out strip!))
+            return false;
+        if (facing == 0 && strip.Up != null && art.Strips.TryGetValue(strip.Up, out var up))
+            strip = up;
+        else if (facing != 2 && strip.Side != null && art.Strips.TryGetValue(strip.Side, out var side))
+        {
+            strip = side;
+            flip = facing == 3;
+        }
+        return true;
+    }
+
+    /// <summary>Cracks, beam segments or the arena edge on every zone tile while the zone is up.</summary>
+    private void DrawTiles(SpriteBatch b, ArtDef art, AttackArt? attackArt, BossView v)
+    {
+        if (attackArt?.HoldTiles == null || v.Attack == null || v.Zones.Count == 0 || v.Beat > Beat.Strike
+            || !art.Strips.TryGetValue(attackArt.HoldTiles, out var strip))
+            return;
+        int strikeAt = AttackTimeline.StartOf(v.Attack, Beat.Strike, v.HoldScale);
+        int frame = strip.Loop ? ArtTiming.FrameAt(strip, Now) : ArtTiming.FrameAt(strip, v.Elapsed, Math.Max(1, strikeAt));
+        var offsets = v.Attack.Zone.Tiles(v.Dir);
+        foreach (var c in v.Zones)
+            foreach (var (x, y) in offsets)
+            {
+                Vector2 local = Game1.GlobalToLocal(Game1.viewport, new Vector2((c.X + x) * Game1.tileSize + 32, (c.Y + y) * Game1.tileSize + 48));
+                arts.DrawFrame(b, strip, frame, local, art.Scale, Color.White * 0.9f, false, 0.00015f);
+            }
     }
 
     private string? StateStrip(ArtDef art, BossView v, string state)
@@ -260,7 +326,7 @@ internal sealed class BossRenderer
             var beats = new Dictionary<string, string>(a.Beats, StringComparer.OrdinalIgnoreCase);
             foreach (var (beat, strip) in a.BrokenBeats)
                 beats[beat] = strip;
-            brokenCache[a] = merged = new AttackArt { Beats = beats, Projectile = a.Projectile, Impact = a.Impact, Lift = a.Lift, Trail = a.Trail, Cast = a.Cast, Sweep = a.Sweep, Splash = a.Splash };
+            brokenCache[a] = merged = new AttackArt { Beats = beats, Projectile = a.Projectile, Impact = a.Impact, Lift = a.Lift, Trail = a.Trail, Cast = a.Cast, Sweep = a.Sweep, Splash = a.Splash, AirStrip = a.AirStrip, Hidden = a.Hidden, HoldTiles = a.HoldTiles, StrikeTiles = a.StrikeTiles };
         }
         return merged;
     }

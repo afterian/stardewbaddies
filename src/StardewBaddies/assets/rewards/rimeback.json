@@ -1,0 +1,81 @@
+// Rimeback's rewards (floor 40). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 40-70: Claymore / Tempered Broadsword tier.
+{
+  "Boss": "Rimeback",
+  "Letter": "@,^Rimeback has gone back to sleep for the winter, or for good. Its icicles don't melt, and that's useful.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Rimeback Icicle",
+  "Items": [
+    {
+      "Key": "RimebackIcicle",
+      "Kind": "Object",
+      "Name": "Rimeback Icicle",
+      "Price": 600,
+      "Description": "An icicle that never melts, from Rimeback's back. It's cold enough to sting.",
+      "Sprite": "trophy-rimeback"
+    },
+    {
+      "Key": "RimefangDagger",
+      "Kind": "Weapon",
+      "Name": "Rimefang Dagger",
+      "Price": 1400,
+      "Description": "A dagger carved from a never-melting icicle. Every fifth hit freezes a monster for a moment.",
+      "Sprite": "weapon-rimefang-dagger",
+      "WeaponType": 1,
+      "MinDamage": 22,
+      "MaxDamage": 38,
+      "Speed": 0,
+      "Knockback": 0.5,
+      "CritChance": 0.04,
+      "CritMultiplier": 3,
+      "Effect": "fifth-freeze",
+      "Recipe": {
+        "RimebackIcicle": 1,
+        "335": 3,
+        "84": 2,
+        "EliteEssence": 3
+      }
+    },
+    {
+      "Key": "SnowpawBoots",
+      "Kind": "Boots",
+      "Name": "Snowpaw Boots",
+      "Price": 700,
+      "Description": "Fluffy boots with paw-print soles. Warm, and very quiet.",
+      "Sprite": "boots-snowpaw-boots",
+      "Defense": 3,
+      "Immunity": 2,
+      "BootsColor": 3,
+      "Recipe": {
+        "RimebackIcicle": 1,
+        "84": 1,
+        "440": 5
+      }
+    },
+    {
+      "Key": "RimebackEarmuffHood",
+      "Kind": "Hat",
+      "Name": "Rimeback Earmuff Hood",
+      "Price": 300,
+      "Description": "A shaggy hood with round earmuffs and rosy felt cheeks.",
+      "Sprite": "hat-rimeback-earmuff-hood",
+      "Recipe": {
+        "RimebackIcicle": 1,
+        "440": 5
+      }
+    },
+    {
+      "Key": "MountedRimeback",
+      "Kind": "Furniture",
+      "Name": "Mounted Rimeback",
+      "Price": 900,
+      "Description": "Rimeback's grumpy face on a plaque, icicles and all.",
+      "Sprite": "wall-trophy-rimeback",
+      "Width": 2,
+      "Height": 2,
+      "Recipe": {
+        "RimebackIcicle": 1,
+        "388": 20,
+        "84": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,932 @@
+{
+  "frame_size": [
+    48,
+    48
+  ],
+  "anchor": [
+    24,
+    47
+  ],
+  "strips": {
+    "warden-idle.png": {
+      "facing": "down",
+      "frame_ms": [
+        206,
+        206,
+        206,
+        206
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-idle-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        206,
+        206,
+        206,
+        206
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-idle-up.png": {
+      "facing": "up",
+      "frame_ms": [
+        206,
+        206,
+        206,
+        206
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-sleep.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-wake.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-move.png": {
+      "facing": "down",
+      "frame_ms": [
+        95,
+        95,
+        95,
+        95
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-move-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        95,
+        95,
+        95,
+        95
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-move-up.png": {
+      "facing": "up",
+      "frame_ms": [
+        95,
+        95,
+        95,
+        95
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-hurt.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-recovery.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175,
+        175
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-stagger.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175,
+        175
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-phase-roar.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-death.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175,
+        175,
+        175,
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-pillar-call-windup.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-pillar-call-windup-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        175,
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-pillar-call-hold.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-pillar-call-hold-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        175,
+        175
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-pillar-call-strike.png": {
+      "facing": "down",
+      "frame_ms": [
+        95,
+        95,
+        95
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-pillar-call-strike-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        95,
+        95,
+        95
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-gaze-windup.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-gaze-windup-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        175,
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-gaze-hold.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-gaze-hold-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        175,
+        175
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-gaze-strike.png": {
+      "facing": "down",
+      "frame_ms": [
+        95,
+        95,
+        95
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-gaze-strike-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        95,
+        95,
+        95
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-arena-shrink-windup.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-arena-shrink-windup-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        175,
+        175,
+        175
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-arena-shrink-hold.png": {
+      "facing": "down",
+      "frame_ms": [
+        175,
+        175
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-arena-shrink-hold-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        175,
+        175
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-arena-shrink-strike.png": {
+      "facing": "down",
+      "frame_ms": [
+        95,
+        95,
+        95
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    },
+    "warden-arena-shrink-strike-side.png": {
+      "facing": "right",
+      "frame_ms": [
+        95,
+        95,
+        95
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        },
+        {
+          "anchor": [
+            24,
+            47
+          ]
+        }
+      ]
+    }
+  }
+}

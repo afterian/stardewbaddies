@@ -83,6 +83,7 @@ public sealed class BossBrain
         BossState.Staggered => def.StaggerDamageTaken,
         BossState.Attacking when Current!.Dive && Beat is Beat.Track or Beat.Hold => 0,
         BossState.Attacking when Beat == Beat.Recovery => Current!.RecoveryDamageTaken,
+        BossState.Attacking when Current!.Shielded && Beat < Beat.Recovery => 0,
         BossState.Attacking when Beat == Beat.Hold && Current!.OpenDuringHold => Current.RecoveryDamageTaken,
         BossState.Held => heldDamage,
         _ => 1,

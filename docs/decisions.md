@@ -14,6 +14,7 @@ Confirmed decisions log. Status and next steps are in `docs/HANDOFF.md`.
 - Mine boss floors 10 ... 120: the vanilla treasure chest stays sealed until the boss dies (2026-11-28). The ladder stays open.
 - First build target: the framework plus one teaching boss on floor 10 (Mudmaw) (2026-11-28).
 - Technical (Proposed, 2026-11-28): bosses are tagged vanilla monsters driven by Harmony patches, host-authoritative, state synced through `modData`.
+- Mine bosses 20-120 (2026-11-28): multi-body bosses (Frozen Choir, Ember Twins) are one tagged monster drawn as several bodies with one shared health bar, so multiplayer sync and saves stay as simple as for one boss. Normal health 1500 (floor 20) to 8000 (floor 120).
 
 ## Open
 

@@ -1,0 +1,1052 @@
+{
+  "boss": "choir",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "choir-idle-low.png": {
+      "row": "8.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-idle-low.png",
+      "sha256": "5514a2e31aa30c6aea8468cc1c2e133f220c5992d1ab1620977de378e6e9fd6a"
+    },
+    "choir-idle-mid.png": {
+      "row": "8.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-idle-mid.png",
+      "sha256": "e582b410c235a66bc2724f229b92ce73b41d8d234ca2118f150afa2a9c686302"
+    },
+    "choir-idle-high.png": {
+      "row": "8.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-idle-high.png",
+      "sha256": "2aa22233af4ea8e8579428bd56c2af8c26cf00d2edc3af85d2fcf2d23125f5c1"
+    },
+    "choir-idle-low-side.png": {
+      "row": "8.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-idle-low-side.png",
+      "sha256": "f000673c49609b4ac6281f52488d25f7c945d3004e8c039949fcc25f528953c9"
+    },
+    "choir-idle-mid-side.png": {
+      "row": "8.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-idle-mid-side.png",
+      "sha256": "e2a1e23634566f4d49f1a8430de155482273fc1b6c93ecd87225363203e6ad12"
+    },
+    "choir-idle-high-side.png": {
+      "row": "8.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-idle-high-side.png",
+      "sha256": "cb5a493fc4436f5c47933cc8b8de2900b4034872fbbf94e8274261cec42378fc"
+    },
+    "choir-sleep-low.png": {
+      "row": "8.2",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-sleep-low.png",
+      "sha256": "8361782285b0ae17adeab3527d1c649176b35d37978396fc4a64303f7263c48e"
+    },
+    "choir-sleep-mid.png": {
+      "row": "8.2",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-sleep-mid.png",
+      "sha256": "b0fbe0c3f9d1e448fc5b5a30772eab43b9b79e9d8e5e9a8197a2996e2ae8083d"
+    },
+    "choir-sleep-high.png": {
+      "row": "8.2",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-sleep-high.png",
+      "sha256": "d400f3738702520a1f3404ec037798c1827c7434ff20fa8228b694e0bac88789"
+    },
+    "choir-wake-low.png": {
+      "row": "8.3",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-wake-low.png",
+      "sha256": "84bc9f058808d65518aa687f8dd88919b809584744b445912584e9f05df85c03"
+    },
+    "choir-wake-mid.png": {
+      "row": "8.3",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-wake-mid.png",
+      "sha256": "b6e0d5531cfdc2524cdb90bb3e96f9b0ac828adac1b90c460cdaef74bd39dffd"
+    },
+    "choir-wake-high.png": {
+      "row": "8.3",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-wake-high.png",
+      "sha256": "bdd88f17adb42ab6782e26e424a1d744f78eed7f68fc34af6b27ea00ace4a5c2"
+    },
+    "choir-move-low.png": {
+      "row": "8.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-move-low.png",
+      "sha256": "4fce4480f7a2be4957e6a3f007203e4636fc1cc8473daa2a646b20d041f3572b"
+    },
+    "choir-move-mid.png": {
+      "row": "8.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-move-mid.png",
+      "sha256": "c591b81334c057862426b48a2a5e7d1fc8ece5892bf963952cd61bb2f5d7002e"
+    },
+    "choir-move-high.png": {
+      "row": "8.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-move-high.png",
+      "sha256": "adb7d5cf1905dc43ee89319c47cb30924fea6104eb77639d5ecb8cf39f621dc0"
+    },
+    "choir-move-low-side.png": {
+      "row": "8.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-move-low-side.png",
+      "sha256": "f155b36396039cc37ed5fb2a6d425216cc8d723bab91a0753e48465d18220f3d"
+    },
+    "choir-move-mid-side.png": {
+      "row": "8.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-move-mid-side.png",
+      "sha256": "dd20ac2cd56e4901d8645f1c5103382f1c2a1c9018c4317bc679b5060a24b567"
+    },
+    "choir-move-high-side.png": {
+      "row": "8.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-move-high-side.png",
+      "sha256": "012dfeca35d03b0764ee85c538e4946351c57e94459d52250d57da7b28ebf08d"
+    },
+    "choir-hurt-low.png": {
+      "row": "8.5",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-hurt-low.png",
+      "sha256": "641d0955729da7aead6b4d0a0d250d6bc1225b0794ad5ac175857a5575be007d"
+    },
+    "choir-hurt-mid.png": {
+      "row": "8.5",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-hurt-mid.png",
+      "sha256": "ec5142b690426f3b30c7ef33d2116a50be486c482432f5843f4f91bfbca09071"
+    },
+    "choir-hurt-high.png": {
+      "row": "8.5",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-hurt-high.png",
+      "sha256": "3d9dc7c44f0cc22dabe587b9094946fb5a0332c47a857d5dcc982d7c36d5588d"
+    },
+    "choir-recovery-low.png": {
+      "row": "8.6",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-recovery-low.png",
+      "sha256": "4381c688e38c200fa3114398a6531d7fd9d07f8461170f682d01174d3f4f7f7f"
+    },
+    "choir-recovery-mid.png": {
+      "row": "8.6",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-recovery-mid.png",
+      "sha256": "9ac9d15bd198ecda54baa0f9a2e3e8271079e1b66fe1d71b9da811d0795cff8c"
+    },
+    "choir-recovery-high.png": {
+      "row": "8.6",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-recovery-high.png",
+      "sha256": "1dc180b19fe22c64adab9080cee27f8df1a3ac6198dc1f22906257233c13459f"
+    },
+    "choir-stagger-low.png": {
+      "row": "8.7",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-stagger-low.png",
+      "sha256": "2f5ce67694df65de21d16eca1bbd09c03974c69080dfd110910f6e0b10d969f9"
+    },
+    "choir-stagger-mid.png": {
+      "row": "8.7",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-stagger-mid.png",
+      "sha256": "7c2b1acfa2b87c1198c0b13c5627a2fe9a8578429f4851335618a38b8752e548"
+    },
+    "choir-stagger-high.png": {
+      "row": "8.7",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-stagger-high.png",
+      "sha256": "a22b39163d1e8914c2b823a487b466fecd4ef328e28bd0f342c0385cebee2e1b"
+    },
+    "choir-phase-roar-low.png": {
+      "row": "8.8",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-phase-roar-low.png",
+      "sha256": "6c08fe9023196ce5a4f2e0b4186a9a68f0f6c521ee86bcd54e8f875353b96382"
+    },
+    "choir-phase-roar-mid.png": {
+      "row": "8.8",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-phase-roar-mid.png",
+      "sha256": "a0b05d218a20cc4ef8ac5cc988f5dfefc94e43f87ed16ca846e6ea0baa8fc344"
+    },
+    "choir-phase-roar-high.png": {
+      "row": "8.8",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/choir-phase-roar-high.png",
+      "sha256": "719aea4d61cca3c618d6f9d509cf56220c96e8e080690c3962ecc89e2d757387"
+    },
+    "choir-death-low.png": {
+      "row": "8.9",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/choir-death-low.png",
+      "sha256": "7d55377ba99ac5a163469f46f283a3c495522ed4b5fcf6d12f434f75ca67aaf6"
+    },
+    "choir-death-mid.png": {
+      "row": "8.9",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/choir-death-mid.png",
+      "sha256": "59e544426e00e19d77e21017a0533338f73a9a77d54145c599dcd5c63583fb00"
+    },
+    "choir-death-high.png": {
+      "row": "8.9",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/choir-death-high.png",
+      "sha256": "44f34c944d79dbe284ce41ff80067fec7790a262b8b7653df05e2bebd0921b1f"
+    },
+    "choir-sing-windup-low.png": {
+      "row": "8.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-windup-low.png",
+      "sha256": "d50ee0a9aacb0f9e90074cca1f00737d16a48cbf0d268759ffdefdc5354aec68"
+    },
+    "choir-sing-windup-mid.png": {
+      "row": "8.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-windup-mid.png",
+      "sha256": "8bb16fb3abd927a9b16d0eb5f64ded29cfbda05b13ea6992b6cb32b3819346a3"
+    },
+    "choir-sing-windup-high.png": {
+      "row": "8.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-windup-high.png",
+      "sha256": "77f8285ee86c65a85058e188d3087314c06a11d9f995bb0bada21542b3518f66"
+    },
+    "choir-sing-windup-low-side.png": {
+      "row": "8.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-windup-low-side.png",
+      "sha256": "d2d694ec988cc9624452b8794e50ddf68ba1d7c29fda9c24fe4d079954fd16fb"
+    },
+    "choir-sing-windup-mid-side.png": {
+      "row": "8.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-windup-mid-side.png",
+      "sha256": "8985b68b73c772ae22c29fd6856b9521ce4af3cede48da2f4aeaf28b9c4e96e4"
+    },
+    "choir-sing-windup-high-side.png": {
+      "row": "8.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-windup-high-side.png",
+      "sha256": "afb21e24fd87d0f4f68616feedc407dcd77dcc8fb8bc6ffc1c7e1888e534c27a"
+    },
+    "choir-sing-hold-low.png": {
+      "row": "8.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-sing-hold-low.png",
+      "sha256": "6264e352dd283a58ce02b36199f30ae4020a58e842b3abaf2be554aa82a46eed"
+    },
+    "choir-sing-hold-mid.png": {
+      "row": "8.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-sing-hold-mid.png",
+      "sha256": "a746fa295543b6140b9f68acf1c7f0433094d0a36c7c96c4a5e6ecfbd82ddf5b"
+    },
+    "choir-sing-hold-high.png": {
+      "row": "8.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-sing-hold-high.png",
+      "sha256": "d049e0460400ae61a878f516b9e1805f577b52a4837f81fc33d471de65fd0b3e"
+    },
+    "choir-sing-hold-low-side.png": {
+      "row": "8.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-sing-hold-low-side.png",
+      "sha256": "0ee5b5b09217cc13e4dd8cf6383f87d76170405c7d8e69853c9feeca0f5b66c9"
+    },
+    "choir-sing-hold-mid-side.png": {
+      "row": "8.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-sing-hold-mid-side.png",
+      "sha256": "ee6a159af31d23560cadc774270900be2666c6b05d4cdd950266e46f504e0afe"
+    },
+    "choir-sing-hold-high-side.png": {
+      "row": "8.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-sing-hold-high-side.png",
+      "sha256": "35ec9acd900ce1f865ed25a2e59150c0c080c666a6e2c3e278b406e8efde2dcb"
+    },
+    "choir-sing-strike-low.png": {
+      "row": "8.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-strike-low.png",
+      "sha256": "86f124e53176a555743322152eb9ee414f0833816c54dae2681e74f121d7ca93"
+    },
+    "choir-sing-strike-mid.png": {
+      "row": "8.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-strike-mid.png",
+      "sha256": "b50b30356f109bc4a1cbe720a6eef609d6f5bdf872b1d5f509442db319033d1b"
+    },
+    "choir-sing-strike-high.png": {
+      "row": "8.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-strike-high.png",
+      "sha256": "528b672c1a93107257155a4cd59b161c79a38a79df84f1753ccfc1519894b400"
+    },
+    "choir-sing-strike-low-side.png": {
+      "row": "8.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-strike-low-side.png",
+      "sha256": "615dcc5749f82c9783291cb30fe4372fc3501a7008d130900715ca63b6384439"
+    },
+    "choir-sing-strike-mid-side.png": {
+      "row": "8.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-strike-mid-side.png",
+      "sha256": "8756bfe83d9b23dd400f3d95a2ceec64db6f334d7d56805275fd29757bcb0a80"
+    },
+    "choir-sing-strike-high-side.png": {
+      "row": "8.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-sing-strike-high-side.png",
+      "sha256": "e03636c5539825158f4be2ca50cec5daff236fe1702daf83fa5d1c74a1fc4a41"
+    },
+    "choir-note-ring.png": {
+      "row": "8.13",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/choir-note-ring.png",
+      "sha256": "ab2a2ea73627cdc4d967ad672dcb280012ccc1114cbbc824fa67fe251e2342e2"
+    },
+    "choir-beam-link-windup-low.png": {
+      "row": "8.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-windup-low.png",
+      "sha256": "713e32a6b589c1144d946e4f29999aef523c148caae2b98dc35f5ea9d9eb5cc0"
+    },
+    "choir-beam-link-windup-mid.png": {
+      "row": "8.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-windup-mid.png",
+      "sha256": "d7943554b0ab1f3afd851cda4928415563d5d5d6d1f50ec510c88763f6b06113"
+    },
+    "choir-beam-link-windup-high.png": {
+      "row": "8.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-windup-high.png",
+      "sha256": "1e521f016c521fdf351ed6137b724a5bddd894f47e2328549b70b0a250dd6d0f"
+    },
+    "choir-beam-link-windup-low-side.png": {
+      "row": "8.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-windup-low-side.png",
+      "sha256": "6fc52d2168dfdd7dcd5ca5daffb4fc1d2134c72ecde6eedc8eb250b212754b41"
+    },
+    "choir-beam-link-windup-mid-side.png": {
+      "row": "8.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-windup-mid-side.png",
+      "sha256": "0cf83fe8ddbaea00244b2c07158429e02288192562df998c036954bead4fa534"
+    },
+    "choir-beam-link-windup-high-side.png": {
+      "row": "8.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-windup-high-side.png",
+      "sha256": "42a5c5e1135a07526a821b322fd5dcab06d9f6ea00fa22f4fece73fe6dc58dac"
+    },
+    "choir-beam-link-hold-low.png": {
+      "row": "8.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-hold-low.png",
+      "sha256": "a7da0e34b24ee86965fbba042fad86f7d6e9f056b2242942c6c6126d40efb611"
+    },
+    "choir-beam-link-hold-mid.png": {
+      "row": "8.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-hold-mid.png",
+      "sha256": "6bbee6f8451c95f972aaddc022a64676aacbfcc39af5518f81364a74b70a3a41"
+    },
+    "choir-beam-link-hold-high.png": {
+      "row": "8.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-hold-high.png",
+      "sha256": "500f00a21678fbd383e1f14c8840489a27788ca3ee100390a8adf7988a2c0152"
+    },
+    "choir-beam-link-hold-low-side.png": {
+      "row": "8.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-hold-low-side.png",
+      "sha256": "96342bf0fb0fef0bb81d155b37df25cd412fe11e2b3510f72b3aff5f9368f067"
+    },
+    "choir-beam-link-hold-mid-side.png": {
+      "row": "8.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-hold-mid-side.png",
+      "sha256": "351a8116533aae9890dd548b06c716d879b16dc688e93c4031adffcc3c3c425d"
+    },
+    "choir-beam-link-hold-high-side.png": {
+      "row": "8.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-hold-high-side.png",
+      "sha256": "119db00a7fe3927e17c6221d66901bda2354ecdd94ac960c830a1b8f378e1170"
+    },
+    "choir-beam-link-strike-low.png": {
+      "row": "8.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-strike-low.png",
+      "sha256": "a131b133822b3a976a4612a0b47ceff6ab950fb7b5644929f4e433c29f640c0e"
+    },
+    "choir-beam-link-strike-mid.png": {
+      "row": "8.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-strike-mid.png",
+      "sha256": "8acf4ce9bfdd552712c94757c8d9b58a189cae998c34fabb7aed6cade765f61f"
+    },
+    "choir-beam-link-strike-high.png": {
+      "row": "8.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-strike-high.png",
+      "sha256": "ede39b259f169452cb417787fa59f3adea3d056bc31bf6b7f9c8df7abbdaa77f"
+    },
+    "choir-beam-link-strike-low-side.png": {
+      "row": "8.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-strike-low-side.png",
+      "sha256": "3180e5d3ba504aa406f39271c07c2a0992d26c04c9867aa2f6345f1fb6fb6e6c"
+    },
+    "choir-beam-link-strike-mid-side.png": {
+      "row": "8.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-strike-mid-side.png",
+      "sha256": "580e3a74e0e0f8f8f787db9e4412891384e8681308db677723668efda1305a93"
+    },
+    "choir-beam-link-strike-high-side.png": {
+      "row": "8.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-beam-link-strike-high-side.png",
+      "sha256": "ac970d521b2ec8f1b3fae6e831a960e9e6a6871f7f7cc1666c1cef91dcac810d"
+    },
+    "choir-beam.png": {
+      "row": "8.17",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/choir-beam.png",
+      "sha256": "551d7826d71f241c0f9f8b51e770fbc318eb0971c608f118e2bdfd1cfd2334a3"
+    },
+    "choir-solo-swoop-windup-low.png": {
+      "row": "8.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-windup-low.png",
+      "sha256": "99ad0686bb4e9289588852a897504e8ac1a7c3f36f8605a0c6cf3bcbd9cbe157"
+    },
+    "choir-solo-swoop-windup-mid.png": {
+      "row": "8.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-windup-mid.png",
+      "sha256": "cd2cc920f0ca62aa77d4ef54e7a8cfc2a8555868e79b5dfd4d79c3c8038af75e"
+    },
+    "choir-solo-swoop-windup-high.png": {
+      "row": "8.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-windup-high.png",
+      "sha256": "5cd447164f6865b8c11cf9d45b4eca8eb462d2fdc4382da37fe4c731cd88b709"
+    },
+    "choir-solo-swoop-windup-low-side.png": {
+      "row": "8.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-windup-low-side.png",
+      "sha256": "6cf1dc4f30664c1b3dde1f7b7d87c9f37ada17b70c2794d0c7b3603f77f92d88"
+    },
+    "choir-solo-swoop-windup-mid-side.png": {
+      "row": "8.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-windup-mid-side.png",
+      "sha256": "6b04f598a38bf1fbf56198a39413445b5468405725954a9cbb7e9e44a6472f42"
+    },
+    "choir-solo-swoop-windup-high-side.png": {
+      "row": "8.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-windup-high-side.png",
+      "sha256": "2fc85def02d1175ad6f7b3c77066fd32d236fe3e7f728d4ed25c625613a5d761"
+    },
+    "choir-solo-swoop-hold-low.png": {
+      "row": "8.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-hold-low.png",
+      "sha256": "8856a8f68a8eb02429d7a497efe661fb93dddc783e8a0c34b15569314e58c874"
+    },
+    "choir-solo-swoop-hold-mid.png": {
+      "row": "8.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-hold-mid.png",
+      "sha256": "35c49acc794f2201e619f604ff72128a63d862e699d61176b86d11306e3d753a"
+    },
+    "choir-solo-swoop-hold-high.png": {
+      "row": "8.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-hold-high.png",
+      "sha256": "ee8d62a3e35723733a700e61cf81cd6a237852ae5d4758e853746d0e14d94a4e"
+    },
+    "choir-solo-swoop-hold-low-side.png": {
+      "row": "8.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-hold-low-side.png",
+      "sha256": "7dd2fa3e43f71f6396c67b52965f6eed51a7107c90a7442fe41af7536ba11758"
+    },
+    "choir-solo-swoop-hold-mid-side.png": {
+      "row": "8.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-hold-mid-side.png",
+      "sha256": "565ff9819222362da21eff9178f1b50f962c14ea69b662e00aae432c7e3e96d2"
+    },
+    "choir-solo-swoop-hold-high-side.png": {
+      "row": "8.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-hold-high-side.png",
+      "sha256": "22901d3996c69e6c9bb9dd07f30e2a5bc942b3c2c42f06bda53ea179545d2009"
+    },
+    "choir-solo-swoop-strike-low.png": {
+      "row": "8.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-strike-low.png",
+      "sha256": "b5a376b6864d949ca9c78d45e223cb8ab20f9632ae025d2ab1e0bd3bfcb37528"
+    },
+    "choir-solo-swoop-strike-mid.png": {
+      "row": "8.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-strike-mid.png",
+      "sha256": "2806141525aac57d4b65b0f2997c088fbe43f4ad6c67f8a0a55d943d26c6067d"
+    },
+    "choir-solo-swoop-strike-high.png": {
+      "row": "8.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-strike-high.png",
+      "sha256": "1793a40a20b34c7b689783692a33b34f710c877fb1a5220d261327275033dec0"
+    },
+    "choir-solo-swoop-strike-low-side.png": {
+      "row": "8.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-strike-low-side.png",
+      "sha256": "e91e89208f90866da1caaf1f3dd8db9fb6e9967abe8bfe3fb38fa2946d3fdb58"
+    },
+    "choir-solo-swoop-strike-mid-side.png": {
+      "row": "8.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-strike-mid-side.png",
+      "sha256": "0981218fb4140ace26ce5cbb67d1c1d966922d2842ffbbe26fe6200ad20d6ebc"
+    },
+    "choir-solo-swoop-strike-high-side.png": {
+      "row": "8.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/choir-solo-swoop-strike-high-side.png",
+      "sha256": "91142b22b6b1a3b407e4b1d0cee132f94bedc2d3e422ae33984eb78565c5671c"
+    },
+    "choir-note-trail.png": {
+      "row": "8.21",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/choir-note-trail.png",
+      "sha256": "9106886e7ecb70499927172defa2baf46bf578521144a89f676a6bc272a30624"
+    },
+    "trophy-choir.png": {
+      "row": "8.22",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/trophy-choir.png",
+      "sha256": "28791cb1e7c73987605398584fc5a7d4375f778fba70cbd620355185c4bbf4fc"
+    },
+    "weapon-hymnal-halberd.png": {
+      "row": "8.23",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/weapon-hymnal-halberd.png",
+      "sha256": "9cb61759dea4fb1bfb4830ead9b1d618245f92118202c46f8a915a06f3a640b5"
+    },
+    "boots-choirstep-boots.png": {
+      "row": "8.24",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/boots-choirstep-boots.png",
+      "sha256": "cc570ac2d8cffd4144163bbdb9ea5677ff5b71db524dcdccf15e8f6d80f7d0d1"
+    },
+    "hat-candle-crown.png": {
+      "row": "8.25",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "items/hat-candle-crown.png",
+      "sha256": "cf2a0f401c6733914376938610f271b7573d597e44f034e0ac8d19e665722fce"
+    },
+    "wall-trophy-choir.png": {
+      "row": "8.26",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/wall-trophy-choir.png",
+      "sha256": "dcf23b54f4a5e21c2f95bdf4b2a8357139fc3959387094cde3d36760be539c27"
+    }
+  }
+}

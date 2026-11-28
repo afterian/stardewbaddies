@@ -32,8 +32,11 @@ public class ArtTests
             string png = Path.Combine(Exports, strip.File + ".png");
             Assert.True(File.Exists(png), $"{name}: missing {png}");
             var (w, h) = PngSize(png);
-            Assert.True(w == strip.Frames * strip.FrameWidth && h == strip.FrameHeight,
-                $"{name}: {w}x{h} px, expected {strip.Frames} frames of {strip.FrameWidth}x{strip.FrameHeight}.");
+            // A strip can be a slice of a longer file (Start, e.g. one swing of a combo); otherwise it's the whole file.
+            bool sliced = strip.Start > 0 || (strip.Start + strip.Frames) * strip.FrameWidth < w;
+            bool fits = sliced ? (strip.Start + strip.Frames) * strip.FrameWidth <= w && w % strip.FrameWidth == 0 : w == strip.Frames * strip.FrameWidth;
+            Assert.True(fits && h == strip.FrameHeight,
+                $"{name}: {w}x{h} px, expected {strip.Frames} frames of {strip.FrameWidth}x{strip.FrameHeight} from frame {strip.Start}.");
         }
     }
 

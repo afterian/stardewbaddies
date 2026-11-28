@@ -1,0 +1,81 @@
+// DeepHeart's rewards (floor 120). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 80-120: Obsidian Edge / Lava Katana tier.
+{
+  "Boss": "DeepHeart",
+  "Letter": "@,^You've calmed the Deep Heart. The mines feel quieter today. This shard remembers every boss you beat down there.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Deep Heart Shard",
+  "Items": [
+    {
+      "Key": "DeepHeartShard",
+      "Kind": "Object",
+      "Name": "Deep Heart Shard",
+      "Price": 2500,
+      "Description": "A shard of the mines' heart. It flickers through the colours of every boss you've beaten.",
+      "Sprite": "trophy-deepheart"
+    },
+    {
+      "Key": "HeartrootBlade",
+      "Kind": "Weapon",
+      "Name": "Heartroot Blade",
+      "Price": 4500,
+      "Description": "A crystal blade wrapped in roots. Each hit borrows the colour and a small trick of an earlier boss.",
+      "Sprite": "weapon-heartroot-blade",
+      "WeaponType": 3,
+      "MinDamage": 58,
+      "MaxDamage": 74,
+      "Speed": 0,
+      "Knockback": 1.0,
+      "CritChance": 0.05,
+      "CritMultiplier": 3,
+      "Effect": "heart-echo",
+      "Recipe": {
+        "DeepHeartShard": 1,
+        "337": 5,
+        "74": 1,
+        "EliteEssence": 6
+      }
+    },
+    {
+      "Key": "HeartrootBoots",
+      "Kind": "Boots",
+      "Name": "Heartroot Boots",
+      "Price": 2000,
+      "Description": "Root-laced boots with crystal toes. They glow in the dark.",
+      "Sprite": "boots-heartroot-boots",
+      "Defense": 6,
+      "Immunity": 4,
+      "BootsColor": 6,
+      "Recipe": {
+        "DeepHeartShard": 1,
+        "337": 2,
+        "72": 1
+      }
+    },
+    {
+      "Key": "CrystalCirclet",
+      "Kind": "Hat",
+      "Name": "Crystal Circlet",
+      "Price": 600,
+      "Description": "A thin circlet with a crystal that shifts colour.",
+      "Sprite": "hat-crystal-circlet",
+      "Recipe": {
+        "DeepHeartShard": 1,
+        "72": 1
+      }
+    },
+    {
+      "Key": "MountedDeepHeart",
+      "Kind": "Furniture",
+      "Name": "Mounted Deep Heart",
+      "Price": 2500,
+      "Description": "The Deep Heart in its root cage, mounted on a plaque. It still pulses, gently.",
+      "Sprite": "wall-trophy-deepheart",
+      "Width": 3,
+      "Height": 3,
+      "Recipe": {
+        "DeepHeartShard": 1,
+        "388": 30,
+        "337": 2
+      }
+    }
+  ]
+}

@@ -48,8 +48,9 @@ public static class ArtLoader
                     if (cels.Length != s.Frames)
                         problems.Add($"strip {name}: socket {socket} needs one entry per frame.");
         }
+        var members = boss?.Members.Select(m => m.Id).ToList() ?? new List<string>();
         foreach (string name in art.ReferencedStrips().Distinct())
-            if (!art.Strips.ContainsKey(name))
+            if (!art.Strips.ContainsKey(name) && (members.Count == 0 || !members.All(m => art.Strips.ContainsKey(name + "-" + m))))
                 problems.Add($"refers to strip '{name}', which isn't listed under Strips.");
         foreach (string state in art.States.Keys)
             if (state != "Moving" && !Enum.TryParse<BossState>(state, out _))

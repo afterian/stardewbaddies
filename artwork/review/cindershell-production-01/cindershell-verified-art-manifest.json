@@ -1,0 +1,447 @@
+{
+  "boss": "cindershell",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "cindershell-idle.png": {
+      "row": "10.1",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "cindershell-idle.png",
+      "sha256": "5f8c73510b30f0c87c6459a6292cbafe6bd6750f489cfd273bd8f5e4b1db61cd"
+    },
+    "cindershell-idle-side.png": {
+      "row": "10.1",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "cindershell-idle-side.png",
+      "sha256": "c9ae9720e5d4c85b57e82b07b37c0dfeda6c817b07434f6882b4629665f5c130"
+    },
+    "cindershell-sleep.png": {
+      "row": "10.2",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "cindershell-sleep.png",
+      "sha256": "186698093588463cb922df13a75385fd358074ccc40e89207570dbb7c9d1028b"
+    },
+    "cindershell-wake.png": {
+      "row": "10.3",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "cindershell-wake.png",
+      "sha256": "05bde70db13d9b519b3ab1cf5e0595a5f77b0a112f1a6692d0112fd5a2618970"
+    },
+    "cindershell-move.png": {
+      "row": "10.4",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "cindershell-move.png",
+      "sha256": "4c393f2882e8a22a02426ddbe72bd447270f928b1930413b4526111ccad0a5ad"
+    },
+    "cindershell-move-side.png": {
+      "row": "10.4",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "cindershell-move-side.png",
+      "sha256": "5f23f638d95ad94bd4d4bbb9803dd86168f75295500bb1eaff230842de722a26"
+    },
+    "cindershell-hurt.png": {
+      "row": "10.5",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "cindershell-hurt.png",
+      "sha256": "9c8ff20f77bdf084caf8d2935f6558e3b116311aba8d90d1119057f5f6379a69"
+    },
+    "cindershell-recovery.png": {
+      "row": "10.6",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-recovery.png",
+      "sha256": "da5412ea0f942024a5aa5ef561626bbae837576622b792b628c5ee126d0c406f"
+    },
+    "cindershell-stagger.png": {
+      "row": "10.7",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-stagger.png",
+      "sha256": "98e13e5c78a72182d74cec24c8f50e71d7614c004c1fc2f5ff73064aa5e2e3fb"
+    },
+    "cindershell-phase-roar.png": {
+      "row": "10.8",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "cindershell-phase-roar.png",
+      "sha256": "28a3410f1c7bd7bf9f9e6201db5297e95925bdba34f36d8ddeae5ceeb27ea27e"
+    },
+    "cindershell-death.png": {
+      "row": "10.9",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "cindershell-death.png",
+      "sha256": "efa0767fbe145ff07b8f226bd11a3ba9dd5fb1456dc1f1b8004d7a4bbbad317c"
+    },
+    "cindershell-fireball-volley-windup.png": {
+      "row": "10.10",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-fireball-volley-windup.png",
+      "sha256": "403cf764b00703632903af2ddf4d0de23dfcf3baef24a472bf8a5dd00effddc7"
+    },
+    "cindershell-fireball-volley-windup-side.png": {
+      "row": "10.10",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-fireball-volley-windup-side.png",
+      "sha256": "2689783e33c642ab2d9accb56b3c94d301dc5cdecd4502074bae894f1be618e6"
+    },
+    "cindershell-fireball-volley-hold.png": {
+      "row": "10.11",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "cindershell-fireball-volley-hold.png",
+      "sha256": "ad9d2cfcfb4ccfff979e266deaad004ee362fc1447ba18a982dc19893d8745b5"
+    },
+    "cindershell-fireball-volley-hold-side.png": {
+      "row": "10.11",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "cindershell-fireball-volley-hold-side.png",
+      "sha256": "0b177df4ece0b66289057037368e812f3ef0a847c5476cc5fd5e1714f848505f"
+    },
+    "cindershell-fireball-volley-strike.png": {
+      "row": "10.12",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-fireball-volley-strike.png",
+      "sha256": "779ba76f547df560e233f0f5d51e7642bc64dec64de1c6ef2eded4e29be0e1df"
+    },
+    "cindershell-fireball-volley-strike-side.png": {
+      "row": "10.12",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-fireball-volley-strike-side.png",
+      "sha256": "dcf9f5ed60ab66043c1ac80413a3d75d956b2b9232df1021a37f29c6fa5256d2"
+    },
+    "cindershell-fireball.png": {
+      "row": "10.13",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "cindershell-fireball.png",
+      "sha256": "44d80fe65aacd7826d0bd985adb7debfa1d1c87d938a0d128c1dbb899ea484c8"
+    },
+    "cindershell-fire-splash.png": {
+      "row": "10.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "cindershell-fire-splash.png",
+      "sha256": "abe2b673c217263fa592e90a473793a6268700bf7ebde5c5e44dd7f1c118847e"
+    },
+    "cindershell-shell-spin-windup.png": {
+      "row": "10.15",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-shell-spin-windup.png",
+      "sha256": "31688166d13368b380964412ee615e71f3a6b1eb256fa7ee86adc2485fa3895c"
+    },
+    "cindershell-shell-spin-windup-side.png": {
+      "row": "10.15",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-shell-spin-windup-side.png",
+      "sha256": "4b00499581a409421ff3f75518b0a133c3d0d38bebe5e99334275fc4ee99ce50"
+    },
+    "cindershell-shell-spin-hold.png": {
+      "row": "10.16",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "cindershell-shell-spin-hold.png",
+      "sha256": "46187d9a94b5a1f7ab274f7b6e534cfffde38499f15e426a1d0151557b66767b"
+    },
+    "cindershell-shell-spin-hold-side.png": {
+      "row": "10.16",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "cindershell-shell-spin-hold-side.png",
+      "sha256": "0c21b10d9b28b5eb2db243c1913035be6fe7c2d5efd5c8dcc482c7278c67adca"
+    },
+    "cindershell-shell-spin-strike.png": {
+      "row": "10.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-shell-spin-strike.png",
+      "sha256": "3acd4c2177768bd9f6fb08307b4ee709484967861565628d540c9c44c4c11dfb"
+    },
+    "cindershell-shell-spin-strike-side.png": {
+      "row": "10.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-shell-spin-strike-side.png",
+      "sha256": "eb1ad81db8bbce0372921184d7c4246c263e4598c87ecccb11c3023172bb1449"
+    },
+    "cindershell-heat-ring.png": {
+      "row": "10.18",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "cindershell-heat-ring.png",
+      "sha256": "ac83add43aced55182b6f9344203b147c5c1f92f639be2c7b954e069631901a5"
+    },
+    "cindershell-eruption-windup.png": {
+      "row": "10.19",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-eruption-windup.png",
+      "sha256": "dee66f53f2fbf4a01878a08bf552356ba78c097bd2ab49568081825aba654089"
+    },
+    "cindershell-eruption-windup-side.png": {
+      "row": "10.19",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-eruption-windup-side.png",
+      "sha256": "579a42f4bc4d3f416167e812221163de054aa665e99b389c4d58a5d15171494a"
+    },
+    "cindershell-eruption-hold.png": {
+      "row": "10.20",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "cindershell-eruption-hold.png",
+      "sha256": "8dcc3b48ccaccd19ad50abaf373d42a5fe1427a185bf0da8aee9a6ebbcd2a59c"
+    },
+    "cindershell-eruption-hold-side.png": {
+      "row": "10.20",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "cindershell-eruption-hold-side.png",
+      "sha256": "0d484e155b29008f063334bc8ea7783d8aa143a5d3cfcb5b6509c010f30c7017"
+    },
+    "cindershell-eruption-strike.png": {
+      "row": "10.21",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-eruption-strike.png",
+      "sha256": "9fb3ea0c1b13a299736741739858dd2999ea1c85b2f0e1ebdc8ae607a6488cc5"
+    },
+    "cindershell-eruption-strike-side.png": {
+      "row": "10.21",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-eruption-strike-side.png",
+      "sha256": "f197c3d17e62a18ad539c8fb5dd21e05a13ef38fe91db8741855c2f3336b190c"
+    },
+    "cindershell-lava-crack.png": {
+      "row": "10.22",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "cindershell-lava-crack.png",
+      "sha256": "eb141b1139546b86d765c4224b604777180322c44663e92bf12bec14358c8501"
+    },
+    "ember-sprite-move.png": {
+      "row": "10.23",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "ember-sprite-move.png",
+      "sha256": "d1324160dcd19fa620912623872cd928bc0fbbd3f0469e0a021a2149daa50515"
+    },
+    "ember-sprite-poof.png": {
+      "row": "10.24",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "ember-sprite-poof.png",
+      "sha256": "74272a81ff0f484204ac815bb8d214b0f629af0c3abb5b5b134943fa398ff069"
+    },
+    "trophy-cindershell.png": {
+      "row": "10.25",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "trophy-cindershell.png",
+      "sha256": "2cdb13266b873dc62c317b1731c04121fb29fd1b5edd4973415cbf7ac6056c49"
+    },
+    "weapon-cinderguard-sword.png": {
+      "row": "10.26",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "weapon-cinderguard-sword.png",
+      "sha256": "fe479948ee3f63a33575b4ee4b4e7ccd22626d238acf30943a98b79c0ceb78db"
+    },
+    "boots-cinderstep-boots.png": {
+      "row": "10.27",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "boots-cinderstep-boots.png",
+      "sha256": "53e8e987451ee37a88d5a738d4b4f979f66e1f5639902c114748da8812ad649c"
+    },
+    "hat-little-volcano-hat.png": {
+      "row": "10.28",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "hat-little-volcano-hat.png",
+      "sha256": "c975c3004f4751963d0a55c300863430843a9f6a20ee249fb2119abec018811e"
+    },
+    "wall-trophy-cindershell.png": {
+      "row": "10.29",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "wall-trophy-cindershell.png",
+      "sha256": "dcaa5792625e9e4ef9d8200044e4812f7ec2c43d4f69d53baed3b088954da1f6"
+    }
+  }
+}

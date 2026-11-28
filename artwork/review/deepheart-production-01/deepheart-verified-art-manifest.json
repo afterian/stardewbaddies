@@ -1,0 +1,469 @@
+{
+  "boss": "deepheart",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "deepheart-idle.png": {
+      "row": "14.1",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/deepheart-idle.png",
+      "sha256": "33d623473e8489c30e818f07579f456b4c410296cfbf75267261ffce133913fc"
+    },
+    "deepheart-idle-side.png": {
+      "row": "14.1",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/deepheart-idle-side.png",
+      "sha256": "98814cfb6e9936fd6cdf0809862ea29bea3f5790004ffd9741b1438fe631813d"
+    },
+    "deepheart-sleep.png": {
+      "row": "14.2",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/deepheart-sleep.png",
+      "sha256": "c19e057f539c2209510f110816447a1088a4f84206aa94fdbf355aefad0a5859"
+    },
+    "deepheart-wake.png": {
+      "row": "14.3",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/deepheart-wake.png",
+      "sha256": "8256751724fefa76d6a96696975bae919ef16511c4fb8e39a38a0742083adfd6"
+    },
+    "deepheart-move.png": {
+      "row": "14.4",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/deepheart-move.png",
+      "sha256": "9ecf48227f2d78c8ec1afb32146582b18a2d6096c3b9d5ab8b9c55382457f31d"
+    },
+    "deepheart-move-side.png": {
+      "row": "14.4",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/deepheart-move-side.png",
+      "sha256": "4f05b3b4ddc4b31d23dc7f7421575314360ada7b97de4b316d3c1c5d22f668a3"
+    },
+    "deepheart-hurt.png": {
+      "row": "14.5",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/deepheart-hurt.png",
+      "sha256": "29508b7bad06e8efda24f5bf7e000cfc9a46f37c90e221492a6b9488f731f288"
+    },
+    "deepheart-recovery.png": {
+      "row": "14.6",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-recovery.png",
+      "sha256": "b1e363b4f99bfd447ead966e7de6b9ba3b97bd9c69c59c5ee74a670af5f54a5d"
+    },
+    "deepheart-stagger.png": {
+      "row": "14.7",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-stagger.png",
+      "sha256": "222844346c46d92971184cc9d05d643546ffed411bf72d9e3fae2a588f6a1d29"
+    },
+    "deepheart-phase-roar.png": {
+      "row": "14.8",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/deepheart-phase-roar.png",
+      "sha256": "c9d6640207c0e6ebd45ed80e9dcaf1ae870d94e79bd6c5186713e825dc1d3291"
+    },
+    "deepheart-death.png": {
+      "row": "14.9",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/deepheart-death.png",
+      "sha256": "17041bb25ac0c0d016d72799e11cfc5cc701af31ac50709b5eb8ded3e30113dc"
+    },
+    "deepheart-pulse-windup.png": {
+      "row": "14.10",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-pulse-windup.png",
+      "sha256": "30883fd8431b9c74c1b515bfab7075cc88fbedebebbdec366d915547511af2e0"
+    },
+    "deepheart-pulse-windup-side.png": {
+      "row": "14.10",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-pulse-windup-side.png",
+      "sha256": "bfd7c3b04c69b5cf4b6785d9346ec753f40578bab190c74447ceb1818bfa80b2"
+    },
+    "deepheart-pulse-hold.png": {
+      "row": "14.11",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/deepheart-pulse-hold.png",
+      "sha256": "892239b4a726e3611907f618bac31f3c71442e133f7bbfb5fd649f0692b4a461"
+    },
+    "deepheart-pulse-hold-side.png": {
+      "row": "14.11",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/deepheart-pulse-hold-side.png",
+      "sha256": "0115831cdad86847910e2500543a7308ca17f9716733b4bee1f8ccd3f7e2be00"
+    },
+    "deepheart-pulse-strike.png": {
+      "row": "14.12",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-pulse-strike.png",
+      "sha256": "dab636fc6d5abdd34cf4858e86579fa4bb7e55093a52da9dcd49ed2ad875ddc3"
+    },
+    "deepheart-pulse-strike-side.png": {
+      "row": "14.12",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-pulse-strike-side.png",
+      "sha256": "311ed6a42b5714698de9b0f6890c98dc11513c440f4f79621a991c402c40f52f"
+    },
+    "deepheart-pulse-ring.png": {
+      "row": "14.13",
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/deepheart-pulse-ring.png",
+      "sha256": "0d2f1333d8b87b5e77766adbc7938669e5c326d55750a420588e5e9457a98af1"
+    },
+    "deepheart-echo-windup.png": {
+      "row": "14.14",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-echo-windup.png",
+      "sha256": "3d30e30ce3efc72b3453ce4fd08160ebebded13a69dd433a69865a38d4be92c2"
+    },
+    "deepheart-echo-windup-side.png": {
+      "row": "14.14",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-echo-windup-side.png",
+      "sha256": "bb7f3db14590951ece5ec67fa8acd487226fdaf10914f4d97af4568e5bd6f457"
+    },
+    "deepheart-echo-hold.png": {
+      "row": "14.15",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/deepheart-echo-hold.png",
+      "sha256": "23ddedd1205d0500c87b8059fcaf5521af7ab220c94e2a158abdcda0d7804a34"
+    },
+    "deepheart-echo-hold-side.png": {
+      "row": "14.15",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/deepheart-echo-hold-side.png",
+      "sha256": "fde3647c44139e6756216cf3fa2f97df215c2a18d73aac6b2c5dd66243b1c37a"
+    },
+    "deepheart-echo-strike.png": {
+      "row": "14.16",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-echo-strike.png",
+      "sha256": "8a99be94dcc3a4d080b101c5a97b64c2c9cbc01c99b9ecc5efdedd9f565ba39b"
+    },
+    "deepheart-echo-strike-side.png": {
+      "row": "14.16",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/deepheart-echo-strike-side.png",
+      "sha256": "b189cc54b106ca29f56d55e115b6bbc0999a6a9912fd81196fab05c91452f96e"
+    },
+    "deepheart-echo-mudmaw.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-mudmaw.png",
+      "sha256": "df1f346519696217b2eec9d47a700788cd3ceadeacbbd24bc50a481dbb57fa5c"
+    },
+    "deepheart-echo-rootmother.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-rootmother.png",
+      "sha256": "7c206997533358e8f4fba7c4ee1fe01c011f0bb71d21aacab19c0933c22615e2"
+    },
+    "deepheart-echo-rustvow.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-rustvow.png",
+      "sha256": "78ad4925ef6b5af1d8b7b20238820a1d54f4de830d85927089c5f71ff89bd966"
+    },
+    "deepheart-echo-rimeback.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-rimeback.png",
+      "sha256": "2609a6fd39a8bd420d513840026af7e9412a37bd600757cfce8b7a4743aa9e28"
+    },
+    "deepheart-echo-glasswing.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-glasswing.png",
+      "sha256": "6e69be961fc5e30c344eb593a323408d6e839b5d59ecf99efe67a485d6cc0d29"
+    },
+    "deepheart-echo-choir.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-choir.png",
+      "sha256": "50707d6af6d91162aae6df07ba7d57411c519d1c90bc294f57267904633220b9"
+    },
+    "deepheart-echo-grindstone.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-grindstone.png",
+      "sha256": "592f6ac06aa5254dc61777f1a195d0114c98999ec586c6e36c63a75bca00ef87"
+    },
+    "deepheart-echo-cindershell.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-cindershell.png",
+      "sha256": "89ec82f500eef7d82e78e7933d6b62495584710d6d14ee0864e6f22ee68aee48"
+    },
+    "deepheart-echo-embertwins.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-embertwins.png",
+      "sha256": "80b6f0dd2999a0ae1494061a468dadddb0bbd855909236f38aed787d55ea69ec"
+    },
+    "deepheart-echo-wyrmling.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-wyrmling.png",
+      "sha256": "7f386d4573036519dedddbe34dced80b75630c544c21483e2f0966bfa59544b5"
+    },
+    "deepheart-echo-warden.png": {
+      "row": "14.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "echo/deepheart-echo-warden.png",
+      "sha256": "831b29677266a587040ac446edccb0877a80a4c8a42b8acbe12d32134302312d"
+    },
+    "crystal-shard-move.png": {
+      "row": "14.18",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/crystal-shard-move.png",
+      "sha256": "2463d2fdbaf2b7dfec53fba20e320686b7a81c7596bb6c774840a2ceaaedae21"
+    },
+    "crystal-shard-poof.png": {
+      "row": "14.19",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/crystal-shard-poof.png",
+      "sha256": "a99364c9c5b223299f232340f4d12d885c79425bb516e4108c2e5d904a1a3710"
+    },
+    "trophy-deepheart.png": {
+      "row": "14.20",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/trophy-deepheart.png",
+      "sha256": "ff57806517083904d42a671edcfec60885875126f7019e6fea669308b4d2bab0"
+    },
+    "weapon-heartroot-blade.png": {
+      "row": "14.21",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/weapon-heartroot-blade.png",
+      "sha256": "3ad89c7e90906ae67f567799d1eb46ee1b34e8e36bf9c582672e647990b0d38c"
+    },
+    "boots-heartroot-boots.png": {
+      "row": "14.22",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/boots-heartroot-boots.png",
+      "sha256": "d19ba65bba1e30ddfd7963223e93416ab6654146af4b81a25e5e27bc7e82e626"
+    },
+    "hat-crystal-circlet.png": {
+      "row": "14.23",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "items/hat-crystal-circlet.png",
+      "sha256": "7283c48ac20a447cfc1d352f0d1a2a34d5c4d93d19aecc75c19b98c9e367dc68"
+    },
+    "wall-trophy-deepheart.png": {
+      "row": "14.24",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/wall-trophy-deepheart.png",
+      "sha256": "0fd6877e9f26afdc77d890555d697d467caccbd095387f3cfc9c96901089b0c5"
+    }
+  }
+}

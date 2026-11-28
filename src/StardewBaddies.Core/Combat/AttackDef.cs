@@ -77,6 +77,19 @@ public sealed class AttackDef
     /// <summary>How long each patch lasts. Standing in one slows you.</summary>
     public int PatchMs { get; set; } = 6000;
 
+    /// <summary>Hits glance off from the windup until the strike (a wing shield): wait it out.</summary>
+    public bool Shielded { get; set; }
+
+    /// <summary>At the strike the boss blinks to a spot about this many tiles from where it fought first (0 = no).</summary>
+    public double Teleport { get; set; }
+
+    /// <summary>Multi-body bosses: the member that does this attack ("random" picks one each time). Zones on self
+    /// centre on that member. Empty = all of them together.</summary>
+    public string? Lead { get; set; }
+
+    /// <summary>"Vertical" or "Horizontal": aim only up/down or left/right (twin lanes side by side). Empty = toward the target.</summary>
+    public string? Axis { get; set; }
+
     /// <summary>Only while the game says this is true (a tide: "low-tide", "high-tide"). Empty = always.</summary>
     public string? When { get; set; }
 

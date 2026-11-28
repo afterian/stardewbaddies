@@ -1,0 +1,4346 @@
+{
+  "name": "Frozen Choir",
+  "revision": 1,
+  "cell": [
+    32,
+    32
+  ],
+  "origin": [
+    16,
+    31
+  ],
+  "keys": {
+    "low": "slate blue bass",
+    "mid": "teal tenor",
+    "high": "pink soprano"
+  },
+  "layout": "Body strips are horizontal; sheet name ends -low/-mid/-high with optional -side suffix. Side mirrors for left. Crown is vertical.",
+  "compositing": "Choose pitch and facing. Candles, flame and robes are body art; use independent note/beam FX at mouth sockets. Attach beam to mouths, rotate the horizontal beam tile along the vector. Loop timers and gameplay lifetimes runtime-owned.",
+  "body": {
+    "choir-idle-low.png": {
+      "row": 1,
+      "role": "low",
+      "facing": "down",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            15
+          ],
+          "candle": [
+            23,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            14
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            13
+          ],
+          "candle": [
+            24,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            14
+          ],
+          "candle": [
+            22,
+            18
+          ]
+        }
+      ]
+    },
+    "choir-idle-low-side.png": {
+      "row": 1,
+      "role": "low",
+      "facing": "right",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            15
+          ],
+          "candle": [
+            23,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            14
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            13
+          ],
+          "candle": [
+            24,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            14
+          ],
+          "candle": [
+            22,
+            18
+          ]
+        }
+      ]
+    },
+    "choir-idle-mid.png": {
+      "row": 1,
+      "role": "mid",
+      "facing": "down",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            22,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            16
+          ],
+          "candle": [
+            23,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            17
+          ],
+          "candle": [
+            21,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-idle-mid-side.png": {
+      "row": 1,
+      "role": "mid",
+      "facing": "right",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            18
+          ],
+          "candle": [
+            22,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            17
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            16
+          ],
+          "candle": [
+            23,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            17
+          ],
+          "candle": [
+            21,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-idle-high.png": {
+      "row": 1,
+      "role": "high",
+      "facing": "down",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            21,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            21,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            19
+          ],
+          "candle": [
+            22,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            20
+          ],
+          "candle": [
+            20,
+            24
+          ]
+        }
+      ]
+    },
+    "choir-idle-high-side.png": {
+      "row": 1,
+      "role": "high",
+      "facing": "right",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            21
+          ],
+          "candle": [
+            21,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            20
+          ],
+          "candle": [
+            21,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            19
+          ],
+          "candle": [
+            22,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            20
+          ],
+          "candle": [
+            20,
+            24
+          ]
+        }
+      ]
+    },
+    "choir-sleep-low.png": {
+      "row": 2,
+      "role": "low",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        400,
+        400
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            24,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            15
+          ],
+          "candle": [
+            24,
+            22
+          ]
+        }
+      ]
+    },
+    "choir-sleep-mid.png": {
+      "row": 2,
+      "role": "mid",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        400,
+        400
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            23,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            23,
+            25
+          ]
+        }
+      ]
+    },
+    "choir-sleep-high.png": {
+      "row": 2,
+      "role": "high",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        400,
+        400
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            22
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        }
+      ]
+    },
+    "choir-wake-low.png": {
+      "row": 3,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            24,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            15
+          ],
+          "candle": [
+            23,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            13
+          ],
+          "candle": [
+            23,
+            16
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            14
+          ],
+          "candle": [
+            23,
+            16
+          ]
+        }
+      ]
+    },
+    "choir-wake-mid.png": {
+      "row": 3,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            23,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            22,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        }
+      ]
+    },
+    "choir-wake-high.png": {
+      "row": 3,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            24
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            21,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        }
+      ]
+    },
+    "choir-move-low.png": {
+      "row": 4,
+      "role": "low",
+      "facing": "down",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            15
+          ],
+          "candle": [
+            23,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            13
+          ],
+          "candle": [
+            24,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            14
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            15
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        }
+      ]
+    },
+    "choir-move-low-side.png": {
+      "row": 4,
+      "role": "low",
+      "facing": "right",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            15
+          ],
+          "candle": [
+            23,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            13
+          ],
+          "candle": [
+            24,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            14
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            15
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        }
+      ]
+    },
+    "choir-move-mid.png": {
+      "row": 4,
+      "role": "mid",
+      "facing": "down",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            22,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            16
+          ],
+          "candle": [
+            23,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            18
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        }
+      ]
+    },
+    "choir-move-mid-side.png": {
+      "row": 4,
+      "role": "mid",
+      "facing": "right",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            18
+          ],
+          "candle": [
+            22,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            16
+          ],
+          "candle": [
+            23,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            17
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            18
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        }
+      ]
+    },
+    "choir-move-high.png": {
+      "row": 4,
+      "role": "high",
+      "facing": "down",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            21,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            19
+          ],
+          "candle": [
+            22,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            21,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            21
+          ],
+          "candle": [
+            20,
+            26
+          ]
+        }
+      ]
+    },
+    "choir-move-high-side.png": {
+      "row": 4,
+      "role": "high",
+      "facing": "right",
+      "loop": true,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            21
+          ],
+          "candle": [
+            21,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            19
+          ],
+          "candle": [
+            22,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            20
+          ],
+          "candle": [
+            21,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            21
+          ],
+          "candle": [
+            20,
+            26
+          ]
+        }
+      ]
+    },
+    "choir-hurt-low.png": {
+      "row": 5,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            12,
+            16
+          ],
+          "candle": [
+            22,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            14
+          ],
+          "candle": [
+            24,
+            19
+          ]
+        }
+      ]
+    },
+    "choir-hurt-mid.png": {
+      "row": 5,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            12,
+            19
+          ],
+          "candle": [
+            21,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            17
+          ],
+          "candle": [
+            23,
+            22
+          ]
+        }
+      ]
+    },
+    "choir-hurt-high.png": {
+      "row": 5,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            12,
+            22
+          ],
+          "candle": [
+            20,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            20
+          ],
+          "candle": [
+            22,
+            25
+          ]
+        }
+      ]
+    },
+    "choir-recovery-low.png": {
+      "row": 6,
+      "role": "low",
+      "facing": "down",
+      "loop": true,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        200,
+        200,
+        200
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            15
+          ],
+          "candle": [
+            24,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            14
+          ],
+          "candle": [
+            24,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            15
+          ],
+          "candle": [
+            23,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-recovery-mid.png": {
+      "row": 6,
+      "role": "mid",
+      "facing": "down",
+      "loop": true,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        200,
+        200,
+        200
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            23,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            23,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            18
+          ],
+          "candle": [
+            22,
+            24
+          ]
+        }
+      ]
+    },
+    "choir-recovery-high.png": {
+      "row": 6,
+      "role": "high",
+      "facing": "down",
+      "loop": true,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        200,
+        200,
+        200
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            21
+          ],
+          "candle": [
+            21,
+            26
+          ]
+        }
+      ]
+    },
+    "choir-stagger-low.png": {
+      "row": 7,
+      "role": "low",
+      "facing": "down",
+      "loop": true,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        135,
+        135,
+        135
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            12,
+            13
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            16,
+            15
+          ],
+          "candle": [
+            26,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            14
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        }
+      ]
+    },
+    "choir-stagger-mid.png": {
+      "row": 7,
+      "role": "mid",
+      "facing": "down",
+      "loop": true,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        135,
+        135,
+        135
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            12,
+            16
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            16,
+            18
+          ],
+          "candle": [
+            25,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-stagger-high.png": {
+      "row": 7,
+      "role": "high",
+      "facing": "down",
+      "loop": true,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        135,
+        135,
+        135
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            12,
+            19
+          ],
+          "candle": [
+            20,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            16,
+            21
+          ],
+          "candle": [
+            24,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            21,
+            24
+          ]
+        }
+      ]
+    },
+    "choir-phase-roar-low.png": {
+      "row": 8,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            23,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            13
+          ],
+          "candle": [
+            23,
+            14
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            12
+          ],
+          "candle": [
+            23,
+            12
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            14
+          ],
+          "candle": [
+            23,
+            16
+          ]
+        }
+      ]
+    },
+    "choir-phase-roar-mid.png": {
+      "row": 8,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            22,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            22,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            15
+          ],
+          "candle": [
+            22,
+            15
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        }
+      ]
+    },
+    "choir-phase-roar-high.png": {
+      "row": 8,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            22
+          ],
+          "candle": [
+            21,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            21,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            21,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        }
+      ]
+    },
+    "choir-death-low.png": {
+      "row": 9,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 6,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        170,
+        170,
+        170,
+        170,
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            24,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            24,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            24,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            24,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            24,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            24,
+            25
+          ]
+        }
+      ]
+    },
+    "choir-death-mid.png": {
+      "row": 9,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 6,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        170,
+        170,
+        170,
+        170,
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            23,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            23,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            23,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            23,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            23,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            23,
+            27
+          ]
+        }
+      ]
+    },
+    "choir-death-high.png": {
+      "row": 9,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 6,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        170,
+        170,
+        170,
+        170,
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            22
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            24
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            24
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            24
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            24
+          ],
+          "candle": [
+            22,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            23
+          ],
+          "candle": [
+            22,
+            27
+          ]
+        }
+      ]
+    },
+    "choir-sing-windup-low.png": {
+      "row": 10,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            23,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            15
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            13
+          ],
+          "candle": [
+            23,
+            15
+          ]
+        }
+      ]
+    },
+    "choir-sing-windup-low-side.png": {
+      "row": 10,
+      "role": "low",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            16
+          ],
+          "candle": [
+            23,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            15
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            13
+          ],
+          "candle": [
+            23,
+            15
+          ]
+        }
+      ]
+    },
+    "choir-sing-windup-mid.png": {
+      "row": 10,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            22,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            22,
+            18
+          ]
+        }
+      ]
+    },
+    "choir-sing-windup-mid-side.png": {
+      "row": 10,
+      "role": "mid",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            19
+          ],
+          "candle": [
+            22,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            18
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            16
+          ],
+          "candle": [
+            22,
+            18
+          ]
+        }
+      ]
+    },
+    "choir-sing-windup-high.png": {
+      "row": 10,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            22
+          ],
+          "candle": [
+            21,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            21
+          ],
+          "candle": [
+            21,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            21,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-sing-windup-high-side.png": {
+      "row": 10,
+      "role": "high",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        150,
+        150,
+        150
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            22
+          ],
+          "candle": [
+            21,
+            26
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            21
+          ],
+          "candle": [
+            21,
+            24
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            19
+          ],
+          "candle": [
+            21,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-sing-hold-low.png": {
+      "row": 11,
+      "role": "low",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        180,
+        180
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            13
+          ],
+          "candle": [
+            23,
+            15
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            14
+          ],
+          "candle": [
+            23,
+            17
+          ]
+        }
+      ]
+    },
+    "choir-sing-hold-low-side.png": {
+      "row": 11,
+      "role": "low",
+      "facing": "right",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        180,
+        180
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            13
+          ],
+          "candle": [
+            23,
+            15
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            14
+          ],
+          "candle": [
+            23,
+            17
+          ]
+        }
+      ]
+    },
+    "choir-sing-hold-mid.png": {
+      "row": 11,
+      "role": "mid",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        180,
+        180
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            22,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        }
+      ]
+    },
+    "choir-sing-hold-mid-side.png": {
+      "row": 11,
+      "role": "mid",
+      "facing": "right",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        180,
+        180
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            16
+          ],
+          "candle": [
+            22,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            17
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        }
+      ]
+    },
+    "choir-sing-hold-high.png": {
+      "row": 11,
+      "role": "high",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        180,
+        180
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            21,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        }
+      ]
+    },
+    "choir-sing-hold-high-side.png": {
+      "row": 11,
+      "role": "high",
+      "facing": "right",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        180,
+        180
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            18,
+            19
+          ],
+          "candle": [
+            21,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            20
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        }
+      ]
+    },
+    "choir-sing-strike-low.png": {
+      "row": 12,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        110,
+        110,
+        110
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            15,
+            12
+          ],
+          "candle": [
+            24,
+            15
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            13
+          ],
+          "candle": [
+            23,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            14
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        }
+      ]
+    },
+    "choir-sing-strike-low-side.png": {
+      "row": 12,
+      "role": "low",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        110,
+        110,
+        110
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            19,
+            12
+          ],
+          "candle": [
+            24,
+            15
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            13
+          ],
+          "candle": [
+            23,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            14
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        }
+      ]
+    },
+    "choir-sing-strike-mid.png": {
+      "row": 12,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        110,
+        110,
+        110
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            15,
+            15
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            17
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        }
+      ]
+    },
+    "choir-sing-strike-mid-side.png": {
+      "row": 12,
+      "role": "mid",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        110,
+        110,
+        110
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            19,
+            15
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            16
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            17
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        }
+      ]
+    },
+    "choir-sing-strike-high.png": {
+      "row": 12,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        110,
+        110,
+        110
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            15,
+            18
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            13,
+            20
+          ],
+          "candle": [
+            20,
+            25
+          ]
+        }
+      ]
+    },
+    "choir-sing-strike-high-side.png": {
+      "row": 12,
+      "role": "high",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        110,
+        110,
+        110
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            19,
+            18
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            19
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            20
+          ],
+          "candle": [
+            20,
+            25
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-windup-low.png": {
+      "row": 14,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        135,
+        135,
+        135
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            13,
+            15
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            14
+          ],
+          "candle": [
+            23,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            13
+          ],
+          "candle": [
+            24,
+            15
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-windup-low-side.png": {
+      "row": 14,
+      "role": "low",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        135,
+        135,
+        135
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            17,
+            15
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            14
+          ],
+          "candle": [
+            23,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            13
+          ],
+          "candle": [
+            24,
+            15
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-windup-mid.png": {
+      "row": 14,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        135,
+        135,
+        135
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            13,
+            18
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            16
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-windup-mid-side.png": {
+      "row": 14,
+      "role": "mid",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        135,
+        135,
+        135
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            17,
+            18
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            17
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            16
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-windup-high.png": {
+      "row": 14,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        135,
+        135,
+        135
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            13,
+            21
+          ],
+          "candle": [
+            20,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            19
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-windup-high-side.png": {
+      "row": 14,
+      "role": "high",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        135,
+        135,
+        135
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            17,
+            21
+          ],
+          "candle": [
+            20,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            20
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            19
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-hold-low.png": {
+      "row": 15,
+      "role": "low",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            15,
+            13
+          ],
+          "candle": [
+            24,
+            15
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            14
+          ],
+          "candle": [
+            24,
+            17
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-hold-low-side.png": {
+      "row": 15,
+      "role": "low",
+      "facing": "right",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            19,
+            13
+          ],
+          "candle": [
+            24,
+            15
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            14
+          ],
+          "candle": [
+            24,
+            17
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-hold-mid.png": {
+      "row": 15,
+      "role": "mid",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            15,
+            16
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            17
+          ],
+          "candle": [
+            23,
+            20
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-hold-mid-side.png": {
+      "row": 15,
+      "role": "mid",
+      "facing": "right",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            19,
+            16
+          ],
+          "candle": [
+            23,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            17
+          ],
+          "candle": [
+            23,
+            20
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-hold-high.png": {
+      "row": 15,
+      "role": "high",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            15,
+            19
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            20
+          ],
+          "candle": [
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-hold-high-side.png": {
+      "row": 15,
+      "role": "high",
+      "facing": "right",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            19,
+            19
+          ],
+          "candle": [
+            22,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            20
+          ],
+          "candle": [
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-strike-low.png": {
+      "row": 16,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        115,
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            16,
+            13
+          ],
+          "candle": [
+            25,
+            16
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            12
+          ],
+          "candle": [
+            23,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            14
+          ],
+          "candle": [
+            23,
+            19
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-strike-low-side.png": {
+      "row": 16,
+      "role": "low",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        115,
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            20,
+            13
+          ],
+          "candle": [
+            25,
+            16
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            12
+          ],
+          "candle": [
+            23,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            14
+          ],
+          "candle": [
+            23,
+            19
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-strike-mid.png": {
+      "row": 16,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        115,
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            16,
+            16
+          ],
+          "candle": [
+            24,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            15
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            17
+          ],
+          "candle": [
+            22,
+            22
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-strike-mid-side.png": {
+      "row": 16,
+      "role": "mid",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        115,
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            20,
+            16
+          ],
+          "candle": [
+            24,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            15
+          ],
+          "candle": [
+            22,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            17
+          ],
+          "candle": [
+            22,
+            22
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-strike-high.png": {
+      "row": 16,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        115,
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            16,
+            19
+          ],
+          "candle": [
+            23,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            18
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            20
+          ],
+          "candle": [
+            21,
+            25
+          ]
+        }
+      ]
+    },
+    "choir-beam-link-strike-high-side.png": {
+      "row": 16,
+      "role": "high",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        115,
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            20,
+            19
+          ],
+          "candle": [
+            23,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            18
+          ],
+          "candle": [
+            21,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            20
+          ],
+          "candle": [
+            21,
+            25
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-windup-low.png": {
+      "row": 18,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            13,
+            15
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            13
+          ],
+          "candle": [
+            23,
+            16
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            11
+          ],
+          "candle": [
+            24,
+            13
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-windup-low-side.png": {
+      "row": 18,
+      "role": "low",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            17,
+            15
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            13
+          ],
+          "candle": [
+            23,
+            16
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            11
+          ],
+          "candle": [
+            24,
+            13
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-windup-mid.png": {
+      "row": 18,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            13,
+            18
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            16
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            14
+          ],
+          "candle": [
+            23,
+            16
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-windup-mid-side.png": {
+      "row": 18,
+      "role": "mid",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            17,
+            18
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            16
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            14
+          ],
+          "candle": [
+            23,
+            16
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-windup-high.png": {
+      "row": 18,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            13,
+            21
+          ],
+          "candle": [
+            20,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            14,
+            19
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            17
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-windup-high-side.png": {
+      "row": 18,
+      "role": "high",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            17,
+            21
+          ],
+          "candle": [
+            20,
+            25
+          ]
+        },
+        {
+          "mouth": [
+            18,
+            19
+          ],
+          "candle": [
+            21,
+            22
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            17
+          ],
+          "candle": [
+            22,
+            19
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-hold-low.png": {
+      "row": 19,
+      "role": "low",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        160,
+        160
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            16,
+            11
+          ],
+          "candle": [
+            25,
+            13
+          ]
+        },
+        {
+          "mouth": [
+            16,
+            12
+          ],
+          "candle": [
+            25,
+            14
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-hold-low-side.png": {
+      "row": 19,
+      "role": "low",
+      "facing": "right",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        160,
+        160
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            20,
+            11
+          ],
+          "candle": [
+            25,
+            13
+          ]
+        },
+        {
+          "mouth": [
+            20,
+            12
+          ],
+          "candle": [
+            25,
+            14
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-hold-mid.png": {
+      "row": 19,
+      "role": "mid",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        160,
+        160
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            16,
+            14
+          ],
+          "candle": [
+            24,
+            16
+          ]
+        },
+        {
+          "mouth": [
+            16,
+            15
+          ],
+          "candle": [
+            24,
+            17
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-hold-mid-side.png": {
+      "row": 19,
+      "role": "mid",
+      "facing": "right",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        160,
+        160
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            20,
+            14
+          ],
+          "candle": [
+            24,
+            16
+          ]
+        },
+        {
+          "mouth": [
+            20,
+            15
+          ],
+          "candle": [
+            24,
+            17
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-hold-high.png": {
+      "row": 19,
+      "role": "high",
+      "facing": "down",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        160,
+        160
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            16,
+            17
+          ],
+          "candle": [
+            23,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            16,
+            18
+          ],
+          "candle": [
+            23,
+            20
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-hold-high-side.png": {
+      "row": 19,
+      "role": "high",
+      "facing": "right",
+      "loop": true,
+      "frames": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        160,
+        160
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            20,
+            17
+          ],
+          "candle": [
+            23,
+            19
+          ]
+        },
+        {
+          "mouth": [
+            20,
+            18
+          ],
+          "candle": [
+            23,
+            20
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-strike-low.png": {
+      "row": 20,
+      "role": "low",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        105,
+        105,
+        105
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            16,
+            11
+          ],
+          "candle": [
+            25,
+            15
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            12
+          ],
+          "candle": [
+            26,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            15
+          ],
+          "candle": [
+            25,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-strike-low-side.png": {
+      "row": 20,
+      "role": "low",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        105,
+        105,
+        105
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            20,
+            11
+          ],
+          "candle": [
+            25,
+            15
+          ]
+        },
+        {
+          "mouth": [
+            21,
+            12
+          ],
+          "candle": [
+            26,
+            17
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            15
+          ],
+          "candle": [
+            25,
+            21
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-strike-mid.png": {
+      "row": 20,
+      "role": "mid",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        105,
+        105,
+        105
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            16,
+            14
+          ],
+          "candle": [
+            24,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            15
+          ],
+          "candle": [
+            25,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            18
+          ],
+          "candle": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-strike-mid-side.png": {
+      "row": 20,
+      "role": "mid",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        105,
+        105,
+        105
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            20,
+            14
+          ],
+          "candle": [
+            24,
+            18
+          ]
+        },
+        {
+          "mouth": [
+            21,
+            15
+          ],
+          "candle": [
+            25,
+            20
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            18
+          ],
+          "candle": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-strike-high.png": {
+      "row": 20,
+      "role": "high",
+      "facing": "down",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        105,
+        105,
+        105
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            16,
+            17
+          ],
+          "candle": [
+            23,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            17,
+            18
+          ],
+          "candle": [
+            24,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            15,
+            21
+          ],
+          "candle": [
+            23,
+            26
+          ]
+        }
+      ]
+    },
+    "choir-solo-swoop-strike-high-side.png": {
+      "row": 20,
+      "role": "high",
+      "facing": "right",
+      "loop": false,
+      "frames": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "times_ms": [
+        105,
+        105,
+        105
+      ],
+      "sockets": [
+        {
+          "mouth": [
+            20,
+            17
+          ],
+          "candle": [
+            23,
+            21
+          ]
+        },
+        {
+          "mouth": [
+            21,
+            18
+          ],
+          "candle": [
+            24,
+            23
+          ]
+        },
+        {
+          "mouth": [
+            19,
+            21
+          ],
+          "candle": [
+            23,
+            26
+          ]
+        }
+      ]
+    }
+  },
+  "other": {
+    "choir-note-ring.png": {
+      "row": 13,
+      "folder": "fx",
+      "frames": 4,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "root": [
+        24,
+        23
+      ]
+    },
+    "choir-beam.png": {
+      "row": 17,
+      "folder": "fx",
+      "frames": 4,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": true,
+      "times_ms": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "root": [
+        0,
+        8
+      ]
+    },
+    "choir-note-trail.png": {
+      "row": 21,
+      "folder": "fx",
+      "frames": 3,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        105,
+        105
+      ],
+      "root": [
+        8,
+        8
+      ]
+    },
+    "trophy-choir.png": {
+      "row": 22,
+      "folder": "items",
+      "frames": 1,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": false,
+      "layout": "single"
+    },
+    "weapon-hymnal-halberd.png": {
+      "row": 23,
+      "folder": "items",
+      "frames": 1,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": false,
+      "layout": "single"
+    },
+    "boots-choirstep-boots.png": {
+      "row": 24,
+      "folder": "items",
+      "frames": 1,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": false,
+      "layout": "single"
+    },
+    "hat-candle-crown.png": {
+      "row": 25,
+      "folder": "items",
+      "frames": 4,
+      "cell": [
+        20,
+        20
+      ],
+      "loop": false,
+      "layout": "down/right/left/up stacked"
+    },
+    "wall-trophy-choir.png": {
+      "row": 26,
+      "folder": "items",
+      "frames": 1,
+      "cell": [
+        48,
+        32
+      ],
+      "loop": false,
+      "layout": "single"
+    }
+  }
+}

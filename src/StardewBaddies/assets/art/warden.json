@@ -1,0 +1,531 @@
+// Warden's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/warden-production-01.
+// Don't edit by hand: change the script and run it again.
+{
+  "Boss": "Warden",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    },
+    "pillar-call": {
+      "Beats": {
+        "Windup": "pillar-call-windup",
+        "Track": "pillar-call-hold",
+        "Hold": "pillar-call-hold",
+        "Strike": "pillar-call-strike",
+        "Recovery": "recovery"
+      },
+      "Impact": "obsidian-pillar",
+      "HoldTiles": "pillar-shadow"
+    },
+    "gaze": {
+      "Beats": {
+        "Windup": "gaze-windup",
+        "Track": "gaze-hold",
+        "Hold": "gaze-hold",
+        "Strike": "gaze-strike",
+        "Recovery": "recovery"
+      },
+      "StrikeTiles": "gaze-beam"
+    },
+    "arena-shrink": {
+      "Beats": {
+        "Windup": "arena-shrink-windup",
+        "Track": "arena-shrink-hold",
+        "Hold": "arena-shrink-hold",
+        "Strike": "arena-shrink-strike",
+        "Recovery": "recovery"
+      },
+      "HoldTiles": "arena-edge"
+    }
+  },
+  "Hurt": "hurt",
+  "Strips": {
+    "sleep": {
+      "File": "warden-sleep",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175
+      ],
+      "Loop": true
+    },
+    "wake": {
+      "File": "warden-wake",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "Loop": false
+    },
+    "idle-side": {
+      "File": "warden-idle-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        206,
+        206,
+        206,
+        206
+      ],
+      "Loop": true
+    },
+    "idle-up": {
+      "File": "warden-idle-up",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        206,
+        206,
+        206,
+        206
+      ],
+      "Loop": true
+    },
+    "idle": {
+      "File": "warden-idle",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        206,
+        206,
+        206,
+        206
+      ],
+      "Loop": true,
+      "Side": "idle-side",
+      "Up": "idle-up"
+    },
+    "move-side": {
+      "File": "warden-move-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        95,
+        95,
+        95,
+        95
+      ],
+      "Loop": true
+    },
+    "move-up": {
+      "File": "warden-move-up",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        95,
+        95,
+        95,
+        95
+      ],
+      "Loop": true
+    },
+    "move": {
+      "File": "warden-move",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        95,
+        95,
+        95,
+        95
+      ],
+      "Loop": true,
+      "Side": "move-side",
+      "Up": "move-up"
+    },
+    "stagger": {
+      "File": "warden-stagger",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175
+      ],
+      "Loop": true
+    },
+    "death": {
+      "File": "warden-death",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175,
+        175,
+        175,
+        175
+      ],
+      "Loop": false
+    },
+    "hurt": {
+      "File": "warden-hurt",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175
+      ],
+      "Loop": false
+    },
+    "recovery": {
+      "File": "warden-recovery",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175
+      ],
+      "Loop": true
+    },
+    "phase-roar": {
+      "File": "warden-phase-roar",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "Loop": false
+    },
+    "pillar-call-windup-side": {
+      "File": "warden-pillar-call-windup-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175
+      ],
+      "Loop": false
+    },
+    "pillar-call-windup": {
+      "File": "warden-pillar-call-windup",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175
+      ],
+      "Loop": false,
+      "Side": "pillar-call-windup-side"
+    },
+    "pillar-call-hold-side": {
+      "File": "warden-pillar-call-hold-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175
+      ],
+      "Loop": true
+    },
+    "pillar-call-hold": {
+      "File": "warden-pillar-call-hold",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175
+      ],
+      "Loop": true,
+      "Side": "pillar-call-hold-side"
+    },
+    "pillar-call-strike-side": {
+      "File": "warden-pillar-call-strike-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        95,
+        95,
+        95
+      ],
+      "Loop": false
+    },
+    "pillar-call-strike": {
+      "File": "warden-pillar-call-strike",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        95,
+        95,
+        95
+      ],
+      "Loop": false,
+      "Side": "pillar-call-strike-side"
+    },
+    "obsidian-pillar": {
+      "File": "warden-obsidian-pillar",
+      "FrameWidth": 16,
+      "FrameHeight": 32,
+      "AnchorX": 8,
+      "AnchorY": 29,
+      "FrameMs": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "Loop": false
+    },
+    "pillar-shadow": {
+      "File": "warden-pillar-shadow",
+      "FrameWidth": 16,
+      "FrameHeight": 8,
+      "AnchorX": 8,
+      "AnchorY": 10,
+      "FrameMs": [
+        90,
+        90
+      ],
+      "Loop": true
+    },
+    "gaze-windup-side": {
+      "File": "warden-gaze-windup-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175
+      ],
+      "Loop": false
+    },
+    "gaze-windup": {
+      "File": "warden-gaze-windup",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175
+      ],
+      "Loop": false,
+      "Side": "gaze-windup-side"
+    },
+    "gaze-hold-side": {
+      "File": "warden-gaze-hold-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175
+      ],
+      "Loop": true
+    },
+    "gaze-hold": {
+      "File": "warden-gaze-hold",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175
+      ],
+      "Loop": true,
+      "Side": "gaze-hold-side"
+    },
+    "gaze-strike-side": {
+      "File": "warden-gaze-strike-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        95,
+        95,
+        95
+      ],
+      "Loop": false
+    },
+    "gaze-strike": {
+      "File": "warden-gaze-strike",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        95,
+        95,
+        95
+      ],
+      "Loop": false,
+      "Side": "gaze-strike-side"
+    },
+    "gaze-beam": {
+      "File": "warden-gaze-beam",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "Loop": true
+    },
+    "arena-shrink-windup-side": {
+      "File": "warden-arena-shrink-windup-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175
+      ],
+      "Loop": false
+    },
+    "arena-shrink-windup": {
+      "File": "warden-arena-shrink-windup",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175,
+        175
+      ],
+      "Loop": false,
+      "Side": "arena-shrink-windup-side"
+    },
+    "arena-shrink-hold-side": {
+      "File": "warden-arena-shrink-hold-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175
+      ],
+      "Loop": true
+    },
+    "arena-shrink-hold": {
+      "File": "warden-arena-shrink-hold",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        175,
+        175
+      ],
+      "Loop": true,
+      "Side": "arena-shrink-hold-side"
+    },
+    "arena-shrink-strike-side": {
+      "File": "warden-arena-shrink-strike-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        95,
+        95,
+        95
+      ],
+      "Loop": false
+    },
+    "arena-shrink-strike": {
+      "File": "warden-arena-shrink-strike",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        95,
+        95,
+        95
+      ],
+      "Loop": false,
+      "Side": "arena-shrink-strike-side"
+    },
+    "arena-edge": {
+      "File": "warden-arena-edge",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "Loop": true
+    }
+  }
+}

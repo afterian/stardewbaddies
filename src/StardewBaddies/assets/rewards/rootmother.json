@@ -1,0 +1,81 @@
+// Rootmother's rewards (floor 20). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 10-30: Cutlass / Iron Edge tier.
+{
+  "Boss": "Rootmother",
+  "Letter": "@,^Rootmother finally curled up for a nap. That mushroom crown of hers is good for more than looking smug.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Rootmother's Crown",
+  "Items": [
+    {
+      "Key": "RootmotherCrown",
+      "Kind": "Object",
+      "Name": "Rootmother's Crown",
+      "Price": 350,
+      "Description": "A ring of tiny glowing mushrooms on a root band. She was very proud of it.",
+      "Sprite": "trophy-rootmother"
+    },
+    {
+      "Key": "RootsnareWhipSword",
+      "Kind": "Weapon",
+      "Name": "Rootsnare Whip-Sword",
+      "Price": 800,
+      "Description": "A slim sword whose blade is a twisted root, with a mushroom on the pommel. Hits sometimes root a monster in place for a moment.",
+      "Sprite": "weapon-rootsnare-whip-sword",
+      "WeaponType": 3,
+      "MinDamage": 14,
+      "MaxDamage": 26,
+      "Speed": 0,
+      "Knockback": 1.0,
+      "CritChance": 0.02,
+      "CritMultiplier": 3,
+      "Effect": "root-snare",
+      "Recipe": {
+        "RootmotherCrown": 1,
+        "334": 4,
+        "92": 10,
+        "EliteEssence": 2
+      }
+    },
+    {
+      "Key": "RootwalkerBoots",
+      "Kind": "Boots",
+      "Name": "Rootwalker Boots",
+      "Price": 400,
+      "Description": "Bark boots with little roots for laces. They grip the cave floor.",
+      "Sprite": "boots-rootwalker-boots",
+      "Defense": 2,
+      "Immunity": 2,
+      "BootsColor": 1,
+      "Recipe": {
+        "RootmotherCrown": 1,
+        "388": 30,
+        "92": 5
+      }
+    },
+    {
+      "Key": "MushroomCrown",
+      "Kind": "Hat",
+      "Name": "Mushroom Crown",
+      "Price": 200,
+      "Description": "A crown of three glowing cave mushrooms. Fit for a beetle queen.",
+      "Sprite": "hat-mushroom-crown",
+      "Recipe": {
+        "RootmotherCrown": 1,
+        "420": 2
+      }
+    },
+    {
+      "Key": "MountedRootmother",
+      "Kind": "Furniture",
+      "Name": "Mounted Rootmother",
+      "Price": 600,
+      "Description": "Her shell on a plaque, crown on top, roots curling round the edges.",
+      "Sprite": "wall-trophy-rootmother",
+      "Width": 2,
+      "Height": 2,
+      "Recipe": {
+        "RootmotherCrown": 1,
+        "388": 20,
+        "92": 5
+      }
+    }
+  ]
+}

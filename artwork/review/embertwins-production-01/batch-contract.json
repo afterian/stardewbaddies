@@ -1,0 +1,317 @@
+[
+  {
+    "id": "11.1",
+    "file": "embertwins-idle",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.2",
+    "file": "embertwins-sleep",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "loop": true,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "11.3",
+    "file": "embertwins-wake",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "11.4",
+    "file": "embertwins-move",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.5",
+    "file": "embertwins-hurt",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "loop": false,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "11.6",
+    "file": "embertwins-recovery",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "loop": true,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "11.7",
+    "file": "embertwins-stagger",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "loop": true,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "11.8",
+    "file": "embertwins-phase-roar",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "11.9",
+    "file": "embertwins-death",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 6,
+    "loop": false,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "11.10",
+    "file": "embertwins-mirror-dash-windup",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.11",
+    "file": "embertwins-mirror-dash-hold",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.12",
+    "file": "embertwins-mirror-dash-strike",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.13",
+    "file": "ember-twins-dash-trail",
+    "size": [
+      32,
+      16
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "effect"
+  },
+  {
+    "id": "11.14",
+    "file": "embertwins-fire-cross-windup",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.15",
+    "file": "embertwins-fire-cross-hold",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.16",
+    "file": "embertwins-fire-cross-strike",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.17",
+    "file": "ember-twins-fire-tile",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "effect"
+  },
+  {
+    "id": "11.18",
+    "file": "embertwins-swap-windup",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.19",
+    "file": "embertwins-swap-hold",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.20",
+    "file": "embertwins-swap-strike",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "11.21",
+    "file": "ember-twins-swap-puff",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "effect"
+  },
+  {
+    "id": "11.22",
+    "file": "ember-twins-tether",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "loop": true,
+    "kind": "effect"
+  },
+  {
+    "id": "11.23",
+    "file": "trophy-embertwins",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  },
+  {
+    "id": "11.24",
+    "file": "weapon-twinflame-daggers",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  },
+  {
+    "id": "11.25",
+    "file": "boots-twinstep-boots",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  },
+  {
+    "id": "11.26",
+    "file": "hat-imp-horns",
+    "size": [
+      20,
+      80
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  },
+  {
+    "id": "11.27",
+    "file": "wall-trophy-embertwins",
+    "size": [
+      48,
+      32
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  }
+]

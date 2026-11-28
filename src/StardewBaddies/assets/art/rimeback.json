@@ -1,0 +1,501 @@
+// Rimeback's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/rimeback-production-01.
+// Don't edit by hand: change the script and run it again.
+{
+  "Boss": "Rimeback",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    },
+    "ice-ring": {
+      "Beats": {
+        "Windup": "ice-ring-windup",
+        "Track": "ice-ring-hold",
+        "Hold": "ice-ring-hold",
+        "Strike": "ice-ring-strike",
+        "Recovery": "recovery"
+      },
+      "Impact": "ice-ring"
+    },
+    "belly-slide": {
+      "Beats": {
+        "Windup": "charge-windup",
+        "Track": "charge-hold",
+        "Hold": "charge-hold",
+        "Strike": "charge-strike",
+        "Recovery": "recovery"
+      },
+      "Trail": "frost-trail"
+    },
+    "back-shake": {
+      "Beats": {
+        "Windup": "back-shake-windup",
+        "Track": "back-shake-hold",
+        "Hold": "back-shake-hold",
+        "Strike": "back-shake-strike",
+        "Recovery": "recovery"
+      },
+      "Projectile": "ice-shard",
+      "Impact": "ice-shard-shatter"
+    }
+  },
+  "Hurt": "hurt",
+  "Strips": {
+    "sleep": {
+      "File": "rimeback-sleep",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        620,
+        660
+      ],
+      "Loop": true
+    },
+    "wake": {
+      "File": "rimeback-wake",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        230,
+        260,
+        290,
+        260
+      ],
+      "Loop": false
+    },
+    "idle-side": {
+      "File": "rimeback-idle-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        230,
+        240,
+        200,
+        260
+      ],
+      "Loop": true
+    },
+    "idle": {
+      "File": "rimeback-idle",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        230,
+        240,
+        200,
+        260
+      ],
+      "Loop": true,
+      "Side": "idle-side"
+    },
+    "move-side": {
+      "File": "rimeback-move-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        105,
+        105,
+        110,
+        110
+      ],
+      "Loop": true
+    },
+    "move": {
+      "File": "rimeback-move",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        105,
+        105,
+        110,
+        110
+      ],
+      "Loop": true,
+      "Side": "move-side"
+    },
+    "stagger": {
+      "File": "rimeback-stagger",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        250,
+        230,
+        240
+      ],
+      "Loop": true
+    },
+    "death": {
+      "File": "rimeback-death",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        160,
+        160,
+        155,
+        180,
+        240,
+        390
+      ],
+      "Loop": false
+    },
+    "hurt": {
+      "File": "rimeback-hurt",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        125,
+        150
+      ],
+      "Loop": false
+    },
+    "recovery": {
+      "File": "rimeback-recovery",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        420,
+        330,
+        360
+      ],
+      "Loop": true
+    },
+    "phase-roar": {
+      "File": "rimeback-phase-roar",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        240,
+        320,
+        440,
+        350
+      ],
+      "Loop": false
+    },
+    "ice-ring-windup-side": {
+      "File": "rimeback-ice-ring-windup-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false
+    },
+    "ice-ring-windup": {
+      "File": "rimeback-ice-ring-windup",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false,
+      "Side": "ice-ring-windup-side"
+    },
+    "ice-ring-hold-side": {
+      "File": "rimeback-ice-ring-hold-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true
+    },
+    "ice-ring-hold": {
+      "File": "rimeback-ice-ring-hold",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true,
+      "Side": "ice-ring-hold-side"
+    },
+    "ice-ring-strike-side": {
+      "File": "rimeback-ice-ring-strike-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false
+    },
+    "ice-ring-strike": {
+      "File": "rimeback-ice-ring-strike",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false,
+      "Side": "ice-ring-strike-side"
+    },
+    "ice-ring": {
+      "File": "rimeback-ice-ring",
+      "FrameWidth": 80,
+      "FrameHeight": 80,
+      "AnchorX": 40,
+      "AnchorY": 44,
+      "FrameMs": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    },
+    "charge-windup-side": {
+      "File": "rimeback-charge-windup-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false
+    },
+    "charge-windup": {
+      "File": "rimeback-charge-windup",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false,
+      "Side": "charge-windup-side"
+    },
+    "charge-hold-side": {
+      "File": "rimeback-charge-hold-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true
+    },
+    "charge-hold": {
+      "File": "rimeback-charge-hold",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true,
+      "Side": "charge-hold-side"
+    },
+    "charge-strike-side": {
+      "File": "rimeback-charge-strike-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false
+    },
+    "charge-strike": {
+      "File": "rimeback-charge-strike",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false,
+      "Side": "charge-strike-side"
+    },
+    "frost-trail": {
+      "File": "rimeback-frost-trail",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    },
+    "back-shake-windup-side": {
+      "File": "rimeback-back-shake-windup-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false
+    },
+    "back-shake-windup": {
+      "File": "rimeback-back-shake-windup",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false,
+      "Side": "back-shake-windup-side"
+    },
+    "back-shake-hold-side": {
+      "File": "rimeback-back-shake-hold-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true
+    },
+    "back-shake-hold": {
+      "File": "rimeback-back-shake-hold",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true,
+      "Side": "back-shake-hold-side"
+    },
+    "back-shake-strike-side": {
+      "File": "rimeback-back-shake-strike-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false
+    },
+    "back-shake-strike": {
+      "File": "rimeback-back-shake-strike",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false,
+      "Side": "back-shake-strike-side"
+    },
+    "ice-shard": {
+      "File": "ice-shard",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 8,
+      "FrameMs": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "Loop": true
+    },
+    "ice-shard-shatter": {
+      "File": "ice-shard-shatter",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    }
+  }
+}

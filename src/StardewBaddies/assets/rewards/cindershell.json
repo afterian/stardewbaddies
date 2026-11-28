@@ -1,0 +1,81 @@
+// Cindershell's rewards (floor 80). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 80-120: Obsidian Edge / Lava Katana tier.
+{
+  "Boss": "Cindershell",
+  "Letter": "@,^Cindershell has finally gone to sleep. A piece of its shell is still glowing on my desk.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Cindershell Plate",
+  "Items": [
+    {
+      "Key": "CindershellPlate",
+      "Kind": "Object",
+      "Name": "Cindershell Plate",
+      "Price": 1200,
+      "Description": "A plate of shell that glows orange in the cracks. Never quite cools down.",
+      "Sprite": "trophy-cindershell"
+    },
+    {
+      "Key": "CinderguardSword",
+      "Kind": "Weapon",
+      "Name": "Cinderguard Sword",
+      "Price": 2700,
+      "Description": "A broad sword with a shell-plate guard. Blocking with its special move sends fireballs back.",
+      "Sprite": "weapon-cinderguard-sword",
+      "WeaponType": 3,
+      "MinDamage": 40,
+      "MaxDamage": 56,
+      "Speed": 0,
+      "Knockback": 1.0,
+      "CritChance": 0.03,
+      "CritMultiplier": 3,
+      "Effect": "block-reflect",
+      "Recipe": {
+        "CindershellPlate": 1,
+        "336": 4,
+        "82": 2,
+        "EliteEssence": 4
+      }
+    },
+    {
+      "Key": "CinderstepBoots",
+      "Kind": "Boots",
+      "Name": "Cinderstep Boots",
+      "Price": 1200,
+      "Description": "Charcoal boots with glowing seams. Toasty.",
+      "Sprite": "boots-cinderstep-boots",
+      "Defense": 5,
+      "Immunity": 2,
+      "BootsColor": 7,
+      "Recipe": {
+        "CindershellPlate": 1,
+        "82": 1,
+        "382": 10
+      }
+    },
+    {
+      "Key": "LittleVolcanoHat",
+      "Kind": "Hat",
+      "Name": "Little Volcano Hat",
+      "Price": 400,
+      "Description": "A tiny volcano that puffs a little smoke now and then.",
+      "Sprite": "hat-little-volcano-hat",
+      "Recipe": {
+        "CindershellPlate": 1,
+        "382": 10
+      }
+    },
+    {
+      "Key": "MountedCindershell",
+      "Kind": "Furniture",
+      "Name": "Mounted Cindershell",
+      "Price": 1500,
+      "Description": "Cindershell's sleepy face on a plaque, volcano and all.",
+      "Sprite": "wall-trophy-cindershell",
+      "Width": 3,
+      "Height": 2,
+      "Recipe": {
+        "CindershellPlate": 1,
+        "388": 25,
+        "82": 1
+      }
+    }
+  ]
+}

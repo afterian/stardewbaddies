@@ -1,0 +1,744 @@
+{
+  "boss": "embertwins",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "embertwins-idle-fen.png": {
+      "row": "11.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-idle-fen.png",
+      "sha256": "55383a2030680a207d8b13820bf0a2c4eb7da0068782f0fd2173911c1d73264a"
+    },
+    "embertwins-idle-pip.png": {
+      "row": "11.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-idle-pip.png",
+      "sha256": "3fbb9a1bd1bc65003c022878334b69a26ee98465c04c83b1b68aa10710f0332c"
+    },
+    "embertwins-idle-fen-side.png": {
+      "row": "11.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-idle-fen-side.png",
+      "sha256": "0143ec6eea8f4d95af5b81dab114960af4118e1fbf231146f950dd8c85759949"
+    },
+    "embertwins-idle-pip-side.png": {
+      "row": "11.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-idle-pip-side.png",
+      "sha256": "a5ca2745bcc39aa9a5ff8b00791248d546550c926887a699aeac36b127c47daf"
+    },
+    "embertwins-sleep-fen.png": {
+      "row": "11.2",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-sleep-fen.png",
+      "sha256": "1d3c843da20a6c639aaa9ac2c5fe06a48c1213199a8eac57b9da439ce7f9bd63"
+    },
+    "embertwins-sleep-pip.png": {
+      "row": "11.2",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-sleep-pip.png",
+      "sha256": "db2f7ede61db3c54d04a950da840e6000a477045a6c2b528bf1a7ded56fbf4c1"
+    },
+    "embertwins-wake-fen.png": {
+      "row": "11.3",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-wake-fen.png",
+      "sha256": "df83d87f46afe9cf395e7d7dd7f03209440a5be42c1caf747466cef67a861fa1"
+    },
+    "embertwins-wake-pip.png": {
+      "row": "11.3",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-wake-pip.png",
+      "sha256": "d8d12a2320bb5979b542029ec1886fad6fdccde60db85c772cbe99370322b7e1"
+    },
+    "embertwins-move-fen.png": {
+      "row": "11.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-move-fen.png",
+      "sha256": "ec542b5bf5d4549390700d33f64acc0211ac2374c484c29384f832eb199b9f28"
+    },
+    "embertwins-move-pip.png": {
+      "row": "11.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-move-pip.png",
+      "sha256": "4a1d7d264a7a499e53adfc81ffdf21c1d8294ee0e0060dabbe4a0503d17fa6e1"
+    },
+    "embertwins-move-fen-side.png": {
+      "row": "11.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-move-fen-side.png",
+      "sha256": "a047a6450ff6adeeb3af12038c54b37aa6dd47f0ed363d92b58ca8bf78c45189"
+    },
+    "embertwins-move-pip-side.png": {
+      "row": "11.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-move-pip-side.png",
+      "sha256": "52ac57cb866e6ca5e3519c7fa6d711f34657aa2f50aa4fed8aa894de2de79d66"
+    },
+    "embertwins-hurt-fen.png": {
+      "row": "11.5",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-hurt-fen.png",
+      "sha256": "5b35773ece46eef898d7f17669465078194f2bce5e8f29a7593a84fca6bed1e5"
+    },
+    "embertwins-hurt-pip.png": {
+      "row": "11.5",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-hurt-pip.png",
+      "sha256": "8863d4345f96080b1a83be6edec03598cd0e4bf344699cf40eeb83de5c3da10f"
+    },
+    "embertwins-recovery-fen.png": {
+      "row": "11.6",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-recovery-fen.png",
+      "sha256": "cb8cfee253c0f8a088419513b58989ef3e89685c830daed342cb530b4980f222"
+    },
+    "embertwins-recovery-pip.png": {
+      "row": "11.6",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-recovery-pip.png",
+      "sha256": "1b214d264cd63cc5feabf8fb576b193b1fb2f042538971ea4d086ea20e75f20a"
+    },
+    "embertwins-stagger-fen.png": {
+      "row": "11.7",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-stagger-fen.png",
+      "sha256": "0d53bcaa1124906f798d59430db25ad41b0c4144d7ea366b23590b6a1801a51c"
+    },
+    "embertwins-stagger-pip.png": {
+      "row": "11.7",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-stagger-pip.png",
+      "sha256": "a05165a47baa669053e4bd8ed99fe3be7826e6b31e5486eb7e76f91dd4dbcd10"
+    },
+    "embertwins-phase-roar-fen.png": {
+      "row": "11.8",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-phase-roar-fen.png",
+      "sha256": "b89120e8af17275675c64407508df37b70593669b6db7e2c21be0b054eeaa244"
+    },
+    "embertwins-phase-roar-pip.png": {
+      "row": "11.8",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "embertwins-phase-roar-pip.png",
+      "sha256": "ec88f8caa6bd975729593ff7ba883d65b51e8e74aaf441de0d1333df8c689845"
+    },
+    "embertwins-death-fen.png": {
+      "row": "11.9",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "embertwins-death-fen.png",
+      "sha256": "d4fbee62adac9ff7687dda02c625e20d837bd819a4d0450a96ecc73902c21efb"
+    },
+    "embertwins-death-pip.png": {
+      "row": "11.9",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "embertwins-death-pip.png",
+      "sha256": "87903f71d862d60dafb1c77930dc237290d3e87bfeb955a558d8d9444ef8e944"
+    },
+    "embertwins-mirror-dash-windup-fen.png": {
+      "row": "11.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-windup-fen.png",
+      "sha256": "83b1c5142e2132065451b13af7e24351b385312a8572c5ae5e64045c30ede667"
+    },
+    "embertwins-mirror-dash-windup-pip.png": {
+      "row": "11.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-windup-pip.png",
+      "sha256": "25e378cd3f1d8fdb90dac419eb733dfc943c5e50431868d7adc9a02489792f44"
+    },
+    "embertwins-mirror-dash-windup-fen-side.png": {
+      "row": "11.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-windup-fen-side.png",
+      "sha256": "81c0a1d7b73ba8d60d1cbd422e643911be6499720796f36ac613ed86cb4341bb"
+    },
+    "embertwins-mirror-dash-windup-pip-side.png": {
+      "row": "11.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-windup-pip-side.png",
+      "sha256": "b2090342fe2062ab13c18ab9bfde1e228e98c845747a10bf3781eed96663a88e"
+    },
+    "embertwins-mirror-dash-hold-fen.png": {
+      "row": "11.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-hold-fen.png",
+      "sha256": "02477211a9d00a7db4d8a03278f019666cdf1c15d9be8a0a871f1935a8f2f9e1"
+    },
+    "embertwins-mirror-dash-hold-pip.png": {
+      "row": "11.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-hold-pip.png",
+      "sha256": "313bec4708444db5ae7424b68c2b4aeb824749f1ab2b2a98b1600da41bb46271"
+    },
+    "embertwins-mirror-dash-hold-fen-side.png": {
+      "row": "11.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-hold-fen-side.png",
+      "sha256": "523bd8b3fcc8b4a9fc8451e293d9ddcc4cb80b943e444d9e12744966883658dd"
+    },
+    "embertwins-mirror-dash-hold-pip-side.png": {
+      "row": "11.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-hold-pip-side.png",
+      "sha256": "3553dd45b5eee2fdc0d01ef0c72f2ee88e06c34152b5206fb783fca0c570696c"
+    },
+    "embertwins-mirror-dash-strike-fen.png": {
+      "row": "11.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-strike-fen.png",
+      "sha256": "595cd696fef741db66d81b4d50ee729ae349308f8a2cc8705ad916d13792b29a"
+    },
+    "embertwins-mirror-dash-strike-pip.png": {
+      "row": "11.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-strike-pip.png",
+      "sha256": "67ea835df8102b7eaa675f3ad961a383d7b996a6f1bae4bb39af60ae32a46ef0"
+    },
+    "embertwins-mirror-dash-strike-fen-side.png": {
+      "row": "11.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-strike-fen-side.png",
+      "sha256": "d8b6bcf4c3061f4352bbad57bdc04395bb26d2a823bb6a27da5e0becfba8fb20"
+    },
+    "embertwins-mirror-dash-strike-pip-side.png": {
+      "row": "11.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-mirror-dash-strike-pip-side.png",
+      "sha256": "7ff7af720c22afda000c545ddc3766dfd1e4aeae6033bbad315d6323256974e8"
+    },
+    "ember-twins-dash-trail.png": {
+      "row": "11.13",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "ember-twins-dash-trail.png",
+      "sha256": "337c36adfae4796af8d50366694b85403aa2c68a81629514101e7a987d8501e9"
+    },
+    "embertwins-fire-cross-windup-fen.png": {
+      "row": "11.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-windup-fen.png",
+      "sha256": "d7e84f20613c8f425b8b357053b42d8980d526590281e3cbede17de728fa868c"
+    },
+    "embertwins-fire-cross-windup-pip.png": {
+      "row": "11.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-windup-pip.png",
+      "sha256": "51a4a5aa448ff7c269d7fc7f036e5ee7a2f38c55f468d015889f2edbfbfeb5b6"
+    },
+    "embertwins-fire-cross-windup-fen-side.png": {
+      "row": "11.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-windup-fen-side.png",
+      "sha256": "00df65cb66ca1b24b0757997d915fba2f494b8483f8df380616c931c253029b5"
+    },
+    "embertwins-fire-cross-windup-pip-side.png": {
+      "row": "11.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-windup-pip-side.png",
+      "sha256": "9bc192373f922b8cc89e1b80c29ce14839a9ab3ab8885a1840d5ac1728635ab9"
+    },
+    "embertwins-fire-cross-hold-fen.png": {
+      "row": "11.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-hold-fen.png",
+      "sha256": "433fc92c26042358d1db425c3312a402008975af303068f60df3629afdf333cf"
+    },
+    "embertwins-fire-cross-hold-pip.png": {
+      "row": "11.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-hold-pip.png",
+      "sha256": "8181f1adca36c4de5a1c0e0adfa4c08cc006be1972fb02c3609674475ee0168e"
+    },
+    "embertwins-fire-cross-hold-fen-side.png": {
+      "row": "11.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-hold-fen-side.png",
+      "sha256": "9dade41202df8781931dc9ace48eb0e62ac5a302ad68e3ba1350f8dceacb0960"
+    },
+    "embertwins-fire-cross-hold-pip-side.png": {
+      "row": "11.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-hold-pip-side.png",
+      "sha256": "e65a8d256dfad52cfac470341ad7ec3f0114d7444d457bfc71d741eb0e086d38"
+    },
+    "embertwins-fire-cross-strike-fen.png": {
+      "row": "11.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-strike-fen.png",
+      "sha256": "d7e84f20613c8f425b8b357053b42d8980d526590281e3cbede17de728fa868c"
+    },
+    "embertwins-fire-cross-strike-pip.png": {
+      "row": "11.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-strike-pip.png",
+      "sha256": "51a4a5aa448ff7c269d7fc7f036e5ee7a2f38c55f468d015889f2edbfbfeb5b6"
+    },
+    "embertwins-fire-cross-strike-fen-side.png": {
+      "row": "11.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-strike-fen-side.png",
+      "sha256": "00df65cb66ca1b24b0757997d915fba2f494b8483f8df380616c931c253029b5"
+    },
+    "embertwins-fire-cross-strike-pip-side.png": {
+      "row": "11.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-fire-cross-strike-pip-side.png",
+      "sha256": "9bc192373f922b8cc89e1b80c29ce14839a9ab3ab8885a1840d5ac1728635ab9"
+    },
+    "ember-twins-fire-tile.png": {
+      "row": "11.17",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "ember-twins-fire-tile.png",
+      "sha256": "71d429cd010e8ba780e144fb3ca37688be78ae353b127c79bbd7c17fe9a8e067"
+    },
+    "embertwins-swap-windup-fen.png": {
+      "row": "11.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-swap-windup-fen.png",
+      "sha256": "d7e84f20613c8f425b8b357053b42d8980d526590281e3cbede17de728fa868c"
+    },
+    "embertwins-swap-windup-pip.png": {
+      "row": "11.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-swap-windup-pip.png",
+      "sha256": "51a4a5aa448ff7c269d7fc7f036e5ee7a2f38c55f468d015889f2edbfbfeb5b6"
+    },
+    "embertwins-swap-windup-fen-side.png": {
+      "row": "11.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-swap-windup-fen-side.png",
+      "sha256": "af529a11873aee7fab42e655b89fa6feab6a3d1b3f41032fca2478785882bcc9"
+    },
+    "embertwins-swap-windup-pip-side.png": {
+      "row": "11.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-swap-windup-pip-side.png",
+      "sha256": "644926d1a7a1bee21fb76e8ecd0a853a456a754bf765d6aa4b58877779937784"
+    },
+    "embertwins-swap-hold-fen.png": {
+      "row": "11.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-swap-hold-fen.png",
+      "sha256": "4ccbc9ca405a193f5b7cc0a7b0d377012cfa3b163e0bbce2956eb1070add42b1"
+    },
+    "embertwins-swap-hold-pip.png": {
+      "row": "11.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-swap-hold-pip.png",
+      "sha256": "10d5a40ba96e247bc81ab0004660d2f5962a543d1af8b853bea27f597c4be493"
+    },
+    "embertwins-swap-hold-fen-side.png": {
+      "row": "11.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-swap-hold-fen-side.png",
+      "sha256": "e80f3412ffff0a2b6e9419c29290cda744c154eb7f54dce5b7affc2493acf944"
+    },
+    "embertwins-swap-hold-pip-side.png": {
+      "row": "11.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "embertwins-swap-hold-pip-side.png",
+      "sha256": "a942585a8b2609662b936c68daa6f92eadeb497b2de43e6853470648c16c47d1"
+    },
+    "embertwins-swap-strike-fen.png": {
+      "row": "11.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-swap-strike-fen.png",
+      "sha256": "38a103b83a92d1cd568578feca7f095923a08fc5461270789b35c55177503688"
+    },
+    "embertwins-swap-strike-pip.png": {
+      "row": "11.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-swap-strike-pip.png",
+      "sha256": "8dde795f356d39bccf08b1992db18947274a4571d9fae564974f5e3471c52064"
+    },
+    "embertwins-swap-strike-fen-side.png": {
+      "row": "11.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-swap-strike-fen-side.png",
+      "sha256": "51f4de230fd155b9b2e9c76d0fed6473d6aaec2c6a29f61c2c418bf9a1918c3c"
+    },
+    "embertwins-swap-strike-pip-side.png": {
+      "row": "11.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "embertwins-swap-strike-pip-side.png",
+      "sha256": "fbb95568eada04e979422990c33177ad0b67b82d22c8219781f3f079c00fa6f5"
+    },
+    "ember-twins-swap-puff.png": {
+      "row": "11.21",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "ember-twins-swap-puff.png",
+      "sha256": "5b9d1bb3937ef8d55f2a4d143dc82e5e336827650667ed9bee817e4a35993ed7"
+    },
+    "ember-twins-tether.png": {
+      "row": "11.22",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "ember-twins-tether.png",
+      "sha256": "ead86e1959761b8e7afa7c7f48664839d5479b4db95f10a9655c4aed25c02971"
+    },
+    "trophy-embertwins.png": {
+      "row": "11.23",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "trophy-embertwins.png",
+      "sha256": "35b4185b0fdf9538186e4cc733a55fbb64a57e05edd3ca666b07c5b743a00cc2"
+    },
+    "weapon-twinflame-daggers.png": {
+      "row": "11.24",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "weapon-twinflame-daggers.png",
+      "sha256": "a12238595249815dfa33c94e409c5732b5f3c7140c59c8ba20102d311712dbc4"
+    },
+    "boots-twinstep-boots.png": {
+      "row": "11.25",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "boots-twinstep-boots.png",
+      "sha256": "4c61e01ce2fc434af5c5473e1f4f741737328b69ac34ad4918c09e108ec9f30e"
+    },
+    "hat-imp-horns.png": {
+      "row": "11.26",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "hat-imp-horns.png",
+      "sha256": "aeb2900d6cf3159bdb2f9e79900a9eaf64dcf3f00c2b06a2d212e9bade54a4e8"
+    },
+    "wall-trophy-embertwins.png": {
+      "row": "11.27",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "wall-trophy-embertwins.png",
+      "sha256": "d388f688a5a0fad773ff94d37d8aae2be771598f2853bd1eab1b0bcdf34f0fd3"
+    }
+  }
+}

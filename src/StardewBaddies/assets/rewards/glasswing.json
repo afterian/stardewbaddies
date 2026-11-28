@@ -1,0 +1,81 @@
+// Glasswing's rewards (floor 50). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 40-70: Claymore / Tempered Broadsword tier.
+{
+  "Boss": "Glasswing",
+  "Letter": "@,^The Glasswing Matriarch has flown her last lap. Her wing scales are as tough as they are pretty.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Glasswing Scale",
+  "Items": [
+    {
+      "Key": "GlasswingScale",
+      "Kind": "Object",
+      "Name": "Glasswing Scale",
+      "Price": 750,
+      "Description": "A scale of frosted glass from the Matriarch's wing. It sparkles in any light.",
+      "Sprite": "trophy-glasswing"
+    },
+    {
+      "Key": "FrostwingRapier",
+      "Kind": "Weapon",
+      "Name": "Frostwing Rapier",
+      "Price": 1700,
+      "Description": "A thin blade with a frosted-glass guard. Critical hits throw out a small cone of frost.",
+      "Sprite": "weapon-frostwing-rapier",
+      "WeaponType": 0,
+      "MinDamage": 26,
+      "MaxDamage": 42,
+      "Speed": 0,
+      "Knockback": 0.8,
+      "CritChance": 0.06,
+      "CritMultiplier": 3,
+      "Effect": "crit-frost",
+      "Recipe": {
+        "GlasswingScale": 1,
+        "336": 2,
+        "335": 2,
+        "EliteEssence": 3
+      }
+    },
+    {
+      "Key": "GlasswingSlippers",
+      "Kind": "Boots",
+      "Name": "Glasswing Slippers",
+      "Price": 850,
+      "Description": "Pale slippers with little glass wings at the heels.",
+      "Sprite": "boots-glasswing-slippers",
+      "Defense": 3,
+      "Immunity": 3,
+      "BootsColor": 2,
+      "Recipe": {
+        "GlasswingScale": 1,
+        "338": 3,
+        "767": 5
+      }
+    },
+    {
+      "Key": "MothAntennaeHeadband",
+      "Kind": "Hat",
+      "Name": "Moth Antennae Headband",
+      "Price": 300,
+      "Description": "Fluffy antennae on a headband. You'll want to fly toward lamps.",
+      "Sprite": "hat-moth-antennae-headband",
+      "Recipe": {
+        "GlasswingScale": 1,
+        "767": 5
+      }
+    },
+    {
+      "Key": "MountedGlasswing",
+      "Kind": "Furniture",
+      "Name": "Mounted Glasswing",
+      "Price": 1100,
+      "Description": "Her glassy wings spread out on a long plaque.",
+      "Sprite": "wall-trophy-glasswing",
+      "Width": 3,
+      "Height": 2,
+      "Recipe": {
+        "GlasswingScale": 1,
+        "388": 25,
+        "338": 2
+      }
+    }
+  ]
+}

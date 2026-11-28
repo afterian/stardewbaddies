@@ -1,0 +1,531 @@
+// Grindstone's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/grindstone-production-01.
+// Don't edit by hand: change the script and run it again.
+{
+  "Boss": "Grindstone",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    },
+    "slam": {
+      "Beats": {
+        "Windup": "slam-windup",
+        "Track": "slam-hold",
+        "Hold": "slam-hold",
+        "Strike": "slam-strike",
+        "Recovery": "recovery"
+      },
+      "Impact": "rock-ring"
+    },
+    "slam-wave": {
+      "Beats": {
+        "Windup": "slam-hold",
+        "Track": "slam-hold",
+        "Hold": "slam-hold",
+        "Strike": "slam-strike",
+        "Recovery": "recovery"
+      }
+    },
+    "roll": {
+      "Beats": {
+        "Windup": "roll-windup",
+        "Track": "roll-hold",
+        "Hold": "roll-hold",
+        "Strike": "roll-strike",
+        "Recovery": "recovery"
+      },
+      "Trail": "roll-dust"
+    },
+    "roll-bounce": {
+      "Beats": {
+        "Windup": "roll-windup",
+        "Track": "roll-hold",
+        "Hold": "roll-hold",
+        "Strike": "roll-strike",
+        "Recovery": "recovery"
+      },
+      "Trail": "roll-dust"
+    },
+    "roll-back": {
+      "Beats": {
+        "Windup": "roll-windup",
+        "Track": "roll-hold",
+        "Hold": "roll-hold",
+        "Strike": "roll-strike",
+        "Recovery": "recovery"
+      },
+      "Trail": "roll-dust"
+    },
+    "pebble-toss": {
+      "Beats": {
+        "Windup": "pebble-toss-windup",
+        "Track": "pebble-toss-hold",
+        "Hold": "pebble-toss-hold",
+        "Strike": "pebble-toss-strike",
+        "Recovery": "recovery"
+      },
+      "Projectile": "pebble",
+      "Impact": "pebble-land"
+    }
+  },
+  "Hurt": "hurt",
+  "Strips": {
+    "sleep": {
+      "File": "grindstone-sleep",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        170,
+        195
+      ],
+      "Loop": true
+    },
+    "wake": {
+      "File": "grindstone-wake",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": false
+    },
+    "idle-side": {
+      "File": "grindstone-idle-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": true
+    },
+    "idle": {
+      "File": "grindstone-idle",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": true,
+      "Side": "idle-side"
+    },
+    "move-side": {
+      "File": "grindstone-move-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": true
+    },
+    "move": {
+      "File": "grindstone-move",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": true,
+      "Side": "move-side"
+    },
+    "stagger": {
+      "File": "grindstone-stagger",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": true
+    },
+    "death": {
+      "File": "grindstone-death",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        170,
+        195,
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": false
+    },
+    "hurt": {
+      "File": "grindstone-hurt",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        170,
+        195
+      ],
+      "Loop": false
+    },
+    "recovery": {
+      "File": "grindstone-recovery",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": true
+    },
+    "phase-roar": {
+      "File": "grindstone-phase-roar",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": false
+    },
+    "slam-windup-side": {
+      "File": "grindstone-slam-windup-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false
+    },
+    "slam-windup": {
+      "File": "grindstone-slam-windup",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false,
+      "Side": "slam-windup-side"
+    },
+    "slam-hold-side": {
+      "File": "grindstone-slam-hold-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        500,
+        500
+      ],
+      "Loop": true
+    },
+    "slam-hold": {
+      "File": "grindstone-slam-hold",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        500,
+        500
+      ],
+      "Loop": true,
+      "Side": "slam-hold-side"
+    },
+    "slam-strike-side": {
+      "File": "grindstone-slam-strike-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false
+    },
+    "slam-strike": {
+      "File": "grindstone-slam-strike",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false,
+      "Side": "slam-strike-side"
+    },
+    "rock-ring": {
+      "File": "grindstone-rock-ring",
+      "FrameWidth": 96,
+      "FrameHeight": 96,
+      "AnchorX": 48,
+      "AnchorY": 52,
+      "FrameMs": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": false
+    },
+    "roll-windup-side": {
+      "File": "grindstone-roll-windup-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false
+    },
+    "roll-windup": {
+      "File": "grindstone-roll-windup",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false,
+      "Side": "roll-windup-side"
+    },
+    "roll-hold-side": {
+      "File": "grindstone-roll-hold-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        500,
+        500
+      ],
+      "Loop": true
+    },
+    "roll-hold": {
+      "File": "grindstone-roll-hold",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        500,
+        500
+      ],
+      "Loop": true,
+      "Side": "roll-hold-side"
+    },
+    "roll-strike-side": {
+      "File": "grindstone-roll-strike-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false
+    },
+    "roll-strike": {
+      "File": "grindstone-roll-strike",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false,
+      "Side": "roll-strike-side"
+    },
+    "roll-dust": {
+      "File": "grindstone-roll-dust",
+      "FrameWidth": 32,
+      "FrameHeight": 16,
+      "AnchorX": 16,
+      "AnchorY": 13,
+      "FrameMs": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": false
+    },
+    "pebble-toss-windup-side": {
+      "File": "grindstone-pebble-toss-windup-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false
+    },
+    "pebble-toss-windup": {
+      "File": "grindstone-pebble-toss-windup",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false,
+      "Side": "pebble-toss-windup-side"
+    },
+    "pebble-toss-hold-side": {
+      "File": "grindstone-pebble-toss-hold-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        500,
+        500
+      ],
+      "Loop": true
+    },
+    "pebble-toss-hold": {
+      "File": "grindstone-pebble-toss-hold",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        500,
+        500
+      ],
+      "Loop": true,
+      "Side": "pebble-toss-hold-side"
+    },
+    "pebble-toss-strike-side": {
+      "File": "grindstone-pebble-toss-strike-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false
+    },
+    "pebble-toss-strike": {
+      "File": "grindstone-pebble-toss-strike",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 48,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false,
+      "Side": "pebble-toss-strike-side"
+    },
+    "pebble": {
+      "File": "grindstone-pebble",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 8,
+      "FrameMs": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "Loop": true
+    },
+    "pebble-land": {
+      "File": "grindstone-pebble-land",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        195,
+        120,
+        145
+      ],
+      "Loop": false
+    }
+  }
+}

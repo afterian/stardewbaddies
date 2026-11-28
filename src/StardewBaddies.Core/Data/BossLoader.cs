@@ -66,6 +66,12 @@ public static class BossLoader
                 problems.Add($"{boss.Id}/{a.Id}: When needs a Tide.");
             if (a.FromPhase > a.UntilPhase)
                 problems.Add($"{boss.Id}/{a.Id}: FromPhase is after UntilPhase.");
+            if (a.Lead != null && !string.Equals(a.Lead, "random", StringComparison.OrdinalIgnoreCase) && !boss.Members.Any(m => string.Equals(m.Id, a.Lead, StringComparison.OrdinalIgnoreCase)))
+                problems.Add($"{boss.Id}/{a.Id}: Lead names unknown member '{a.Lead}'.");
+            if (a.Lead != null && boss.Members.Count == 0)
+                problems.Add($"{boss.Id}/{a.Id}: Lead needs Members.");
+            if (a.Axis != null && a.Axis is not ("Vertical" or "Horizontal"))
+                problems.Add($"{boss.Id}/{a.Id}: Axis must be Vertical or Horizontal.");
             if (a.Dash && a.Zone.Shape != Zones.ZoneShape.Line)
                 problems.Add($"{boss.Id}/{a.Id}: a dash needs a Line zone.");
         }

@@ -1,0 +1,95 @@
+[
+  {
+    "file": "trophy-mudmaw.png",
+    "label": "Mudmaw\u2019s Core",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "8e546bd7c96c11afd69fd608319f38021d163502c8cfa9e36a50b211dbb76a28"
+  },
+  {
+    "file": "elite-essence.png",
+    "label": "Elite Essence",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "1f89522044b1bd04cded134696d0c5b1ae3646040173606b7f190aa495cbf928"
+  },
+  {
+    "file": "weapon-bogslosh-mace.png",
+    "label": "Bogslosh Mace",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "c69539d55fb451e74b78d0145b0043099f537d59494a97f40443bd41afa431e1"
+  },
+  {
+    "file": "boots-bogstomper.png",
+    "label": "Bogstomper Boots",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "c9ee3f6d2a7cbd5290d119d7d0fa07aa6c9973e5d30a929d4601ae00e2e136b0"
+  },
+  {
+    "file": "hat-lily-pad.png",
+    "label": "Lily Pad Hat",
+    "size": [
+      20,
+      80
+    ],
+    "sha256": "9d5ff8774a89721eac3fa041fdfa7e27c31c899bcd28ecd5a9f4c6180a8bc6ea",
+    "facings": [
+      "down",
+      "right",
+      "left",
+      "up"
+    ]
+  },
+  {
+    "file": "wall-trophy-mudmaw.png",
+    "label": "Mounted Mudmaw",
+    "size": [
+      32,
+      32
+    ],
+    "sha256": "d7b3334e1cc2193a2b306bbfa33d0da7ab3d3581d8f44a2d3020d6a6751fb136"
+  },
+  {
+    "file": "boots-moosehide.png",
+    "label": "Moosehide Boots",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "ff7decba11cf0d7599154a037f791371ff092f841d997b32bb1fe81ce8d5b434"
+  },
+  {
+    "file": "hat-antler-helm.png",
+    "label": "Antler Helm",
+    "size": [
+      20,
+      80
+    ],
+    "sha256": "17581863d3576ea39a88474e7b6124510e71117c1e02064b94b8dfb8a72aebd5",
+    "facings": [
+      "down",
+      "right",
+      "left",
+      "up"
+    ]
+  },
+  {
+    "file": "wall-trophy-bartholomew.png",
+    "label": "Mounted Bartholomew",
+    "size": [
+      48,
+      32
+    ],
+    "sha256": "6ae8ab84c6389044e70d7ccfc6b4206904aed664e42ab6ac1a3ef2fc85d55453"
+  }
+]

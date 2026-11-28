@@ -6,6 +6,7 @@
     <RootNamespace>StardewBaddies</RootNamespace>
     <!-- ModBuildConfig finds the game, references SMAPI, and copies the built mod into the game's Mods folder. -->
     <EnableModZip>true</EnableModZip>
+    <EnableHarmony>true</EnableHarmony>
   </PropertyGroup>
 
   <ItemGroup>
@@ -24,6 +25,7 @@
 
   <ItemGroup>
     <None Update="i18n\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets\**\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

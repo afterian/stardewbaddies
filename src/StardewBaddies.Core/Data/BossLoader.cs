@@ -1,0 +1,47 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using StardewBaddies.Core.Bosses;
+using StardewBaddies.Core.Combat;
+using StardewBaddies.Core.Scaling;
+
+namespace StardewBaddies.Core.Data;
+
+/// <summary>Reads and checks boss JSON files.</summary>
+public static class BossLoader
+{
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+        AllowTrailingCommas = true,
+        Converters = { new JsonStringEnumConverter() },
+    };
+
+    public static BossDef Parse(string json)
+        => JsonSerializer.Deserialize<BossDef>(json, Options) ?? throw new InvalidDataException("Empty boss file.");
+
+    /// <summary>Problems that would make the boss broken or unfair, at every difficulty. Empty = good.</summary>
+    public static List<string> Validate(BossDef boss)
+    {
+        var problems = new List<string>();
+        if (string.IsNullOrWhiteSpace(boss.Id)) problems.Add("Boss has no Id.");
+        if (string.IsNullOrWhiteSpace(boss.Name)) problems.Add($"{boss.Id}: no Name.");
+        if (boss.Health <= 0) problems.Add($"{boss.Id}: Health must be above 0.");
+        if (boss.Attacks.Count == 0) problems.Add($"{boss.Id}: no attacks.");
+        foreach (var a in boss.Attacks.Concat(boss.Phases.Select(p => p.Roar)))
+        {
+            if (string.IsNullOrWhiteSpace(a.Id)) problems.Add($"{boss.Id}: an attack has no Id.");
+            if (a.WindupMs < 0 || a.TrackMs < 0 || a.HoldMs < 0 || a.StrikeMs < 0 || a.RecoveryMs < 0)
+                problems.Add($"{boss.Id}/{a.Id}: negative time.");
+            if (a.Zone.Count < 1) problems.Add($"{boss.Id}/{a.Id}: Zone.Count must be at least 1.");
+            if (a.Zone.Tracks && a.TrackMs <= 0) problems.Add($"{boss.Id}/{a.Id}: a tracking zone needs TrackMs.");
+            // The data must be fair at Normal; harder difficulties are clamped to the rule at runtime.
+            if (!FairnessRule.IsFair(a, Difficulty.Normal.HoldScale))
+                problems.Add($"{boss.Id}/{a.Id}: unfair at Normal: gives {FairnessRule.GivenMs(a)} ms, needs {FairnessRule.RequiredMs(a.Zone.EscapeTiles)} ms.");
+        }
+        foreach (var p in boss.Phases)
+            if (p.AtHealth <= 0 || p.AtHealth >= 1)
+                problems.Add($"{boss.Id}: phase AtHealth {p.AtHealth} must be between 0 and 1.");
+        return problems;
+    }
+}

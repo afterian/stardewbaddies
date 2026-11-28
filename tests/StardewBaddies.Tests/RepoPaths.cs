@@ -7,6 +7,8 @@ internal static class RepoPaths
 
     public static string Manifest => Path.Combine(Root, "src", "StardewBaddies", "manifest.json");
 
+    public static string BossData => Path.Combine(Root, "src", "StardewBaddies", "assets", "bosses");
+
     private static string FindRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

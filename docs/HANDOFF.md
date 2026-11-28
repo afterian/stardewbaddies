@@ -31,7 +31,7 @@ Living docs (source of truth, take precedence over the summaries in this folder)
 
 - Tests: `dotnet test tests/StardewBaddies.Tests`.
 - Mod on the PC: `dotnet build src/StardewBaddies/StardewBaddies.csproj` (ModBuildConfig finds the game and copies the mod to `Mods`).
-- New art round for a boss: the artist leaves it in `artwork/review/<boss>-production-NN/` (PNGs in `runtime-preview/artwork/exports/` plus `production-manifest.json`). Run `python tools/import_boss_art.py <boss>`: it checks the PNGs against the manifest, copies them into `artwork/exports/` and rebuilds the art JSON. Then run the tests. Rootmother's V04 redraw (2026-11-28, 56x48 frames, see `docs/rootmother-redraw-process.md`) was the first one.
+- New art round for a boss: the artist leaves it in `artwork/review/<boss>-production-NN/` (PNGs in `runtime-preview/artwork/exports/` plus `production-manifest.json`). Run `python tools/import_boss_art.py <boss>`: it checks the PNGs against the manifest, copies them into `artwork/exports/` and rebuilds the art JSON. Then run the tests. Rootmother's V04 redraw (56x48 frames, `docs/rootmother-redraw-process.md`) and Sir Rustvow's redraw (64x56, `docs/rustvow-redraw-handoff.md`) went in this way on 2026-11-28; the artists' workflow is `docs/mine-boss-redraw-workflow.md`.
 - `artwork/exports/*.png` is copied into `src/StardewBaddies/assets/sprites/` (git-ignored) before each build; ModBuildConfig only packages the project's own `assets/` folder.
 - The PC has no .NET SDK yet, so cloud sessions build play-test zips and copy them to `E:\Projects\stardewbaddies\release\`.
 - Cloud sessions compile the mod against the game DLLs in `E:\Projects\stardewenergistics\.refs\game` with `-p:GamePath=<folder> -p:EnableModDeploy=false`.

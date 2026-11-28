@@ -1,0 +1,693 @@
+{
+  "rustvow-idle.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "703709a45e229df415086b63af67268d48159c3dc5a6eac5c09328e984552631",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-idle-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "d324c4a083db6e8f75670ab2ad3259b24c8fe6a6b21bac3f72804d36b9ec0676",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-move.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "93add7349c892a50fa90cea9f0ffd281f85108bd6547605282d1072263eddd44",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-move-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "20fed96b08a5461286c39e137461d31e1cdf7869a4be0e3dad3ecb90ae750e5c",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-idle-up.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "e5d840c47222703fd4dd34db4396d2f119a142f2c52de9b219a3d652ee1dd319",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-move-up.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "8062a7e271180f64f1b47062095d7e800729a661d4315d45ef8ed8a8eaf74851",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-sleep.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "1278d1da5a5691d5f37430939e7fa818c38bb22b6610556a0dffa33eba2d594f",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-wake.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      110,
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "d4fed512815519d7910ea69e436681f1a57682491d983a7f8e244aeb7ff29eaa",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-hurt.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "131fe3f61e5c01c43b4a03ca430e2fded6e9258e9a92d9d5f10f2cdd0de9412a",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-recovery.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      130,
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "55e0266b599759b139dc5b38ada2921407d4b9cecd26b355b6c631f957739fc3",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-stagger.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      130,
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "30b492ce5b83c532fa6ca10c884ed79e52570b6ce39708454029b9f9ddc2b6bb",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-phase-roar.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      110,
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "295b8dc8ca3924e2dceb0c5a9663d1eacd3c2122c11d2b32145ab33d6cc11fb9",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-death.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 6,
+    "frame_ms": [
+      110,
+      110,
+      110,
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "d400eb1595075ee8fed8299d46a542dee8400072f258f15ac7aacf908a6a9052",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-cleave-windup.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "f826e0a558e67e57c2839acee76ce7c6fbc38c481c06bd1fbba5d95e22d64ad5",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-cleave-hold.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "84adef68e7764e040187af57369761b77734fc017667927cf25d6d9e4b43ee3c",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-cleave-strike.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "f1b95f28541300ae69bd6becb09d011272e61376c2dd587deb4ad2040f4e44d5",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-cleave-windup-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "87c0fd67040082318387799ea88ca49a2759e2bbcb5dfc8b86ec68174dcfccdd",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-cleave-hold-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "fb444244f6126e5584933f239d48f1732c9ed0854aae500426e22ef874ccf682",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-cleave-strike-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "7223afe6acb02c080da860a0bdc1a5b5dbc631461143fec1154f884c7c8e4a08",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-shield-charge-windup.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "ef7b33eb920e6657a6e23aeb27739377233fb8cced22139be27cfddd358fac43",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-shield-charge-hold.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "ba4e72732f34e12da42fc63ca34bc96f2c811fb9a139830070e9ebb9da18c166",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-shield-charge-strike.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "36d99f72d3b06fc4bb07db1828df29e5e317ee98a5f4cde02bbf80326f3845b1",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-shield-charge-windup-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "9219439cb01a84b63730e90b059bc7ce09a2e12b74b5b0ea330b443fbbde634a",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-shield-charge-hold-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "47b42a5a1a3d1685447f4cc35111cb9f0dbe6387e273e750e2f99dc1886e3b4d",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-shield-charge-strike-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "22082fb25e9afb646cad89a1a0e5adfaac9d1ae77f6d476cb6bc73b30c0e2e1d",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-combo-windup.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "7af884dec3b1121826ea381411f7ee050b7f7a675f117ec83f790a80b887c14a",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-combo-hold.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "6447ca437d982872547bda4e55e730931976477e70db6e73b5edf97f105072b6",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-combo-strike.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 9,
+    "frame_ms": [
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "15e0bf9320655fff867950493304ae3b7b8a1253fb2ed45e2ba6314d87da74f6",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-combo-windup-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "a048d01a7b5f4ce0b580d84cbbdc7d2160acc1d67c6f5ae6355ca926138f8a4d",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-combo-hold-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "1eb037899fc01b0dd60b006a983c48cfa6eea03bbe8f4e89a68232779d7c3386",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-combo-strike-side.png": {
+    "cell": [
+      64,
+      56
+    ],
+    "frames": 9,
+    "frame_ms": [
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "78ef2a60f1a4a66007c35e10e8e9f9bae9ec3284cf242193c8eced213cf51dd6",
+    "origin": [
+      32,
+      53
+    ]
+  },
+  "rustvow-cleave-arc.png": {
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "471c3c9c453111b43a2e66cf0c8057778bb747e0a0cffea8bd6a1a8c9bb2a50d"
+  },
+  "rustvow-skid-sparks.png": {
+    "cell": [
+      32,
+      16
+    ],
+    "frames": 3,
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "147893f7ab3fd39a20a95cb2c0f098d535f723dca38181b2032b7c1b98e8b637"
+  },
+  "rust-moth-fly.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "frame_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "loop": true,
+    "sha256": "79b8b62b74fdc6035be1c78ad7acd4966faf0745b038a0fa12f6ffec1dbd2766"
+  },
+  "rust-moth-poof.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "frame_ms": [
+      110,
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "sha256": "08d2a8d6d3366536e226edd6c969e80d70ea6c6d9ea74be9f068fcf627dc2bb6"
+  },
+  "trophy-rustvow.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "frame_ms": [
+      110
+    ],
+    "loop": false,
+    "sha256": "4c2398f82bbc6d73f0a0f6b600e45fa642fb6530b77bbd68ca80be2ac9585767"
+  },
+  "weapon-oathkeeper-blade.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "frame_ms": [
+      110
+    ],
+    "loop": false,
+    "sha256": "dbc5521afe5a67058310fb0912576c7b916f634c1e2d4d3e162aeb0ac8bd0180"
+  },
+  "boots-clanking-sabatons.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "frame_ms": [
+      110
+    ],
+    "loop": false,
+    "sha256": "26187cb86ea0be925b7f87c92fba5782ff38353ff3ab8057070d5b11aa1012d6"
+  },
+  "wall-trophy-rustvow.png": {
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 1,
+    "frame_ms": [
+      110
+    ],
+    "loop": false,
+    "sha256": "100b386ac36ed8d2b351698797f46aa7af027f54fb0e794a6c600b84fbc9bb5b"
+  },
+  "hat-too-big-helm.png": {
+    "cell": [
+      20,
+      80
+    ],
+    "frames": 1,
+    "frame_ms": [
+      110
+    ],
+    "loop": false,
+    "sha256": "e67a6a749346ce20f7949b115ec974191ba41f40d27894e228d0d0533dbe8cf9"
+  }
+}

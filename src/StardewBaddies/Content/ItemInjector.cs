@@ -35,6 +35,27 @@ internal sealed class ItemInjector
         return null;
     }
 
+    /// <summary>Logs every reward item whose art the game can't load, with the reason, so a bad pack shows up in the SMAPI log.</summary>
+    public void CheckArt(IMonitor monitor)
+    {
+        var broken = new List<string>();
+        foreach (var i in rewards.Items)
+        {
+            string id = RewardRegistry.QualifiedId(i);
+            var data = StardewValley.ItemRegistry.GetData(id);
+            if (data == null)
+                broken.Add($"{id}: the game has no data for it");
+            else if (SpriteFile(i.Sprite) == null)
+                broken.Add($"{id}: no assets/sprites/{i.Sprite}.png or assets/placeholders/{i.Sprite}.png in the mod folder");
+            else if (data.GetTexture() == data.ItemType.GetErrorTexture())
+                broken.Add($"{id}: texture {data.TextureName} didn't load (see the error above)");
+        }
+        if (broken.Count > 0)
+            monitor.Log($"{broken.Count} reward item(s) have no art:\n  " + string.Join("\n  ", broken), LogLevel.Error);
+        else
+            monitor.Log($"Reward art OK for {rewards.Items.Count()} items.", LogLevel.Trace);
+    }
+
     private static string Texture(RewardItem item) => TexturePrefix + item.Sprite;
 
     private string Name(RewardItem item, string field, string fallback)

@@ -45,7 +45,10 @@ public sealed class ModEntry : Mod
         SlimePatches.Apply(harmony, Monitor, manager, renderer, telegraphs);
         WeaponPatches.Apply(harmony, Monitor, arts, rewards, manager);
         HitBoxPatch.Apply(harmony, Monitor);
-        new ItemInjector(helper, rewards).Register();
+        CraftingPagePatches.Apply(harmony, Monitor);
+        var items = new ItemInjector(helper, rewards);
+        items.Register();
+        helper.Events.GameLoop.SaveLoaded += (_, _) => items.CheckArt(Monitor);
         new DebugCommands(helper, Monitor, registry, manager, telegraphs, () => config).Register();
 
         helper.Events.GameLoop.GameLaunched += (_, _) => Monitor.Log(Helper.Translation.Get("loaded", new { version = ModManifest.Version.ToString() }), LogLevel.Info);

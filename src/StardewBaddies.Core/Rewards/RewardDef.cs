@@ -101,6 +101,9 @@ public static class RewardLoader
                 if (count <= 0) problems.Add($"{who}/{i.Key}: ingredient {ingredient} needs a count above 0.");
                 if (!allKeys.Contains(ingredient) && !int.TryParse(ingredient, out _))
                     problems.Add($"{who}/{i.Key}: ingredient '{ingredient}' is neither a vanilla object number nor a reward key.");
+                // The crafting menu only has icons and names for these categories; any other one draws the error item.
+                if (int.TryParse(ingredient, out int n) && n < 0 && n is not (>= -6 and <= -1) && n != -777)
+                    problems.Add($"{who}/{i.Key}: category ingredient {ingredient} shows as an error icon in the crafting menu; use an item number.");
             }
         }
         return problems;

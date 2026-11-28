@@ -27,9 +27,9 @@
     },
     {
       "Key": "SmellyLure", "Kind": "Object", "Name": "Smelly Lure", "Price": 40,
-      "Description": "Fruit and sap, rolled into a sticky ball. Use it near a big beast and some of them can't resist. Bartholomew also likes plain fruit.",
+      "Description": "An apple and sap, rolled into a sticky ball. Use it near a big beast and some of them can't resist. Bartholomew also likes plain fruit.",
       "Sprite": "item-smelly-lure",
-      "Recipe": { "-79": 1, "92": 2 }
+      "Recipe": { "613": 1, "92": 2 }
     },
     {
       "Key": "MoosebreakerHammer", "Kind": "Weapon", "Name": "Moosebreaker Hammer", "Price": 5000,

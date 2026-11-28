@@ -68,4 +68,13 @@ public class RewardTests
         var set = new RewardSet { Boss = "B", Letter = "x", Items = { new RewardItem { Key = "A", Name = "A", Sprite = "a", Kind = RewardKind.Hat, Recipe = new() { ["Nope"] = 1 } } } };
         Assert.Contains(RewardLoader.Validate(set, new HashSet<string> { "A" }), p => p.Contains("Nope"));
     }
+
+    [Fact]
+    public void Category_ingredient_without_a_crafting_icon_is_reported()
+    {
+        var set = new RewardSet { Boss = "B", Letter = "x", Items = { new RewardItem { Key = "A", Name = "A", Sprite = "a", Kind = RewardKind.Hat, Recipe = new() { ["-79"] = 1, ["-5"] = 1 } } } };
+        var problems = RewardLoader.Validate(set, new HashSet<string> { "A" });
+        Assert.Contains(problems, p => p.Contains("-79"));
+        Assert.DoesNotContain(problems, p => p.Contains("-5 "));
+    }
 }

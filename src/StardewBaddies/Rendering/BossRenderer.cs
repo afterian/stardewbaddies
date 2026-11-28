@@ -29,7 +29,7 @@ internal sealed class BossRenderer
     private static double Now => Game1.currentGameTime.TotalGameTime.TotalMilliseconds;
 
     /// <summary>Where a monster's feet are, in world pixels (the bottom of its hit box).</summary>
-    public static Vector2 Ground(Monster m) => m.getStandingPosition() + new Vector2(0, 16);
+    public static Vector2 Ground(Monster m) => m.getStandingPosition() + new Vector2(0, m.GetBoundingBox().Height / 2f);
 
     public void Draw(GreenSlime slime, SpriteBatch b)
     {
@@ -37,6 +37,7 @@ internal sealed class BossRenderer
         if (maybe == null)
             return;
         var v = maybe.Value;
+        Patches.HitBoxPatch.Ensure(slime, v.Def);
         var art = arts.For(v.Def.Id);
         if (art != null)
         {
@@ -142,7 +143,13 @@ internal sealed class BossRenderer
                 stripName = art.States.GetValueOrDefault("Staggered");
                 t = v.Elapsed; span = v.Def.StaggerMs;
                 break;
+            case BossState.Flinching:
+                stripName = art.States.GetValueOrDefault("Flinching");
+                t = v.Elapsed; span = v.FlinchMs;
+                break;
             case BossState.Attacking or BossState.Roaring when v.Attack != null && art.Attacks.TryGetValue(v.Attack.Id, out attackArt):
+                if (v.GroupBroken(v.Attack.WeakenedWithout) && attackArt.BrokenBeats.Count > 0)
+                    attackArt = WithBrokenBeats(attackArt);
                 if (ArtTiming.ForAttack(attackArt, v.Attack, v.Elapsed, v.HoldScale) is { } pick)
                 {
                     stripName = pick.Strip; t = pick.T; span = pick.SpanMs;
@@ -152,10 +159,24 @@ internal sealed class BossRenderer
                 stripName = art.States.GetValueOrDefault("Asleep");
                 break;
         }
-        stripName ??= v.Moving ? art.States.GetValueOrDefault("Moving") ?? art.States.GetValueOrDefault("Idle")
-            : art.States.GetValueOrDefault("Idle");
+        stripName ??= v.Moving ? StateStrip(art, v, "Moving") ?? StateStrip(art, v, "Idle") : StateStrip(art, v, "Idle");
+        // A short flinch strip on a hit, while it isn't doing anything bigger.
+        if (art.Hurt != null && slime.isInvincible() && v.State is BossState.Idle && art.Strips.ContainsKey(art.Hurt))
+        {
+            stripName = art.Hurt; t = Now; span = null;
+        }
         if (stripName == null || !art.Strips.TryGetValue(stripName, out var strip))
             return;
+
+        // Facing: side strips face right (mirrored for left, also used facing up); front strips face down.
+        int facing = v.State == BossState.Attacking ? v.Dir : v.Facing;
+        bool sideways = facing != 2;
+        bool flip = false;
+        if (sideways && strip.Side != null && art.Strips.TryGetValue(strip.Side, out var sideStrip))
+        {
+            strip = sideStrip;
+            flip = facing == 3;
+        }
 
         // Airborne belly-flop: the body hangs over the locked circle and comes down as it fills.
         Vector2 ground = Ground(slime);
@@ -165,17 +186,26 @@ internal sealed class BossRenderer
             ground = new Vector2(v.Zones[0].X * Game1.tileSize + 32, v.Zones[0].Y * Game1.tileSize + 48);
             lift = v.Beat == Beat.Track ? AirHeight : (float)(AirHeight * (1 - AttackTimeline.ZoneFill(v.Attack, v.Elapsed, v.HoldScale)));
         }
+        else if (attackArt is { Lift: > 0 } && v.Beat == Beat.Hold)
+        {
+            // A heavy hop: up and back down over the hold.
+            lift = attackArt.Lift * art.Scale * MathF.Sin(MathF.PI * (float)v.BeatProgress);
+        }
 
         Vector2 local = Game1.GlobalToLocal(Game1.viewport, ground);
         float depth = Math.Max(0f, ground.Y / 10000f);
-        float shadow = Math.Max(1.5f, 4f - lift / 160f);
+        float shadow = Math.Max(1.5f, (v.Def.HitWidth > 0 ? (float)v.Def.HitWidth * 1.8f : 4f) - lift / 160f);
         b.Draw(Game1.shadowTexture, local, Game1.shadowTexture.Bounds, Color.White * 0.7f, 0f,
             new Vector2(Game1.shadowTexture.Bounds.Center.X, Game1.shadowTexture.Bounds.Center.Y), shadow, SpriteEffects.None, depth - 0.0001f);
 
         // A short red flash when it takes a hit (vanilla monsters flash the same way).
         Color tint = slime.isInvincible() ? Color.Lerp(Color.White, Color.Red, 0.35f) : Color.White;
         int frame = ArtTiming.FrameAt(strip, t, span);
-        arts.DrawFrame(b, strip, frame, local + new Vector2(0, -lift), art.Scale, tint, false, lift > 0 ? 0.99f : depth);
+        float bodyDepth = lift > 0 ? 0.99f : depth;
+        Vector2 at = local + new Vector2(0, -lift);
+        DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: true);
+        arts.DrawFrame(b, strip, frame, at, art.Scale, tint, flip, bodyDepth);
+        DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: false);
 
         // Recovery: a soft glint over the body says "now's your chance".
         if (v.Beat == Beat.Recovery && arts.Shared is { } shared && shared.Strips.TryGetValue("recovery-glint", out var glint))
@@ -183,6 +213,56 @@ internal sealed class BossRenderer
 
         if (attackArt?.Projectile != null && v.Attack != null && v.Beat == Beat.Hold && art.Strips.TryGetValue(attackArt.Projectile, out var shot))
             DrawShots(b, art, shot, v, Ground(slime));
+    }
+
+    private string? StateStrip(ArtDef art, BossView v, string state)
+    {
+        if (v.Phase > 0 && art.PhaseStates.TryGetValue(v.Phase.ToString(), out var mood) && mood.TryGetValue(state, out string? s))
+            return s;
+        return art.States.GetValueOrDefault(state);
+    }
+
+    private readonly Dictionary<AttackArt, AttackArt> brokenCache = new();
+
+    private AttackArt WithBrokenBeats(AttackArt a)
+    {
+        if (!brokenCache.TryGetValue(a, out var merged))
+        {
+            var beats = new Dictionary<string, string>(a.Beats, StringComparer.OrdinalIgnoreCase);
+            foreach (var (beat, strip) in a.BrokenBeats)
+                beats[beat] = strip;
+            brokenCache[a] = merged = new AttackArt { Beats = beats, Projectile = a.Projectile, Impact = a.Impact, Lift = a.Lift };
+        }
+        return merged;
+    }
+
+    /// <summary>Antlers and nest, placed at the frame's head point with the matching pose, intact or broken.</summary>
+    private void DrawParts(SpriteBatch b, ArtDef art, BossView v, StripDef body, int frame, Vector2 local, bool flip, Color tint, float depth, bool behind)
+    {
+        if (art.Parts.Count == 0 || body.Head == null || frame >= body.Head.Length)
+            return;
+        int[] head = body.Head[frame];
+        bool side = body.File.EndsWith("-side", StringComparison.OrdinalIgnoreCase);
+        int i = 0;
+        foreach (var part in art.Parts)
+        {
+            i++;
+            if (part.Behind != behind)
+                continue;
+            string name = v.Broken.Contains(part.Id) && part.Broken != null ? part.Broken : part.Strip;
+            if (!art.Strips.TryGetValue(name, out var ps))
+                continue;
+            int[] off = side ? part.SideOffset : part.Offset;
+            // Top-left of the part in body-cel pixels, then mirrored with the whole composition when facing left.
+            float x = head[0] - part.RootX + (off.Length > 0 ? off[0] : 0);
+            float y = head[1] - part.RootY + (off.Length > 1 ? off[1] : 0);
+            if (flip)
+                x = body.FrameWidth - x - ps.FrameWidth;
+            Vector2 topLeft = local + new Vector2(x - body.AnchorX, y - body.AnchorY) * art.Scale;
+            var src = new Rectangle(Math.Clamp(head[2], 0, ps.Frames - 1) * ps.FrameWidth, 0, ps.FrameWidth, ps.FrameHeight);
+            b.Draw(arts.Texture(ps), topLeft, src, tint, 0f, Vector2.Zero, art.Scale,
+                flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, depth + (behind ? -0.00002f : 0.00002f) + i * 0.000001f);
+        }
     }
 
     /// <summary>Cosmetic shots that leave the mouth late in the hold and land on each marked tile as the strike hits.</summary>
@@ -202,6 +282,30 @@ internal sealed class BossRenderer
             Vector2 next = Vector2.Lerp(from, to, (float)Math.Min(1, p + 0.05)) + new Vector2(0, -96 * MathF.Sin(MathF.PI * (float)Math.Min(1, p + 0.05)));
             float angle = MathF.Atan2(next.Y - at.Y, next.X - at.X);
             arts.DrawFrame(b, shot, frame, Game1.GlobalToLocal(Game1.viewport, at), art.Scale, Color.White, false, 0.99f, angle);
+        }
+    }
+
+    /// <summary>A world boss's trail of clues (hoofprints, twigs, a nibbled bush), drawn on the ground.</summary>
+    public void DrawClues(GameLocation location, SpriteBatch b)
+    {
+        foreach (var npc in location.characters)
+        {
+            if (npc is not Monster m || !m.modData.TryGetValue(Ids.KeyClues, out string raw) || string.IsNullOrEmpty(raw))
+                continue;
+            var art = arts.For(m.modData.GetValueOrDefault(Ids.KeyBoss));
+            if (art == null)
+                continue;
+            foreach (string entry in raw.Split(';'))
+            {
+                var p = entry.Split(',');
+                if (p.Length != 3 || !int.TryParse(p[0], out int x) || !int.TryParse(p[1], out int y) || !int.TryParse(p[2], out int kind))
+                    continue;
+                (string name, int frame) = kind switch { 2 => ("clue-snapped-twigs", (x + y) & 1), 3 => ("clue-nibbled-bush", 0), _ => ("clue-hoofprints", kind) };
+                if (!art.Strips.TryGetValue(name, out var strip))
+                    continue;
+                Vector2 local = Game1.GlobalToLocal(Game1.viewport, new Vector2(x * Game1.tileSize + 32, y * Game1.tileSize + 48));
+                arts.DrawFrame(b, strip, Math.Min(frame, strip.Frames - 1), local, art.Scale, Color.White * 0.9f, (x & 1) == 1, 0.0001f);
+            }
         }
     }
 
@@ -226,8 +330,9 @@ internal sealed class BossRenderer
         b.Draw(Game1.shadowTexture, local, Game1.shadowTexture.Bounds, Color.White * 0.6f, 0f,
             new Vector2(Game1.shadowTexture.Bounds.Center.X, Game1.shadowTexture.Bounds.Center.Y), 2.5f, SpriteEffects.None, depth - 0.0001f);
         // Hopping art already has its lift baked in, so the vanilla jump offset is not added on top.
-        bool flip = side && slime.FacingDirection == 3 && name == adds.HopSide;
-        arts.DrawFrame(b, strip, ArtTiming.FrameAt(strip, Now + (slime.GetHashCode() & 1023)), local, art.Scale, Color.White, flip, depth);
+        bool flip = side && slime.FacingDirection == 3 && (name == adds.HopSide || adds.HopSide == null);
+        float hover = adds.Hover * art.Scale * (1 + 0.1f * MathF.Sin((float)(Now / 150.0) + (slime.GetHashCode() & 7)));
+        arts.DrawFrame(b, strip, ArtTiming.FrameAt(strip, Now + (slime.GetHashCode() & 1023)), local + new Vector2(0, -hover), art.Scale, Color.White, flip, depth);
         return true;
     }
 }

@@ -17,6 +17,12 @@ public sealed class ModConfig
     /// <summary>When a beaten mine boss comes back: Daily (every new day, the play-test default), Weekly, or Never.</summary>
     public BossRespawn BossRespawn { get; set; } = BossRespawn.Daily;
 
+    /// <summary>Big, weird world bosses (Bartholomew the moose ...) show up for a day, announced by a morning letter.</summary>
+    public bool WorldBosses { get; set; } = true;
+
+    /// <summary>Rare (about once a season), Normal (about twice), Frequent (about four times). Each unlocks with mine depth.</summary>
+    public Bosses.WorldBossFrequency WorldBossFrequency { get; set; } = Bosses.WorldBossFrequency.Normal;
+
     /// <summary>Danger zones in magenta stripes instead of red.</summary>
     public bool ColorBlindZones { get; set; } = false;
 

@@ -21,6 +21,13 @@ internal readonly struct BossView
     public double Poise { get; init; }
     public int MaxHealth { get; init; }
     public List<Point> Zones { get; init; }
+    public int Phase { get; init; }
+    public HashSet<string> Broken { get; init; }
+    public int FlinchMs { get; init; }
+    public int Facing { get; init; }
+
+    /// <summary>Dash start in world pixels (feet), while charging.</summary>
+    public Vector2? DashFrom { get; init; }
 
     public Beat Beat => Attack != null && State is BossState.Attacking or BossState.Roaring
         ? AttackTimeline.At(Attack, Elapsed, HoldScale)
@@ -38,6 +45,22 @@ internal readonly struct BossView
             int end = AttackTimeline.StartOf(Attack, beat + 1, HoldScale);
             return end <= start ? 1 : Math.Clamp((Elapsed - start) / (end - start), 0, 1);
         }
+    }
+
+    private static Vector2? ParseVector(string? raw)
+    {
+        var xy = (raw ?? "").Split(',');
+        return xy.Length == 2 && float.TryParse(xy[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float x)
+            && float.TryParse(xy[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float y) ? new Vector2(x, y) : null;
+    }
+
+    /// <summary>True when every part of the group is broken.</summary>
+    public bool GroupBroken(string? group)
+    {
+        if (group == null) return false;
+        var inGroup = Def.Parts.Where(p => string.Equals(p.Group, group, StringComparison.OrdinalIgnoreCase)).ToList();
+        var broken = Broken;
+        return inGroup.Count > 0 && inGroup.All(p => broken.Contains(p.Id));
     }
 
     public static BossView? Read(Monster m, BossRegistry registry)
@@ -69,6 +92,11 @@ internal readonly struct BossView
             Poise = int.TryParse(d.GetValueOrDefault(Ids.KeyPoise), out int p) ? p / 100.0 : 0,
             MaxHealth = int.TryParse(d.GetValueOrDefault(Ids.KeyMaxHealth), out int mh) ? mh : m.MaxHealth,
             Zones = zones,
+            Phase = int.TryParse(d.GetValueOrDefault(Ids.KeyPhase), out int ph) ? ph : 0,
+            Broken = (d.GetValueOrDefault(Ids.KeyBroken) ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.OrdinalIgnoreCase),
+            FlinchMs = int.TryParse(d.GetValueOrDefault(Ids.KeyFlinchMs), out int fm) ? fm : 1500,
+            Facing = m.FacingDirection,
+            DashFrom = ParseVector(d.GetValueOrDefault(Ids.KeyDashFrom)),
         };
     }
 }

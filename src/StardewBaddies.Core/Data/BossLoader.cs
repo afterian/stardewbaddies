@@ -39,6 +39,25 @@ public static class BossLoader
             if (!FairnessRule.IsFair(a, Difficulty.Normal.HoldScale))
                 problems.Add($"{boss.Id}/{a.Id}: unfair at Normal: gives {FairnessRule.GivenMs(a)} ms, needs {FairnessRule.RequiredMs(a.Zone.EscapeTiles)} ms.");
         }
+        var attackIds = boss.Attacks.Select(a => a.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var part in boss.Parts)
+        {
+            if (string.IsNullOrWhiteSpace(part.Id)) problems.Add($"{boss.Id}: a part has no Id.");
+            if (part.ExposedDuring.Count == 0) problems.Add($"{boss.Id}/{part.Id}: never exposed (ExposedDuring is empty).");
+            foreach (string id in part.ExposedDuring.Where(id => !attackIds.Contains(id)))
+                problems.Add($"{boss.Id}/{part.Id}: exposed during unknown attack '{id}'.");
+        }
+        foreach (var a in boss.Attacks)
+        {
+            if (a.WeakenedWithout != null && !boss.Parts.Any(p => string.Equals(p.Group, a.WeakenedWithout, StringComparison.OrdinalIgnoreCase)))
+                problems.Add($"{boss.Id}/{a.Id}: WeakenedWithout names unknown part group '{a.WeakenedWithout}'.");
+            if (a.SummonNeedsPart != null && !boss.Parts.Any(p => string.Equals(p.Id, a.SummonNeedsPart, StringComparison.OrdinalIgnoreCase)))
+                problems.Add($"{boss.Id}/{a.Id}: SummonNeedsPart names unknown part '{a.SummonNeedsPart}'.");
+            if (a.Dash && a.Zone.Shape != Zones.ZoneShape.Line)
+                problems.Add($"{boss.Id}/{a.Id}: a dash needs a Line zone.");
+        }
+        if (boss.World != null && boss.MineLevel > 0)
+            problems.Add($"{boss.Id}: a boss is either a mine boss or a world boss, not both.");
         foreach (var p in boss.Phases)
             if (p.AtHealth <= 0 || p.AtHealth >= 1)
                 problems.Add($"{boss.Id}: phase AtHealth {p.AtHealth} must be between 0 and 1.");

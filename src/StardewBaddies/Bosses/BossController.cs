@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using StardewBaddies.Core.Bosses;
 using StardewBaddies.Core.Combat;
 using StardewBaddies.Core.Loot;
+using StardewBaddies.Core.Parts;
 using StardewBaddies.Core.Scaling;
 using StardewBaddies.Rendering;
 using StardewModdingAPI;
@@ -27,6 +28,9 @@ internal sealed class BossController
     private int zoneDir = 2;
     private int contactDamage;
     private int lastWrittenElapsed = -1000;
+    private readonly Vector2 home;
+    private Vector2? dashFrom, dashTo;
+    private int lastTrailTile = -1;
 
     public GreenSlime Monster { get; }
     public BossDef Def { get; }
@@ -34,6 +38,7 @@ internal sealed class BossController
     public Difficulty Difficulty { get; }
     public GameLocation Location { get; }
     public bool Finished { get; private set; }
+    public PartTracker Parts { get; }
 
     /// <summary>Called once when the boss dies (drops, chest restore).</summary>
     public event Action<BossController>? Died;
@@ -47,6 +52,8 @@ internal sealed class BossController
         Location = location;
         random = new Random(seed);
         Brain = new BossBrain(def, difficulty, seed);
+        Parts = new PartTracker(def.Parts);
+        home = tile * Tile;
 
         int players = Math.Max(1, location.farmers.Count);
         int health = difficulty.ScaleHealth(def.Health, players);
@@ -63,6 +70,7 @@ internal sealed class BossController
         Monster.modData[Ids.KeyBoss] = def.Id;
         Monster.modData[Ids.KeyMaxHealth] = health.ToString();
         Monster.modData[Ids.KeyHoldScale] = difficulty.HoldScale.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        Patches.HitBoxPatch.Ensure(Monster, def);
         location.characters.Add(Monster);
         Write(force: true);
     }
@@ -86,8 +94,27 @@ internal sealed class BossController
 
     public void OnHit()
     {
+        var broke = Parts.Hit(Brain.Current?.Id, Brain.Beat == Beat.Recovery);
         Brain.OnHit(1);
+        if (broke != null)
+            BreakPart(broke);
         Write(force: true);
+    }
+
+    /// <summary>A part snapped: effect, flinch, drop.</summary>
+    private void BreakPart(PartDef part)
+    {
+        Location.playSound(part.Group == "nest" ? "leafrustle" : "boulderBreak");
+        if (Art is { } art && art.Parts.FirstOrDefault(p => p.Id == part.Id) is { BreakEffect: { } fx })
+            arts.Broadcast(Location, art, fx, BossRenderer.Ground(Monster) + new Vector2(0, -40 * art.Scale));
+        if (!string.IsNullOrWhiteSpace(part.Drop))
+            Game1.createItemDebris(ItemRegistry.Create(part.Drop), Monster.getStandingPosition(), random.Next(4), Location);
+        zoneCenters.Clear();
+        dashFrom = dashTo = null;
+        Brain.Flinch(part.FlinchMs);
+        Monster.modData[Ids.KeyFlinchMs] = part.FlinchMs.ToString();
+        Game1.addHUDMessage(new HUDMessage(Parts.GroupBroken(part.Group) && part.Group == "antlers"
+            ? $"{Def.Name}'s antlers are broken!" : $"You broke {Def.Name}'s {part.Id.Replace('-', ' ')}!") { noIcon = true });
     }
 
     public void Update(int elapsedMs)
@@ -113,10 +140,13 @@ internal sealed class BossController
         if (Brain.ZoneTracking && target != null)
             AimZones(Brain.Current!, target, keepSpread: true);
 
-        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking || InAir ? 0 : contactDamage;
+        UpdateDash();
+        bool dashing = dashFrom != null;
+        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking || InAir || dashing ? 0 : contactDamage;
 
         bool wasMoving = moving;
-        moving = Brain.CanMove && target != null && distance > 1.5 && MoveToward(target, elapsedMs);
+        double reach = Def.HitWidth > 0 ? Def.HitWidth / 2 + 0.5 : 1.5;
+        moving = Brain.CanMove && target != null && distance > reach && MoveToward(target, elapsedMs);
 
         Write(force: moving != wasMoving);
     }
@@ -140,7 +170,11 @@ internal sealed class BossController
             case BrainEventKind.AttackStarted:
                 zoneCenters.Clear();
                 if (ev.Attack!.Zone.OnSelf || target == null)
+                {
                     zoneCenters.Add(Monster.TilePoint);
+                    if (target != null)
+                        Monster.FacingDirection = zoneDir = DirectionTo(target);
+                }
                 else
                     AimZones(ev.Attack, target, keepSpread: false);
                 Monster.doEmote(16); // "!" over the head: a big move is coming
@@ -157,6 +191,7 @@ internal sealed class BossController
 
             case BrainEventKind.AttackEnded:
                 zoneCenters.Clear();
+                dashFrom = dashTo = null;
                 break;
 
             case BrainEventKind.PhaseStarted:
@@ -167,6 +202,7 @@ internal sealed class BossController
 
             case BrainEventKind.Staggered:
                 zoneCenters.Clear();
+                dashFrom = dashTo = null;
                 Location.playSound("crit");
                 if (arts.Shared is { } shared)
                     arts.Broadcast(Location, shared, "poise-break", BossRenderer.Ground(Monster) + new Vector2(0, -56));
@@ -198,7 +234,7 @@ internal sealed class BossController
     private void Strike(AttackDef attack)
     {
         var tiles = ZoneTiles(attack).ToList();
-        if (Art is { } art && art.Attacks.TryGetValue(attack.Id, out var attackArt) && attackArt.Impact != null)
+        if (!attack.Dash && Art is { } art && art.Attacks.TryGetValue(attack.Id, out var attackArt) && attackArt.Impact != null)
             foreach (var c in zoneCenters)
                 arts.Broadcast(Location, art, attackArt.Impact, new Vector2(c.X * Tile + 32, c.Y * Tile + 48));
         bool hasArt = Art != null;
@@ -218,7 +254,8 @@ internal sealed class BossController
             Location.playSound("slime");
         }
 
-        int damage = Difficulty.ScaleDamage(attack.Damage);
+        double scale = attack.WeakenedWithout != null && Parts.GroupBroken(attack.WeakenedWithout) ? attack.WeakenedDamage : 1;
+        int damage = Difficulty.ScaleDamage((int)Math.Round(attack.Damage * scale));
         foreach (Farmer f in Location.farmers)
         {
             Rectangle box = f.GetBoundingBox();
@@ -227,9 +264,73 @@ internal sealed class BossController
                 continue;
             if (damage > 0)
                 f.takeDamage(damage, false, Monster);
-            else
-                PushAway(f, 12);
+            if (attack.Knockback > 0 || damage <= 0)
+                PushAway(f, attack.Knockback > 0 ? attack.Knockback : 12);
         }
+
+        if (Art is { } a && a.Attacks.TryGetValue(attack.Id, out var castArt) && castArt.Cast != null)
+            CastEffect(a, castArt.Cast, attack);
+
+        if (attack.Dash && zoneCenters.Count > 0)
+        {
+            // Thunders down the lane: from where he stands to the far end, over the strike beat.
+            var (dx, dy) = Dir(zoneDir);
+            dashFrom = Monster.Position;
+            dashTo = Clamp(Monster.Position + new Vector2(dx, dy) * attack.Zone.Length * Tile);
+            lastTrailTile = -1;
+        }
+
+        if (attack.SummonAdds > 0 && (attack.SummonNeedsPart == null || !Parts.IsBroken(attack.SummonNeedsPart)) && adds.Count < 3)
+            SpawnAdds(attack.SummonAdds);
+    }
+
+    private static (int X, int Y) Dir(int dir) => dir switch { 0 => (0, -1), 1 => (1, 0), 3 => (-1, 0), _ => (0, 1) };
+
+    /// <summary>The bellow's sound blast, pointing the way he faces.</summary>
+    private void CastEffect(Core.Art.ArtDef art, string strip, AttackDef attack)
+    {
+        var (dx, dy) = Dir(zoneDir);
+        Vector2 mouth = BossRenderer.Ground(Monster) + new Vector2(dx, dy) * (attack.Zone.Offset + 1) * Tile + new Vector2(0, -20 * art.Scale);
+        float rotation = zoneDir switch { 0 => -MathF.PI / 2, 2 => MathF.PI / 2, _ => 0 };
+        arts.Broadcast(Location, art, strip, mouth, flip: zoneDir == 3, rotation: rotation);
+    }
+
+    /// <summary>Moves a dashing boss along its lane, dropping dust as it goes.</summary>
+    private void UpdateDash()
+    {
+        if (dashFrom is not { } from || dashTo is not { } to || Brain.Current is not { Dash: true } attack)
+        {
+            if (Brain.Beat != Beat.Strike)
+                dashFrom = dashTo = null;
+            return;
+        }
+        int strikeStart = AttackTimeline.StartOf(attack, Beat.Strike, Brain.HoldScale);
+        double p = attack.StrikeMs <= 0 ? 1 : Math.Clamp((Brain.Elapsed - strikeStart) / attack.StrikeMs, 0, 1);
+        Monster.Position = Vector2.Lerp(from, to, (float)p);
+        int tile = (int)(Vector2.Distance(from, Monster.Position) / Tile);
+        if (tile != lastTrailTile && Art is { } art && art.Attacks.TryGetValue(attack.Id, out var aa))
+        {
+            lastTrailTile = tile;
+            if (aa.Trail != null)
+                arts.Broadcast(Location, art, aa.Trail, BossRenderer.Ground(Monster), flip: zoneDir == 1);
+        }
+        if (p >= 1)
+        {
+            if (Art is { } a && a.Attacks.TryGetValue(attack.Id, out var aa2) && aa2.Impact != null)
+                arts.Broadcast(Location, a, aa2.Impact, BossRenderer.Ground(Monster), flip: zoneDir == 3);
+            Location.playSound("hammer");
+            dashFrom = dashTo = null;
+        }
+    }
+
+    /// <summary>Keeps a boss with an arena within reach of where it spawned.</summary>
+    private Vector2 Clamp(Vector2 position)
+    {
+        if (Def.ArenaRadius <= 0)
+            return position;
+        Vector2 d = position - home;
+        float max = (float)(Def.ArenaRadius * Tile);
+        return d.Length() <= max ? position : home + Vector2.Normalize(d) * max;
     }
 
     private IEnumerable<Point> ZoneTiles(AttackDef attack)
@@ -252,7 +353,7 @@ internal sealed class BossController
     {
         for (int i = 0; i < count; i++)
         {
-            var add = new GreenSlime(Monster.Position + new Vector2(random.Next(-64, 65), random.Next(-64, 65)), new Color(130, 100, 50))
+            var add = new GreenSlime(Monster.Position + new Vector2(random.Next(-96, 97), random.Next(-96, 97)), ParseTint(Def.Tint))
             {
                 Scale = 0.7f,
                 Health = 24,
@@ -289,9 +390,18 @@ internal sealed class BossController
             return false;
         d.Normalize();
         Vector2 step = d * (float)(Def.MoveSpeed * elapsedMs / 16.0);
+        Monster.FacingDirection = DirectionTo(target);
+        if (Def.ArenaRadius > 0)
+        {
+            // World bosses walk through scenery (they never touch it) but stay in their arena.
+            Vector2 next = Clamp(Monster.Position + step);
+            if (Vector2.DistanceSquared(next, Monster.Position) < 0.01f)
+                return false;
+            Monster.Position = next;
+            return true;
+        }
         Rectangle box = Monster.GetBoundingBox();
         box.Offset((int)step.X, (int)step.Y);
-        Monster.FacingDirection = DirectionTo(target);
         if (Location.isCollidingPosition(box, Game1.viewport, false, 0, false, Monster))
             return false;
         Monster.Position += step;
@@ -364,6 +474,10 @@ internal sealed class BossController
         data[Ids.KeyAir] = InAir ? "1" : "0";
         data[Ids.KeyMoving] = moving ? "1" : "0";
         data[Ids.KeyZones] = string.Join(";", zoneCenters.Select(c => $"{c.X},{c.Y}"));
+        data[Ids.KeyPhase] = Brain.Phase.ToString();
+        if (Parts.Parts.Count > 0)
+            data[Ids.KeyBroken] = Parts.BrokenList;
+        data[Ids.KeyDashFrom] = dashFrom is { } f ? FormattableString.Invariant($"{f.X + 32},{f.Y + 32}") : "";
     }
 
     private static Color ParseTint(string rgb)

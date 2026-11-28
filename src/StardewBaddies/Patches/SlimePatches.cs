@@ -115,6 +115,7 @@ internal static class SlimePatches
             return;
         try
         {
+            renderer.DrawClues(__instance, b);
             telegraphs.Draw(__instance, b);
         }
         catch (Exception ex)

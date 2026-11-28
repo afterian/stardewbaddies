@@ -25,6 +25,15 @@ public sealed class ArtDef
     /// <summary>Puff played where each add appears (optional).</summary>
     public string? AddSpawn { get; set; }
 
+    /// <summary>Per phase ("1", "2" ...): state strips that replace the ones in States (moods).</summary>
+    public Dictionary<string, Dictionary<string, string>> PhaseStates { get; set; } = new();
+
+    /// <summary>Part layers drawn at each body frame's head point (antlers, nest).</summary>
+    public List<PartArt> Parts { get; set; } = new();
+
+    /// <summary>Hit flash strip: plays briefly instead of the current one when the boss is hurt (optional).</summary>
+    public string? Hurt { get; set; }
+
     /// <summary>Every strip name this file refers to, for validation.</summary>
     public IEnumerable<string> ReferencedStrips()
     {
@@ -39,6 +48,20 @@ public sealed class ArtDef
             foreach (var s in new[] { Adds.Idle, Adds.Hop, Adds.HopSide, Adds.Hurt, Adds.Vanish })
                 if (s != null) yield return s;
         if (AddSpawn != null) yield return AddSpawn;
+        foreach (var states in PhaseStates.Values)
+            foreach (var st in states.Values) yield return st;
+        foreach (var p in Parts)
+            foreach (var st in new[] { p.Strip, p.Broken, p.BreakEffect })
+                if (st != null) yield return st;
+        foreach (var a in Attacks.Values)
+        {
+            foreach (var st in a.BrokenBeats.Values) yield return st;
+            if (a.Trail != null) yield return a.Trail;
+            if (a.Cast != null) yield return a.Cast;
+        }
+        foreach (var st in Strips.Values)
+            if (st.Side != null) yield return st.Side;
+        if (Hurt != null) yield return Hurt;
     }
 }
 
@@ -58,6 +81,12 @@ public sealed class StripDef
     public int[] FrameMs { get; set; } = Array.Empty<int>();
     public bool Loop { get; set; }
 
+    /// <summary>Strip to use when the boss faces right (mirrored for left; also used facing up).</summary>
+    public string? Side { get; set; }
+
+    /// <summary>Per frame: [x, y, pose] of the head point in the frame, where part layers attach (pose 0-3).</summary>
+    public int[][]? Head { get; set; }
+
     public int Frames => FrameMs.Length;
     public int DurationMs => FrameMs.Sum();
 }
@@ -74,6 +103,41 @@ public sealed class AttackArt
 
     /// <summary>Effect played on each zone centre when the attack strikes (optional).</summary>
     public string? Impact { get; set; }
+
+    /// <summary>Beats that use other strips once the attack's WeakenedWithout part group is broken.</summary>
+    public Dictionary<string, string> BrokenBeats { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Effect left behind every tile during a dash (dust).</summary>
+    public string? Trail { get; set; }
+
+    /// <summary>Effect played from the boss at the strike, pointing along the zone (the bellow's sound blast).</summary>
+    public string? Cast { get; set; }
+
+    /// <summary>How high the body lifts during the hold, in art pixels (a hop before a belly flop).</summary>
+    public float Lift { get; set; }
+}
+
+/// <summary>A part layer (antler, nest) drawn at the body's head point, with a strip of 4 poses.</summary>
+public sealed class PartArt
+{
+    /// <summary>The boss's part id (BossDef.Parts).</summary>
+    public string Id { get; set; } = "";
+    public string Strip { get; set; } = "";
+    public string? Broken { get; set; }
+
+    /// <summary>Effect when it breaks.</summary>
+    public string? BreakEffect { get; set; }
+
+    /// <summary>The pixel of the part cel that sits on the head point.</summary>
+    public int RootX { get; set; }
+    public int RootY { get; set; }
+
+    /// <summary>Extra offset in art pixels, front facing and side facing.</summary>
+    public int[] Offset { get; set; } = { 0, 0 };
+    public int[] SideOffset { get; set; } = { 0, 0 };
+
+    /// <summary>Drawn behind the body (antlers) or in front (nest).</summary>
+    public bool Behind { get; set; }
 }
 
 /// <summary>Strips for small adds.</summary>
@@ -86,4 +150,7 @@ public sealed class AddArt
     public string? HopSide { get; set; }
     public string? Hurt { get; set; }
     public string? Vanish { get; set; }
+
+    /// <summary>Drawn this many art pixels above the ground (flying adds).</summary>
+    public float Hover { get; set; }
 }

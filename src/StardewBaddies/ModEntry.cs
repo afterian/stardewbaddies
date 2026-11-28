@@ -7,6 +7,7 @@ using StardewBaddies.Rendering;
 using StardewBaddies.UI;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
+using Microsoft.Xna.Framework;
 using StardewValley;
 using StardewValley.Monsters;
 
@@ -19,6 +20,7 @@ public sealed class ModEntry : Mod
     private BossRegistry registry = null!;
     private BossManager manager = null!;
     private BossBar bossBar = null!;
+    private WorldBossManager worldBosses = null!;
 
     public override void Entry(IModHelper helper)
     {
@@ -42,15 +44,20 @@ public sealed class ModEntry : Mod
         var harmony = new Harmony(ModManifest.UniqueID);
         SlimePatches.Apply(harmony, Monitor, manager, renderer, telegraphs);
         WeaponPatches.Apply(harmony, Monitor, arts, rewards);
+        HitBoxPatch.Apply(harmony, Monitor);
         new ItemInjector(helper, rewards).Register();
         new DebugCommands(helper, Monitor, registry, manager, telegraphs).Register();
 
         helper.Events.GameLoop.GameLaunched += (_, _) => Monitor.Log(Helper.Translation.Get("loaded", new { version = ModManifest.Version.ToString() }), LogLevel.Info);
         helper.Events.GameLoop.UpdateTicked += OnUpdateTicked;
         helper.Events.GameLoop.DayStarted += (_, _) => manager.Clear();
+        // After the clear above, so today's world boss survives it.
+        worldBosses = new WorldBossManager(helper, Monitor, () => config, registry, manager);
+        worldBosses.Register();
         helper.Events.GameLoop.ReturnedToTitle += (_, _) => { manager.Clear(); WeaponPatches.Clear(); };
         helper.Events.GameLoop.Saving += OnSaving;
         helper.Events.Display.RenderedHud += (_, e) => { if (config.Enabled) bossBar.Draw(e.SpriteBatch); };
+        helper.ConsoleCommands.Add("baddies_world", "Brings a world boss out today and warps you near it. Usage: baddies_world [boss id] [tomorrow]", (_, args) => WorldCommand(args));
         helper.ConsoleCommands.Add("baddies_rewards", "Learns a boss's recipes and gives you all its reward items. Usage: baddies_rewards [boss id, e.g. mudmaw]", (_, args) =>
         {
             if (!Context.IsWorldReady) { Monitor.Log("Load a save first.", LogLevel.Warn); return; }
@@ -92,6 +99,24 @@ public sealed class ModEntry : Mod
         if (removed > 0)
             Monitor.Log($"Removed {removed} boss(es) before saving.", LogLevel.Trace);
         manager.Clear();
+    }
+
+    private void WorldCommand(string[] args)
+    {
+        if (!Context.IsWorldReady || !Context.IsMainPlayer) { Monitor.Log("Load a save as the host first.", LogLevel.Warn); return; }
+        var def = registry.Get(args.Length > 0 ? args[0] : "Bartholomew");
+        if (def?.World == null) { Monitor.Log($"Not a world boss. Known: {string.Join(", ", worldBosses.WorldBosses.Select(b => b.Id))}", LogLevel.Warn); return; }
+        if (args.Length > 1 && args[1].Equals("tomorrow", StringComparison.OrdinalIgnoreCase))
+        {
+            worldBosses.Schedule(def, Game1.Date.TotalDays + 1);
+            Monitor.Log($"{def.Name} will show up tomorrow; the letter arrives in the morning.", LogLevel.Info);
+            return;
+        }
+        var c = worldBosses.SpawnToday(def);
+        if (c == null) return;
+        Point tile = c.Monster.TilePoint;
+        Game1.warpFarmer(c.Location.NameOrUniqueName, tile.X, tile.Y + 12, 0);
+        Monitor.Log($"{def.Name} is in {c.Location.Name} at {tile}. Warping you 12 tiles south of it.", LogLevel.Info);
     }
 
     private void LogStatus()

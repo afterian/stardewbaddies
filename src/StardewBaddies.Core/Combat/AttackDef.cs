@@ -26,6 +26,24 @@ public sealed class AttackDef
 
     public int Damage { get; set; }
 
+    /// <summary>Pushes players in the zone away from the boss with this strength (0 = no push unless Damage is 0).</summary>
+    public int Knockback { get; set; }
+
+    /// <summary>The boss charges down its line zone during the strike and ends at the far end.</summary>
+    public bool Dash { get; set; }
+
+    /// <summary>Parts (by Group) that make this attack weaker once all of them are broken.</summary>
+    public string? WeakenedWithout { get; set; }
+
+    /// <summary>Damage multiplier once the WeakenedWithout parts are broken.</summary>
+    public double WeakenedDamage { get; set; } = 0.5;
+
+    /// <summary>Adds summoned at the strike (the angry bird joins the bellow).</summary>
+    public int SummonAdds { get; set; }
+
+    /// <summary>Only summon while this part is intact.</summary>
+    public string? SummonNeedsPart { get; set; }
+
     /// <summary>Use only when the target is at least this far away (tiles).</summary>
     public double MinRange { get; set; }
 

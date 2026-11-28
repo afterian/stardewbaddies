@@ -2,7 +2,7 @@ using StardewBaddies.Core.Combat;
 
 namespace StardewBaddies.Core.Zones;
 
-public enum ZoneShape { Circle, Ring, Line, Cross }
+public enum ZoneShape { Circle, Ring, Line, Cross, Cone }
 
 /// <summary>Where an attack hurts, in whole tiles around a centre tile.</summary>
 public sealed class ZoneDef
@@ -18,8 +18,11 @@ public sealed class ZoneDef
     /// <summary>Line and cross length from the centre, in tiles.</summary>
     public int Length { get; set; }
 
-    /// <summary>Line and cross width, in tiles (odd numbers centre best).</summary>
+    /// <summary>Line and cross width, in tiles (odd numbers centre best). For a cone, the width at its far end.</summary>
     public int Width { get; set; } = 1;
+
+    /// <summary>Lines and cones start this many tiles ahead of the centre (in front of a big boss's mouth).</summary>
+    public int Offset { get; set; }
 
     /// <summary>The zone follows the target until the hold starts, then locks.</summary>
     public bool Tracks { get; set; }
@@ -64,6 +67,14 @@ public sealed class ZoneDef
                 for (int d = 0; d < 4; d++)
                     AddBar(tiles, d);
                 break;
+            case ZoneShape.Cone:
+                for (int along = 0; along <= Length; along++)
+                {
+                    int half = (int)Math.Floor((Width - 1) / 2.0 * along / Math.Max(1, Length) + 0.5);
+                    for (int across = -half; across <= half; across++)
+                        tiles.Add(Point(dir, along + Offset, across));
+                }
+                break;
         }
         return tiles.Distinct().ToList();
     }
@@ -73,14 +84,16 @@ public sealed class ZoneDef
         int half = Width / 2;
         for (int along = 0; along <= Length; along++)
             for (int across = -half; across <= half; across++)
-                tiles.Add(dir switch
-                {
-                    0 => (across, -along),
-                    1 => (along, across),
-                    3 => (-along, across),
-                    _ => (across, along),
-                });
+                tiles.Add(Point(dir, along + Offset, across));
     }
+
+    private static (int, int) Point(int dir, int along, int across) => dir switch
+    {
+        0 => (across, -along),
+        1 => (along, across),
+        3 => (-along, across),
+        _ => (across, along),
+    };
 
     /// <summary>Edge mask for each tile (N=1, E=2, S=4, W=8): which sides border a tile outside the zone.</summary>
     public static Dictionary<(int X, int Y), int> EdgeMasks(IEnumerable<(int X, int Y)> tiles)

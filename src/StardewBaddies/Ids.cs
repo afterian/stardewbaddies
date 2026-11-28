@@ -19,10 +19,20 @@ internal static class Ids
     public const string KeyAir = Prefix + "/Air";
     public const string KeyHoldScale = Prefix + "/HoldScale";
     public const string KeyMoving = Prefix + "/Moving";
+    public const string KeyPhase = Prefix + "/Phase";
+    public const string KeyBroken = Prefix + "/Broken";
+    public const string KeyFlinchMs = Prefix + "/FlinchMs";
+    public const string KeyDashFrom = Prefix + "/DashFrom";
+
+    /// <summary>On a world boss: clue tiles ("x,y,kind;...") leading to it.</summary>
+    public const string KeyClues = Prefix + "/Clues";
 
     /// <summary>On a boss's add: the boss id it belongs to (its art draws the add).</summary>
     public const string KeyAddOf = Prefix + "/AddOf";
 
     // Save data on the main player.
     public static string KeyLastKill(string bossId) => $"{Prefix}/LastKill/{bossId}";
+
+    /// <summary>Main player: the world boss due on a day ("day:bossId").</summary>
+    public const string KeyWorldBossDay = Prefix + "/WorldBossDay";
 }

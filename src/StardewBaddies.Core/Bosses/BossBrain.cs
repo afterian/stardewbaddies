@@ -3,9 +3,9 @@ using StardewBaddies.Core.Scaling;
 
 namespace StardewBaddies.Core.Bosses;
 
-public enum BossState { Asleep, Waking, Idle, Attacking, Roaring, Staggered, Dead }
+public enum BossState { Asleep, Waking, Idle, Attacking, Roaring, Staggered, Dead, Flinching }
 
-public enum BrainEventKind { Woke, AttackStarted, ZoneLocked, Strike, AttackEnded, PhaseStarted, Staggered, StaggerEnded, Died }
+public enum BrainEventKind { Woke, AttackStarted, ZoneLocked, Strike, AttackEnded, PhaseStarted, Staggered, StaggerEnded, Died, FlinchEnded }
 
 public readonly record struct BrainEvent(BrainEventKind Kind, AttackDef? Attack = null, int Phase = 0);
 
@@ -88,6 +88,21 @@ public sealed class BossBrain
         events.Add(new(BrainEventKind.Staggered));
     }
 
+    /// <summary>A part broke: the boss rocks back for <paramref name="ms"/>, cancelling the attack in progress.</summary>
+    public void Flinch(int ms)
+    {
+        if (State is BossState.Dead or BossState.Roaring or BossState.Waking or BossState.Asleep)
+            return;
+        Current = null;
+        flinchMs = ms;
+        Enter(BossState.Flinching);
+    }
+
+    private int flinchMs;
+
+    /// <summary>How long the current flinch lasts.</summary>
+    public int FlinchMs => flinchMs;
+
     public void Kill()
     {
         if (State == BossState.Dead)
@@ -143,6 +158,14 @@ public sealed class BossBrain
             case BossState.Attacking:
             case BossState.Roaring:
                 RunAttack();
+                break;
+
+            case BossState.Flinching:
+                if (Elapsed >= flinchMs)
+                {
+                    events.Add(new(BrainEventKind.FlinchEnded));
+                    Enter(BossState.Idle);
+                }
                 break;
         }
         return events;

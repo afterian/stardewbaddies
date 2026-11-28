@@ -22,7 +22,10 @@ public static class ArtLoader
         art.States = new(art.States, StringComparer.OrdinalIgnoreCase);
         art.Attacks = new(art.Attacks, StringComparer.OrdinalIgnoreCase);
         foreach (var a in art.Attacks.Values)
+        {
             a.Beats = new(a.Beats, StringComparer.OrdinalIgnoreCase);
+            a.BrokenBeats = new(a.BrokenBeats, StringComparer.OrdinalIgnoreCase);
+        }
         return art;
     }
 
@@ -36,6 +39,8 @@ public static class ArtLoader
             if (s.Frames == 0) problems.Add($"strip {name}: no FrameMs.");
             if (s.FrameMs.Any(ms => ms <= 0)) problems.Add($"strip {name}: frame times must be above 0.");
             if (s.FrameWidth <= 0 || s.FrameHeight <= 0) problems.Add($"strip {name}: bad frame size.");
+            if (s.Head != null && (s.Head.Length != s.Frames || s.Head.Any(h => h.Length != 3 || h[2] is < 0 or > 3)))
+                problems.Add($"strip {name}: Head needs one [x, y, pose 0-3] per frame.");
         }
         foreach (string name in art.ReferencedStrips().Distinct())
             if (!art.Strips.ContainsKey(name))
@@ -43,8 +48,15 @@ public static class ArtLoader
         foreach (string state in art.States.Keys)
             if (state != "Moving" && !Enum.TryParse<BossState>(state, out _))
                 problems.Add($"unknown state '{state}'.");
+        foreach (var (phase, states) in art.PhaseStates)
+        {
+            if (!int.TryParse(phase, out int n) || n < 1) problems.Add($"PhaseStates key '{phase}' must be a phase number (1, 2 ...).");
+            foreach (string state in states.Keys)
+                if (state != "Moving" && !Enum.TryParse<BossState>(state, out _))
+                    problems.Add($"PhaseStates {phase}: unknown state '{state}'.");
+        }
         foreach (var (id, a) in art.Attacks)
-            foreach (string beat in a.Beats.Keys)
+            foreach (string beat in a.Beats.Keys.Concat(a.BrokenBeats.Keys))
                 if (!Enum.TryParse<Beat>(beat, out var b) || b == Beat.Done)
                     problems.Add($"{id}: unknown beat '{beat}'.");
         if (boss != null)
@@ -56,6 +68,12 @@ public static class ArtLoader
             foreach (string id in ids)
                 if (!art.Attacks.ContainsKey(id))
                     problems.Add($"no art for {boss.Id}'s attack '{id}'.");
+            foreach (var p in art.Parts)
+                if (!boss.Parts.Any(bp => bp.Id == p.Id))
+                    problems.Add($"art for part '{p.Id}', which {boss.Id} doesn't have.");
+            foreach (var bp in boss.Parts)
+                if (!art.Parts.Any(p => p.Id == bp.Id))
+                    problems.Add($"no art for {boss.Id}'s part '{bp.Id}'.");
         }
         return problems;
     }

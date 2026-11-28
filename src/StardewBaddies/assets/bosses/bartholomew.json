@@ -1,0 +1,118 @@
+{
+  // Bartholomew, the Unreasonably Large Moose: the first world boss, one day in Cindersap Forest.
+  // Values are for Normal; Relaxed (default) and Souls scale them. Times in ms, distances in tiles.
+  // Each attack teaches one hunt rule: step off the lane, leave the ring, don't stand in front of him, break his parts.
+  "Id": "Bartholomew",
+  "Name": "Bartholomew, the Unreasonably Large Moose",
+  "Health": 8000,
+  "ContactDamage": 8,
+  "MoveSpeed": 2.0,
+  "WakeRangeTiles": 7,
+  "WakeMs": 1500,
+  "GapMs": 1100,
+  "Poise": 20,
+  "StaggerMs": 2500,
+  "StaggerDamageTaken": 1.5,
+  "Scale": 1.75,
+  "Tint": "150,95,55",
+  "HitWidth": 3.5,
+  "HitHeight": 2,
+  "ArenaRadius": 14,
+  "World": {
+    "Location": "Forest",
+    "TileX": 60,
+    "TileY": 60,
+    "UnlockMineLevel": 40,
+    "Letter": "Dear @,^Someone has seen a moose the size of the community center in Cindersap Forest. Robin says it ate her fence plans.^^If you go looking for it, follow the hoofprints, and don't stand in front of it. It should wander off by 2 AM.^^   -Lewis[#]Moose sighting!"
+  },
+  "Attacks": [
+    {
+      // Paws the ground, a 3-wide lane fills toward you, then he thunders down it. Antlers stick in the ground at the end.
+      "Id": "antler-charge",
+      "WindupMs": 600,
+      "HoldMs": 1000,
+      "StrikeMs": 500,
+      "RecoveryMs": 2000,
+      "Zone": { "Shape": "Line", "Length": 9, "Width": 3, "OnSelf": true },
+      "Damage": 25,
+      "Knockback": 10,
+      "Dash": true,
+      "WeakenedWithout": "antlers",
+      "WeakenedDamage": 0.6,
+      "MinRange": 3,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Hops (with effort) and belly-flops: a shockwave ring, safe right next to him and safe outside.
+      "Id": "belly-flop",
+      "WindupMs": 700,
+      "HoldMs": 1000,
+      "StrikeMs": 300,
+      "RecoveryMs": 1500,
+      "Zone": { "Shape": "Ring", "Radius": 5, "InnerRadius": 2, "OnSelf": true },
+      "Damage": 20,
+      "MaxRange": 6,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Huge inhale, then a honk in a cone in front of him: little damage, a big push. The bird joins in while the nest is intact.
+      "Id": "bellow",
+      "WindupMs": 500,
+      "HoldMs": 1000,
+      "StrikeMs": 400,
+      "RecoveryMs": 1200,
+      "Zone": { "Shape": "Cone", "Length": 6, "Width": 5, "Offset": 2, "OnSelf": true },
+      "Damage": 6,
+      "Knockback": 16,
+      "SummonAdds": 1,
+      "SummonNeedsPart": "nest",
+      "MaxRange": 8,
+      "Weight": 1,
+      "RecoveryDamageTaken": 1.25
+    }
+  ],
+  "Parts": [
+    { "Id": "antler-left", "Group": "antlers", "Hits": 8, "ExposedDuring": ["antler-charge"], "Drop": "(O)afterian.StardewBaddies_AntlerShard" },
+    { "Id": "antler-right", "Group": "antlers", "Hits": 8, "ExposedDuring": ["antler-charge"], "Drop": "(O)afterian.StardewBaddies_AntlerShard" },
+    { "Id": "nest", "Group": "nest", "Hits": 6, "ExposedDuring": ["belly-flop", "bellow"], "Drop": "(O)afterian.StardewBaddies_NestTwig" }
+  ],
+  "Phases": [
+    {
+      // Enraged: redder, stompier, a little quicker.
+      "AtHealth": 0.5,
+      "Adds": 2,
+      "PaceScale": 0.85,
+      "Roar": {
+        "Id": "phase-roar",
+        "WindupMs": 300,
+        "HoldMs": 1400,
+        "StrikeMs": 0,
+        "RecoveryMs": 500,
+        "Zone": { "Shape": "Circle", "Radius": 2, "OnSelf": true },
+        "Damage": 0
+      }
+    },
+    {
+      // Exhausted: tongue out, slower, longer openings. The last stretch is a reward, not a wall.
+      "AtHealth": 0.2,
+      "Adds": 0,
+      "PaceScale": 1.3,
+      "Roar": {
+        "Id": "tired-roar",
+        "WindupMs": 300,
+        "HoldMs": 1000,
+        "StrikeMs": 0,
+        "RecoveryMs": 600,
+        "Zone": { "Shape": "Circle", "Radius": 1, "OnSelf": true },
+        "Damage": 0
+      }
+    }
+  ],
+  "Drops": [
+    { "ItemId": "(O)afterian.StardewBaddies_BartholomewAntler", "Min": 1, "Max": 1, "Chance": 1 },
+    { "ItemId": "(O)afterian.StardewBaddies_EliteEssence", "Min": 3, "Max": 5, "Chance": 1 },
+    { "ItemId": "(O)709", "Min": 10, "Max": 20, "Chance": 1 }
+  ]
+}

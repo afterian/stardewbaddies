@@ -204,6 +204,28 @@ Every boss drops its own **trophy** (Mudmaw's Core, Rustvow's Broken Oath, Barth
 
 **Every boss's reward set** (decided 2026-11-28): a wall trophy (a painting you hang up), the weapon, boots with defense and immunity in the boss's band, and a cosmetic hat. All four are crafted from the trophy; the first kill teaches all four recipes and a letter from Marlon lists them. Mudmaw: Mounted Mudmaw, Bogslosh Mace (12-24, slowing mud), Bogstomper Boots (2 defense, 1 immunity), Lily Pad Hat. Bartholomew: Mounted Bartholomew, Moosebreaker Hammer (85-105), Moosehide Boots (5 defense, 4 immunity), Antler Helm.
 
+The rest of the roster's reward sets (the frame-by-frame art for each is in the art asset list, Batches 4-20). Weapon damage climbs with the floor; world boss weapons sit above the floor 120 one. Each weapon has one small twist, and part drops from world bosses go into their recipes.
+
+| Where | Boss | Trophy (and part drops) | Wall trophy | Weapon (damage): twist | Boots (defense/immunity) | Hat |
+| --- | --- | --- | --- | --- | --- | --- |
+| Floor 20 | Rootmother | Rootmother's Crown | Mounted Rootmother | Rootsnare Whip-Sword (14-26): Hits have a 20% chance to root a monster in place for 1 s | Rootwalker Boots (2/2) | Mushroom Crown |
+| Floor 30 | Sir Rustvow, the Empty Armour | Rustvow's Broken Oath | Mounted Rustvow | Oathkeeper Blade (16-30): Every third hit in a row does double damage | Clanking Sabatons (3/1) | Too-Big Helm |
+| Floor 40 | Rimeback | Rimeback Icicle | Mounted Rimeback | Rimefang Dagger (22-38): Every 5th hit freezes a monster for 1 s | Snowpaw Boots (3/2) | Rimeback Earmuff Hood |
+| Floor 50 | Glasswing Matriarch | Glasswing Scale | Mounted Glasswing | Frostwing Rapier (26-42): Critical hits throw out a small frost cone | Glasswing Slippers (3/3) | Moth Antennae Headband |
+| Floor 60 | The Frozen Choir | Choir Candle | Mounted Choir | Hymnal Halberd (30-46): Hits ring a note; every 4th hit sends a small sound ring that pushes monsters back | Choirstep Boots (4/2) | Candle Crown |
+| Floor 70 | Old Grindstone | Grindstone Heart | Mounted Grindstone | Millstone Maul (34-52): Hits on a staggered or stunned monster do +50% damage | Gravel Treads (4/3) | Mossy Brow Cap |
+| Floor 80 | Cindershell | Cindershell Plate | Mounted Cindershell | Cinderguard Sword (40-56): Blocking with the special move reflects fireballs | Cinderstep Boots (5/2) | Little Volcano Hat |
+| Floor 90 | The Ember Twins | Twin Embers | Mounted Ember Twins | Twinflame Daggers (44-60): Every hit alternates fire and spark; a matching pair deals a small burst | Twinstep Boots (4/4) | Imp Horns |
+| Floor 100 | Magma Wyrmling | Wyrmling Horn | Mounted Wyrmling | Wyrmfang Glaive (50-66): The special move breathes a short fire cone | Drakescale Boots (5/3) | Wyrmling Horns |
+| Floor 110 | Obsidian Warden | Warden's Eye | Mounted Warden | Obsidian Watchblade (54-70): Hits leave a violet mark; marked monsters take +20% damage for 3 s | Obsidian Greaves (6/3) | Sentinel Visor |
+| Floor 120 | The Deep Heart | Deep Heart Shard | Mounted Deep Heart | Heartroot Blade (58-74): Each hit takes the colour (and a small effect) of a random earlier boss | Heartroot Boots (6/4) | Crystal Circlet |
+| World | The Dam Foreman | Foreman's Hard Hat; parts: Hard Hat Lamp, Paddle Scale | Mounted Dam Foreman | Dambreaker Axe (80-100): Hits fell a phantom tree on a marked line every 8 hits | Wader Boots (5/5) | Foreman's Hard Hat |
+| World | Old Mossfoot, the Sasquatch | Mossfoot Tuft; parts: Moss Clump, Boulder Chip | Mounted Mossfoot | Bigfoot Club (88-108): The special move is a ground pound ring | Mossfoot Boots (6/4) | Moss Wig |
+| World | Captain Calamity, the hero gone rogue | Calamity's Cape Scrap; parts: Cape Tatter, Lightning Buckle | Mounted Calamity | Heroic Gauntlet Blade (78-98): The special move is a short flying punch dash | Hero Boots (6/4) | Hero Mask |
+| World | Doctor Drizzle and the Weather Engine | Drizzle's Gear; parts: Rain Dish, Copper Rod | Mounted Weather Engine | Stormcaller Rod (82-102): Every 6th hit calls a small lightning chain | Galoshes of Doom (6/5) | Weather Goggles |
+| World | The Thing Beneath the Tide | Tidebeast Eye; parts: Tentacle Tip, Big Eye Lens | Mounted Tidebeast | Abyssal Trident (92-112): Hits spawn a small ink ring that slows monsters | Tidewalker Boots (7/5) | Sea Star Hat |
+| World | The Many-Eyed Guest | Guest's Eyelash; parts: Closed Eye | Mounted Guest | Oculus Blade (95-115): Every 5th hit opens an eye on the target that marks it for +25% damage | Stargazer Boots (7/5) | Third Eye Band |
+
 Repeat kills drop the trophy again, so a player can craft a second copy or use trophies in later recipes (world boss weapons need a few mine trophies too). Exact damage numbers are set from the game's weapon data in the implementation spike, so the bands stay true if the game is patched.
 
 ## Settings, compatibility and multiplayer

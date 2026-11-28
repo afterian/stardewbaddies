@@ -285,5 +285,7 @@ The Dam Foreman is built (2026-11-28): the dam meter and apprentices, the tree t
 
 Old Mossfoot is built (2026-11-28): hide and seek with footprints and squirrels, the berry lure, the bush shuffle, rock slides with one gap, log hurls, fog, naps and the grumpy yawn, the big boulder as cover, and the boulder he digs back up. He stays in the Secret Woods rather than moving to the Backwoods, the shuffled bushes swap places rather than sliding, and the log bounces are marked all at once.
 
+Captain Calamity is built (2026-11-28): the fame meter with Main Character, cheering fans you can bonk, monologues you interrupt (6 hits), the trophy photo op, meteor dives, laser grids, the cardboard sidekick, the ultimate move with the cape trip, and the Act 3 identity crisis. He stays in front of the community center for the whole fight rather than flying up to the roof, the laser grid is one grid even at full fame, and the broken power belt weakens the lasers' damage rather than their reach.
+
 The Thing Beneath the Tide and the Many-Eyed Guest are built too (2026-11-28), with the same gap: no relocation (the Thing stays by the pier and the Guest by the bus stop for the whole fight). Simplified for now: the tide line is drawn across the arena round where the Thing appeared rather than on the real shoreline, the sea star doesn't point at the next burst, and the eye orbit turns in three marked steps rather than smoothly.
 

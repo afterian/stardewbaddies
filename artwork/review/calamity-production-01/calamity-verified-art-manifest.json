@@ -1,0 +1,1203 @@
+{
+  "boss": "calamity",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "calamity-graze.png": {
+      "row": "17.1",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-graze.png",
+      "sha256": "73778de212ecfc3736b73d4fb1810c635ebff03668018737f1cf922f88bc081c"
+    },
+    "calamity-graze-side.png": {
+      "row": "17.1",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-graze-side.png",
+      "sha256": "5e439d65d7443ce6310b637324f868daed7dc4c7a7532ec18fb96cbe9c3b508d"
+    },
+    "calamity-startled.png": {
+      "row": "17.2",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "body/calamity-startled.png",
+      "sha256": "4bd4994da1aa3476afc5e69283dc4f637d0c227f9c49db10cb494bca2deb9a21"
+    },
+    "calamity-idle.png": {
+      "row": "17.3",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-idle.png",
+      "sha256": "6606e1f55b25429cf7eb7591aa0c395a07c4652e6304a8f6c40955a2baf649bd"
+    },
+    "calamity-idle-side.png": {
+      "row": "17.3",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-idle-side.png",
+      "sha256": "144b9d90d71966b67b98151cf887346c71318d6d75586b3628001730024c9c40"
+    },
+    "calamity-idle-up.png": {
+      "row": "17.3",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-idle-up.png",
+      "sha256": "cfc9642cd1ae1806061f15e4050f63160d394b0b8ac945437839b3c90603f1f8"
+    },
+    "calamity-walk.png": {
+      "row": "17.4",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-walk.png",
+      "sha256": "ffd47ef7065792c5a15728eda2cbec0ab5de2949a65521cb5cc342eb146d5a72"
+    },
+    "calamity-walk-side.png": {
+      "row": "17.4",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-walk-side.png",
+      "sha256": "d678bd1f9ebcfd75ec176928a77b9737938dd3e91ba72cf54a9de52e85eb46aa"
+    },
+    "calamity-walk-up.png": {
+      "row": "17.4",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-walk-up.png",
+      "sha256": "0d4e7d1bc7660e9a23a7214943c396ac5e44c1a3abaa0a274967f803bc937a17"
+    },
+    "calamity-hurt.png": {
+      "row": "17.5",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-hurt.png",
+      "sha256": "d433d5dea46a974eb7ce30f7ef417f50193cf7c3592c4bcb3e062d429ab2ebf2"
+    },
+    "calamity-flinch.png": {
+      "row": "17.6",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-flinch.png",
+      "sha256": "52beea04e7bbf524d583e3d874acdc2adb5d39c86dea1aa385fd0b18bce759a0"
+    },
+    "calamity-stagger.png": {
+      "row": "17.7",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-stagger.png",
+      "sha256": "229cfcb191bad83c783d24f3e881c3833e9cf6a3725db7007be125a8c4011135"
+    },
+    "calamity-phase-roar.png": {
+      "row": "17.8",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-phase-roar.png",
+      "sha256": "97cd02624b5e1a32d3c68c4eea2d7926234ff7f068843e591d22bbb7ef023ffb"
+    },
+    "calamity-relocate.png": {
+      "row": "17.9",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-relocate.png",
+      "sha256": "d455bf9fcd3f5e5bbcea704abec0affbf3c69a15337e62026c2859bd08bfd56e"
+    },
+    "calamity-death.png": {
+      "row": "17.10",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 8,
+      "layout": "horizontal",
+      "file": "body/calamity-death.png",
+      "sha256": "3303aae928ff3516c9793035b69571331f9fa90ec8c7826b368c232529d59133"
+    },
+    "calamity-enraged-idle.png": {
+      "row": "17.11",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-enraged-idle.png",
+      "sha256": "b2909f885c26f990fe8cbe877ea34b328bd0890a40192c944794fcfe9da323b5"
+    },
+    "calamity-enraged-idle-side.png": {
+      "row": "17.11",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-enraged-idle-side.png",
+      "sha256": "331f21658d06cf132964abc45fd6b99eeaeeb5e73b82042f6495892d759c7894"
+    },
+    "calamity-enraged-walk.png": {
+      "row": "17.12",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-enraged-walk.png",
+      "sha256": "ffc877aa33da8eaf8402fc9eb838c2162fe86c9437fe8281102bab1bde89a74c"
+    },
+    "calamity-enraged-walk-side.png": {
+      "row": "17.12",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-enraged-walk-side.png",
+      "sha256": "2892bbfb16a1cfcb0c5cbf6d04f018d1e3ac4cc46cc7c69aae20e7d2a2dfa0b3"
+    },
+    "calamity-exhausted-idle.png": {
+      "row": "17.13",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-exhausted-idle.png",
+      "sha256": "4a43104cc4817d6d78d324d0a8daeb68ef590af5d13ea1aa0a09a510a8845aaf"
+    },
+    "calamity-exhausted-idle-side.png": {
+      "row": "17.13",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-exhausted-idle-side.png",
+      "sha256": "e632a3dc816d3e8a33e61eba9386c9224a910b15a28a9eb8e3a2d665c97e0f13"
+    },
+    "calamity-exhausted-walk.png": {
+      "row": "17.14",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-exhausted-walk.png",
+      "sha256": "30f9e3179caacc8bf70c078fa0c2905d555e754abb758ad84d6bf73012876d4b"
+    },
+    "calamity-exhausted-walk-side.png": {
+      "row": "17.14",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-exhausted-walk-side.png",
+      "sha256": "57f2f9249bef257706e92f35898b1f2c58069a9217eca043d58d3ee7c719bac8"
+    },
+    "calamity-fly-punch-windup.png": {
+      "row": "17.15",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-fly-punch-windup.png",
+      "sha256": "1a7d7626b609dc98ef75cde9f9d0bc82fbb1f591e8d4896cc09b8bc99ff03b0c"
+    },
+    "calamity-fly-punch-windup-side.png": {
+      "row": "17.15",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-fly-punch-windup-side.png",
+      "sha256": "03565a1a1775832ea91942e3b6259faa4af73c4b4bed4aba1f987b88cf02e6c5"
+    },
+    "calamity-fly-punch-hold.png": {
+      "row": "17.16",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-fly-punch-hold.png",
+      "sha256": "207c8769d3b17f8a8f29617f3fd7dfe7f590e1c7975ecacc787e73ef1a55e66f"
+    },
+    "calamity-fly-punch-hold-side.png": {
+      "row": "17.16",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-fly-punch-hold-side.png",
+      "sha256": "30667b1cd866798aa3c7023ce01eb3a5fc0f25aa789b7e38431c1ebfa9b33ee4"
+    },
+    "calamity-fly-punch-strike.png": {
+      "row": "17.17",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-fly-punch-strike.png",
+      "sha256": "8cd7bf22dc42f2d8f23b770e77fa8d7db8bf866693373bdbbe8ff39e0f883636"
+    },
+    "calamity-fly-punch-strike-side.png": {
+      "row": "17.17",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-fly-punch-strike-side.png",
+      "sha256": "03c1ea07d86ed498a6aaa1029c925ccd14556e69e1d3d91c0175af9edf890bf0"
+    },
+    "calamity-speed-lines.png": {
+      "row": "17.18",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/calamity-speed-lines.png",
+      "sha256": "428ba2f35c39678d725fd97b926ac04917aa8be92b8623afb94eef8d233b8cb9"
+    },
+    "calamity-eye-laser-windup.png": {
+      "row": "17.19",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-eye-laser-windup.png",
+      "sha256": "93d8bb93d0650932892fa489abf7bbbf12d15021261433f0a17124aba651caab"
+    },
+    "calamity-eye-laser-windup-side.png": {
+      "row": "17.19",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-eye-laser-windup-side.png",
+      "sha256": "bc4668f2566da50583b8650dfd13bd99d5ce1202ec260a3e6f829adf08b72bd2"
+    },
+    "calamity-eye-laser-hold.png": {
+      "row": "17.20",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-eye-laser-hold.png",
+      "sha256": "47e95d15c2e1be39a8553baa2bc22c8cd66a5b65b9b7692536db985457f98d66"
+    },
+    "calamity-eye-laser-hold-side.png": {
+      "row": "17.20",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-eye-laser-hold-side.png",
+      "sha256": "d977141c61fe949cf9dce2c2b3ee7fe11727c9553fda212798133bf222333a13"
+    },
+    "calamity-eye-laser-strike.png": {
+      "row": "17.21",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-eye-laser-strike.png",
+      "sha256": "edbcfd5838f1f59958994236bb2ca56c8bb0fa9d193c77b30767468acb865f89"
+    },
+    "calamity-eye-laser-strike-side.png": {
+      "row": "17.21",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-eye-laser-strike-side.png",
+      "sha256": "a7466b82797725dc1ff76b068512b027fba15fe86e574584f35fa6bd5baeb571"
+    },
+    "calamity-laser-beam.png": {
+      "row": "17.22",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/calamity-laser-beam.png",
+      "sha256": "53796f7a96cbc760a23bd9317020a1d49e991fc15d8240b85ad968ff47f64ac8"
+    },
+    "calamity-scorch.png": {
+      "row": "17.23",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/calamity-scorch.png",
+      "sha256": "746670c2b556061f264d3b7ba1a49ae70b77b5693083b7a4dd2e750740554088"
+    },
+    "calamity-monologue-windup.png": {
+      "row": "17.24",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-monologue-windup.png",
+      "sha256": "d35895b5e55e6182ba831e0c2494432e63eb2b78b7716179711742ae784365d4"
+    },
+    "calamity-monologue-windup-side.png": {
+      "row": "17.24",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-monologue-windup-side.png",
+      "sha256": "6d279944df2ec61c182e8ca8cf9901af3cfa6b8dcbb9f1e00952ef5669b3cfbb"
+    },
+    "calamity-monologue-hold.png": {
+      "row": "17.25",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-monologue-hold.png",
+      "sha256": "bd37e40560918d50e862f64a7bdd57bc45ca62ed05a8a4de7b2e268989546a0a"
+    },
+    "calamity-monologue-hold-side.png": {
+      "row": "17.25",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-monologue-hold-side.png",
+      "sha256": "3c22929090443f6270e6031fd5a85e15bc6bc1c13f744b864757355d00e104a8"
+    },
+    "calamity-monologue-strike.png": {
+      "row": "17.26",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-monologue-strike.png",
+      "sha256": "ee7b69e6f69fb99688830b7c4798c7fbb147f8270325219000dcb245f859b2c7"
+    },
+    "calamity-monologue-strike-side.png": {
+      "row": "17.26",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-monologue-strike-side.png",
+      "sha256": "32e6747574b3433e8d4c107230c6a7709f61b09b52badccef7937cfe7e87d653"
+    },
+    "calamity-flex-windup.png": {
+      "row": "17.27",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-flex-windup.png",
+      "sha256": "7917d4626f1b444460c8119dbf02df30666244007637aa278829908518dd412c"
+    },
+    "calamity-flex-windup-side.png": {
+      "row": "17.27",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-flex-windup-side.png",
+      "sha256": "9c91be7ab13f2b2f683439a5bb5ae8595825b14563ad529265077bc41997948c"
+    },
+    "calamity-flex-hold.png": {
+      "row": "17.28",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-flex-hold.png",
+      "sha256": "84d74f6cad840809e136753ceb03cb7b5659c92bb09417450169c1e326e8bc54"
+    },
+    "calamity-flex-hold-side.png": {
+      "row": "17.28",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-flex-hold-side.png",
+      "sha256": "f8b5225b9c1751c553d3f5645ec3f60422131fb3a3903343c010e363f201212c"
+    },
+    "calamity-flex-strike.png": {
+      "row": "17.29",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-flex-strike.png",
+      "sha256": "9926b49c5e6504dc431c27dc7f84edd92aaf82171438fbea48c259f28f5c1c56"
+    },
+    "calamity-flex-strike-side.png": {
+      "row": "17.29",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-flex-strike-side.png",
+      "sha256": "efa9ebf57fbebcb93affcb82770a176a4174a21101fb37e008ab701cba5ddb46"
+    },
+    "calamity-flex-ring.png": {
+      "row": "17.30",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/calamity-flex-ring.png",
+      "sha256": "3df4793e51c722e9d424da4e023db601882e6c9de4f1c0b904bacd55aef21236"
+    },
+    "calamity-meteor-dive-windup.png": {
+      "row": "17.31",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-meteor-dive-windup.png",
+      "sha256": "1a7d7626b609dc98ef75cde9f9d0bc82fbb1f591e8d4896cc09b8bc99ff03b0c"
+    },
+    "calamity-meteor-dive-windup-side.png": {
+      "row": "17.31",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-meteor-dive-windup-side.png",
+      "sha256": "03565a1a1775832ea91942e3b6259faa4af73c4b4bed4aba1f987b88cf02e6c5"
+    },
+    "calamity-meteor-dive-hold.png": {
+      "row": "17.32",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-meteor-dive-hold.png",
+      "sha256": "b071773b434fd0c4bfea73d48311a454d83922be69730128103d3d2730011884",
+      "intentional_submerged_cels": [
+        0,
+        1
+      ]
+    },
+    "calamity-meteor-dive-hold-side.png": {
+      "row": "17.32",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-meteor-dive-hold-side.png",
+      "sha256": "b071773b434fd0c4bfea73d48311a454d83922be69730128103d3d2730011884",
+      "intentional_submerged_cels": [
+        0,
+        1
+      ]
+    },
+    "calamity-meteor-dive-strike.png": {
+      "row": "17.33",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-meteor-dive-strike.png",
+      "sha256": "661a53cdd569d4e8409546178017a4347d8b52a70867e10171f92d120d60fc33"
+    },
+    "calamity-meteor-dive-strike-side.png": {
+      "row": "17.33",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-meteor-dive-strike-side.png",
+      "sha256": "08e7bb7d47ab1d1cb65f91a54ed8b0c8f0126f4358caf6f6079b5f9c5c32ae53"
+    },
+    "calamity-crater.png": {
+      "row": "17.34",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/calamity-crater.png",
+      "sha256": "1694aff49dcae25c23c861ec642f2b301ee32870b385adf7c578ea012e910700"
+    },
+    "calamity-stuck.png": {
+      "row": "17.35",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/calamity-stuck.png",
+      "sha256": "3821107ac081f19f8e147b18e7655bee6e0a5000c4140d0c1f51bc6148a0caa0"
+    },
+    "calamity-laser-grid-windup.png": {
+      "row": "17.36",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-laser-grid-windup.png",
+      "sha256": "86cedef6bdfb87bffd6be0163409c4ccfa3015dc7b5a6872ab5b8703a94e47be"
+    },
+    "calamity-laser-grid-windup-side.png": {
+      "row": "17.36",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-laser-grid-windup-side.png",
+      "sha256": "cdb87442b919b72a81f34a60b037da897df98f39aca002655456d337e02a6f84"
+    },
+    "calamity-laser-grid-hold.png": {
+      "row": "17.37",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-laser-grid-hold.png",
+      "sha256": "e1bcbcdb96f71ceff21e7b490ac4059f0b1391fff1c4263202d04182fc9e02e9"
+    },
+    "calamity-laser-grid-hold-side.png": {
+      "row": "17.37",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-laser-grid-hold-side.png",
+      "sha256": "41546f575408dee5b77809083c2906f98e3760a88e15ea587f6ed1af34a3e6d4"
+    },
+    "calamity-laser-grid-strike.png": {
+      "row": "17.38",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-laser-grid-strike.png",
+      "sha256": "1b5ed0a27d656a25859f1504009f2a0081d995df88bd4a267b2e2376ca992081"
+    },
+    "calamity-laser-grid-strike-side.png": {
+      "row": "17.38",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-laser-grid-strike-side.png",
+      "sha256": "2656ed0945abb7e0fdad4feb88823204ebb7557fb645aff9a0e9b9a8b2f17daa"
+    },
+    "calamity-sidekick-windup.png": {
+      "row": "17.39",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-sidekick-windup.png",
+      "sha256": "44db4eec4a27d94044182dfbcc09caeb4dc98bf264f06a5e6858387eb84dcc15"
+    },
+    "calamity-sidekick-windup-side.png": {
+      "row": "17.39",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-sidekick-windup-side.png",
+      "sha256": "f07c1544adda247e5887d6ef5aadd6297f2b68f55249fe6cb56c828666b8cd9d"
+    },
+    "calamity-sidekick-hold.png": {
+      "row": "17.40",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-sidekick-hold.png",
+      "sha256": "d7229514ce0647e63f80bb21d904dfda8c6f9a502c8f8bc151c9b2be6702aad3"
+    },
+    "calamity-sidekick-hold-side.png": {
+      "row": "17.40",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-sidekick-hold-side.png",
+      "sha256": "cffabdbc5cfa3544f977bd9f822f5d0865ff0c87cfb53bc82b82bb5d7a119c3e"
+    },
+    "calamity-sidekick-strike.png": {
+      "row": "17.41",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-sidekick-strike.png",
+      "sha256": "0aee52de24c220b74370f52642826d5dc6f17e36f6adfc2eb5cebc0b04ef13b3"
+    },
+    "calamity-sidekick-strike-side.png": {
+      "row": "17.41",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-sidekick-strike-side.png",
+      "sha256": "e990c3e3f25dd5af7032c2303918449e502cfae75782a5e8a221cd4a0526db10"
+    },
+    "calamity-cardboard-kid.png": {
+      "row": "17.42",
+      "cell": [
+        16,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "props/calamity-cardboard-kid.png",
+      "sha256": "b267d4e1ea033688e7c98b085fd67285e10b38f07327a81168e9762bfbe163ab"
+    },
+    "calamity-cardboard-flat.png": {
+      "row": "17.43",
+      "cell": [
+        16,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "props/calamity-cardboard-flat.png",
+      "sha256": "be689eb7097763fdc9ae35e3b7af7d671f1e8c4e3756f5b4000b8f5fe3b1cc52"
+    },
+    "calamity-ultimate-windup.png": {
+      "row": "17.44",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-ultimate-windup.png",
+      "sha256": "5d6d5c4c2860d4948d7b692384d030adf346352b5896ce4df2c8acd9af2301e1"
+    },
+    "calamity-ultimate-windup-side.png": {
+      "row": "17.44",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-ultimate-windup-side.png",
+      "sha256": "d5a070264416c6cb69bdd8e1460fef40a09d2672c47c702f1922c0928234f8f6"
+    },
+    "calamity-ultimate-hold.png": {
+      "row": "17.45",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-ultimate-hold.png",
+      "sha256": "5844461ff6b58abc562c432ea3bca9a5ba4c0fccc89cbfef0679fb7072b63609"
+    },
+    "calamity-ultimate-hold-side.png": {
+      "row": "17.45",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/calamity-ultimate-hold-side.png",
+      "sha256": "592fb2440c497ffe3752a0e346db72b8807a53805481e0317486546bf5d1239a"
+    },
+    "calamity-ultimate-strike.png": {
+      "row": "17.46",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-ultimate-strike.png",
+      "sha256": "4d024ed5f79e1030f6e0d03e095eeeafb5571202bcb7f95702ec6b0d7d0e4f8e"
+    },
+    "calamity-ultimate-strike-side.png": {
+      "row": "17.46",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-ultimate-strike-side.png",
+      "sha256": "058c5f1ca02ccc4364a7c8caa1eebfb1877c025bf329c9b874a6593d7f841339"
+    },
+    "calamity-cross-beam.png": {
+      "row": "17.47",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/calamity-cross-beam.png",
+      "sha256": "5f3bfd82d14a2915cd70d514250a27c0e745207ab1ce42d6147cca753883c017"
+    },
+    "calamity-aura.png": {
+      "row": "17.48",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/calamity-aura.png",
+      "sha256": "a2556c2aa5e9ef263bb4502c6a9c924a0443b0fd282ee84f4a7b97319c06121f"
+    },
+    "calamity-crisis.png": {
+      "row": "17.49",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-crisis.png",
+      "sha256": "2a202cf13b73d49c062ecc5be6fe963ee905fd0274a897623313876faae6055e"
+    },
+    "calamity-photo-pose.png": {
+      "row": "17.50",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/calamity-photo-pose.png",
+      "sha256": "ea92c55468bc6c1b9a265f8c0aa92f80537d893818f0b54ec9f492b5597e8520"
+    },
+    "calamity-trip.png": {
+      "row": "17.51",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-trip.png",
+      "sha256": "d9f11750d3d5d6e96544c8801c0e4924c3379952c9876884de4f1bd9db4019a3"
+    },
+    "calamity-trip-side.png": {
+      "row": "17.51",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-trip-side.png",
+      "sha256": "a032810b3bbba23bf3b14f4b329c066c1efde530193fc1fd7765f0959b07fe52"
+    },
+    "calamity-run.png": {
+      "row": "17.52",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/calamity-run.png",
+      "sha256": "42cf4edab9296b774eda2e52197ef500cd2728d95ce5e6e42208dd8a7d03bb90"
+    },
+    "fan-club-cheer.png": {
+      "row": "17.53",
+      "cell": [
+        16,
+        24
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "adds/fan-club-cheer.png",
+      "sha256": "4cd4f74a5035607830ac2edc061f7067affd6fe2a765b7ef43ad2b203de8a41d"
+    },
+    "meter-fame.png": {
+      "row": "17.54",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "items/meter-fame.png",
+      "sha256": "cbcb730ed29980f7aa5787ec9b84a62f36054b19317e3863edb840efcd558c56"
+    },
+    "calamity-main-character.png": {
+      "row": "17.55",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/calamity-main-character.png",
+      "sha256": "71184d56e430f639ffcfdc913071236e8356dc02822fef1f58412d053ff2b2de"
+    },
+    "calamity-cape.png": {
+      "row": "17.56",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/calamity-cape.png",
+      "sha256": "748dd8c8295fb8f26a67650f501380298f978f2c35a6d25f3356c6b3ccf8b22e"
+    },
+    "calamity-cape-broken.png": {
+      "row": "17.57",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/calamity-cape-broken.png",
+      "sha256": "189f7a038109f194b0a13289031eb0181dcdfae5eaa61bcc53e5ac17ed1dd266"
+    },
+    "calamity-power-belt.png": {
+      "row": "17.58",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/calamity-power-belt.png",
+      "sha256": "60f81d45bf731c75c66b852ecc00e2d16be3f8ea78ca3df199832bd42e4f1326"
+    },
+    "calamity-power-belt-broken.png": {
+      "row": "17.59",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/calamity-power-belt-broken.png",
+      "sha256": "d4907ae0bb5b542eb47a1702736863d242b1f588cecdc6406660ec4b96091d7e"
+    },
+    "calamity-part-break.png": {
+      "row": "17.60",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "fx/calamity-part-break.png",
+      "sha256": "da7c282b55a3c43185ee15b51911412f0fc7ba4991fe9f09c0c4385c2c67f4c1"
+    },
+    "fan-club-move.png": {
+      "row": "17.61",
+      "cell": [
+        16,
+        24
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "adds/fan-club-move.png",
+      "sha256": "a922e448ea3ae560695212a6763cb389ea0e9040a8e12e1ebf432ce86f063561"
+    },
+    "fan-club-poof.png": {
+      "row": "17.62",
+      "cell": [
+        16,
+        24
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "adds/fan-club-poof.png",
+      "sha256": "b08aeff60a35a7637941d47ccadc1a00eb60b63c7204c05d1bb10c3291be3862"
+    },
+    "clue-scorch-mark.png": {
+      "row": "17.63",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "items/clue-scorch-mark.png",
+      "sha256": "864a58af22eea8f7f1a2c666a5f3df9a7e40696e909ee15d2942ad2b43b007c7"
+    },
+    "clue-autograph.png": {
+      "row": "17.64",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/clue-autograph.png",
+      "sha256": "930460f32e4b34bee8db5a045ba55375141bec7b2d8492750198cfd83b8e5cc0"
+    },
+    "calamity-mood-fx-enraged.png": {
+      "row": "17.65",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/calamity-mood-fx-enraged.png",
+      "sha256": "d277c1ffdcf1d93dd4c19659277614cb7e993044d26872eaef873f0ecb5fa07d"
+    },
+    "calamity-mood-fx-exhausted.png": {
+      "row": "17.65",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/calamity-mood-fx-exhausted.png",
+      "sha256": "fefb6317fe696d3afa3c96c022f9317f5241dddf2a1b3c6329041345de29a27b"
+    },
+    "wanted-calamity.png": {
+      "row": "17.66",
+      "cell": [
+        64,
+        48
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/wanted-calamity.png",
+      "sha256": "31822d25db4eccf4e607b7c6b8e7d55e7a54bdd8448393747c2f519251d291d1"
+    },
+    "trophy-calamity.png": {
+      "row": "17.67",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/trophy-calamity.png",
+      "sha256": "786719f46960d6a5396773e8f2cb2e242b3e131c91dd634de9756016e30430e4"
+    },
+    "part-calamity-cape.png": {
+      "row": "17.68",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/part-calamity-cape.png",
+      "sha256": "f97a69f23e27b747f53d5c0decceaced33e0283c168b3a7b120a66030d7db336"
+    },
+    "part-calamity-buckle.png": {
+      "row": "17.69",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/part-calamity-buckle.png",
+      "sha256": "e1bb4672029efbdea665c51a067bc30b82849c24e759c0bd7d7695280edd5252"
+    },
+    "weapon-heroic-gauntlet-blade.png": {
+      "row": "17.70",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/weapon-heroic-gauntlet-blade.png",
+      "sha256": "78693d42c4a3adf30d3daacdbe6f4c155ed4fa1ae6ff023a66536a1936408ec7"
+    },
+    "boots-hero-boots.png": {
+      "row": "17.71",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/boots-hero-boots.png",
+      "sha256": "fcd204f750877f55df5e6b1bdb0e8e002f560849c7016f4d022d2cc6349f21a1"
+    },
+    "hat-hero-mask.png": {
+      "row": "17.72",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "items/hat-hero-mask.png",
+      "sha256": "e8ca4ad89f9f45282fa24e74a89d68dbbc379a8d74dd01a8c0669d43a7c64b98"
+    },
+    "wall-trophy-calamity.png": {
+      "row": "17.73",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/wall-trophy-calamity.png",
+      "sha256": "67158927eb8ff0b7259dca64cfc342c9039d821861f5e47044b3577482fc01f8"
+    }
+  }
+}

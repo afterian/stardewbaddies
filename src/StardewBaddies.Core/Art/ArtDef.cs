@@ -92,6 +92,12 @@ public sealed class ArtDef
     public string? MeterSmash { get; set; }
     public string? MeterIcon { get; set; }
 
+    /// <summary>Played on the boss over and over while its next attack is empowered (Main Character).</summary>
+    public string? Empowered { get; set; }
+
+    /// <summary>Played where a cut-out (the cardboard sidekick) gets knocked flat.</summary>
+    public string? SidekickFlat { get; set; }
+
     /// <summary>Drawn over the screen in phases with Fog (tiled).</summary>
     public string? Fog { get; set; }
 
@@ -106,7 +112,7 @@ public sealed class ArtDef
     {
         foreach (var s in Clues) yield return s;
         foreach (var s in Mood.Values) yield return s;
-        foreach (var s in new[] { TideLine, TideShimmer, Grab, GrabFree, Stared, DecoyPop, Rider, CarrierDrop, Meter, MeterSmash, MeterIcon, Fog, WrongBush, NapEffect })
+        foreach (var s in new[] { TideLine, TideShimmer, Grab, GrabFree, Stared, DecoyPop, Rider, CarrierDrop, Meter, MeterSmash, MeterIcon, Fog, WrongBush, NapEffect, Empowered, SidekickFlat })
             if (s != null) yield return s;
         foreach (var p in Parts)
         {

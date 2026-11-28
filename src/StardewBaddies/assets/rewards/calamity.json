@@ -1,0 +1,49 @@
+{
+  // Captain Calamity's rewards. World boss weapons need a mine trophy too.
+  "Boss": "Calamity",
+  "Letter": "@,^Lewis says Captain Calamity has flown off to find a town that appreciates him. He left a scrap of his cape on the bench he punched.^^Here's what I've worked out you can make with it:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]A scrap of cape",
+  "Items": [
+    {
+      "Key": "CalamityCapeScrap", "Kind": "Object", "Name": "Calamity's Cape Scrap", "Price": 2500,
+      "Description": "A scrap of red cape with a lightning bolt on it. Still faintly dramatic.",
+      "Sprite": "trophy-calamity"
+    },
+    {
+      "Key": "CapeTatter", "Kind": "Object", "Name": "Cape Tatter", "Price": 600,
+      "Description": "A ragged strip of hero cape. Breaking his cape in the fight drops one.",
+      "Sprite": "part-calamity-cape"
+    },
+    {
+      "Key": "LightningBuckle", "Kind": "Object", "Name": "Lightning Buckle", "Price": 600,
+      "Description": "The gold buckle off his power belt. It hums. Breaking his power belt in the fight drops one.",
+      "Sprite": "part-calamity-buckle"
+    },
+    {
+      "Key": "HeroicGauntletBlade", "Kind": "Weapon", "Name": "Heroic Gauntlet Blade", "Price": 6000,
+      "Description": "A short blade on a gold gauntlet. Its special move ends in a flying punch down a lane in front of you.",
+      "Sprite": "weapon-heroic-gauntlet-blade",
+      "WeaponType": 1, "MinDamage": 78, "MaxDamage": 98, "Speed": 2, "Knockback": 0.6, "CritChance": 0.06, "CritMultiplier": 3, "Precision": 0,
+      "Effect": "special-punch",
+      "Recipe": { "CalamityCapeScrap": 1, "LightningBuckle": 1, "GrindstoneHeart": 1, "337": 2, "EliteEssence": 8 }
+    },
+    {
+      "Key": "HeroBoots", "Kind": "Boots", "Name": "Hero Boots", "Price": 2500,
+      "Description": "Shiny boots made for landing heroically. You still have to walk.",
+      "Sprite": "boots-hero-boots",
+      "Defense": 6, "Immunity": 4, "BootsColor": 3,
+      "Recipe": { "CalamityCapeScrap": 1, "CapeTatter": 1, "337": 1 }
+    },
+    {
+      "Key": "HeroMask", "Kind": "Hat", "Name": "Hero Mask", "Price": 1200,
+      "Description": "A blue mask with a lightning bolt. Nobody will ever guess it's you.",
+      "Sprite": "hat-hero-mask",
+      "Recipe": { "CalamityCapeScrap": 1, "CapeTatter": 1 }
+    },
+    {
+      "Key": "MountedCalamity", "Kind": "Furniture", "Name": "Mounted Calamity", "Price": 3500,
+      "Description": "His heroic profile on a plaque, mid-speech. Hang it on a wall.",
+      "Sprite": "wall-trophy-calamity", "Width": 2, "Height": 2,
+      "Recipe": { "CalamityCapeScrap": 1, "337": 1, "EliteEssence": 5 }
+    }
+  ]
+}

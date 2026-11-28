@@ -440,6 +440,8 @@ internal static class WeaponPatches
             Breath(who.currentLocation, who, weapon);
         if (effect == "special-pound" && started)
             Pound(who.currentLocation, who, weapon);
+        if (effect == "special-punch" && started)
+            Punch(who.currentLocation, who, weapon);
         if (effect == "block-reflect")
             Reflect(who.currentLocation, who);
     }
@@ -470,6 +472,22 @@ internal static class WeaponPatches
         location.playSound("hammer");
         if (arts.For("Mossfoot") is { } art && art.Strips.ContainsKey("leaf-ring"))
             arts.Broadcast(location, art, "leaf-ring", me + new Vector2(0, 16), scale: 0.6f);
+    }
+
+    /// <summary>The Heroic Gauntlet Blade's special move: a flying punch that hurts monsters down a 4-tile lane in front.</summary>
+    private static void Punch(GameLocation location, Farmer who, MeleeWeapon weapon)
+    {
+        Vector2 me = who.getStandingPosition();
+        Vector2 dir = who.FacingDirection switch { 0 => new(0, -1), 1 => new(1, 0), 3 => new(-1, 0), _ => new(0, 1) };
+        Vector2 far = me + dir * 4 * Game1.tileSize;
+        var area = Rectangle.Union(new Rectangle((int)me.X - 32, (int)me.Y - 32, 64, 64), new Rectangle((int)far.X - 32, (int)far.Y - 32, 64, 64));
+        Hurt(location, area, Math.Max(1, (weapon.minDamage.Value + weapon.maxDamage.Value) / 2), who);
+        location.playSound("swordswipe");
+        if (arts.For("Calamity") is { } art && art.Strips.ContainsKey("speed-lines"))
+        {
+            float rotation = who.FacingDirection switch { 0 => -MathF.PI / 2, 2 => MathF.PI / 2, _ => 0 };
+            arts.Broadcast(location, art, "speed-lines", me + dir * 2 * Game1.tileSize + new Vector2(0, -32), flip: who.FacingDirection == 3, rotation: rotation, scale: 0.6f);
+        }
     }
 
     private static void SoundRingPush(GameLocation location, Vector2 me)

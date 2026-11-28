@@ -1,0 +1,7481 @@
+{
+  "name": "Captain Calamity",
+  "revision": "01",
+  "source_of_truth": "afterian/stardewbaddies f8ad9e3392c4d47e87ad62c857552e5d92b470ba docs/art-asset-list.md Batch 17; docs/world-boss-fights.md; approved captain-calamity.png",
+  "cell": [
+    32,
+    48
+  ],
+  "origin": [
+    16,
+    47
+  ],
+  "layout": "horizontal without padding (hat excepted; see manifest cell directions)",
+  "compositing": {
+    "pose_order": [
+      "level",
+      "lowered",
+      "raised",
+      "tilted back"
+    ],
+    "parts_use": "Per cel head [x,y,pose] minus part root plus the per-animation part_offsets; facing offsets are the fallback. Coordinates are attachment points, not eye positions. Mirror side for left.",
+    "cape": [
+      24,
+      8
+    ],
+    "power-belt": [
+      16,
+      8
+    ],
+    "draw_order": {
+      "front": [
+        "cape",
+        "body",
+        "power-belt"
+      ],
+      "side": [
+        "cape",
+        "body",
+        "power-belt"
+      ],
+      "up": [
+        "body",
+        "cape"
+      ]
+    },
+    "front_part_offsets": {
+      "cape": [
+        0,
+        0
+      ],
+      "power-belt": [
+        0,
+        10
+      ]
+    },
+    "side_part_offsets": {
+      "cape": [
+        -11,
+        0
+      ],
+      "power-belt": [
+        8,
+        10
+      ]
+    },
+    "side_belt_source_crop": [
+      14,
+      0,
+      23,
+      16
+    ],
+    "flip_notes": "The narrow side belt crop is defined in part coordinates, keep source root [16,8], use mirrored side offset when actor faces left.",
+    "up_part_offsets": {
+      "cape": [
+        0,
+        0
+      ]
+    },
+    "hidden_notes": "Meteor hold body and part layers hidden for both cels; shadow driven by code."
+  },
+  "preview_timing_notes": "Timing gives native preview cadence; game stretches one-shots to match attack states. World boss act thresholds follow fight design in gameplay; mood strips serve whichever state code selects.",
+  "count": {
+    "contract_lines": 73,
+    "png_files": 108,
+    "body_cels": 272
+  },
+  "body": {
+    "calamity-graze.png": {
+      "row": "17.1",
+      "file": "calamity-graze.png",
+      "relpath": "body/calamity-graze.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        875,
+        875,
+        875,
+        875
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          24,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "graze",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-graze-side.png": {
+      "row": "17.1",
+      "file": "calamity-graze-side.png",
+      "relpath": "body/calamity-graze-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        875,
+        875,
+        875,
+        875
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          24,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "graze",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-startled.png": {
+      "row": "17.2",
+      "file": "calamity-startled.png",
+      "relpath": "body/calamity-startled.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        160,
+        48
+      ],
+      "frames": 5,
+      "loop": false,
+      "frame_ms": [
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          25,
+          1
+        ],
+        [
+          15,
+          22,
+          2
+        ],
+        [
+          17,
+          22,
+          3
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "startled",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-idle.png": {
+      "row": "17.3",
+      "file": "calamity-idle.png",
+      "relpath": "body/calamity-idle.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        230,
+        230,
+        230,
+        230
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          24,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "idle",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-idle-side.png": {
+      "row": "17.3",
+      "file": "calamity-idle-side.png",
+      "relpath": "body/calamity-idle-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        230,
+        230,
+        230,
+        230
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          24,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "idle",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-idle-up.png": {
+      "row": "17.3",
+      "file": "calamity-idle-up.png",
+      "relpath": "body/calamity-idle-up.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        230,
+        230,
+        230,
+        230
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          24,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "up",
+      "description": "idle",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-walk.png": {
+      "row": "17.4",
+      "file": "calamity-walk.png",
+      "relpath": "body/calamity-walk.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        106,
+        106,
+        106,
+        106,
+        106,
+        110
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "walk",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-walk-side.png": {
+      "row": "17.4",
+      "file": "calamity-walk-side.png",
+      "relpath": "body/calamity-walk-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        106,
+        106,
+        106,
+        106,
+        106,
+        110
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          23,
+          0
+        ],
+        [
+          17,
+          22,
+          0
+        ],
+        [
+          17,
+          22,
+          0
+        ],
+        [
+          17,
+          22,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "walk",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-walk-up.png": {
+      "row": "17.4",
+      "file": "calamity-walk-up.png",
+      "relpath": "body/calamity-walk-up.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        106,
+        106,
+        106,
+        106,
+        106,
+        110
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "up",
+      "description": "walk",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-hurt.png": {
+      "row": "17.5",
+      "file": "calamity-hurt.png",
+      "relpath": "body/calamity-hurt.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": false,
+      "frame_ms": [
+        110,
+        110
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          1
+        ],
+        [
+          15,
+          25,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "hurt",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-flinch.png": {
+      "row": "17.6",
+      "file": "calamity-flinch.png",
+      "relpath": "body/calamity-flinch.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        375,
+        375,
+        375,
+        375
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          1
+        ],
+        [
+          14,
+          25,
+          3
+        ],
+        [
+          16,
+          26,
+          1
+        ],
+        [
+          17,
+          24,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "flinch",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-stagger.png": {
+      "row": "17.7",
+      "file": "calamity-stagger.png",
+      "relpath": "body/calamity-stagger.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        212,
+        212,
+        212,
+        214
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          26,
+          1
+        ],
+        [
+          17,
+          24,
+          3
+        ],
+        [
+          18,
+          26,
+          1
+        ],
+        [
+          16,
+          25,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "stagger",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-phase-roar.png": {
+      "row": "17.8",
+      "file": "calamity-phase-roar.png",
+      "relpath": "body/calamity-phase-roar.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": false,
+      "frame_ms": [
+        333,
+        333,
+        333,
+        333,
+        333,
+        335
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          25,
+          1
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          24,
+          2
+        ],
+        [
+          16,
+          24,
+          1
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "phase-roar",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-relocate.png": {
+      "row": "17.9",
+      "file": "calamity-relocate.png",
+      "relpath": "body/calamity-relocate.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          23,
+          2
+        ],
+        [
+          15,
+          22,
+          2
+        ],
+        [
+          15,
+          21,
+          2
+        ],
+        [
+          17,
+          22,
+          2
+        ],
+        [
+          17,
+          23,
+          2
+        ],
+        [
+          17,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "relocate",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-death.png": {
+      "row": "17.10",
+      "file": "calamity-death.png",
+      "relpath": "body/calamity-death.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        256,
+        48
+      ],
+      "frames": 8,
+      "loop": false,
+      "frame_ms": [
+        282,
+        282,
+        282,
+        282,
+        282,
+        282,
+        282,
+        286
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          23,
+          2
+        ],
+        [
+          17,
+          22,
+          3
+        ],
+        [
+          19,
+          27,
+          1
+        ],
+        [
+          16,
+          38,
+          3
+        ],
+        [
+          16,
+          38,
+          3
+        ],
+        [
+          16,
+          38,
+          3
+        ],
+        [
+          16,
+          38,
+          3
+        ],
+        [
+          16,
+          38,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "death",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-enraged-idle.png": {
+      "row": "17.11",
+      "file": "calamity-enraged-idle.png",
+      "relpath": "body/calamity-enraged-idle.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        162,
+        162,
+        162,
+        164
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          24,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "enraged-idle",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-enraged-idle-side.png": {
+      "row": "17.11",
+      "file": "calamity-enraged-idle-side.png",
+      "relpath": "body/calamity-enraged-idle-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        162,
+        162,
+        162,
+        164
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          24,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "enraged-idle",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-enraged-walk.png": {
+      "row": "17.12",
+      "file": "calamity-enraged-walk.png",
+      "relpath": "body/calamity-enraged-walk.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          21,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "enraged-walk",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-enraged-walk-side.png": {
+      "row": "17.12",
+      "file": "calamity-enraged-walk-side.png",
+      "relpath": "body/calamity-enraged-walk-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          23,
+          2
+        ],
+        [
+          17,
+          22,
+          2
+        ],
+        [
+          17,
+          21,
+          2
+        ],
+        [
+          17,
+          22,
+          2
+        ],
+        [
+          17,
+          23,
+          2
+        ],
+        [
+          17,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "enraged-walk",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-exhausted-idle.png": {
+      "row": "17.13",
+      "file": "calamity-exhausted-idle.png",
+      "relpath": "body/calamity-exhausted-idle.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        287,
+        287,
+        287,
+        289
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          25,
+          1
+        ],
+        [
+          17,
+          24,
+          1
+        ],
+        [
+          17,
+          25,
+          1
+        ],
+        [
+          17,
+          26,
+          1
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "exhausted-idle",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-exhausted-idle-side.png": {
+      "row": "17.13",
+      "file": "calamity-exhausted-idle-side.png",
+      "relpath": "body/calamity-exhausted-idle-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        287,
+        287,
+        287,
+        289
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          25,
+          1
+        ],
+        [
+          17,
+          24,
+          1
+        ],
+        [
+          17,
+          25,
+          1
+        ],
+        [
+          17,
+          26,
+          1
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "exhausted-idle",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-exhausted-walk.png": {
+      "row": "17.14",
+      "file": "calamity-exhausted-walk.png",
+      "relpath": "body/calamity-exhausted-walk.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        161,
+        161,
+        161,
+        161,
+        161,
+        165
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          26,
+          1
+        ],
+        [
+          16,
+          25,
+          1
+        ],
+        [
+          16,
+          25,
+          1
+        ],
+        [
+          16,
+          25,
+          1
+        ],
+        [
+          16,
+          26,
+          1
+        ],
+        [
+          16,
+          26,
+          1
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "exhausted-walk",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-exhausted-walk-side.png": {
+      "row": "17.14",
+      "file": "calamity-exhausted-walk-side.png",
+      "relpath": "body/calamity-exhausted-walk-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        161,
+        161,
+        161,
+        161,
+        161,
+        165
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          26,
+          1
+        ],
+        [
+          17,
+          25,
+          1
+        ],
+        [
+          17,
+          25,
+          1
+        ],
+        [
+          17,
+          25,
+          1
+        ],
+        [
+          17,
+          26,
+          1
+        ],
+        [
+          17,
+          26,
+          1
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "exhausted-walk",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-fly-punch-windup.png": {
+      "row": "17.15",
+      "file": "calamity-fly-punch-windup.png",
+      "relpath": "body/calamity-fly-punch-windup.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        193,
+        193,
+        194
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          24,
+          2
+        ],
+        [
+          17,
+          26,
+          1
+        ],
+        [
+          17,
+          28,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "fly-punch-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-fly-punch-windup-side.png": {
+      "row": "17.15",
+      "file": "calamity-fly-punch-windup-side.png",
+      "relpath": "body/calamity-fly-punch-windup-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        193,
+        193,
+        194
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          24,
+          2
+        ],
+        [
+          18,
+          26,
+          1
+        ],
+        [
+          19,
+          28,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "fly-punch-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-fly-punch-hold.png": {
+      "row": "17.16",
+      "file": "calamity-fly-punch-hold.png",
+      "relpath": "body/calamity-fly-punch-hold.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        140,
+        140
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          28,
+          2
+        ],
+        [
+          17,
+          27,
+          1
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "fly-punch-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-fly-punch-hold-side.png": {
+      "row": "17.16",
+      "file": "calamity-fly-punch-hold-side.png",
+      "relpath": "body/calamity-fly-punch-hold-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        140,
+        140
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          28,
+          2
+        ],
+        [
+          18,
+          27,
+          1
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "fly-punch-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-fly-punch-strike.png": {
+      "row": "17.17",
+      "file": "calamity-fly-punch-strike.png",
+      "relpath": "body/calamity-fly-punch-strike.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        126,
+        126,
+        128
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          23,
+          3
+        ],
+        [
+          15,
+          21,
+          3
+        ],
+        [
+          15,
+          24,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            -4,
+            4
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            -4,
+            4
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            -4,
+            4
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "fly-punch-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-fly-punch-strike-side.png": {
+      "row": "17.17",
+      "file": "calamity-fly-punch-strike-side.png",
+      "relpath": "body/calamity-fly-punch-strike-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        126,
+        126,
+        128
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          23,
+          3
+        ],
+        [
+          15,
+          21,
+          3
+        ],
+        [
+          15,
+          24,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            -3,
+            4
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            -3,
+            4
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            -3,
+            4
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "fly-punch-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-eye-laser-windup.png": {
+      "row": "17.19",
+      "file": "calamity-eye-laser-windup.png",
+      "relpath": "body/calamity-eye-laser-windup.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        220,
+        220,
+        220
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "eye-laser-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-eye-laser-windup-side.png": {
+      "row": "17.19",
+      "file": "calamity-eye-laser-windup-side.png",
+      "relpath": "body/calamity-eye-laser-windup-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        220,
+        220,
+        220
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ],
+        [
+          17,
+          22,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "eye-laser-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-eye-laser-hold.png": {
+      "row": "17.20",
+      "file": "calamity-eye-laser-hold.png",
+      "relpath": "body/calamity-eye-laser-hold.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        170,
+        170
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          16,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "eye-laser-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-eye-laser-hold-side.png": {
+      "row": "17.20",
+      "file": "calamity-eye-laser-hold-side.png",
+      "relpath": "body/calamity-eye-laser-hold-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        170,
+        170
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          22,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "eye-laser-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-eye-laser-strike.png": {
+      "row": "17.21",
+      "file": "calamity-eye-laser-strike.png",
+      "relpath": "body/calamity-eye-laser-strike.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        190,
+        190,
+        190
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          24,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "eye-laser-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-eye-laser-strike-side.png": {
+      "row": "17.21",
+      "file": "calamity-eye-laser-strike-side.png",
+      "relpath": "body/calamity-eye-laser-strike-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        190,
+        190,
+        190
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          17,
+          23,
+          2
+        ],
+        [
+          17,
+          24,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "eye-laser-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-monologue-windup.png": {
+      "row": "17.24",
+      "file": "calamity-monologue-windup.png",
+      "relpath": "body/calamity-monologue-windup.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        233,
+        233,
+        234
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "monologue-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-monologue-windup-side.png": {
+      "row": "17.24",
+      "file": "calamity-monologue-windup-side.png",
+      "relpath": "body/calamity-monologue-windup-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        233,
+        233,
+        234
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ],
+        [
+          16,
+          22,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "monologue-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-monologue-hold.png": {
+      "row": "17.25",
+      "file": "calamity-monologue-hold.png",
+      "relpath": "body/calamity-monologue-hold.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        170,
+        170
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "monologue-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-monologue-hold-side.png": {
+      "row": "17.25",
+      "file": "calamity-monologue-hold-side.png",
+      "relpath": "body/calamity-monologue-hold-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        170,
+        170
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "monologue-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-monologue-strike.png": {
+      "row": "17.26",
+      "file": "calamity-monologue-strike.png",
+      "relpath": "body/calamity-monologue-strike.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        233,
+        233,
+        234
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          17,
+          22,
+          2
+        ],
+        [
+          16,
+          21,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "monologue-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-monologue-strike-side.png": {
+      "row": "17.26",
+      "file": "calamity-monologue-strike-side.png",
+      "relpath": "body/calamity-monologue-strike-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        233,
+        233,
+        234
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          17,
+          22,
+          2
+        ],
+        [
+          16,
+          21,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "monologue-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-flex-windup.png": {
+      "row": "17.27",
+      "file": "calamity-flex-windup.png",
+      "relpath": "body/calamity-flex-windup.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        203,
+        203,
+        204
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "flex-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-flex-windup-side.png": {
+      "row": "17.27",
+      "file": "calamity-flex-windup-side.png",
+      "relpath": "body/calamity-flex-windup-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        203,
+        203,
+        204
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "flex-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-flex-hold.png": {
+      "row": "17.28",
+      "file": "calamity-flex-hold.png",
+      "relpath": "body/calamity-flex-hold.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        175,
+        175
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "flex-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-flex-hold-side.png": {
+      "row": "17.28",
+      "file": "calamity-flex-hold-side.png",
+      "relpath": "body/calamity-flex-hold-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        175,
+        175
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "flex-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-flex-strike.png": {
+      "row": "17.29",
+      "file": "calamity-flex-strike.png",
+      "relpath": "body/calamity-flex-strike.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        186,
+        186,
+        188
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "flex-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-flex-strike-side.png": {
+      "row": "17.29",
+      "file": "calamity-flex-strike-side.png",
+      "relpath": "body/calamity-flex-strike-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        186,
+        186,
+        188
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "flex-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-meteor-dive-windup.png": {
+      "row": "17.31",
+      "file": "calamity-meteor-dive-windup.png",
+      "relpath": "body/calamity-meteor-dive-windup.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        183,
+        183,
+        184
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          24,
+          2
+        ],
+        [
+          17,
+          26,
+          1
+        ],
+        [
+          17,
+          28,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "meteor-dive-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-meteor-dive-windup-side.png": {
+      "row": "17.31",
+      "file": "calamity-meteor-dive-windup-side.png",
+      "relpath": "body/calamity-meteor-dive-windup-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        183,
+        183,
+        184
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          17,
+          24,
+          2
+        ],
+        [
+          18,
+          26,
+          1
+        ],
+        [
+          19,
+          28,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "meteor-dive-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-meteor-dive-hold.png": {
+      "row": "17.32",
+      "file": "calamity-meteor-dive-hold.png",
+      "relpath": "body/calamity-meteor-dive-hold.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        150,
+        150
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          10,
+          3
+        ],
+        [
+          16,
+          10,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "facing": "front",
+      "description": "meteor-dive-hold",
+      "detail": "Actor hidden; code moves/draws shadow."
+    },
+    "calamity-meteor-dive-hold-side.png": {
+      "row": "17.32",
+      "file": "calamity-meteor-dive-hold-side.png",
+      "relpath": "body/calamity-meteor-dive-hold-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        150,
+        150
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          10,
+          3
+        ],
+        [
+          16,
+          10,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        false,
+        false
+      ],
+      "facing": "side",
+      "description": "meteor-dive-hold",
+      "detail": "Actor hidden; code moves/draws shadow."
+    },
+    "calamity-meteor-dive-strike.png": {
+      "row": "17.33",
+      "file": "calamity-meteor-dive-strike.png",
+      "relpath": "body/calamity-meteor-dive-strike.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        190,
+        190,
+        190
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          23,
+          3
+        ],
+        [
+          15,
+          32,
+          3
+        ],
+        [
+          15,
+          41,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            -6
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            -6
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            -12
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "meteor-dive-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-meteor-dive-strike-side.png": {
+      "row": "17.33",
+      "file": "calamity-meteor-dive-strike-side.png",
+      "relpath": "body/calamity-meteor-dive-strike-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        190,
+        190,
+        190
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          23,
+          3
+        ],
+        [
+          15,
+          32,
+          3
+        ],
+        [
+          15,
+          41,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            -1,
+            -6
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            -1,
+            -6
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            0,
+            -12
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "meteor-dive-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-stuck.png": {
+      "row": "17.35",
+      "file": "calamity-stuck.png",
+      "relpath": "body/calamity-stuck.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        128,
+        48
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          41,
+          3
+        ],
+        [
+          15,
+          41,
+          3
+        ],
+        [
+          15,
+          41,
+          3
+        ],
+        [
+          15,
+          41,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            -13
+          ],
+          "power-belt": [
+            0,
+            -11
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -13
+          ],
+          "power-belt": [
+            0,
+            -11
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -13
+          ],
+          "power-belt": [
+            0,
+            -11
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -13
+          ],
+          "power-belt": [
+            0,
+            -11
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "stuck",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-laser-grid-windup.png": {
+      "row": "17.36",
+      "file": "calamity-laser-grid-windup.png",
+      "relpath": "body/calamity-laser-grid-windup.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        186,
+        186,
+        188
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          24,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ],
+        [
+          18,
+          22,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "laser-grid-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-laser-grid-windup-side.png": {
+      "row": "17.36",
+      "file": "calamity-laser-grid-windup-side.png",
+      "relpath": "body/calamity-laser-grid-windup-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        186,
+        186,
+        188
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          24,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ],
+        [
+          18,
+          22,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "laser-grid-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-laser-grid-hold.png": {
+      "row": "17.37",
+      "file": "calamity-laser-grid-hold.png",
+      "relpath": "body/calamity-laser-grid-hold.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        180,
+        180
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          22,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "laser-grid-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-laser-grid-hold-side.png": {
+      "row": "17.37",
+      "file": "calamity-laser-grid-hold-side.png",
+      "relpath": "body/calamity-laser-grid-hold-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        180,
+        180
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          22,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "laser-grid-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-laser-grid-strike.png": {
+      "row": "17.38",
+      "file": "calamity-laser-grid-strike.png",
+      "relpath": "body/calamity-laser-grid-strike.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        203,
+        203,
+        204
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          22,
+          2
+        ],
+        [
+          17,
+          23,
+          2
+        ],
+        [
+          18,
+          24,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "laser-grid-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-laser-grid-strike-side.png": {
+      "row": "17.38",
+      "file": "calamity-laser-grid-strike-side.png",
+      "relpath": "body/calamity-laser-grid-strike-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        203,
+        203,
+        204
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          22,
+          2
+        ],
+        [
+          17,
+          23,
+          2
+        ],
+        [
+          18,
+          24,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "laser-grid-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-sidekick-windup.png": {
+      "row": "17.39",
+      "file": "calamity-sidekick-windup.png",
+      "relpath": "body/calamity-sidekick-windup.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        200,
+        200,
+        200
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          25,
+          1
+        ],
+        [
+          16,
+          24,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "sidekick-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-sidekick-windup-side.png": {
+      "row": "17.39",
+      "file": "calamity-sidekick-windup-side.png",
+      "relpath": "body/calamity-sidekick-windup-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        200,
+        200,
+        200
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          25,
+          1
+        ],
+        [
+          16,
+          24,
+          2
+        ],
+        [
+          17,
+          23,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "sidekick-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-sidekick-hold.png": {
+      "row": "17.40",
+      "file": "calamity-sidekick-hold.png",
+      "relpath": "body/calamity-sidekick-hold.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        180,
+        180
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          25,
+          1
+        ],
+        [
+          16,
+          24,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "sidekick-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-sidekick-hold-side.png": {
+      "row": "17.40",
+      "file": "calamity-sidekick-hold-side.png",
+      "relpath": "body/calamity-sidekick-hold-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        180,
+        180
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          25,
+          1
+        ],
+        [
+          16,
+          24,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "sidekick-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-sidekick-strike.png": {
+      "row": "17.41",
+      "file": "calamity-sidekick-strike.png",
+      "relpath": "body/calamity-sidekick-strike.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        176,
+        176,
+        178
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          26,
+          1
+        ],
+        [
+          16,
+          25,
+          1
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "sidekick-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-sidekick-strike-side.png": {
+      "row": "17.41",
+      "file": "calamity-sidekick-strike-side.png",
+      "relpath": "body/calamity-sidekick-strike-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        176,
+        176,
+        178
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          26,
+          1
+        ],
+        [
+          16,
+          25,
+          1
+        ],
+        [
+          17,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "sidekick-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-ultimate-windup.png": {
+      "row": "17.44",
+      "file": "calamity-ultimate-windup.png",
+      "relpath": "body/calamity-ultimate-windup.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        366,
+        366,
+        368
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "ultimate-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-ultimate-windup-side.png": {
+      "row": "17.44",
+      "file": "calamity-ultimate-windup-side.png",
+      "relpath": "body/calamity-ultimate-windup-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        366,
+        366,
+        368
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "ultimate-windup",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-ultimate-hold.png": {
+      "row": "17.45",
+      "file": "calamity-ultimate-hold.png",
+      "relpath": "body/calamity-ultimate-hold.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        235,
+        235
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          21,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "ultimate-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-ultimate-hold-side.png": {
+      "row": "17.45",
+      "file": "calamity-ultimate-hold-side.png",
+      "relpath": "body/calamity-ultimate-hold-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        235,
+        235
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          21,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "ultimate-hold",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-ultimate-strike.png": {
+      "row": "17.46",
+      "file": "calamity-ultimate-strike.png",
+      "relpath": "body/calamity-ultimate-strike.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        240,
+        240,
+        240
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          21,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "ultimate-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-ultimate-strike-side.png": {
+      "row": "17.46",
+      "file": "calamity-ultimate-strike-side.png",
+      "relpath": "body/calamity-ultimate-strike-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        240,
+        240,
+        240
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          21,
+          2
+        ],
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          23,
+          2
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "ultimate-strike",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-crisis.png": {
+      "row": "17.49",
+      "file": "calamity-crisis.png",
+      "relpath": "body/calamity-crisis.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        258,
+        258,
+        258,
+        258,
+        258,
+        260
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          36,
+          1
+        ],
+        [
+          16,
+          36,
+          1
+        ],
+        [
+          16,
+          36,
+          1
+        ],
+        [
+          16,
+          36,
+          1
+        ],
+        [
+          16,
+          36,
+          1
+        ],
+        [
+          16,
+          36,
+          1
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            -10
+          ],
+          "power-belt": [
+            0,
+            -1
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -10
+          ],
+          "power-belt": [
+            0,
+            -1
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -10
+          ],
+          "power-belt": [
+            0,
+            -1
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -10
+          ],
+          "power-belt": [
+            0,
+            -1
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -10
+          ],
+          "power-belt": [
+            0,
+            -1
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -10
+          ],
+          "power-belt": [
+            0,
+            -1
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "crisis",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-photo-pose.png": {
+      "row": "17.50",
+      "file": "calamity-photo-pose.png",
+      "relpath": "body/calamity-photo-pose.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        96,
+        48
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        1000,
+        1000,
+        1000
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          16,
+          24,
+          0
+        ],
+        [
+          16,
+          22,
+          2
+        ],
+        [
+          16,
+          23,
+          0
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "photo-pose",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-trip.png": {
+      "row": "17.51",
+      "file": "calamity-trip.png",
+      "relpath": "body/calamity-trip.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": false,
+      "frame_ms": [
+        666,
+        666,
+        666,
+        666,
+        666,
+        670
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          23,
+          2
+        ],
+        [
+          17,
+          22,
+          3
+        ],
+        [
+          19,
+          27,
+          1
+        ],
+        [
+          16,
+          38,
+          3
+        ],
+        [
+          16,
+          38,
+          3
+        ],
+        [
+          16,
+          38,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            0
+          ],
+          "power-belt": [
+            0,
+            10
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        },
+        {
+          "cape": [
+            0,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "front",
+      "description": "trip",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-trip-side.png": {
+      "row": "17.51",
+      "file": "calamity-trip-side.png",
+      "relpath": "body/calamity-trip-side.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": false,
+      "frame_ms": [
+        666,
+        666,
+        666,
+        666,
+        666,
+        670
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          15,
+          23,
+          2
+        ],
+        [
+          17,
+          22,
+          3
+        ],
+        [
+          19,
+          27,
+          1
+        ],
+        [
+          16,
+          38,
+          3
+        ],
+        [
+          16,
+          38,
+          3
+        ],
+        [
+          16,
+          38,
+          3
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            -9
+          ],
+          "power-belt": [
+            -4,
+            0
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "trip",
+      "detail": "Body only, attach parts separately."
+    },
+    "calamity-run.png": {
+      "row": "17.52",
+      "file": "calamity-run.png",
+      "relpath": "body/calamity-run.png",
+      "cell_size": [
+        32,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "frame_ms": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        85
+      ],
+      "layout": "horizontal",
+      "head": [
+        [
+          18,
+          24,
+          1
+        ],
+        [
+          18,
+          23,
+          1
+        ],
+        [
+          18,
+          22,
+          1
+        ],
+        [
+          18,
+          23,
+          1
+        ],
+        [
+          18,
+          24,
+          1
+        ],
+        [
+          18,
+          23,
+          1
+        ]
+      ],
+      "part_offsets": [
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        },
+        {
+          "cape": [
+            -11,
+            0
+          ],
+          "power-belt": [
+            8,
+            10
+          ]
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "facing": "side",
+      "description": "run",
+      "detail": "Body only, attach parts separately."
+    }
+  },
+  "parts": {
+    "calamity-cape.png": {
+      "row": "17.56",
+      "file": "calamity-cape.png",
+      "relpath": "parts/calamity-cape.png",
+      "cell_size": [
+        48,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layout": "horizontal",
+      "root": [
+        24,
+        8
+      ],
+      "part": "cape",
+      "state": "intact"
+    },
+    "calamity-cape-broken.png": {
+      "row": "17.57",
+      "file": "calamity-cape-broken.png",
+      "relpath": "parts/calamity-cape-broken.png",
+      "cell_size": [
+        48,
+        48
+      ],
+      "file_size": [
+        192,
+        48
+      ],
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layout": "horizontal",
+      "root": [
+        24,
+        8
+      ],
+      "part": "cape",
+      "state": "broken"
+    },
+    "calamity-power-belt.png": {
+      "row": "17.58",
+      "file": "calamity-power-belt.png",
+      "relpath": "parts/calamity-power-belt.png",
+      "cell_size": [
+        32,
+        16
+      ],
+      "file_size": [
+        128,
+        16
+      ],
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layout": "horizontal",
+      "root": [
+        16,
+        8
+      ],
+      "part": "power-belt",
+      "state": "intact"
+    },
+    "calamity-power-belt-broken.png": {
+      "row": "17.59",
+      "file": "calamity-power-belt-broken.png",
+      "relpath": "parts/calamity-power-belt-broken.png",
+      "cell_size": [
+        32,
+        16
+      ],
+      "file_size": [
+        128,
+        16
+      ],
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layout": "horizontal",
+      "root": [
+        16,
+        8
+      ],
+      "part": "power-belt",
+      "state": "broken"
+    }
+  },
+  "fx": {
+    "calamity-speed-lines.png": {
+      "row": "17.18",
+      "file": "calamity-speed-lines.png",
+      "relpath": "fx/calamity-speed-lines.png",
+      "cell_size": [
+        32,
+        16
+      ],
+      "file_size": [
+        96,
+        16
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-laser-beam.png": {
+      "row": "17.22",
+      "file": "calamity-laser-beam.png",
+      "relpath": "fx/calamity-laser-beam.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-scorch.png": {
+      "row": "17.23",
+      "file": "calamity-scorch.png",
+      "relpath": "fx/calamity-scorch.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        32,
+        16
+      ],
+      "frames": 2,
+      "loop": false,
+      "frame_ms": [
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-flex-ring.png": {
+      "row": "17.30",
+      "file": "calamity-flex-ring.png",
+      "relpath": "fx/calamity-flex-ring.png",
+      "cell_size": [
+        64,
+        64
+      ],
+      "file_size": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-crater.png": {
+      "row": "17.34",
+      "file": "calamity-crater.png",
+      "relpath": "fx/calamity-crater.png",
+      "cell_size": [
+        48,
+        32
+      ],
+      "file_size": [
+        192,
+        32
+      ],
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-cross-beam.png": {
+      "row": "17.47",
+      "file": "calamity-cross-beam.png",
+      "relpath": "fx/calamity-cross-beam.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-aura.png": {
+      "row": "17.48",
+      "file": "calamity-aura.png",
+      "relpath": "fx/calamity-aura.png",
+      "cell_size": [
+        48,
+        64
+      ],
+      "file_size": [
+        192,
+        64
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-main-character.png": {
+      "row": "17.55",
+      "file": "calamity-main-character.png",
+      "relpath": "fx/calamity-main-character.png",
+      "cell_size": [
+        48,
+        64
+      ],
+      "file_size": [
+        192,
+        64
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-part-break.png": {
+      "row": "17.60",
+      "file": "calamity-part-break.png",
+      "relpath": "fx/calamity-part-break.png",
+      "cell_size": [
+        32,
+        32
+      ],
+      "file_size": [
+        160,
+        32
+      ],
+      "frames": 5,
+      "loop": false,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-mood-fx-enraged.png": {
+      "row": "17.65",
+      "file": "calamity-mood-fx-enraged.png",
+      "relpath": "fx/calamity-mood-fx-enraged.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-mood-fx-exhausted.png": {
+      "row": "17.65",
+      "file": "calamity-mood-fx-exhausted.png",
+      "relpath": "fx/calamity-mood-fx-exhausted.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "layout": "horizontal"
+    }
+  },
+  "props": {
+    "calamity-cardboard-kid.png": {
+      "row": "17.42",
+      "file": "calamity-cardboard-kid.png",
+      "relpath": "props/calamity-cardboard-kid.png",
+      "cell_size": [
+        16,
+        32
+      ],
+      "file_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        160,
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "calamity-cardboard-flat.png": {
+      "row": "17.43",
+      "file": "calamity-cardboard-flat.png",
+      "relpath": "props/calamity-cardboard-flat.png",
+      "cell_size": [
+        16,
+        32
+      ],
+      "file_size": [
+        48,
+        32
+      ],
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        160,
+        160,
+        160
+      ],
+      "layout": "horizontal"
+    }
+  },
+  "adds": {
+    "fan-club-cheer.png": {
+      "row": "17.53",
+      "file": "fan-club-cheer.png",
+      "relpath": "adds/fan-club-cheer.png",
+      "cell_size": [
+        16,
+        24
+      ],
+      "file_size": [
+        64,
+        24
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "fan-club-move.png": {
+      "row": "17.61",
+      "file": "fan-club-move.png",
+      "relpath": "adds/fan-club-move.png",
+      "cell_size": [
+        16,
+        24
+      ],
+      "file_size": [
+        64,
+        24
+      ],
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "fan-club-poof.png": {
+      "row": "17.62",
+      "file": "fan-club-poof.png",
+      "relpath": "adds/fan-club-poof.png",
+      "cell_size": [
+        16,
+        24
+      ],
+      "file_size": [
+        64,
+        24
+      ],
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "layout": "horizontal"
+    }
+  },
+  "items": {
+    "meter-fame.png": {
+      "row": "17.54",
+      "file": "meter-fame.png",
+      "relpath": "items/meter-fame.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        32,
+        16
+      ],
+      "frames": 2,
+      "loop": false,
+      "frame_ms": [
+        160,
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "clue-scorch-mark.png": {
+      "row": "17.63",
+      "file": "clue-scorch-mark.png",
+      "relpath": "items/clue-scorch-mark.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        32,
+        16
+      ],
+      "frames": 2,
+      "loop": false,
+      "frame_ms": [
+        160,
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "clue-autograph.png": {
+      "row": "17.64",
+      "file": "clue-autograph.png",
+      "relpath": "items/clue-autograph.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "wanted-calamity.png": {
+      "row": "17.66",
+      "file": "wanted-calamity.png",
+      "relpath": "items/wanted-calamity.png",
+      "cell_size": [
+        64,
+        48
+      ],
+      "file_size": [
+        64,
+        48
+      ],
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "trophy-calamity.png": {
+      "row": "17.67",
+      "file": "trophy-calamity.png",
+      "relpath": "items/trophy-calamity.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "part-calamity-cape.png": {
+      "row": "17.68",
+      "file": "part-calamity-cape.png",
+      "relpath": "items/part-calamity-cape.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "part-calamity-buckle.png": {
+      "row": "17.69",
+      "file": "part-calamity-buckle.png",
+      "relpath": "items/part-calamity-buckle.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "weapon-heroic-gauntlet-blade.png": {
+      "row": "17.70",
+      "file": "weapon-heroic-gauntlet-blade.png",
+      "relpath": "items/weapon-heroic-gauntlet-blade.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "boots-hero-boots.png": {
+      "row": "17.71",
+      "file": "boots-hero-boots.png",
+      "relpath": "items/boots-hero-boots.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "file_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        160
+      ],
+      "layout": "horizontal"
+    },
+    "hat-hero-mask.png": {
+      "row": "17.72",
+      "file": "hat-hero-mask.png",
+      "relpath": "items/hat-hero-mask.png",
+      "cell_size": [
+        20,
+        20
+      ],
+      "file_size": [
+        20,
+        80
+      ],
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "layout": "vertical",
+      "directions": [
+        "down",
+        "right",
+        "left",
+        "up"
+      ]
+    },
+    "wall-trophy-calamity.png": {
+      "row": "17.73",
+      "file": "wall-trophy-calamity.png",
+      "relpath": "items/wall-trophy-calamity.png",
+      "cell_size": [
+        32,
+        32
+      ],
+      "file_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        160
+      ],
+      "layout": "horizontal"
+    }
+  }
+}

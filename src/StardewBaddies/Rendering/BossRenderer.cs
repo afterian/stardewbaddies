@@ -739,7 +739,8 @@ internal sealed class BossRenderer
         if (art == null || adds == null)
             return false;
 
-        bool moving = slime.isMoving() || Math.Abs(slime.xVelocity) + Math.Abs(slime.yVelocity) > 0.5f || slime.yJumpOffset != 0;
+        bool moving = slime.modData.TryGetValue(Ids.KeyAddMoving, out string flag) ? flag == "1"
+            : slime.isMoving() || Math.Abs(slime.xVelocity) + Math.Abs(slime.yVelocity) > 0.5f || slime.yJumpOffset != 0;
         bool side = slime.FacingDirection is 1 or 3;
         string? name = slime.isInvincible() ? adds.Hurt
             : moving ? (side ? adds.HopSide ?? adds.Hop : adds.Hop)

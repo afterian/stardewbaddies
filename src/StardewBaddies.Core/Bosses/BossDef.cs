@@ -138,6 +138,9 @@ public sealed class LureDef
     /// <summary>Walks over to it (false: a tentacle reaches out and grabs it where it lies).</summary>
     public bool Walk { get; set; } = true;
 
+    /// <summary>Works while a player holds one of Items (a trophy for a photo), not dropped on the ground.</summary>
+    public bool Held { get; set; }
+
     /// <summary>Added to the boss's meter once it's done with the lure (the Foreman drags the wood to his dam).</summary>
     public double MeterGain { get; set; }
 
@@ -195,6 +198,9 @@ public sealed class PartDef
 
     /// <summary>Grows back: after breaking, the boss digs (a "dig" hold, open) this long and the part is whole again (0 = never).</summary>
     public int RegrowMs { get; set; }
+
+    /// <summary>Knocked off the boss's meter when it breaks (his cape: a big chunk of fame).</summary>
+    public double MeterLoss { get; set; }
 }
 
 /// <summary>A world boss: one day, somewhere in the valley, announced by a letter the morning it shows up.</summary>
@@ -255,6 +261,29 @@ public sealed class MeterDef
 
     /// <summary>Helpers set off from this many tiles away.</summary>
     public int CarrierFromTiles { get; set; } = 9;
+
+    /// <summary>Added each time the boss hits a player (fame).</summary>
+    public double HitGain { get; set; }
+
+    /// <summary>Helpers that walk up to the boss (or its cut-out) and cheer, adding CheerGain a second each, instead of carrying.</summary>
+    public bool CarriersCheer { get; set; }
+    public double CheerGain { get; set; } = 2;
+
+    /// <summary>Knocked off when a player bonks a cheering helper (it runs off embarrassed).</summary>
+    public double BonkLoss { get; set; }
+
+    /// <summary>Never more than this many helpers about.</summary>
+    public int CarrierMax { get; set; } = 6;
+
+    /// <summary>When full, the boss's next attack is empowered (Main Character): this much damage, then the meter drops to ResetTo.</summary>
+    public bool Empower { get; set; }
+    public double EmpowerDamage { get; set; } = 1.5;
+
+    /// <summary>From this phase on an empty meter holds the boss (an identity crisis), open, then sets it to AfterEmpty (-1 = never).</summary>
+    public int EmptyHoldFromPhase { get; set; } = -1;
+    public string EmptyHold { get; set; } = "crisis";
+    public int EmptyHoldMs { get; set; } = 5000;
+    public double AfterEmpty { get; set; } = 25;
 
     /// <summary>From this phase on the water round it slows players within SlowRadius tiles (-1 = never).</summary>
     public int SlowFromPhase { get; set; } = -1;

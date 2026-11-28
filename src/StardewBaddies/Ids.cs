@@ -63,6 +63,9 @@ internal static class Ids
     /// <summary>A boss's meter: "percent,sections,tileX,tileY" (the Foreman's dam).</summary>
     public const string KeyMeter = Prefix + "/Meter";
 
+    /// <summary>On a helper our code moves: "1" while it walks, "0" while it stands (cheering).</summary>
+    public const string KeyAddMoving = Prefix + "/AddMoving";
+
     /// <summary>Hunter's kit items.</summary>
     public const string SnareItem = "(O)" + Prefix + "_Snare";
     public const string LureItem = "(O)" + Prefix + "_SmellyLure";

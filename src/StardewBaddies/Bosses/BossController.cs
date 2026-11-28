@@ -77,6 +77,12 @@ internal sealed class BossController
     private bool shuffling, squirrelSeen;
     private int nextShuffle, nextZzz;
 
+    /// <summary>Fame: the next attack is empowered (Main Character); hits so far on an interruptible attack; the cut-out.</summary>
+    private bool empowered;
+    private int interruptHits, nextGlow, nextCheer;
+    private Point? sidekick;
+    private bool fanBonkSeen;
+
     /// <summary>A part being dug back up (the held boulder), and parts that have ever broken.</summary>
     private string? digPart;
     private readonly HashSet<string> everBroken = new(StringComparer.OrdinalIgnoreCase);
@@ -209,6 +215,8 @@ internal sealed class BossController
             Brain.Queue(Def.NapWakeAttack);
             Game1.addHUDMessage(new HUDMessage($"You woke {ShortName} up. He's grumpy...") { noIcon = true });
         }
+        if (Brain.State == BossState.Attacking && Brain.Current is { InterruptHits: > 0 } talk && Brain.Beat < Beat.Strike && ++interruptHits >= talk.InterruptHits)
+            Interrupt(talk);
         bool held = Brain.State == BossState.Held;
         var broke = Parts.Hit(held ? Brain.HeldKind : Brain.Current?.Id, held || Brain.Beat == Beat.Recovery);
         Brain.OnHit(1);
@@ -219,6 +227,30 @@ internal sealed class BossController
             BreakPart(broke);
         }
         Write(force: true);
+    }
+
+    /// <summary>Hit enough mid-speech: the attack is off, he loses fame, and he may trip over his cape.</summary>
+    private void Interrupt(AttackDef talk)
+    {
+        interruptHits = 0;
+        ClearZones();
+        Location.playSound("cancel");
+        if (talk.InterruptLoss > 0)
+            AddMeter(-talk.InterruptLoss);
+        if (Brain.State == BossState.Held)
+            return; // the meter emptied: an identity crisis took over
+        if (talk.InterruptHold != null && (talk.InterruptNeedsPart == null || !Parts.GroupBroken(talk.InterruptNeedsPart)))
+        {
+            Brain.Hold(talk.InterruptHold, talk.InterruptHoldMs, 1.5);
+            Game1.addHUDMessage(new HUDMessage($"Interrupted! {ShortName} trips over his cape.") { noIcon = true });
+        }
+        else
+        {
+            Brain.Flinch(900);
+            flinchPart = "";
+            Monster.modData[Ids.KeyFlinchMs] = "900";
+            Game1.addHUDMessage(new HUDMessage($"Interrupted! {ShortName} loses his place.") { noIcon = true });
+        }
     }
 
     /// <summary>A part snapped: effect, flinch, drop.</summary>
@@ -237,6 +269,8 @@ internal sealed class BossController
             Game1.createItemDebris(ItemRegistry.Create(part.Drop), Monster.getStandingPosition(), random.Next(4), Location);
         ClearZones();
         everBroken.Add(part.Id);
+        if (part.MeterLoss > 0)
+            AddMeter(-part.MeterLoss);
         if (part.RegrowMs > 0)
             digPart = part.Id;
         Brain.Flinch(part.FlinchMs);
@@ -333,6 +367,9 @@ internal sealed class BossController
                 int lastDir = zoneDir;
                 ClearZones();
                 lead = PickLead(ev.Attack!);
+                interruptHits = 0;
+                if (ev.Attack!.Lines.Count > 0)
+                    Game1.addHUDMessage(new HUDMessage($"{ShortName}: \"{ev.Attack.Lines[random.Next(ev.Attack.Lines.Count)]}\"") { noIcon = true });
                 if (ev.Attack!.Zone.OnSelf || target == null)
                 {
                     if (ev.Attack.Turn is { } turn)
@@ -558,7 +595,11 @@ internal sealed class BossController
         }
 
         double scale = attack.WeakenedWithout != null && Parts.GroupBroken(attack.WeakenedWithout) ? attack.WeakenedDamage : 1;
+        bool big = empowered && attack.Damage > 0 && Brain.State == BossState.Attacking;
+        if (big)
+            scale *= Def.Meter?.EmpowerDamage ?? 1.5;
         int damage = Difficulty.ScaleDamage((int)Math.Round(attack.Damage * scale));
+        int playersHit = 0;
         bool slows = attack.SlowMs > 0 && Brain.Phase >= attack.SlowFromPhase;
         foreach (Farmer f in Location.farmers)
         {
@@ -567,7 +608,10 @@ internal sealed class BossController
             if (!inside)
                 continue;
             if (damage > 0)
+            {
                 f.takeDamage(damage, false, Monster);
+                playersHit++;
+            }
             if (attack.Grab && grabbed == null)
                 StartGrab(f, attack);
             else if (attack.Knockback > 0 || damage <= 0)
@@ -624,6 +668,26 @@ internal sealed class BossController
 
         if (attack.Decoys > 0)
             SpawnDecoys(attack);
+
+        if (big)
+        {
+            empowered = false;
+            meter?.Reset();
+        }
+        if (meter != null && Def.Meter!.HitGain > 0 && playersHit > 0)
+            AddMeter(Def.Meter.HitGain * playersHit);
+        if (meter != null && attack.MeterGain > 0)
+            AddMeter(attack.MeterGain);
+        if (attack.Sidekick)
+        {
+            var (kx, ky) = Dir(zoneDir);
+            Vector2 at = Clamp((Monster.Position / Tile + new Vector2(-ky, kx) * 2) * Tile);
+            sidekick = new Point((int)(at.X / Tile), (int)(at.Y / Tile));
+            marks.RemoveAll(m => m.Kind == "sidekick");
+            marks.Add(("sidekick", sidekick.Value, 0));
+            marksDirty = true;
+            Location.playSound("woodyStep");
+        }
 
         if (attack.HideBushes > 0)
             Hide(attack);
@@ -892,6 +956,19 @@ internal sealed class BossController
     {
         Vector2 me = BossRenderer.Ground(Monster);
         float range = (float)(lure.RangeTiles * Tile);
+        if (lure.Held)
+        {
+            foreach (Farmer f in Location.farmers)
+                if (f.ActiveObject is { } held && lure.Items.Contains(held.QualifiedItemId) && Vector2.Distance(f.getStandingPosition(), me) <= range)
+                {
+                    at = f.getStandingPosition();
+                    consume = () => { };
+                    return true;
+                }
+            at = Vector2.Zero;
+            consume = () => { };
+            return false;
+        }
         foreach (var (kind, tile, until) in lure.KitLure ? marks : Enumerable.Empty<(string, Point, int)>())
         {
             Vector2 p = new(tile.X * Tile + 32, tile.Y * Tile + 48);
@@ -1352,11 +1429,28 @@ internal sealed class BossController
     {
         if (meter == null)
             return;
-        if (meter.Add(amount) && Def.Meter!.FullAttack is { } full)
+        var md = Def.Meter!;
+        if (meter.Add(amount))
         {
-            Brain.Queue(full);
-            Location.playSound("waterSlosh");
-            Game1.addHUDMessage(new HUDMessage($"The dam is finished! {ShortName} is about to flood the lake...") { noIcon = true });
+            if (md.FullAttack is { } full)
+            {
+                Brain.Queue(full);
+                Location.playSound("waterSlosh");
+                Game1.addHUDMessage(new HUDMessage($"The dam is finished! {ShortName} is about to flood the lake...") { noIcon = true });
+            }
+            if (md.Empower && !empowered)
+            {
+                empowered = true;
+                Location.playSound("yoba");
+                Game1.addHUDMessage(new HUDMessage($"{ShortName} is the MAIN CHARACTER! His next move is a big one.") { noIcon = true });
+            }
+        }
+        if (amount < 0 && meter.Value <= 0 && md.EmptyHoldFromPhase >= 0 && Brain.Phase >= md.EmptyHoldFromPhase
+            && Brain.Hold(md.EmptyHold, md.EmptyHoldMs, 1.5))
+        {
+            ClearZones();
+            meter.Add(md.AfterEmpty);
+            Game1.addHUDMessage(new HUDMessage($"{ShortName} sits down on the fountain. \"Am I even a hero?\"") { noIcon = true });
         }
         Write(force: true);
     }
@@ -1372,12 +1466,20 @@ internal sealed class BossController
             nextCarrierAt = clockMs + 4000;
         if (every <= 0)
             nextCarrierAt = Math.Max(nextCarrierAt, clockMs + 1000);
-        else if (clockMs >= nextCarrierAt && carriers.Count < 6)
+        else if (clockMs >= nextCarrierAt && carriers.Count < md.CarrierMax)
         {
             SpawnCarriers(md);
             nextCarrierAt = clockMs + every;
         }
         MoveCarriers(md, elapsedMs);
+        if (md.CarriersCheer && clockMs >= nextCheer)
+        {
+            nextCheer = clockMs + 1000;
+            int cheering = carriers.Count(c => c.modData.GetValueOrDefault(Ids.KeyAddMoving) == "0");
+            if (cheering > 0)
+                AddMeter(cheering * md.CheerGain);
+        }
+        UpdateFame();
 
         if (md.SlowFromPhase >= 0 && Brain.Phase >= md.SlowFromPhase && clockMs >= nextWaterCheck)
         {
@@ -1388,13 +1490,41 @@ internal sealed class BossController
         }
     }
 
+    /// <summary>Main Character glow, and players knocking the cut-out flat.</summary>
+    private void UpdateFame()
+    {
+        if (empowered && clockMs >= nextGlow && Art is { Empowered: { } glow } glowArt)
+        {
+            nextGlow = clockMs + 700;
+            arts.Broadcast(Location, glowArt, glow, BossRenderer.Ground(Monster));
+        }
+        if (sidekick is not { } kid)
+            return;
+        foreach (Farmer f in Location.farmers)
+        {
+            if (!f.UsingTool || f.CurrentTool == null)
+                continue;
+            Vector2 tl = f.GetToolLocation();
+            if (Math.Abs((int)(tl.X / Tile) - kid.X) > 1 || Math.Abs((int)(tl.Y / Tile) - kid.Y) > 1)
+                continue;
+            sidekick = null;
+            marks.RemoveAll(m => m.Kind == "sidekick");
+            marksDirty = true;
+            Location.playSound("woodyHit");
+            if (Art is { SidekickFlat: { } flat } art)
+                arts.Broadcast(Location, art, flat, new Vector2(kid.X * Tile + 32, kid.Y * Tile + 48));
+            break;
+        }
+    }
+
     private void SpawnCarriers(MeterDef md)
     {
         double start = random.NextDouble() * Math.PI * 2;
         for (int i = 0; i < md.CarrierCount; i++)
         {
             double a = start + (i - (md.CarrierCount - 1) / 2.0) * 0.5;
-            Vector2 at = MeterCenter + new Vector2((float)Math.Cos(a), (float)Math.Sin(a)) * md.CarrierFromTiles * Tile;
+            Vector2 from = md.CarriersCheer ? BossRenderer.Ground(Monster) : MeterCenter;
+            Vector2 at = from + new Vector2((float)Math.Cos(a), (float)Math.Sin(a)) * md.CarrierFromTiles * Tile;
             if (!Location.isTileOnMap(new Vector2((int)(at.X / Tile), (int)(at.Y / Tile))))
                 continue;
             var c = new GreenSlime(at - new Vector2(32, 32), ParseTint(Def.Tint))
@@ -1415,7 +1545,7 @@ internal sealed class BossController
         if (!carriersAnnounced)
         {
             carriersAnnounced = true;
-            Game1.addHUDMessage(new HUDMessage("Apprentices are carrying sticks to the dam! Bonk them.") { noIcon = true });
+            Game1.addHUDMessage(new HUDMessage(md.CarriersCheer ? $"{ShortName}'s fan club is here! Their cheering makes him stronger." : "Apprentices are carrying sticks to the dam! Bonk them.") { noIcon = true });
         }
     }
 
@@ -1432,6 +1562,34 @@ internal sealed class BossController
                 if (Art is { CarrierDrop: { } drop } art)
                     arts.Broadcast(Location, art, drop, BossRenderer.Ground(c));
                 Location.playSound("woodyHit");
+                if (md.CarriersCheer && md.BonkLoss > 0)
+                {
+                    AddMeter(-md.BonkLoss);
+                    if (!fanBonkSeen)
+                    {
+                        fanBonkSeen = true;
+                        Game1.addHUDMessage(new HUDMessage("The fan runs off, embarrassed.") { noIcon = true });
+                    }
+                }
+                continue;
+            }
+            if (md.CarriersCheer)
+            {
+                // Fans walk up to him (or his cut-out) and cheer.
+                Vector2 me = BossRenderer.Ground(Monster);
+                Vector2 goal = sidekick is { } kid && Vector2.Distance(new Vector2(kid.X * Tile + 32, kid.Y * Tile + 48), c.getStandingPosition()) < Vector2.Distance(me, c.getStandingPosition())
+                    ? new Vector2(kid.X * Tile + 32, kid.Y * Tile + 48) : me;
+                Vector2 g = goal - c.getStandingPosition();
+                bool walking = g.Length() > 2.5f * Tile;
+                c.modData[Ids.KeyAddMoving] = walking ? "1" : "0";
+                if (walking)
+                {
+                    g.Normalize();
+                    c.Position += g * (float)(md.CarrierSpeed * elapsedMs / 16.0);
+                    c.FacingDirection = Math.Abs(g.X) > Math.Abs(g.Y) ? (g.X > 0 ? 1 : 3) : (g.Y > 0 ? 2 : 0);
+                }
+                else
+                    c.FacingDirection = Math.Abs(g.X) > Math.Abs(g.Y) ? (g.X > 0 ? 1 : 3) : (g.Y > 0 ? 2 : 0);
                 continue;
             }
             Vector2 d = MeterCenter - c.getStandingPosition();

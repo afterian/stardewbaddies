@@ -174,6 +174,25 @@ public sealed class AttackDef
     /// <summary>The thrown thing stops in the middle of the zone and stays as cover nobody can walk through.</summary>
     public bool Cover { get; set; }
 
+    /// <summary>Added to the boss's meter when the attack strikes (a finished monologue, a flex that makes fans cheer).</summary>
+    public double MeterGain { get; set; }
+
+    /// <summary>
+    /// Interrupted by this many hits before the strike (a monologue): it's cancelled, InterruptLoss comes off the
+    /// meter, and the boss is held as InterruptHold for InterruptHoldMs (only while InterruptNeedsPart is intact).
+    /// </summary>
+    public int InterruptHits { get; set; }
+    public double InterruptLoss { get; set; }
+    public string? InterruptHold { get; set; }
+    public int InterruptHoldMs { get; set; } = 3000;
+    public string? InterruptNeedsPart { get; set; }
+
+    /// <summary>Speech: one line at random is shown when the attack starts.</summary>
+    public List<string> Lines { get; set; } = new();
+
+    /// <summary>Throws down a cut-out near the boss; cheering helpers gather round it too.</summary>
+    public bool Sidekick { get; set; }
+
     /// <summary>Use only when the target is at least this far away (tiles).</summary>
     public double MinRange { get; set; }
 

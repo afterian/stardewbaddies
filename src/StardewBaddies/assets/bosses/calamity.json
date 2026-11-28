@@ -1,0 +1,238 @@
+{
+  // Captain Calamity, the hero gone rogue: a world boss in front of the community center (unlocks at mine floor 100).
+  // Values are for Normal; Relaxed (default) and Souls scale them. Times in ms, distances in tiles.
+  // Three acts (docs/world-boss-fights.md). Signature: the fame meter. It fills when he hits someone, finishes a
+  // monologue, flexes, or his fans cheer near him. Full fame makes him the Main Character: his next attack hits
+  // harder and he glows. Drain it by interrupting monologues, bonking fans (they run off embarrassed) and breaking
+  // his cape. In Act 3 an empty meter gives him an identity crisis: he sits down, open for 5 s.
+  "Id": "Calamity",
+  "Name": "Captain Calamity",
+  "Health": 9500,
+  "ContactDamage": 12,
+  "MoveSpeed": 1.8,
+  "WakeRangeTiles": 7,
+  "WakeMs": 1500,
+  "GapMs": 1000,
+  "Poise": 20,
+  "StaggerMs": 2500,
+  "StaggerDamageTaken": 1.5,
+  "Scale": 1.75,
+  "Tint": "70,90,200",
+  "HitWidth": 2,
+  "HitHeight": 2.5,
+  "ArenaRadius": 10,
+  "RestDamageTaken": 1.5,
+  "World": {
+    "Location": "Town",
+    "TileX": 52,
+    "TileY": 26,
+    "UnlockMineLevel": 100,
+    "Letter": "@,^A man in a cape keeps landing in front of the community center and asking people to clap. He says he's a hero. He punched the bench.^^If he starts one of his speeches, interrupt him. He gets worse when people cheer, so shoo his fan club away.^^He's terribly vain. Hold up one of your trophies and he'll stop to pose for a photo.^^   -Mayor Lewis[#]A hero in town"
+  },
+  "Meter": {
+    "Name": "Fame",
+    "Max": 100,
+    "Start": 30,
+    "Sections": 1,
+    "ResetTo": 40,
+    "Empower": true,
+    "EmpowerDamage": 1.5,
+    "HitGain": 8,
+    // Fans walk up and cheer, two at a time (never more than three about), adding 2 fame a second each. A bonk
+    // sends one off embarrassed (-10). Act 2 adds his cardboard sidekick: fans gather round that too.
+    "CarriersCheer": true,
+    "CheerGain": 2,
+    "BonkLoss": 10,
+    "CarrierMax": 3,
+    "CarrierEveryMs": [20000, 15000, 15000],
+    "CarrierCount": 2,
+    "CarrierSpeed": 1.2,
+    "CarrierFromTiles": 8,
+    // Act 3: an empty meter is an identity crisis, open for 5 s, then he pulls himself together at 25.
+    "EmptyHoldFromPhase": 2,
+    "EmptyHold": "crisis",
+    "EmptyHoldMs": 5000,
+    "AfterEmpty": 25
+  },
+  // A Smelly Lure does nothing. Holding any boss trophy near him makes him stop and pose for a photo, open for 3 s.
+  "Lure": { "Categories": [], "Items": ["(O)afterian.StardewBaddies_BartholomewAntler", "(O)afterian.StardewBaddies_ChoirCandle", "(O)afterian.StardewBaddies_CindershellPlate", "(O)afterian.StardewBaddies_DeepHeartShard", "(O)afterian.StardewBaddies_TwinEmbers", "(O)afterian.StardewBaddies_ForemanHardHatTrophy", "(O)afterian.StardewBaddies_GlasswingScale", "(O)afterian.StardewBaddies_GrindstoneHeart", "(O)afterian.StardewBaddies_GuestEyelash", "(O)afterian.StardewBaddies_MossfootTuft", "(O)afterian.StardewBaddies_MudmawCore", "(O)afterian.StardewBaddies_RimebackIcicle", "(O)afterian.StardewBaddies_RootmotherCrown", "(O)afterian.StardewBaddies_RustvowOath", "(O)afterian.StardewBaddies_TidebeastEye", "(O)afterian.StardewBaddies_WardensEye", "(O)afterian.StardewBaddies_WyrmlingHorn"], "Held": true, "Walk": false, "RangeTiles": 6, "SniffMs": 300, "EatMs": 3000, "DamageTaken": 1.4, "KitLure": false, "Message": "{0} spots a trophy. Photo op!" },
+  "Attacks": [
+    {
+      // He crouches, cape billowing, then a lane is marked. Step off it. Gone once the cape breaks.
+      "Id": "fly-punch",
+      "WindupMs": 700,
+      "HoldMs": 900,
+      "StrikeMs": 350,
+      "RecoveryMs": 1300,
+      "Zone": { "Shape": "Line", "Length": 7, "Width": 1, "OnSelf": true },
+      "Dash": true,
+      "NeedsPart": "cape",
+      "Damage": 22,
+      "MinRange": 2,
+      "Weight": 3,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Cape broken: he runs at you instead, slower and embarrassed. A shorter lane, more time.
+      "Id": "run-punch",
+      "NeedsBroken": "cape",
+      "WindupMs": 800,
+      "HoldMs": 1100,
+      "StrikeMs": 500,
+      "RecoveryMs": 1500,
+      "Zone": { "Shape": "Line", "Length": 5, "Width": 1, "OnSelf": true },
+      "Dash": true,
+      "Damage": 18,
+      "MinRange": 2,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Hands on hips, eyes glowing, then the sweep is marked as an arc in front. Get out of it. Weaker once the
+      // power belt breaks.
+      "Id": "eye-laser",
+      "WindupMs": 800,
+      "HoldMs": 1000,
+      "StrikeMs": 400,
+      "RecoveryMs": 1200,
+      "Zone": { "Shape": "Arc", "Radius": 4, "OnSelf": true },
+      "WeakenedWithout": "power-belt",
+      "Damage": 22,
+      "MaxRange": 5,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Arms up, then a ring. Back off: it pushes you back, and the fans love it (+fame).
+      "Id": "flex",
+      "WindupMs": 700,
+      "HoldMs": 900,
+      "StrikeMs": 300,
+      "RecoveryMs": 1300,
+      "Zone": { "Shape": "Circle", "Radius": 3, "OnSelf": true },
+      "Knockback": 14,
+      "MeterGain": 10,
+      "Damage": 16,
+      "MaxRange": 4,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // A pose and a speech. Hit him 6 times to interrupt it (-20 fame). Let him finish and he gets +20.
+      "Id": "monologue",
+      "WindupMs": 500,
+      "HoldMs": 4000,
+      "StrikeMs": 300,
+      "RecoveryMs": 600,
+      "Zone": { "Shape": "Circle", "Radius": 0, "OnSelf": true },
+      "InterruptHits": 6,
+      "InterruptLoss": 20,
+      "MeterGain": 20,
+      "Lines": [
+        "Citizens! Behold your hero!",
+        "Justice never sleeps. I nap, but justice doesn't.",
+        "This is the part where you applaud.",
+        "My cape? Custom. Hand washed. Thank you for asking.",
+        "Evil fears me. So do benches.",
+        "They'll write songs about this. I've written three already.",
+        "Stand back, citizen. Heroing in progress!"
+      ],
+      "Damage": 0,
+      "Weight": 2
+    },
+    {
+      // Act 2: he leaps up, then his shadow circle follows you and locks. Leave it. He's stuck head-first in the
+      // paving for 2.5 s.
+      "Id": "meteor-dive",
+      "FromPhase": 1,
+      "WindupMs": 600,
+      "TrackMs": 1200,
+      "HoldMs": 1200,
+      "StrikeMs": 300,
+      "RecoveryMs": 2500,
+      "Zone": { "Shape": "Circle", "Radius": 2, "Tracks": true },
+      "Damage": 26,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.5
+    },
+    {
+      // Act 2: his eyes glow, then two crossing lines are marked over you. Stand in a corner square.
+      "Id": "laser-grid",
+      "FromPhase": 1,
+      "WindupMs": 800,
+      "HoldMs": 1200,
+      "StrikeMs": 400,
+      "RecoveryMs": 1200,
+      "Zone": { "Shape": "Cross", "Length": 5, "Width": 1 },
+      "WeakenedWithout": "power-belt",
+      "Damage": 22,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Act 2: he throws down a cardboard Kid Calamity. Fans gather round it. Bonk it flat or ignore it.
+      "Id": "sidekick",
+      "FromPhase": 1,
+      "WindupMs": 600,
+      "HoldMs": 500,
+      "StrikeMs": 300,
+      "RecoveryMs": 900,
+      "Zone": { "Shape": "Circle", "Radius": 0, "OnSelf": true },
+      "Sidekick": true,
+      "Damage": 0,
+      "Weight": 1
+    },
+    {
+      // Act 3: a long charging speech, then a cross-shaped beam with four safe corners. Interrupt it (6 hits) with
+      // the cape intact and he trips on his cape, open for 4 s. Or stand in a corner.
+      "Id": "ultimate",
+      "FromPhase": 2,
+      "WindupMs": 1500,
+      "HoldMs": 2500,
+      "StrikeMs": 500,
+      "RecoveryMs": 2000,
+      "Zone": { "Shape": "Cross", "Length": 8, "Width": 3, "OnSelf": true },
+      "InterruptHits": 6,
+      "InterruptLoss": 15,
+      "InterruptHold": "trip",
+      "InterruptHoldMs": 4000,
+      "InterruptNeedsPart": "cape",
+      "Lines": [
+        "Now witness... my ULTIMATE MOVE!",
+        "Calamity... Cosmic... Something... BEAM!",
+        "I've been saving this one for the trailer!"
+      ],
+      "Damage": 30,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.5
+    }
+  ],
+  "Parts": [
+    // Exposed after a flying punch and a meteor dive. Breaking it ends the flying punch and costs 30 fame.
+    { "Id": "cape", "Group": "cape", "Hits": 7, "ExposedDuring": ["fly-punch", "meteor-dive"], "MeterLoss": 30, "Drop": "(O)afterian.StardewBaddies_CapeTatter" },
+    // Exposed during the flex. Breaking it weakens the eye laser and the laser grid.
+    { "Id": "power-belt", "Group": "power-belt", "Hits": 6, "ExposedDuring": ["flex"], "Drop": "(O)afterian.StardewBaddies_LightningBuckle" }
+  ],
+  "Phases": [
+    {
+      // Act 2, The Comeback Arc: enraged. Meteor dives, laser grids and the cardboard sidekick join in.
+      "AtHealth": 0.65,
+      "PaceScale": 0.9,
+      "Message": "{0} is staging a comeback!",
+      "Roar": { "Id": "comeback-roar", "WindupMs": 300, "HoldMs": 1400, "StrikeMs": 0, "RecoveryMs": 500, "Zone": { "Shape": "Circle", "Radius": 2, "OnSelf": true }, "Damage": 0 }
+    },
+    {
+      // Act 3, The Final Act: exhausted, cape tangled, longer recoveries. The ultimate move and the identity crisis.
+      "AtHealth": 0.3,
+      "PaceScale": 1.25,
+      "Message": "{0} is out of breath. This is his final act...",
+      "Roar": { "Id": "final-roar", "WindupMs": 300, "HoldMs": 1200, "StrikeMs": 0, "RecoveryMs": 600, "Zone": { "Shape": "Circle", "Radius": 1, "OnSelf": true }, "Damage": 0 }
+    }
+  ],
+  "Drops": [
+    { "ItemId": "(O)afterian.StardewBaddies_CalamityCapeScrap", "Min": 1, "Max": 1, "Chance": 1 },
+    { "ItemId": "(O)afterian.StardewBaddies_EliteEssence", "Min": 5, "Max": 8, "Chance": 1 },
+    { "ItemId": "(O)337", "Min": 1, "Max": 2, "Chance": 0.5 },
+    { "ItemId": "(O)74", "Min": 1, "Max": 1, "Chance": 0.15 }
+  ]
+}

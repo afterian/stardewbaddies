@@ -31,6 +31,10 @@ public static class Holds
     public const string Flushed = "flushed";
     public const string Dig = "dig";
 
+    /// <summary>An identity crisis on the fountain edge, tripping on the cape, posing for a photo.</summary>
+    public const string Crisis = "crisis";
+    public const string Trip = "trip";
+
     public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        { StuckTree, Rest, Snare, Sniff, LureWalk, Eat, Stranded, Dizzy, Sulk, Hiding, Flushed, Dig };
+        { StuckTree, Rest, Snare, Sniff, LureWalk, Eat, Stranded, Dizzy, Sulk, Hiding, Flushed, Dig, Crisis, Trip };
 }

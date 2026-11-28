@@ -142,6 +142,7 @@ Full frame lists for all of them are in Batches 4-20 further down, one batch per
 
 | Batch | Boss | Rows |
 | --- | --- | --- |
+| 2b | Bartholomew additions and the hunter's kit | 28 |
 | 4 | Rootmother (floor 20) | 27 |
 | 5 | Sir Rustvow, the Empty Armour (floor 30) | 28 |
 | 6 | Rimeback (floor 40) | 27 |
@@ -153,12 +154,12 @@ Full frame lists for all of them are in Batches 4-20 further down, one batch per
 | 12 | Magma Wyrmling (floor 100) | 27 |
 | 13 | Obsidian Warden (floor 110) | 27 |
 | 14 | The Deep Heart (floor 120) | 24 |
-| 15 | The Dam Foreman (world) | 46 |
-| 16 | Old Mossfoot, the Sasquatch (world) | 45 |
-| 17 | Captain Calamity, the hero gone rogue (world) | 48 |
-| 18 | Doctor Drizzle and the Weather Engine (world) | 43 |
-| 19 | The Thing Beneath the Tide (world) | 51 |
-| 20 | The Many-Eyed Guest (world) | 40 |
+| 15 | The Dam Foreman (world) | 68 |
+| 16 | Old Mossfoot, the Sasquatch (world) | 72 |
+| 17 | Captain Calamity, the hero gone rogue (world) | 73 |
+| 18 | Doctor Drizzle and the Weather Engine (world) | 66 |
+| 19 | The Thing Beneath the Tide (world) | 72 |
+| 20 | The Many-Eyed Guest (world) | 62 |
 
 ### Mine bosses, floors 20-120
 
@@ -179,6 +180,8 @@ Full frame lists for all of them are in Batches 4-20 further down, one batch per
 
 
 ### World bosses
+
+Every world boss now has a three-act fight with a signature mechanic, rests and a lure; the full design is in `docs/world-boss-fights.md`. The table below is the short version; the batches have every strip.
 
 World bosses add three things on top of the standard set: **breakable parts** (an intact and a broken overlay per part, matching every body frame), **mood variants** (Enraged and Exhausted versions of idle and move; Enraged can be a palette swap plus steam, Exhausted needs drooping frames), and **clues** that lead players to them.
 
@@ -317,6 +320,82 @@ Each part needs the 4 head poses (0 level, 1 lowered, 2 raised, 3 tilted back), 
 **Batch 2 total:** 68 files (53 rows, plus 15 side-facing copies of the front + side strips). Until they land, the code can show a tinted, scaled vanilla sprite as a placeholder, as it did for Mudmaw.
 
 Rough count: about 50-70 strips per world boss including parts and moods, so roughly 400 strips for the seven.
+
+## Batch 2b: Bartholomew's deeper fight (additions)
+
+New strips for his Act 2 and Act 3 (see `docs/world-boss-fights.md`). Same rules as Batch 2: 96 x 64 body cels without antlers or nest, a `head` point per cel in the manifest, side strips named `-side`. Also the shared hunter's kit, which comes with the first world boss kill.
+
+### Attack 4, Antler sweep (Act 2) (teaches: go behind him)
+
+He lowers his head and swings his antlers back; a half circle in front is marked. Needs at least one antler.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 2b.1 | `bartholomew-antler-sweep-windup.png` | front + side | 3 | No | Head low, antlers swung back to one side |
+| 2b.2 | `bartholomew-antler-sweep-hold.png` | front + side | 2 | Yes | Holding, antlers trembling, nose low (nest exposed) |
+| 2b.3 | `bartholomew-antler-sweep-strike.png` | front + side | 3 | No | Big sweep across the front |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 2b.4 | `bartholomew-sweep-arc.png` | 96 x 48 | 4 | No | Dust arc along the sweep |
+
+### Attack 5, Mud wallow (Act 2) (teaches: stay off the mud)
+
+He flops onto his side and rolls; mud patches appear; when he gets up he shakes off a ring of splats.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 2b.5 | `bartholomew-mud-wallow-windup.png` | front + side | 3 | No | Flops onto his side with a happy grunt |
+| 2b.6 | `bartholomew-mud-wallow-hold.png` | front + side | 2 | Yes | Rolling back and forth, legs in the air |
+| 2b.7 | `bartholomew-mud-wallow-strike.png` | front + side | 3 | No | Stands and shakes like a wet dog |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 2b.8 | `bartholomew-mud-patch.png` | 16 x 16 | 2 | Yes | Mud patch that slows (fades after 6 s) |
+| 2b.9 | `bartholomew-mud-shake.png` | 64 x 64 | 4 | No | Ring of mud splats flung off |
+
+### Attack 6, The Big Flop (Act 3, once) (teaches: run to the safe spot)
+
+He climbs onto a log, wobbles, and flops: a huge ring with a safe spot right under his nose. Then he's stuck on his back for 5 s.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 2b.10 | `bartholomew-big-flop-windup.png` | front + side | 3 | No | Clambers onto a log, wobbling |
+| 2b.11 | `bartholomew-big-flop-hold.png` | front + side | 2 | Yes | Balancing on the log, eyes wide |
+| 2b.12 | `bartholomew-big-flop-strike.png` | front + side | 3 | No | Huge flop |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 2b.13 | `bartholomew-big-shockwave.png` | 128 x 96 | 5 | No | Big shockwave ring |
+
+### Double charge, the tree trick, lures and rests
+
+The double charge reuses the charge strips plus a turn. Gerald's warning is the fight's built-in tell while the nest is intact.
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 2b.14 | `bartholomew-charge-turn.png` | 96 x 64 | 4 | No | Front + side. Skids at the end of a lane, spins round for the second charge (Act 2) |
+| 2b.15 | `bartholomew-stuck-tree.png` | 96 x 64 | 4 | Yes | Front + side. Antlers jammed in a tree trunk, legs scrabbling, leaves falling (4 s) |
+| 2b.16 | `bartholomew-sniff.png` | 96 x 64 | 3 | Yes | Front + side. Nose up, sniffing: he's smelled fruit (lure) |
+| 2b.17 | `bartholomew-eat.png` | 96 x 64 | 6 | Yes | Front + side. Munching fruit happily, back to you, tail wagging (5 s) |
+| 2b.18 | `bartholomew-sit.png` | 96 x 64 | 4 | Yes | Front. Sits down with a thump, tongue out, panting (Act 3 rest, 3 s) |
+| 2b.19 | `bartholomew-on-back.png` | 96 x 64 | 4 | Yes | Front. On his back after the Big Flop, legs paddling (5 s) |
+| 2b.20 | `bartholomew-leaves-fall.png` | 32 x 32 | 4 | No | Leaves shaken down from the tree he hit |
+| 2b.21 | `bartholomew-river-splash.png` | 32 x 32 | 4 | No | Splash puddle from a belly-flop by the river (slows 2 s) |
+| 2b.22 | `bartholomew-fruit-crunch.png` | 16 x 16 | 4 | No | Crumbs and juice as he eats |
+| 2b.23 | `gerald-alert.png` | 16 x 16 | 3 | No | Gerald pops up from the nest with a "!" before each attack |
+| 2b.24 | `gerald-leaves.png` | 16 x 16 | 6 | No | Gerald flies off in a huff when the nest breaks |
+
+### Hunter's kit (shared by every world boss)
+
+| # | File | Size | What it shows |
+| --- | --- | --- | --- |
+| 2b.25 | `item-snare.png` | 16 x 16 | Item: **Snare**. A loop of fiber rope on a hardwood peg |
+| 2b.26 | `item-smelly-lure.png` | 16 x 16 | Item: **Smelly Lure**. A sticky ball of fruit and sap with stink lines |
+| 2b.27 | `snare-placed.png` | 16 x 16 | Snare on the ground (1 cel, plus a 3-cel snap when triggered: `snare-snap.png`) |
+| 2b.28 | `snare-hold.png` | 48 x 32 | Rope wrapped round a boss's feet (4-cel loop, drawn over any boss) |
+
+**Batch 2b total:** about 28 rows, plus side copies of the front + side strips.
 
 ## Batch 3: boss rewards (Mudmaw and Bartholomew)
 
@@ -1319,34 +1398,93 @@ He whacks the ground with his tail; a splash circle around the impact point.
 | --- | --- | --- | --- | --- | --- |
 | 15.27 | `foreman-splash.png` | 48 x 48 | 4 | No | Muddy water splash ring |
 
+### Attack 4, Log roll (Act 2) (teaches: stand in a gap)
+
+He lines up three logs on the dam and shoves them down three lanes in order, left to right, with gaps.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 15.28 | `foreman-log-roll-windup.png` | front + side | 3 | No | Lines up logs at the top of the dam |
+| 15.29 | `foreman-log-roll-hold.png` | front + side | 2 | Yes | Paws on the logs, eye twitching |
+| 15.30 | `foreman-log-roll-strike.png` | front + side | 3 | No | Shoves; logs roll |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 15.31 | `foreman-rolling-log.png` | 48 x 16 | 4 | Yes | Log rolling down a lane |
+
+### Attack 5, Gnaw dash (Act 2) (teaches: step off each segment)
+
+Teeth chatter, then he buzzes along a zigzag of three short marked lines and ends dizzy.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 15.32 | `foreman-gnaw-dash-windup.png` | front + side | 3 | No | Teeth chatter, crouches |
+| 15.33 | `foreman-gnaw-dash-hold.png` | front + side | 2 | Yes | Teeth a blur, whole body vibrating |
+| 15.34 | `foreman-gnaw-dash-strike.png` | front + side | 3 | No | Spins forward like a buzzsaw |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 15.35 | `foreman-sawdust-trail.png` | 16 x 16 | 3 | No | Sawdust left along each segment |
+
+### Attack 6, Flood (only if the dam is finished) (teaches: get to high ground)
+
+Whistle blast; the dam glows; the low ground is marked and high-ground circles glow. Then the dam bursts.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 15.36 | `foreman-flood-windup.png` | front + side | 3 | No | Blows a whistle, hard hat wobbling |
+| 15.37 | `foreman-flood-hold.png` | front + side | 2 | Yes | Dam glowing, water bulging |
+| 15.38 | `foreman-flood-strike.png` | front + side | 3 | No | Dam bursts; he rides the wave on a log |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 15.39 | `foreman-flood-wave.png` | 64 x 32 | 4 | No | Wave rolling over the low ground (tiled by code) |
+| 15.40 | `foreman-high-ground.png` | 32 x 32 | 2 | Yes | Glowing safe high-ground circle |
+
+### Signature mechanic, rests and lures (from the world boss fight design)
+
+The dam meter, the Act 3 coffee break and the lure each need their own poses. The dam is drawn in sections by code.
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 15.41 | `foreman-dam-section.png` | 48 x 32 | 4 | No | One dam section at 4 build stages (one cel each: sticks, half, nearly, finished) |
+| 15.42 | `foreman-dam-smash.png` | 48 x 48 | 5 | No | A felled tree smashing a dam section, sticks flying |
+| 15.43 | `foreman-sulk.png` | 64 x 64 | 4 | Yes | Front. Sulking after his dam is smashed, arms crossed, tail thumping (3 s) |
+| 15.44 | `foreman-coffee-break.png` | 64 x 64 | 6 | Yes | Front. Sits on a log, pours from a thermos, sips (Act 3 rest) |
+| 15.45 | `foreman-coffee-spill.png` | 64 x 64 | 4 | No | Front. Mug knocked out of his paws, he jumps up cross |
+| 15.46 | `foreman-drag-wood.png` | 64 x 64 | 6 | Yes | Side. Drags a dropped piece of wood toward the dam (lure) |
+| 15.47 | `beaver-apprentice-carry.png` | 16 x 16 | 4 | Yes | Apprentice carrying a big stick to the dam |
+| 15.48 | `beaver-apprentice-drop.png` | 16 x 16 | 3 | No | Apprentice drops its stick, startled |
+| 15.49 | `meter-dam.png` | 16 x 16 | 1 | No | Little dam icon for the name bar meter |
+
 ### Breakable parts (layers drawn by code at the attach point)
 
 Breaking the hard hat stops the falling-tree attack (he won't work without safety gear); breaking the tail weakens the tail slap.
 
 | # | File | Size | Frames | What it shows |
 | --- | --- | --- | --- | --- |
-| 15.28 | `foreman-hard-hat.png` | 32 x 24 | 4 | His yellow hard hat with a little lamp, intact, one cel per pose |
-| 15.29 | `foreman-hard-hat-broken.png` | 32 x 24 | 4 | Broken version, one cel per pose |
-| 15.30 | `foreman-tail.png` | 32 x 32 | 4 | Big flat paddle tail, intact, one cel per pose |
-| 15.31 | `foreman-tail-broken.png` | 32 x 32 | 4 | Broken version, one cel per pose |
-| 15.32 | `foreman-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
+| 15.50 | `foreman-hard-hat.png` | 32 x 24 | 4 | His yellow hard hat with a little lamp, intact, one cel per pose |
+| 15.51 | `foreman-hard-hat-broken.png` | 32 x 24 | 4 | Broken version, one cel per pose |
+| 15.52 | `foreman-tail.png` | 32 x 32 | 4 | Big flat paddle tail, intact, one cel per pose |
+| 15.53 | `foreman-tail-broken.png` | 32 x 32 | 4 | Broken version, one cel per pose |
+| 15.54 | `foreman-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
 
 ### Adds
 
 | # | File | Size | Frames | Loop | What it shows |
 | --- | --- | --- | --- | --- | --- |
-| 15.33 | `beaver-apprentice-move.png` | 16 x 16 | 4 | Yes | Small beaver in a too-big hard hat, carrying a stick |
-| 15.34 | `beaver-apprentice-poof.png` | 16 x 16 | 4 | No | Runs off in a puff of sawdust |
+| 15.55 | `beaver-apprentice-move.png` | 16 x 16 | 4 | Yes | Small beaver in a too-big hard hat, carrying a stick |
+| 15.56 | `beaver-apprentice-poof.png` | 16 x 16 | 4 | No | Runs off in a puff of sawdust |
 
 ### Clues, mood effects and mail
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 15.35 | `clue-gnawed-stump.png` | 16 x 16 | Gnawed tree stump (1 frame) |
-| 15.36 | `clue-wood-chips.png` | 16 x 16 | Pile of wood chips (2 variants) |
-| 15.37 | `clue-safety-cone.png` | 16 x 16 | A tiny orange safety cone (1 frame) |
-| 15.38 | `foreman-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: sawdust puffs (Enraged), sweat drop (Exhausted) (two strips: `-enraged` and `-exhausted`) |
-| 15.39 | `wanted-foreman.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
+| 15.57 | `clue-gnawed-stump.png` | 16 x 16 | Gnawed tree stump (1 frame) |
+| 15.58 | `clue-wood-chips.png` | 16 x 16 | Pile of wood chips (2 variants) |
+| 15.59 | `clue-safety-cone.png` | 16 x 16 | A tiny orange safety cone (1 frame) |
+| 15.60 | `foreman-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: sawdust puffs (Enraged), sweat drop (Exhausted) (two strips: `-enraged` and `-exhausted`) |
+| 15.61 | `wanted-foreman.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
 
 ### Items and rewards
 
@@ -1354,15 +1492,15 @@ Rewards (crafted from the trophy; recipes on the first kill): **Mounted Dam Fore
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 15.40 | `trophy-foreman.png` | 16 x 16 | Trophy: **Foreman's Hard Hat**. His dented yellow hard hat with teeth marks |
-| 15.41 | `part-foreman-lamp.png` | 16 x 16 | Part drop: **Hard Hat Lamp**. The little lamp from his hard hat |
-| 15.42 | `part-foreman-tail-scale.png` | 16 x 16 | Part drop: **Paddle Scale**. A leathery scale from his tail |
-| 15.43 | `weapon-dambreaker-axe.png` | 16 x 16 | Weapon: **Dambreaker Axe** (club or hammer). A big wooden club-axe with beaver tooth marks |
-| 15.44 | `boots-wader-boots.png` | 16 x 16 | Boots: **Wader Boots**. Tall rubber waders with a safety stripe |
-| 15.45 | `hat-foremans-hard-hat.png` | 20 x 80 | Hat: **Foreman's Hard Hat**. Yellow hard hat with a working lamp. 4 facings stacked: down, right, left, up |
-| 15.46 | `wall-trophy-foreman.png` | 48 x 32 | Wall trophy: **Mounted Dam Foreman**. His head on a plaque, hard hat on, twitchy eye, a little sign: 'Under construction' |
+| 15.62 | `trophy-foreman.png` | 16 x 16 | Trophy: **Foreman's Hard Hat**. His dented yellow hard hat with teeth marks |
+| 15.63 | `part-foreman-lamp.png` | 16 x 16 | Part drop: **Hard Hat Lamp**. The little lamp from his hard hat |
+| 15.64 | `part-foreman-tail-scale.png` | 16 x 16 | Part drop: **Paddle Scale**. A leathery scale from his tail |
+| 15.65 | `weapon-dambreaker-axe.png` | 16 x 16 | Weapon: **Dambreaker Axe** (club or hammer). A big wooden club-axe with beaver tooth marks |
+| 15.66 | `boots-wader-boots.png` | 16 x 16 | Boots: **Wader Boots**. Tall rubber waders with a safety stripe |
+| 15.67 | `hat-foremans-hard-hat.png` | 20 x 80 | Hat: **Foreman's Hard Hat**. Yellow hard hat with a working lamp. 4 facings stacked: down, right, left, up |
+| 15.68 | `wall-trophy-foreman.png` | 48 x 32 | Wall trophy: **Mounted Dam Foreman**. His head on a plaque, hard hat on, twitchy eye, a little sign: 'Under construction' |
 
-**Batch 15 total:** about 46 rows, plus side copies of the front + side strips.
+**Batch 15 total:** about 68 rows, plus side copies of the front + side strips.
 
 ## Batch 16: Old Mossfoot, the Sasquatch (world boss)
 
@@ -1436,27 +1574,101 @@ Jumps and lands on both feet; a ring of leaves and dirt.
 | --- | --- | --- | --- | --- | --- |
 | 16.28 | `mossfoot-leaf-ring.png` | 96 x 96 | 4 | No | Ring of leaves and dirt |
 
+### Attack 4, Rock slide (Act 2) (teaches: stand in the gap)
+
+On the Backwoods slope he kicks a rock pile; lanes of rolling rocks with one gap.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 16.29 | `mossfoot-rock-slide-windup.png` | front + side | 3 | No | Plants a foot on a rock pile |
+| 16.30 | `mossfoot-rock-slide-hold.png` | front + side | 2 | Yes | Leaning on it, rocks wobbling |
+| 16.31 | `mossfoot-rock-slide-strike.png` | front + side | 3 | No | Kicks; rocks tumble downhill |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 16.32 | `mossfoot-rolling-rock.png` | 32 x 32 | 4 | Yes | Rolling rock |
+
+### Attack 5, Log hurl (Act 2) (teaches: stand between the marks)
+
+He hurls a log; it bounces twice, and each landing spot is marked.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 16.33 | `mossfoot-log-hurl-windup.png` | front + side | 3 | No | Grabs a fallen log |
+| 16.34 | `mossfoot-log-hurl-hold.png` | front + side | 2 | Yes | Log over his shoulder, aiming |
+| 16.35 | `mossfoot-log-hurl-strike.png` | front + side | 3 | No | Hurls it |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 16.36 | `mossfoot-log-spin.png` | 48 x 16 | 4 | Yes | Spinning log in the air |
+| 16.37 | `mossfoot-log-bounce.png` | 48 x 32 | 3 | No | Dust and leaves where it bounces |
+
+### Attack 6, The big boulder (Act 3, once) (teaches: stay off the path)
+
+He uproots a boulder twice his size and sends it bouncing along a drawn path. It stops in the middle as cover.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 16.38 | `mossfoot-big-boulder-windup.png` | front + side | 3 | No | Strains to uproot a huge boulder, face red |
+| 16.39 | `mossfoot-big-boulder-hold.png` | front + side | 2 | Yes | Boulder overhead, legs shaking |
+| 16.40 | `mossfoot-big-boulder-strike.png` | front + side | 3 | No | Heaves it |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 16.41 | `mossfoot-big-boulder.png` | 64 x 64 | 4 | Yes | Giant boulder rolling and bouncing |
+| 16.42 | `mossfoot-big-boulder-crack.png` | 64 x 64 | 4 | No | Cracks in half (if his held boulder was broken) |
+
+### Attack 7, Waking yawn (Act 3) (teaches: back off)
+
+Woken from his nap, he stretches and yawns a soft cone that pushes you back.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 16.43 | `mossfoot-yawn-windup.png` | front + side | 3 | No | Stirs, one eye open, grumbles |
+| 16.44 | `mossfoot-yawn-hold.png` | front + side | 2 | Yes | Huge stretch, arms up |
+| 16.45 | `mossfoot-yawn-strike.png` | front + side | 3 | No | Yawns |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 16.46 | `mossfoot-yawn-cone.png` | 48 x 48 | 4 | No | Soft puff of leaves and breath |
+
+### Signature mechanic, rests and lures (from the world boss fight design)
+
+Hide and seek needs bushes that move, a flushed-out tumble, a squirrel for wrong guesses, and the Act 3 nap.
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 16.47 | `mossfoot-leap-out.png` | 64 x 64 | 5 | No | Front + side. Leaps out of a bush, arms wide (nobody found him in time) |
+| 16.48 | `mossfoot-flushed.png` | 64 x 64 | 5 | No | Front. Tumbles out of the right bush, dizzy, leaves in his fur (2.5 s) |
+| 16.49 | `mossfoot-eat-berries.png` | 64 x 64 | 6 | Yes | Front. Sitting, sheepishly eating berries (lure) |
+| 16.50 | `mossfoot-nap.png` | 64 x 64 | 4 | Yes | Front. Curled under a tree, snoring, belly rising (Act 3) |
+| 16.51 | `mossfoot-dig.png` | 64 x 64 | 4 | Yes | Front. Digging up a new boulder (8 s, open) |
+| 16.52 | `mossfoot-bush-shuffle.png` | 32 x 32 | 4 | Yes | A bush sliding along the ground (shell game, code moves it) |
+| 16.53 | `squirrel-pop.png` | 16 x 16 | 6 | No | A squirrel pops out of the wrong bush, chatters, runs off |
+| 16.54 | `mossfoot-zzz.png` | 16 x 16 | 3 | Yes | Zzz bubbles over his nap |
+| 16.55 | `mossfoot-fog.png` | 64 x 64 | 4 | Yes | Light fog overlay that tiles (Act 2) |
+
 ### Breakable parts (layers drawn by code at the attach point)
 
 Breaking the moss cloak stops him hiding in bushes; breaking the boulder stops the throws until he finds a new one.
 
 | # | File | Size | Frames | What it shows |
 | --- | --- | --- | --- | --- |
-| 16.29 | `mossfoot-moss-cloak.png` | 64 x 32 | 4 | Thick moss over his shoulders, intact, one cel per pose |
-| 16.30 | `mossfoot-moss-cloak-broken.png` | 64 x 32 | 4 | Broken version, one cel per pose |
-| 16.31 | `mossfoot-boulder.png` | 32 x 32 | 4 | Boulder held in one hand, intact, one cel per pose |
-| 16.32 | `mossfoot-boulder-broken.png` | 32 x 32 | 4 | Broken version, one cel per pose |
-| 16.33 | `mossfoot-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
+| 16.56 | `mossfoot-moss-cloak.png` | 64 x 32 | 4 | Thick moss over his shoulders, intact, one cel per pose |
+| 16.57 | `mossfoot-moss-cloak-broken.png` | 64 x 32 | 4 | Broken version, one cel per pose |
+| 16.58 | `mossfoot-boulder.png` | 32 x 32 | 4 | Boulder held in one hand, intact, one cel per pose |
+| 16.59 | `mossfoot-boulder-broken.png` | 32 x 32 | 4 | Broken version, one cel per pose |
+| 16.60 | `mossfoot-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
 
 ### Clues, mood effects and mail
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 16.34 | `clue-giant-footprint.png` | 16 x 16 | Giant footprint (2 variants) |
-| 16.35 | `clue-berry-trail.png` | 16 x 16 | Squashed berries (2 variants) |
-| 16.36 | `clue-moss-tuft.png` | 16 x 16 | Tuft of moss on a branch (1 frame) |
-| 16.37 | `mossfoot-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: flying leaves (Enraged), drooping moss drip (Exhausted) (two strips: `-enraged` and `-exhausted`) |
-| 16.38 | `wanted-mossfoot.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
+| 16.61 | `clue-giant-footprint.png` | 16 x 16 | Giant footprint (2 variants) |
+| 16.62 | `clue-berry-trail.png` | 16 x 16 | Squashed berries (2 variants) |
+| 16.63 | `clue-moss-tuft.png` | 16 x 16 | Tuft of moss on a branch (1 frame) |
+| 16.64 | `mossfoot-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: flying leaves (Enraged), drooping moss drip (Exhausted) (two strips: `-enraged` and `-exhausted`) |
+| 16.65 | `wanted-mossfoot.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
 
 ### Items and rewards
 
@@ -1464,15 +1676,15 @@ Rewards (crafted from the trophy; recipes on the first kill): **Mounted Mossfoot
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 16.39 | `trophy-mossfoot.png` | 16 x 16 | Trophy: **Mossfoot Tuft**. A big tuft of moss with a berry in it |
-| 16.40 | `part-mossfoot-moss.png` | 16 x 16 | Part drop: **Moss Clump**. A soft clump of his moss cloak |
-| 16.41 | `part-mossfoot-boulder-chip.png` | 16 x 16 | Part drop: **Boulder Chip**. A chip off his favourite boulder |
-| 16.42 | `weapon-bigfoot-club.png` | 16 x 16 | Weapon: **Bigfoot Club** (club or hammer). A mossy log club with a footprint burned in the end |
-| 16.43 | `boots-mossfoot-boots.png` | 16 x 16 | Boots: **Mossfoot Boots**. Huge furry boots; your footprints look giant |
-| 16.44 | `hat-moss-wig.png` | 20 x 80 | Hat: **Moss Wig**. A big mossy wig with berries in it. 4 facings stacked: down, right, left, up |
-| 16.45 | `wall-trophy-mossfoot.png` | 48 x 32 | Wall trophy: **Mounted Mossfoot**. His shy face peeking out from a mossy plaque, one eye covered by a leaf |
+| 16.66 | `trophy-mossfoot.png` | 16 x 16 | Trophy: **Mossfoot Tuft**. A big tuft of moss with a berry in it |
+| 16.67 | `part-mossfoot-moss.png` | 16 x 16 | Part drop: **Moss Clump**. A soft clump of his moss cloak |
+| 16.68 | `part-mossfoot-boulder-chip.png` | 16 x 16 | Part drop: **Boulder Chip**. A chip off his favourite boulder |
+| 16.69 | `weapon-bigfoot-club.png` | 16 x 16 | Weapon: **Bigfoot Club** (club or hammer). A mossy log club with a footprint burned in the end |
+| 16.70 | `boots-mossfoot-boots.png` | 16 x 16 | Boots: **Mossfoot Boots**. Huge furry boots; your footprints look giant |
+| 16.71 | `hat-moss-wig.png` | 20 x 80 | Hat: **Moss Wig**. A big mossy wig with berries in it. 4 facings stacked: down, right, left, up |
+| 16.72 | `wall-trophy-mossfoot.png` | 48 x 32 | Wall trophy: **Mounted Mossfoot**. His shy face peeking out from a mossy plaque, one eye covered by a leaf |
 
-**Batch 16 total:** about 45 rows, plus side copies of the front + side strips.
+**Batch 16 total:** about 72 rows, plus side copies of the front + side strips.
 
 ## Batch 17: Captain Calamity, the hero gone rogue (world boss)
 
@@ -1555,33 +1767,102 @@ He flexes; a ring of gold light pushes players back.
 | --- | --- | --- | --- | --- | --- |
 | 17.30 | `calamity-flex-ring.png` | 64 x 64 | 4 | No | Ring of gold sparkles |
 
+### Attack 5, Meteor dive (Act 2) (teaches: leave the circle when it locks)
+
+He leaps off the community center roof; his shadow chases a player, locks, and he crashes down fist-first, stuck for 2.5 s.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 17.31 | `calamity-meteor-dive-windup.png` | front + side | 3 | No | Crouches on the roof edge, cape flapping |
+| 17.32 | `calamity-meteor-dive-hold.png` | front + side | 2 | Yes | High in the air, only his shadow (code) |
+| 17.33 | `calamity-meteor-dive-strike.png` | front + side | 3 | No | Crashes down fist-first |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 17.34 | `calamity-crater.png` | 48 x 32 | 4 | No | Cracked paving and dust (fades) |
+| 17.35 | `calamity-stuck.png` | 32 x 48 | 4 | Yes | Stuck head-first in the paving, legs kicking |
+
+### Attack 6, Laser grid (Act 2) (teaches: stand in a corner square)
+
+From the roof his eyes mark two crossing lines, then both beams fire.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 17.36 | `calamity-laser-grid-windup.png` | front + side | 3 | No | Eyes glow from the roof |
+| 17.37 | `calamity-laser-grid-hold.png` | front + side | 2 | Yes | Head turning side to side, eyes blazing |
+| 17.38 | `calamity-laser-grid-strike.png` | front + side | 3 | No | Two beams fire |
+
+### Attack 7, Cardboard sidekick (Act 2) (teaches: don't let fans gather)
+
+He plants a cardboard cut-out of "Kid Calamity"; fans crowd round it and cheer (fame).
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 17.39 | `calamity-sidekick-windup.png` | front + side | 3 | No | Reaches behind his cape |
+| 17.40 | `calamity-sidekick-hold.png` | front + side | 2 | Yes | Holds the cut-out up proudly |
+| 17.41 | `calamity-sidekick-strike.png` | front + side | 3 | No | Plants it and poses next to it |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 17.42 | `calamity-cardboard-kid.png` | 16 x 32 | 2 | Yes | Cardboard Kid Calamity cut-out, wobbling |
+| 17.43 | `calamity-cardboard-flat.png` | 16 x 32 | 3 | No | Cut-out falls flat when bonked |
+
+### Attack 8, Ultimate move (Act 3) (teaches: interrupt him, or find a corner)
+
+A long charging monologue; a cross-shaped beam with four safe corners. Interrupted with the cape intact, he trips on it.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 17.44 | `calamity-ultimate-windup.png` | front + side | 3 | No | Big pose, starting to glow |
+| 17.45 | `calamity-ultimate-hold.png` | front + side | 2 | Yes | Charging, golden aura, speech bubble |
+| 17.46 | `calamity-ultimate-strike.png` | front + side | 3 | No | Cross beam blasts out |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 17.47 | `calamity-cross-beam.png` | 16 x 16 | 4 | Yes | Golden beam tile for the cross (tiled by code) |
+| 17.48 | `calamity-aura.png` | 48 x 64 | 4 | Yes | Golden charging aura |
+
+### Signature mechanic, rests and lures (from the world boss fight design)
+
+The fame meter, the identity crisis and the cape trip are his big moments: worth extra polish.
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 17.49 | `calamity-crisis.png` | 32 x 48 | 6 | Yes | Front. Sits on the fountain edge, head in hands, tiny rain cloud overhead (identity crisis, 5 s) |
+| 17.50 | `calamity-photo-pose.png` | 32 x 48 | 3 | No | Front. Stops for a photo: thumbs up, sparkly teeth (lure) |
+| 17.51 | `calamity-trip.png` | 32 x 48 | 6 | No | Front + side. Trips on his own cape and face-plants (4 s) |
+| 17.52 | `calamity-run.png` | 32 x 48 | 6 | Yes | Side. Running instead of flying, embarrassed (cape broken) |
+| 17.53 | `fan-club-cheer.png` | 16 x 24 | 4 | Yes | Fan cheering, foam hand up (+fame) |
+| 17.54 | `meter-fame.png` | 16 x 16 | 2 | No | Gold star for the fame meter (empty, full) |
+| 17.55 | `calamity-main-character.png` | 48 x 64 | 4 | Yes | Glow overlay at full fame |
+
 ### Breakable parts (layers drawn by code at the attach point)
 
 Breaking the cape stops the flying punch; breaking the belt dims the eye laser.
 
 | # | File | Size | Frames | What it shows |
 | --- | --- | --- | --- | --- |
-| 17.31 | `calamity-cape.png` | 48 x 48 | 4 | His very long red cape, intact, one cel per pose |
-| 17.32 | `calamity-cape-broken.png` | 48 x 48 | 4 | Broken version, one cel per pose |
-| 17.33 | `calamity-power-belt.png` | 32 x 16 | 4 | Gold belt with a lightning buckle, intact, one cel per pose |
-| 17.34 | `calamity-power-belt-broken.png` | 32 x 16 | 4 | Broken version, one cel per pose |
-| 17.35 | `calamity-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
+| 17.56 | `calamity-cape.png` | 48 x 48 | 4 | His very long red cape, intact, one cel per pose |
+| 17.57 | `calamity-cape-broken.png` | 48 x 48 | 4 | Broken version, one cel per pose |
+| 17.58 | `calamity-power-belt.png` | 32 x 16 | 4 | Gold belt with a lightning buckle, intact, one cel per pose |
+| 17.59 | `calamity-power-belt-broken.png` | 32 x 16 | 4 | Broken version, one cel per pose |
+| 17.60 | `calamity-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
 
 ### Adds
 
 | # | File | Size | Frames | Loop | What it shows |
 | --- | --- | --- | --- | --- | --- |
-| 17.36 | `fan-club-move.png` | 16 x 24 | 4 | Yes | Villager-ish fan in a Calamity T-shirt, waving a foam hand (fan club add) |
-| 17.37 | `fan-club-poof.png` | 16 x 24 | 4 | No | Fan runs off embarrassed |
+| 17.61 | `fan-club-move.png` | 16 x 24 | 4 | Yes | Villager-ish fan in a Calamity T-shirt, waving a foam hand (fan club add) |
+| 17.62 | `fan-club-poof.png` | 16 x 24 | 4 | No | Fan runs off embarrassed |
 
 ### Clues, mood effects and mail
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 17.38 | `clue-scorch-mark.png` | 16 x 16 | Scorched footprint (2 variants) |
-| 17.39 | `clue-autograph.png` | 16 x 16 | A dropped signed photo of himself (1 frame) |
-| 17.40 | `calamity-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: angry sparkle (Enraged), sweat and flopping cape (Exhausted) (two strips: `-enraged` and `-exhausted`) |
-| 17.41 | `wanted-calamity.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
+| 17.63 | `clue-scorch-mark.png` | 16 x 16 | Scorched footprint (2 variants) |
+| 17.64 | `clue-autograph.png` | 16 x 16 | A dropped signed photo of himself (1 frame) |
+| 17.65 | `calamity-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: angry sparkle (Enraged), sweat and flopping cape (Exhausted) (two strips: `-enraged` and `-exhausted`) |
+| 17.66 | `wanted-calamity.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
 
 ### Items and rewards
 
@@ -1589,15 +1870,15 @@ Rewards (crafted from the trophy; recipes on the first kill): **Mounted Calamity
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 17.42 | `trophy-calamity.png` | 16 x 16 | Trophy: **Calamity's Cape Scrap**. A torn corner of a red cape |
-| 17.43 | `part-calamity-cape.png` | 16 x 16 | Part drop: **Cape Tatter**. A strip of red cape |
-| 17.44 | `part-calamity-buckle.png` | 16 x 16 | Part drop: **Lightning Buckle**. The gold buckle of his power belt |
-| 17.45 | `weapon-heroic-gauntlet-blade.png` | 16 x 16 | Weapon: **Heroic Gauntlet Blade** (dagger). A dagger with a gold gauntlet guard and a lightning bolt |
-| 17.46 | `boots-hero-boots.png` | 16 x 16 | Boots: **Hero Boots**. Tall red boots with gold wings |
-| 17.47 | `hat-hero-mask.png` | 20 x 80 | Hat: **Hero Mask**. A blue domino mask with a little lightning bolt. 4 facings stacked: down, right, left, up |
-| 17.48 | `wall-trophy-calamity.png` | 32 x 32 | Wall trophy: **Mounted Calamity**. His helmet and giant chin on a plaque, cape draped underneath |
+| 17.67 | `trophy-calamity.png` | 16 x 16 | Trophy: **Calamity's Cape Scrap**. A torn corner of a red cape |
+| 17.68 | `part-calamity-cape.png` | 16 x 16 | Part drop: **Cape Tatter**. A strip of red cape |
+| 17.69 | `part-calamity-buckle.png` | 16 x 16 | Part drop: **Lightning Buckle**. The gold buckle of his power belt |
+| 17.70 | `weapon-heroic-gauntlet-blade.png` | 16 x 16 | Weapon: **Heroic Gauntlet Blade** (dagger). A dagger with a gold gauntlet guard and a lightning bolt |
+| 17.71 | `boots-hero-boots.png` | 16 x 16 | Boots: **Hero Boots**. Tall red boots with gold wings |
+| 17.72 | `hat-hero-mask.png` | 20 x 80 | Hat: **Hero Mask**. A blue domino mask with a little lightning bolt. 4 facings stacked: down, right, left, up |
+| 17.73 | `wall-trophy-calamity.png` | 32 x 32 | Wall trophy: **Mounted Calamity**. His helmet and giant chin on a plaque, cape draped underneath |
 
-**Batch 17 total:** about 48 rows, plus side copies of the front + side strips.
+**Batch 17 total:** about 73 rows, plus side copies of the front + side strips.
 
 ## Batch 18: Doctor Drizzle and the Weather Engine (world boss)
 
@@ -1669,32 +1950,92 @@ Drizzle pulls a new gadget from his coat (umbrella shield, puddle bomb, fan).
 | --- | --- | --- | --- | --- | --- |
 | 18.26 | `drizzle-doctor-gadgets.png` | 32 x 48 | 3 | No | Drizzle holding each gadget: umbrella, bomb, fan |
 
+### Attack 4, Twister (Act 2) (teaches: stay off the path)
+
+A small twister walks a drawn path, soaking up puddles on the way.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 18.27 | `drizzle-twister-windup.png` | front + side | 3 | No | The Engine's fan spins up |
+| 18.28 | `drizzle-twister-hold.png` | front + side | 2 | Yes | Twister forming, Drizzle cackles |
+| 18.29 | `drizzle-twister-strike.png` | front + side | 3 | No | Releases the twister |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 18.30 | `drizzle-twister.png` | 32 x 48 | 6 | Yes | Small twister, moved along its path by code |
+
+### Attack 5, Puddle bomb (Act 2) (teaches: leave the circle)
+
+Drizzle lobs a bomb at a marked circle; it leaves a big puddle that Storm loves.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 18.31 | `drizzle-puddle-bomb-windup.png` | front + side | 3 | No | Drizzle winds up a throw |
+| 18.32 | `drizzle-puddle-bomb-hold.png` | front + side | 2 | Yes | Bomb held, fuse fizzing |
+| 18.33 | `drizzle-puddle-bomb-strike.png` | front + side | 3 | No | Lobs it |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 18.34 | `drizzle-puddle-bomb.png` | 16 x 16 | 4 | Yes | Bomb in flight |
+| 18.35 | `drizzle-big-puddle.png` | 48 x 32 | 2 | Yes | Big puddle (code adds sparks in Storm) |
+
+### Attack 6, Umbrella jetpack (Act 3, if the Engine falls) (teaches: wait for the landing)
+
+Drizzle floats about under a jet-powered umbrella dropping gadgets, then lands out of breath.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 18.36 | `drizzle-umbrella-flight-windup.png` | front + side | 3 | No | Opens the umbrella, jets sputter |
+| 18.37 | `drizzle-umbrella-flight-hold.png` | front + side | 2 | Yes | Floating, legs dangling |
+| 18.38 | `drizzle-umbrella-flight-strike.png` | front + side | 3 | No | Lands with a bump, panting |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 18.39 | `drizzle-jet-puff.png` | 16 x 16 | 3 | No | Puff from the umbrella jets |
+
+### Signature mechanic, rests and lures (from the world boss fight design)
+
+The weather dial drives the fight: four clear dial cels and a ground look for each weather. Drizzle's own body strips (32 x 48) follow the same list as the Engine's where they apply.
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 18.40 | `drizzle-weather-dial.png` | 32 x 32 | 4 | No | The Engine's dial pointing at Rain, Storm, Wind, Sun (one cel each) |
+| 18.41 | `drizzle-wind-arrows.png` | 16 x 16 | 4 | Yes | Wind arrow tile on the ground |
+| 18.42 | `drizzle-sun-glare.png` | 64 x 64 | 2 | Yes | Warm light overlay for Sun turns |
+| 18.43 | `drizzle-puddle.png` | 16 x 16 | 2 | Yes | Rain puddle (code adds sparks in Storm) |
+| 18.44 | `drizzle-engine-overheat.png` | 48 x 64 | 4 | Yes | Front. Engine with its panel open, steaming (Sun: double damage) |
+| 18.45 | `drizzle-engine-haywire.png` | 48 x 64 | 4 | Yes | Front. Engine with no Drizzle: dial spinning, sparks |
+| 18.46 | `drizzle-repair.png` | 32 x 48 | 4 | Yes | Side. Drizzle fixing the Engine with a giant wrench |
+| 18.47 | `drizzle-repair-sparkle.png` | 16 x 16 | 4 | Yes | Sparkles over the Engine while it's being repaired |
+| 18.48 | `drizzle-pocket.png` | 32 x 48 | 4 | No | Front. Pockets a battery: "Ooh, a spare!" (lure) |
+| 18.49 | `drizzle-hop.png` | 32 x 48 | 4 | No | Front + side. Hops away under his umbrella |
+
 ### Breakable parts (layers drawn by code at the attach point)
 
 The Engine is a second target with its own health. Breaking the rain dish stops the rain of circles; breaking the rod stops lightning chains.
 
 | # | File | Size | Frames | What it shows |
 | --- | --- | --- | --- | --- |
-| 18.27 | `drizzle-rain-dish.png` | 32 x 16 | 4 | Satellite dish on the Engine, intact, one cel per pose |
-| 18.28 | `drizzle-rain-dish-broken.png` | 32 x 16 | 4 | Broken version, one cel per pose |
-| 18.29 | `drizzle-lightning-rod.png` | 16 x 32 | 4 | Copper rod on the Engine, intact, one cel per pose |
-| 18.30 | `drizzle-lightning-rod-broken.png` | 16 x 32 | 4 | Broken version, one cel per pose |
-| 18.31 | `drizzle-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
+| 18.50 | `drizzle-rain-dish.png` | 32 x 16 | 4 | Satellite dish on the Engine, intact, one cel per pose |
+| 18.51 | `drizzle-rain-dish-broken.png` | 32 x 16 | 4 | Broken version, one cel per pose |
+| 18.52 | `drizzle-lightning-rod.png` | 16 x 32 | 4 | Copper rod on the Engine, intact, one cel per pose |
+| 18.53 | `drizzle-lightning-rod-broken.png` | 16 x 32 | 4 | Broken version, one cel per pose |
+| 18.54 | `drizzle-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
 
 ### Adds
 
 | # | File | Size | Frames | Loop | What it shows |
 | --- | --- | --- | --- | --- | --- |
-| 18.32 | `drizzle-raincloud.png` | 48 x 32 | 4 | Yes | Small angry raincloud overlay that follows a player |
+| 18.55 | `drizzle-raincloud.png` | 48 x 32 | 4 | Yes | Small angry raincloud overlay that follows a player |
 
 ### Clues, mood effects and mail
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 18.33 | `clue-puddle.png` | 16 x 16 | Odd puddle with sparks (2 variants) |
-| 18.34 | `clue-wet-footprint.png` | 16 x 16 | Wet boot prints (2 variants) |
-| 18.35 | `drizzle-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: steam vents (Enraged), sputtering smoke (Exhausted) (two strips: `-enraged` and `-exhausted`) |
-| 18.36 | `wanted-drizzle.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
+| 18.56 | `clue-puddle.png` | 16 x 16 | Odd puddle with sparks (2 variants) |
+| 18.57 | `clue-wet-footprint.png` | 16 x 16 | Wet boot prints (2 variants) |
+| 18.58 | `drizzle-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: steam vents (Enraged), sputtering smoke (Exhausted) (two strips: `-enraged` and `-exhausted`) |
+| 18.59 | `wanted-drizzle.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
 
 ### Items and rewards
 
@@ -1702,15 +2043,15 @@ Rewards (crafted from the trophy; recipes on the first kill): **Mounted Weather 
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 18.37 | `trophy-drizzle.png` | 16 x 16 | Trophy: **Drizzle's Gear**. A brass gear with a tiny raincloud stuck to it |
-| 18.38 | `part-drizzle-dish.png` | 16 x 16 | Part drop: **Rain Dish**. A small brass dish |
-| 18.39 | `part-drizzle-rod.png` | 16 x 16 | Part drop: **Copper Rod**. A crackling copper rod |
-| 18.40 | `weapon-stormcaller-rod.png` | 16 x 16 | Weapon: **Stormcaller Rod** (stabbing sword). A copper stabbing rod with a tiny cloud on top |
-| 18.41 | `boots-galoshes-of-doom.png` | 16 x 16 | Boots: **Galoshes of Doom**. Yellow rain boots with lightning bolts |
-| 18.42 | `hat-weather-goggles.png` | 20 x 80 | Hat: **Weather Goggles**. Brass goggles with a little spinning anemometer. 4 facings stacked: down, right, left, up |
-| 18.43 | `wall-trophy-drizzle.png` | 48 x 32 | Wall trophy: **Mounted Weather Engine**. The Engine's cloud and dish on a brass plaque, raining a little |
+| 18.60 | `trophy-drizzle.png` | 16 x 16 | Trophy: **Drizzle's Gear**. A brass gear with a tiny raincloud stuck to it |
+| 18.61 | `part-drizzle-dish.png` | 16 x 16 | Part drop: **Rain Dish**. A small brass dish |
+| 18.62 | `part-drizzle-rod.png` | 16 x 16 | Part drop: **Copper Rod**. A crackling copper rod |
+| 18.63 | `weapon-stormcaller-rod.png` | 16 x 16 | Weapon: **Stormcaller Rod** (stabbing sword). A copper stabbing rod with a tiny cloud on top |
+| 18.64 | `boots-galoshes-of-doom.png` | 16 x 16 | Boots: **Galoshes of Doom**. Yellow rain boots with lightning bolts |
+| 18.65 | `hat-weather-goggles.png` | 20 x 80 | Hat: **Weather Goggles**. Brass goggles with a little spinning anemometer. 4 facings stacked: down, right, left, up |
+| 18.66 | `wall-trophy-drizzle.png` | 48 x 32 | Wall trophy: **Mounted Weather Engine**. The Engine's cloud and dish on a brass plaque, raining a little |
 
-**Batch 18 total:** about 43 rows, plus side copies of the front + side strips.
+**Batch 18 total:** about 66 rows, plus side copies of the front + side strips.
 
 ## Batch 19: The Thing Beneath the Tide (world boss)
 
@@ -1799,33 +2140,91 @@ It sinks and comes up somewhere else; bubbles show where.
 | 19.32 | `tidebeast-bubbles.png` | 32 x 16 | 4 | Yes | Bubbles on the water |
 | 19.33 | `tidebeast-splash.png` | 64 x 32 | 4 | No | Big splash |
 
+### Attack 5, Tentacle sweep (teaches: leave the arc)
+
+A tentacle lies flat and sweeps a marked arc, then stays open.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 19.34 | `tidebeast-tentacle-sweep-windup.png` | front + side | 3 | No | A tentacle lies down along the sand |
+| 19.35 | `tidebeast-tentacle-sweep-hold.png` | front + side | 2 | Yes | Pulled back, quivering |
+| 19.36 | `tidebeast-tentacle-sweep-strike.png` | front + side | 3 | No | Sweeps the arc |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 19.37 | `tidebeast-tentacle-sweep.png` | 48 x 16 | 4 | No | Tentacle lying flat, sweeping |
+
+### Attack 6, Grab (Act 2) (teaches: step out, then free your friends)
+
+A circle grows under a player for 1.5 s; a tentacle grabs anyone still inside. Hits on it (or wriggling) free them.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 19.38 | `tidebeast-grab-windup.png` | front + side | 3 | No | Sand bulges under a player |
+| 19.39 | `tidebeast-grab-hold.png` | front + side | 2 | Yes | Circle growing, tip poking out |
+| 19.40 | `tidebeast-grab-strike.png` | front + side | 3 | No | Tentacle wraps up |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 19.41 | `tidebeast-grab.png` | 32 x 48 | 4 | Yes | Tentacle holding a player (player drawn inside by code) |
+| 19.42 | `tidebeast-grab-free.png` | 32 x 48 | 4 | No | Tentacle lets go and flops down |
+
+### Attack 7, Ink wave (high tide, Act 3+) (teaches: stand between the lanes)
+
+The water darkens and lanes of ink roll up the beach. Ink slows, it doesn't hit hard.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 19.43 | `tidebeast-ink-wave-windup.png` | front + side | 3 | No | Body sinks, water darkens |
+| 19.44 | `tidebeast-ink-wave-hold.png` | front + side | 2 | Yes | Ink building at the water line |
+| 19.45 | `tidebeast-ink-wave-strike.png` | front + side | 3 | No | Lanes of ink roll in |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 19.46 | `tidebeast-ink-wave.png` | 32 x 16 | 4 | Yes | Ink wave front (tiled by code) |
+
+### Signature mechanic, rests and lures (from the world boss fight design)
+
+The tide and the sea star make this fight: the water line has to read clearly in the dark.
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 19.47 | `tidebeast-tide-line.png` | 16 x 16 | 4 | Yes | Foamy water-line tile that creeps in and out |
+| 19.48 | `tidebeast-tide-shimmer.png` | 16 x 16 | 3 | Yes | Shimmer on the water line 3 s before the tide turns |
+| 19.49 | `tidebeast-stranded.png` | 96 x 64 | 4 | Yes | Front. Body stranded at low tide, flopping, eyes rolling |
+| 19.50 | `tidebeast-confused.png` | 96 x 64 | 4 | Yes | Front. Eyes crossed, looking for its sea star (it's freed) |
+| 19.51 | `tidebeast-fish-grab.png` | 16 x 48 | 4 | No | Tentacle snatching a dropped fish (lure) |
+| 19.52 | `sea-star-point.png` | 16 x 16 | 4 | Yes | The sea star pointing with one arm |
+| 19.53 | `sea-star-free.png` | 16 x 16 | 6 | No | Sea star pops free and hops away |
+| 19.54 | `sea-star-head.png` | 16 x 16 | 4 | Yes | The freed sea star on a player's head, glowing in Act 4 |
+
 ### Breakable parts (layers drawn by code at the attach point)
 
 Each tentacle can be hit and broken (it retreats); breaking the big eye stops the gaze beam.
 
 | # | File | Size | Frames | What it shows |
 | --- | --- | --- | --- | --- |
-| 19.34 | `tidebeast-tentacle.png` | 16 x 48 | 4 | One tentacle (four on the beach, code places them), intact, one cel per pose |
-| 19.35 | `tidebeast-tentacle-broken.png` | 16 x 48 | 4 | Broken version, one cel per pose |
-| 19.36 | `tidebeast-big-eye.png` | 32 x 32 | 4 | Its biggest eye, intact, one cel per pose |
-| 19.37 | `tidebeast-big-eye-broken.png` | 32 x 32 | 4 | Broken version, one cel per pose |
-| 19.38 | `tidebeast-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
+| 19.55 | `tidebeast-tentacle.png` | 16 x 48 | 4 | One tentacle (four on the beach, code places them), intact, one cel per pose |
+| 19.56 | `tidebeast-tentacle-broken.png` | 16 x 48 | 4 | Broken version, one cel per pose |
+| 19.57 | `tidebeast-big-eye.png` | 32 x 32 | 4 | Its biggest eye, intact, one cel per pose |
+| 19.58 | `tidebeast-big-eye-broken.png` | 32 x 32 | 4 | Broken version, one cel per pose |
+| 19.59 | `tidebeast-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
 
 ### Adds
 
 | # | File | Size | Frames | Loop | What it shows |
 | --- | --- | --- | --- | --- | --- |
-| 19.39 | `tidebeast-eyeball-move.png` | 16 x 16 | 4 | Yes | Little bouncing eyeball add |
-| 19.40 | `tidebeast-eyeball-poof.png` | 16 x 16 | 4 | No | Eyeball pops into bubbles |
+| 19.60 | `tidebeast-eyeball-move.png` | 16 x 16 | 4 | Yes | Little bouncing eyeball add |
+| 19.61 | `tidebeast-eyeball-poof.png` | 16 x 16 | 4 | No | Eyeball pops into bubbles |
 
 ### Clues, mood effects and mail
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 19.41 | `clue-wet-slime.png` | 16 x 16 | Glowing slime trail (2 variants) |
-| 19.42 | `clue-sea-star.png` | 16 x 16 | A sea star that blinks at you (1 frame) |
-| 19.43 | `tidebeast-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: extra eyes opening (Enraged), droopy eyelids (Exhausted) (two strips: `-enraged` and `-exhausted`) |
-| 19.44 | `wanted-tidebeast.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
+| 19.62 | `clue-wet-slime.png` | 16 x 16 | Glowing slime trail (2 variants) |
+| 19.63 | `clue-sea-star.png` | 16 x 16 | A sea star that blinks at you (1 frame) |
+| 19.64 | `tidebeast-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: extra eyes opening (Enraged), droopy eyelids (Exhausted) (two strips: `-enraged` and `-exhausted`) |
+| 19.65 | `wanted-tidebeast.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
 
 ### Items and rewards
 
@@ -1833,15 +2232,15 @@ Rewards (crafted from the trophy; recipes on the first kill): **Mounted Tidebeas
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 19.45 | `trophy-tidebeast.png` | 16 x 16 | Trophy: **Tidebeast Eye**. A glowing eye in a shell, it follows you |
-| 19.46 | `part-tidebeast-tentacle.png` | 16 x 16 | Part drop: **Tentacle Tip**. A curly tentacle tip |
-| 19.47 | `part-tidebeast-lens.png` | 16 x 16 | Part drop: **Big Eye Lens**. A clear teal lens |
-| 19.48 | `weapon-abyssal-trident.png` | 16 x 16 | Weapon: **Abyssal Trident** (stabbing sword). A trident with a sea star on the shaft |
-| 19.49 | `boots-tidewalker-boots.png` | 16 x 16 | Boots: **Tidewalker Boots**. Purple boots with suction cups |
-| 19.50 | `hat-sea-star-hat.png` | 20 x 80 | Hat: **Sea Star Hat**. A smiling sea star that sits on your head and blinks. 4 facings stacked: down, right, left, up |
-| 19.51 | `wall-trophy-tidebeast.png` | 48 x 32 | Wall trophy: **Mounted Tidebeast**. A ring of its eyes on a driftwood plaque, the sea star in the middle |
+| 19.66 | `trophy-tidebeast.png` | 16 x 16 | Trophy: **Tidebeast Eye**. A glowing eye in a shell, it follows you |
+| 19.67 | `part-tidebeast-tentacle.png` | 16 x 16 | Part drop: **Tentacle Tip**. A curly tentacle tip |
+| 19.68 | `part-tidebeast-lens.png` | 16 x 16 | Part drop: **Big Eye Lens**. A clear teal lens |
+| 19.69 | `weapon-abyssal-trident.png` | 16 x 16 | Weapon: **Abyssal Trident** (stabbing sword). A trident with a sea star on the shaft |
+| 19.70 | `boots-tidewalker-boots.png` | 16 x 16 | Boots: **Tidewalker Boots**. Purple boots with suction cups |
+| 19.71 | `hat-sea-star-hat.png` | 20 x 80 | Hat: **Sea Star Hat**. A smiling sea star that sits on your head and blinks. 4 facings stacked: down, right, left, up |
+| 19.72 | `wall-trophy-tidebeast.png` | 48 x 32 | Wall trophy: **Mounted Tidebeast**. A ring of its eyes on a driftwood plaque, the sea star in the middle |
 
-**Batch 19 total:** about 51 rows, plus side copies of the front + side strips.
+**Batch 19 total:** about 72 rows, plus side copies of the front + side strips.
 
 ## Batch 20: The Many-Eyed Guest (world boss)
 
@@ -1914,24 +2313,93 @@ Every eye blinks at once and it reappears somewhere else.
 | --- | --- | --- | --- | --- | --- |
 | 20.27 | `guest-blink-puff.png` | 48 x 48 | 4 | No | Sparkly sand puff |
 
+### Attack 4, Stare (teaches: face away)
+
+Every eye glows violet and a chime rings for 1.5 s. Anyone facing it at the end is frozen and dizzy for 1.5 s.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 20.28 | `guest-stare-windup.png` | front + side | 3 | No | Every eye turns to look |
+| 20.29 | `guest-stare-hold.png` | front + side | 2 | Yes | Eyes glowing violet, body still |
+| 20.30 | `guest-stare-strike.png` | front + side | 3 | No | A soft flash |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 20.31 | `guest-stare-glow.png` | 64 x 64 | 4 | Yes | Violet glow overlay on the body |
+| 20.32 | `guest-chime-ring.png` | 32 x 32 | 4 | No | Soft ring that marks the chime |
+| 20.33 | `guest-stared.png` | 16 x 16 | 4 | Yes | Dizzy swirl over a frozen player |
+
+### Attack 5, Reflections (Act 2) (teaches: find the one with a shadow)
+
+It splits into three; only the real one has a solid shadow. A hit on a copy pops it.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 20.34 | `guest-reflections-windup.png` | front + side | 3 | No | Body shimmers |
+| 20.35 | `guest-reflections-hold.png` | front + side | 2 | Yes | Splits into three |
+| 20.36 | `guest-reflections-strike.png` | front + side | 3 | No | Copies drift apart |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 20.37 | `guest-copy-pop.png` | 48 x 48 | 4 | No | A copy popping in a puff of sand |
+
+### Attack 6, Eye orbit (Act 2) (teaches: walk with the gap)
+
+Its eyes lift off and circle it; marked lines sweep slowly round, one way.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 20.38 | `guest-eye-orbit-windup.png` | front + side | 3 | No | Eyes lift off the body |
+| 20.39 | `guest-eye-orbit-hold.png` | front + side | 2 | Yes | Eyes circling |
+| 20.40 | `guest-eye-orbit-strike.png` | front + side | 3 | No | Lines sweep round |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 20.41 | `guest-orbit-eye.png` | 16 x 16 | 4 | Yes | Orbiting eye |
+
+### Attack 7, Everything looks (Act 3, once) (teaches: keep moving between the waves)
+
+Eyes open in the sand in waves across the arena, then the longest blink of the fight.
+
+| # | File | Facing | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 20.42 | `guest-everything-looks-windup.png` | front + side | 3 | No | Sinks into the sand a little |
+| 20.43 | `guest-everything-looks-hold.png` | front + side | 2 | Yes | Eyes appear in the sand |
+| 20.44 | `guest-everything-looks-strike.png` | front + side | 3 | No | Waves of eyes open |
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 20.45 | `guest-sand-eye.png` | 16 x 16 | 5 | No | An eye opening in the sand and closing again |
+
+### Signature mechanic, rests and lures (from the world boss fight design)
+
+The stare is the one new rule here: its glow and chime ring must be unmistakable. The heart eyes are the lure.
+
+| # | File | Size | Frames | Loop | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| 20.46 | `guest-blink.png` | 64 x 64 | 3 | No | Front. Every eye shut, sleepy (2 s, open) |
+| 20.47 | `guest-heart-eyes.png` | 64 x 64 | 4 | Yes | Front. All eyes heart-shaped, admiring a gem (lure) |
+| 20.48 | `guest-shadow.png` | 64 x 16 | 1 | No | The real one's solid shadow |
+| 20.49 | `guest-eye-closed.png` | 16 x 16 | 1 | No | An eye closed for good |
+
 ### Breakable parts (layers drawn by code at the attach point)
 
 Each of five eyes can be closed for good by hitting it while it's open; each one closed removes one line from the eye-line attack.
 
 | # | File | Size | Frames | What it shows |
 | --- | --- | --- | --- | --- |
-| 20.28 | `guest-eye.png` | 16 x 16 | 4 | One of five big eyes (code places five, one strip with open, blinking and broken), intact, one cel per pose |
-| 20.29 | `guest-eye-broken.png` | 16 x 16 | 4 | Broken version, one cel per pose |
-| 20.30 | `guest-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
+| 20.50 | `guest-eye.png` | 16 x 16 | 4 | One of five big eyes (code places five, one strip with open, blinking and broken), intact, one cel per pose |
+| 20.51 | `guest-eye-broken.png` | 16 x 16 | 4 | Broken version, one cel per pose |
+| 20.52 | `guest-part-break.png` | 32 x 32 | 5 | Effect when a part breaks |
 
 ### Clues, mood effects and mail
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 20.31 | `clue-sand-ripple.png` | 16 x 16 | Glowing sand ripples (2 variants) |
-| 20.32 | `clue-tiny-eye.png` | 16 x 16 | A tiny eye in the sand that winks (2 frames) |
-| 20.33 | `guest-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: all eyes bloodshot pink (Enraged), sleepy half-closed eyes (Exhausted) (two strips: `-enraged` and `-exhausted`) |
-| 20.34 | `wanted-guest.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
+| 20.53 | `clue-sand-ripple.png` | 16 x 16 | Glowing sand ripples (2 variants) |
+| 20.54 | `clue-tiny-eye.png` | 16 x 16 | A tiny eye in the sand that winks (2 frames) |
+| 20.55 | `guest-mood-fx.png` | 16 x 16 | 4-frame loop for the moods: all eyes bloodshot pink (Enraged), sleepy half-closed eyes (Exhausted) (two strips: `-enraged` and `-exhausted`) |
+| 20.56 | `wanted-guest.png` | 64 x 48 | Sketchy doodle for the sighting letter, like a hand-drawn wanted poster |
 
 ### Items and rewards
 
@@ -1939,14 +2407,14 @@ Rewards (crafted from the trophy; recipes on the first kill): **Mounted Guest** 
 
 | # | File | Size | What it shows |
 | --- | --- | --- | --- |
-| 20.35 | `trophy-guest.png` | 16 x 16 | Trophy: **Guest's Eyelash**. A single long glowing eyelash, curled |
-| 20.36 | `part-guest-eye.png` | 16 x 16 | Part drop: **Closed Eye**. A small closed eye, still twitching |
-| 20.37 | `weapon-oculus-blade.png` | 16 x 16 | Weapon: **Oculus Blade** (slashing sword). A sword with eyes along the blade that blink |
-| 20.38 | `boots-stargazer-boots.png` | 16 x 16 | Boots: **Stargazer Boots**. Sand-gold boots with tiny eyes on the toes |
-| 20.39 | `hat-third-eye-band.png` | 20 x 80 | Hat: **Third Eye Band**. A headband with one big polite eye. 4 facings stacked: down, right, left, up |
-| 20.40 | `wall-trophy-guest.png` | 48 x 32 | Wall trophy: **Mounted Guest**. A plaque covered in eyes of different sizes, all looking at you |
+| 20.57 | `trophy-guest.png` | 16 x 16 | Trophy: **Guest's Eyelash**. A single long glowing eyelash, curled |
+| 20.58 | `part-guest-eye.png` | 16 x 16 | Part drop: **Closed Eye**. A small closed eye, still twitching |
+| 20.59 | `weapon-oculus-blade.png` | 16 x 16 | Weapon: **Oculus Blade** (slashing sword). A sword with eyes along the blade that blink |
+| 20.60 | `boots-stargazer-boots.png` | 16 x 16 | Boots: **Stargazer Boots**. Sand-gold boots with tiny eyes on the toes |
+| 20.61 | `hat-third-eye-band.png` | 20 x 80 | Hat: **Third Eye Band**. A headband with one big polite eye. 4 facings stacked: down, right, left, up |
+| 20.62 | `wall-trophy-guest.png` | 48 x 32 | Wall trophy: **Mounted Guest**. A plaque covered in eyes of different sizes, all looking at you |
 
-**Batch 20 total:** about 40 rows, plus side copies of the front + side strips.
+**Batch 20 total:** about 62 rows, plus side copies of the front + side strips.
 
 ## Items: trophies, essence and weapons (16 x 16, one frame each)
 

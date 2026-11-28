@@ -170,13 +170,15 @@ A few times a season, something big, weird and angry shows up somewhere in the v
 
 | World boss | Where | Unlocks after | Signature mechanics |
 | --- | --- | --- | --- |
-| Bartholomew, the Unreasonably Large Moose | Cindersap Forest | Mine floor 40 | Antler charge down a marked lane; belly-flop shockwave ring; a bellow cone that pushes players back |
-| The Dam Foreman, a deranged beaver | Mountain lake | Mine floor 40 | Gnaws phantom trees that fall along marked lines; builds log walls that split the arena; tail-slap splash |
-| Old Mossfoot, the Sasquatch | Secret Woods edge, then Backwoods | Mine floor 80 | Boulder throws with drawn landing circles; hides in the brush and you track him by footprints; ground pound |
-| Captain Calamity, the hero gone rogue | Town square | Mine floor 100 | Flying punch dash along a marked line; eye-laser sweep; a long villain-hero speech you can interrupt by hitting him; calls fan-club adds |
-| Doctor Drizzle and the Weather Engine | Town square (rainy days) | Mine floor 100 | Lightning chains like Volatile on a big scale; rain of marked circles; the machine is a second target with its own health |
-| The Thing Beneath the Tide | Beach, at night | Mine floor 120 | Tentacles burst from marked tiles; a gaze beam sweeps the sand; the screen darkens to a light circle around each player |
-| The Many-Eyed Guest | Calico Desert, at night | Skull Cavern floor 50 | Eyes open one by one and each fires a marked line; a pull toward its centre with safe rings to stand in |
+| Bartholomew, the Unreasonably Large Moose | Cindersap Forest | Mine floor 40 | **Lure and stick:** bait his charge into a tree and he's stuck for 4 s. Double charges, antler sweep and mud wallow in Act 2; sits down to pant and does one Big Flop in Act 3. Gerald the bird warns of every attack until the nest breaks |
+| The Dam Foreman, a deranged beaver | Mountain lake | Mine floor 40 | **The dam meter:** apprentices build a dam; drop his own falling trees on it to knock it back, or he Floods the low ground. Log rolls and gnaw dashes in Act 2, coffee breaks in Act 3 |
+| Old Mossfoot, the Sasquatch | Secret Woods edge, then Backwoods | Mine floor 80 | **Hide and seek:** he hides in one of several shaking bushes; follow the footprints and hit the right one to flush him out (wrong ones pop out a squirrel). Rock slides and a bush shell-game in Act 2, naps and a giant boulder in Act 3 |
+| Captain Calamity, the hero gone rogue | Town square | Mine floor 100 | **The fame meter:** hits, monologues and cheering fans fill it; interrupt him and scatter fans to drain it, down to an identity crisis. Meteor dives and a laser grid from the roof in Act 2, an interruptible ultimate in Act 3 |
+| Doctor Drizzle and the Weather Engine | Town square (rainy days) | Mine floor 100 | **The weather dial:** Rain, Storm, Wind and Sun in turn, always shown ahead; spread out in Storm, hit hard in Sun. Two targets: hit Drizzle to stop his repairs; whichever falls first changes Act 3 |
+| The Thing Beneath the Tide | Beach, at night | Mine floor 120 | **The tide:** low tide strands the body for direct hits, high tide leaves only tentacles. Free the sea star that points at the next tentacle. Grabs your friends free you from; ink rings and the Deep Dark later |
+| The Many-Eyed Guest | Calico Desert, at night | Skull Cavern floor 50 | **Don't look back:** before a Stare its eyes glow and a chime rings; face away or be frozen. Blinks are free hits. Reflections (find the one with a shadow), an eye orbit and a double stare in Act 2 |
+
+Each fight has three acts, five to eight abilities, rests and a lure, and one signature mechanic you can turn against the boss. The full designs are in [world-boss-fights.md](world-boss-fights.md), along with the shared Hunter's kit (a Snare and a Smelly Lure).
 
 All seven are original characters. Captain Calamity and Doctor Drizzle are a superhero parody pair, not copies of any existing hero.
 

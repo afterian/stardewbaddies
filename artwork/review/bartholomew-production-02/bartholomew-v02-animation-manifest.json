@@ -1,0 +1,4687 @@
+{
+  "name": "Bartholomew the Unreasonably Large Moose",
+  "revision": "02",
+  "source_of_truth": "docs/art-asset-list.md (Batch 2) and approved design sheet v01 (appearance)",
+  "cell": [
+    96,
+    64
+  ],
+  "origin": [
+    48,
+    63
+  ],
+  "layout": "horizontal, no padding",
+  "compositing": {
+    "front/side": "draw far antler, near antler, body and nest. Parts use frame head [x,y,pose].",
+    "pose_order": [
+      "level",
+      "lowered",
+      "raised",
+      "tilted back"
+    ],
+    "antler-left": [
+      38,
+      30
+    ],
+    "antler-right": [
+      10,
+      30
+    ],
+    "nest": [
+      16,
+      20
+    ],
+    "nest_offset": [
+      -13,
+      -10
+    ],
+    "side_part_offsets": {
+      "antler-left": [
+        -4,
+        -3
+      ],
+      "antler-right": [
+        -7,
+        1
+      ],
+      "nest": [
+        -18,
+        -10
+      ]
+    }
+  },
+  "body": {
+    "bartholomew-graze.png": {
+      "description": "graze",
+      "facing": "front",
+      "file": "bartholomew-graze.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        390,
+        260,
+        300,
+        360
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          46,
+          1
+        ],
+        [
+          47,
+          47,
+          1
+        ],
+        [
+          49,
+          45,
+          1
+        ],
+        [
+          48,
+          45,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            46,
+            1
+          ],
+          "bbox": [
+            28,
+            23,
+            67,
+            64
+          ],
+          "duration_ms": 390
+        },
+        {
+          "head": [
+            47,
+            47,
+            1
+          ],
+          "bbox": [
+            27,
+            25,
+            66,
+            64
+          ],
+          "duration_ms": 260
+        },
+        {
+          "head": [
+            49,
+            45,
+            1
+          ],
+          "bbox": [
+            29,
+            22,
+            68,
+            63
+          ],
+          "duration_ms": 300
+        },
+        {
+          "head": [
+            48,
+            45,
+            1
+          ],
+          "bbox": [
+            28,
+            21,
+            67,
+            64
+          ],
+          "duration_ms": 360
+        }
+      ],
+      "sha256": "34d48a8ab4bc5f3a4756cb49db0e2edd089e40cbdeae4b2100993a68989ca265"
+    },
+    "bartholomew-graze-side.png": {
+      "description": "graze",
+      "facing": "side",
+      "file": "bartholomew-graze-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        390,
+        260,
+        300,
+        360
+      ],
+      "events": [],
+      "head": [
+        [
+          63,
+          49,
+          1
+        ],
+        [
+          62,
+          49,
+          1
+        ],
+        [
+          64,
+          49,
+          1
+        ],
+        [
+          63,
+          49,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            63,
+            49,
+            1
+          ],
+          "bbox": [
+            18,
+            19,
+            78,
+            64
+          ],
+          "duration_ms": 390
+        },
+        {
+          "head": [
+            62,
+            49,
+            1
+          ],
+          "bbox": [
+            17,
+            19,
+            77,
+            64
+          ],
+          "duration_ms": 260
+        },
+        {
+          "head": [
+            64,
+            49,
+            1
+          ],
+          "bbox": [
+            19,
+            18,
+            79,
+            64
+          ],
+          "duration_ms": 300
+        },
+        {
+          "head": [
+            63,
+            49,
+            1
+          ],
+          "bbox": [
+            18,
+            20,
+            78,
+            64
+          ],
+          "duration_ms": 360
+        }
+      ],
+      "sha256": "20eaed17d71dcc8eaf72730bbd3ee5b9764122c8753e2407dacb6e04026ec1c1"
+    },
+    "bartholomew-startled.png": {
+      "description": "startled",
+      "facing": "front",
+      "file": "bartholomew-startled.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        480,
+        64
+      ],
+      "loop": false,
+      "frames": 5,
+      "frame_ms": [
+        220,
+        235,
+        270,
+        300,
+        475
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          46,
+          1
+        ],
+        [
+          48,
+          32,
+          1
+        ],
+        [
+          48,
+          25,
+          2
+        ],
+        [
+          48,
+          27,
+          2
+        ],
+        [
+          48,
+          28,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            46,
+            1
+          ],
+          "bbox": [
+            28,
+            23,
+            67,
+            64
+          ],
+          "duration_ms": 220
+        },
+        {
+          "head": [
+            48,
+            32,
+            1
+          ],
+          "bbox": [
+            30,
+            24,
+            67,
+            64
+          ],
+          "duration_ms": 235
+        },
+        {
+          "head": [
+            48,
+            25,
+            2
+          ],
+          "bbox": [
+            28,
+            20,
+            67,
+            63
+          ],
+          "duration_ms": 270
+        },
+        {
+          "head": [
+            48,
+            27,
+            2
+          ],
+          "bbox": [
+            28,
+            21,
+            67,
+            63
+          ],
+          "duration_ms": 300
+        },
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 475
+        }
+      ],
+      "sha256": "b24a754cc1be9bd7dcd9a42e4ec9a34d78c9211a8e2cc6ab62959b92d8e10541"
+    },
+    "bartholomew-idle.png": {
+      "description": "idle",
+      "facing": "front",
+      "file": "bartholomew-idle.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        550,
+        390,
+        120,
+        540
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          28,
+          0
+        ],
+        [
+          47,
+          27,
+          0
+        ],
+        [
+          48,
+          30,
+          0
+        ],
+        [
+          49,
+          29,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 550
+        },
+        {
+          "head": [
+            47,
+            27,
+            0
+          ],
+          "bbox": [
+            27,
+            21,
+            67,
+            64
+          ],
+          "duration_ms": 390
+        },
+        {
+          "head": [
+            48,
+            30,
+            0
+          ],
+          "bbox": [
+            30,
+            22,
+            67,
+            63
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            49,
+            29,
+            0
+          ],
+          "bbox": [
+            29,
+            23,
+            68,
+            64
+          ],
+          "duration_ms": 540
+        }
+      ],
+      "sha256": "4c40ed18edbc54bf123b0a9c53d6665459891e1bab0084383d486849ce2e4edf"
+    },
+    "bartholomew-walk.png": {
+      "description": "walk",
+      "facing": "front",
+      "file": "bartholomew-walk.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        576,
+        64
+      ],
+      "loop": true,
+      "frames": 6,
+      "frame_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          28,
+          0
+        ],
+        [
+          47,
+          28,
+          0
+        ],
+        [
+          48,
+          29,
+          0
+        ],
+        [
+          49,
+          28,
+          0
+        ],
+        [
+          49,
+          28,
+          0
+        ],
+        [
+          48,
+          29,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            47,
+            28,
+            0
+          ],
+          "bbox": [
+            27,
+            22,
+            66,
+            64
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            48,
+            29,
+            0
+          ],
+          "bbox": [
+            28,
+            23,
+            67,
+            63
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            49,
+            28,
+            0
+          ],
+          "bbox": [
+            29,
+            22,
+            68,
+            64
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            49,
+            28,
+            0
+          ],
+          "bbox": [
+            29,
+            22,
+            68,
+            64
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            48,
+            29,
+            0
+          ],
+          "bbox": [
+            28,
+            23,
+            67,
+            63
+          ],
+          "duration_ms": 120
+        }
+      ],
+      "sha256": "129a7956edfa62f2cc32487025f7065f44b896fae8f5eddafd1926f7aad1b8a9"
+    },
+    "bartholomew-enraged-idle.png": {
+      "description": "enraged-idle",
+      "facing": "front",
+      "file": "bartholomew-enraged-idle.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        480,
+        315,
+        270,
+        435
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          28,
+          0
+        ],
+        [
+          47,
+          27,
+          0
+        ],
+        [
+          48,
+          30,
+          0
+        ],
+        [
+          49,
+          29,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 480
+        },
+        {
+          "head": [
+            47,
+            27,
+            0
+          ],
+          "bbox": [
+            27,
+            21,
+            67,
+            64
+          ],
+          "duration_ms": 315
+        },
+        {
+          "head": [
+            48,
+            30,
+            0
+          ],
+          "bbox": [
+            30,
+            22,
+            67,
+            63
+          ],
+          "duration_ms": 270
+        },
+        {
+          "head": [
+            49,
+            29,
+            0
+          ],
+          "bbox": [
+            29,
+            23,
+            68,
+            64
+          ],
+          "duration_ms": 435
+        }
+      ],
+      "sha256": "f34cad5292438d456ac348845b162f335a4d2f19da12842615003e3ccde08fe0"
+    },
+    "bartholomew-enraged-walk.png": {
+      "description": "enraged-walk",
+      "facing": "front",
+      "file": "bartholomew-enraged-walk.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        576,
+        64
+      ],
+      "loop": true,
+      "frames": 6,
+      "frame_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          27,
+          0
+        ],
+        [
+          47,
+          28,
+          0
+        ],
+        [
+          48,
+          27,
+          0
+        ],
+        [
+          49,
+          29,
+          0
+        ],
+        [
+          49,
+          27,
+          0
+        ],
+        [
+          48,
+          29,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            27,
+            0
+          ],
+          "bbox": [
+            28,
+            21,
+            67,
+            64
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            47,
+            28,
+            0
+          ],
+          "bbox": [
+            27,
+            22,
+            66,
+            64
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            48,
+            27,
+            0
+          ],
+          "bbox": [
+            28,
+            21,
+            67,
+            63
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            49,
+            29,
+            0
+          ],
+          "bbox": [
+            29,
+            23,
+            68,
+            64
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            49,
+            27,
+            0
+          ],
+          "bbox": [
+            29,
+            20,
+            68,
+            64
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            48,
+            29,
+            0
+          ],
+          "bbox": [
+            28,
+            23,
+            67,
+            63
+          ],
+          "duration_ms": 90
+        }
+      ],
+      "sha256": "0a0d1f0c61aa723b4f1fe7c4927946ff5f8d79af4d5eaff72b1b834cfc9dc65f"
+    },
+    "bartholomew-exhausted-idle.png": {
+      "description": "exhausted-idle",
+      "facing": "front",
+      "file": "bartholomew-exhausted-idle.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        480,
+        315,
+        270,
+        435
+      ],
+      "events": [],
+      "head": [
+        [
+          56,
+          36,
+          1
+        ],
+        [
+          55,
+          36,
+          1
+        ],
+        [
+          56,
+          36,
+          1
+        ],
+        [
+          57,
+          36,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            56,
+            36,
+            1
+          ],
+          "bbox": [
+            24,
+            25,
+            71,
+            64
+          ],
+          "duration_ms": 480
+        },
+        {
+          "head": [
+            55,
+            36,
+            1
+          ],
+          "bbox": [
+            23,
+            26,
+            70,
+            64
+          ],
+          "duration_ms": 315
+        },
+        {
+          "head": [
+            56,
+            36,
+            1
+          ],
+          "bbox": [
+            24,
+            25,
+            71,
+            64
+          ],
+          "duration_ms": 270
+        },
+        {
+          "head": [
+            57,
+            36,
+            1
+          ],
+          "bbox": [
+            25,
+            26,
+            72,
+            64
+          ],
+          "duration_ms": 435
+        }
+      ],
+      "sha256": "35e0a4d7c0dc91e817f36cc2df685e1caa36beece1abf201d3a07c8c0ca0f81a"
+    },
+    "bartholomew-exhausted-walk.png": {
+      "description": "exhausted-walk",
+      "facing": "front",
+      "file": "bartholomew-exhausted-walk.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        576,
+        64
+      ],
+      "loop": true,
+      "frames": 6,
+      "frame_ms": [
+        157,
+        157,
+        157,
+        157,
+        157,
+        157
+      ],
+      "events": [],
+      "head": [
+        [
+          57,
+          36,
+          1
+        ],
+        [
+          55,
+          36,
+          1
+        ],
+        [
+          56,
+          36,
+          1
+        ],
+        [
+          57,
+          36,
+          1
+        ],
+        [
+          57,
+          36,
+          1
+        ],
+        [
+          58,
+          36,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            57,
+            36,
+            1
+          ],
+          "bbox": [
+            26,
+            25,
+            71,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            55,
+            36,
+            1
+          ],
+          "bbox": [
+            23,
+            25,
+            70,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            56,
+            36,
+            1
+          ],
+          "bbox": [
+            23,
+            25,
+            71,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            57,
+            36,
+            1
+          ],
+          "bbox": [
+            26,
+            25,
+            71,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            57,
+            36,
+            1
+          ],
+          "bbox": [
+            25,
+            25,
+            72,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            58,
+            36,
+            1
+          ],
+          "bbox": [
+            25,
+            25,
+            73,
+            64
+          ],
+          "duration_ms": 157
+        }
+      ],
+      "sha256": "9d014e6dcf9c6ee0a3129ffb10dbf03dd01b9aca6466d901acff00fa4927fb85"
+    },
+    "bartholomew-idle-side.png": {
+      "description": "idle",
+      "facing": "side",
+      "file": "bartholomew-idle-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        550,
+        390,
+        120,
+        540
+      ],
+      "events": [],
+      "head": [
+        [
+          62,
+          25,
+          0
+        ],
+        [
+          62,
+          23,
+          0
+        ],
+        [
+          61,
+          24,
+          0
+        ],
+        [
+          63,
+          25,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            62,
+            25,
+            0
+          ],
+          "bbox": [
+            20,
+            17,
+            75,
+            64
+          ],
+          "duration_ms": 550
+        },
+        {
+          "head": [
+            62,
+            23,
+            0
+          ],
+          "bbox": [
+            20,
+            15,
+            75,
+            64
+          ],
+          "duration_ms": 390
+        },
+        {
+          "head": [
+            61,
+            24,
+            0
+          ],
+          "bbox": [
+            19,
+            16,
+            74,
+            63
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            63,
+            25,
+            0
+          ],
+          "bbox": [
+            21,
+            18,
+            76,
+            64
+          ],
+          "duration_ms": 540
+        }
+      ],
+      "sha256": "6f45ce1554a6dfd26c424981b39847bf849c3b430e83822b52099901c8320a84"
+    },
+    "bartholomew-walk-side.png": {
+      "description": "walk",
+      "facing": "side",
+      "file": "bartholomew-walk-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        576,
+        64
+      ],
+      "loop": true,
+      "frames": 6,
+      "frame_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "events": [],
+      "head": [
+        [
+          62,
+          25,
+          0
+        ],
+        [
+          63,
+          25,
+          0
+        ],
+        [
+          62,
+          24,
+          0
+        ],
+        [
+          63,
+          25,
+          0
+        ],
+        [
+          65,
+          26,
+          0
+        ],
+        [
+          65,
+          27,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            62,
+            25,
+            0
+          ],
+          "bbox": [
+            20,
+            17,
+            75,
+            64
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            63,
+            25,
+            0
+          ],
+          "bbox": [
+            18,
+            18,
+            76,
+            64
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            62,
+            24,
+            0
+          ],
+          "bbox": [
+            17,
+            17,
+            75,
+            63
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            63,
+            25,
+            0
+          ],
+          "bbox": [
+            21,
+            17,
+            76,
+            64
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            65,
+            26,
+            0
+          ],
+          "bbox": [
+            20,
+            18,
+            78,
+            64
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            65,
+            27,
+            0
+          ],
+          "bbox": [
+            20,
+            19,
+            78,
+            64
+          ],
+          "duration_ms": 120
+        }
+      ],
+      "sha256": "13ce3fce9d746ef5c9dba066e2e395d082a44cc76738836da37cccb7d0c226c5"
+    },
+    "bartholomew-enraged-idle-side.png": {
+      "description": "enraged-idle",
+      "facing": "side",
+      "file": "bartholomew-enraged-idle-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        480,
+        315,
+        270,
+        435
+      ],
+      "events": [],
+      "head": [
+        [
+          62,
+          25,
+          0
+        ],
+        [
+          62,
+          23,
+          0
+        ],
+        [
+          61,
+          24,
+          0
+        ],
+        [
+          63,
+          25,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            62,
+            25,
+            0
+          ],
+          "bbox": [
+            20,
+            17,
+            75,
+            64
+          ],
+          "duration_ms": 480
+        },
+        {
+          "head": [
+            62,
+            23,
+            0
+          ],
+          "bbox": [
+            20,
+            15,
+            75,
+            64
+          ],
+          "duration_ms": 315
+        },
+        {
+          "head": [
+            61,
+            24,
+            0
+          ],
+          "bbox": [
+            19,
+            16,
+            74,
+            63
+          ],
+          "duration_ms": 270
+        },
+        {
+          "head": [
+            63,
+            25,
+            0
+          ],
+          "bbox": [
+            21,
+            18,
+            76,
+            64
+          ],
+          "duration_ms": 435
+        }
+      ],
+      "sha256": "9e709b9ba41b23dc4acc8610ed97248875516e7e8803cda7f4104de20a1df746"
+    },
+    "bartholomew-enraged-walk-side.png": {
+      "description": "enraged-walk",
+      "facing": "side",
+      "file": "bartholomew-enraged-walk-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        576,
+        64
+      ],
+      "loop": true,
+      "frames": 6,
+      "frame_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "events": [],
+      "head": [
+        [
+          62,
+          23,
+          0
+        ],
+        [
+          63,
+          25,
+          0
+        ],
+        [
+          62,
+          23,
+          0
+        ],
+        [
+          63,
+          25,
+          0
+        ],
+        [
+          65,
+          25,
+          0
+        ],
+        [
+          65,
+          27,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            62,
+            23,
+            0
+          ],
+          "bbox": [
+            20,
+            15,
+            75,
+            64
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            63,
+            25,
+            0
+          ],
+          "bbox": [
+            18,
+            18,
+            76,
+            64
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            62,
+            23,
+            0
+          ],
+          "bbox": [
+            17,
+            15,
+            75,
+            63
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            63,
+            25,
+            0
+          ],
+          "bbox": [
+            21,
+            18,
+            76,
+            64
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            65,
+            25,
+            0
+          ],
+          "bbox": [
+            20,
+            16,
+            78,
+            64
+          ],
+          "duration_ms": 90
+        },
+        {
+          "head": [
+            65,
+            27,
+            0
+          ],
+          "bbox": [
+            20,
+            19,
+            78,
+            64
+          ],
+          "duration_ms": 90
+        }
+      ],
+      "sha256": "8ba5bf95687a8ac326a18a8d876944c2535fd6646ad2cbd6e1cd10bff0680bfb"
+    },
+    "bartholomew-exhausted-idle-side.png": {
+      "description": "exhausted-idle",
+      "facing": "side",
+      "file": "bartholomew-exhausted-idle-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        480,
+        315,
+        270,
+        435
+      ],
+      "events": [],
+      "head": [
+        [
+          66,
+          32,
+          1
+        ],
+        [
+          65,
+          32,
+          1
+        ],
+        [
+          66,
+          32,
+          1
+        ],
+        [
+          67,
+          32,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            66,
+            32,
+            1
+          ],
+          "bbox": [
+            15,
+            19,
+            81,
+            64
+          ],
+          "duration_ms": 480
+        },
+        {
+          "head": [
+            65,
+            32,
+            1
+          ],
+          "bbox": [
+            14,
+            20,
+            80,
+            64
+          ],
+          "duration_ms": 315
+        },
+        {
+          "head": [
+            66,
+            32,
+            1
+          ],
+          "bbox": [
+            15,
+            19,
+            81,
+            64
+          ],
+          "duration_ms": 270
+        },
+        {
+          "head": [
+            67,
+            32,
+            1
+          ],
+          "bbox": [
+            16,
+            20,
+            82,
+            64
+          ],
+          "duration_ms": 435
+        }
+      ],
+      "sha256": "8444e50c9c7ac4a35564aee27c398626b1519ba4af165c60c4a1f1880f34ae41"
+    },
+    "bartholomew-exhausted-walk-side.png": {
+      "description": "exhausted-walk",
+      "facing": "side",
+      "file": "bartholomew-exhausted-walk-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        576,
+        64
+      ],
+      "loop": true,
+      "frames": 6,
+      "frame_ms": [
+        157,
+        157,
+        157,
+        157,
+        157,
+        157
+      ],
+      "events": [],
+      "head": [
+        [
+          66,
+          32,
+          1
+        ],
+        [
+          65,
+          32,
+          1
+        ],
+        [
+          66,
+          32,
+          1
+        ],
+        [
+          66,
+          32,
+          1
+        ],
+        [
+          67,
+          32,
+          1
+        ],
+        [
+          68,
+          32,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            66,
+            32,
+            1
+          ],
+          "bbox": [
+            16,
+            19,
+            80,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            65,
+            32,
+            1
+          ],
+          "bbox": [
+            14,
+            19,
+            80,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            66,
+            32,
+            1
+          ],
+          "bbox": [
+            13,
+            19,
+            81,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            66,
+            32,
+            1
+          ],
+          "bbox": [
+            16,
+            19,
+            80,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            67,
+            32,
+            1
+          ],
+          "bbox": [
+            16,
+            19,
+            82,
+            64
+          ],
+          "duration_ms": 157
+        },
+        {
+          "head": [
+            68,
+            32,
+            1
+          ],
+          "bbox": [
+            15,
+            19,
+            83,
+            64
+          ],
+          "duration_ms": 157
+        }
+      ],
+      "sha256": "7464ea0ef7df6ead2919926fca43b0b2ef218c91792fc101014a8c8ec6e92cad"
+    },
+    "bartholomew-hurt.png": {
+      "description": "hurt",
+      "facing": "front",
+      "file": "bartholomew-hurt.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        192,
+        64
+      ],
+      "loop": false,
+      "frames": 2,
+      "frame_ms": [
+        75,
+        105
+      ],
+      "events": [],
+      "head": [
+        [
+          46,
+          32,
+          3
+        ],
+        [
+          49,
+          28,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            46,
+            32,
+            3
+          ],
+          "bbox": [
+            28,
+            24,
+            65,
+            64
+          ],
+          "duration_ms": 75
+        },
+        {
+          "head": [
+            49,
+            28,
+            0
+          ],
+          "bbox": [
+            29,
+            22,
+            68,
+            64
+          ],
+          "duration_ms": 105
+        }
+      ],
+      "sha256": "bac63a88e9a724742edebbb879db19409fdb616c15eefd0df6a79d84a51f224d"
+    },
+    "bartholomew-flinch.png": {
+      "description": "flinch",
+      "facing": "front",
+      "file": "bartholomew-flinch.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": false,
+      "frames": 4,
+      "frame_ms": [
+        190,
+        220,
+        355,
+        735
+      ],
+      "events": [
+        {
+          "cel": 0,
+          "fx": "antler-break-or-feathers"
+        }
+      ],
+      "head": [
+        [
+          46,
+          32,
+          3
+        ],
+        [
+          50,
+          26,
+          3
+        ],
+        [
+          46,
+          32,
+          1
+        ],
+        [
+          48,
+          28,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            46,
+            32,
+            3
+          ],
+          "bbox": [
+            28,
+            24,
+            65,
+            64
+          ],
+          "duration_ms": 190
+        },
+        {
+          "head": [
+            50,
+            26,
+            3
+          ],
+          "bbox": [
+            30,
+            21,
+            69,
+            64
+          ],
+          "duration_ms": 220
+        },
+        {
+          "head": [
+            46,
+            32,
+            1
+          ],
+          "bbox": [
+            28,
+            24,
+            65,
+            64
+          ],
+          "duration_ms": 355
+        },
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 735
+        }
+      ],
+      "sha256": "409f463b9b3b6d20f53cb454243137e7493c1318c9b9dd4d54bf4d08c14f19ec"
+    },
+    "bartholomew-stagger.png": {
+      "description": "stagger",
+      "facing": "front",
+      "file": "bartholomew-stagger.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        230,
+        365,
+        365,
+        540
+      ],
+      "events": [],
+      "head": [
+        [
+          46,
+          32,
+          3
+        ],
+        [
+          50,
+          34,
+          1
+        ],
+        [
+          46,
+          44,
+          1
+        ],
+        [
+          57,
+          36,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            46,
+            32,
+            3
+          ],
+          "bbox": [
+            26,
+            24,
+            66,
+            64
+          ],
+          "duration_ms": 230
+        },
+        {
+          "head": [
+            50,
+            34,
+            1
+          ],
+          "bbox": [
+            32,
+            26,
+            69,
+            64
+          ],
+          "duration_ms": 365
+        },
+        {
+          "head": [
+            46,
+            44,
+            1
+          ],
+          "bbox": [
+            20,
+            27,
+            71,
+            64
+          ],
+          "duration_ms": 365
+        },
+        {
+          "head": [
+            57,
+            36,
+            1
+          ],
+          "bbox": [
+            25,
+            25,
+            72,
+            64
+          ],
+          "duration_ms": 540
+        }
+      ],
+      "sha256": "dea76602a3ff9ec933b948090c7b9f37f5094c3e17dbc2493a9ec8a3f837a816"
+    },
+    "bartholomew-phase-roar.png": {
+      "description": "phase-roar",
+      "facing": "front",
+      "file": "bartholomew-phase-roar.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        576,
+        64
+      ],
+      "loop": false,
+      "frames": 6,
+      "frame_ms": [
+        270,
+        280,
+        360,
+        380,
+        300,
+        410
+      ],
+      "events": [
+        {
+          "cel": 4,
+          "fx": "shockwave-ring"
+        }
+      ],
+      "head": [
+        [
+          48,
+          26,
+          2
+        ],
+        [
+          48,
+          32,
+          2
+        ],
+        [
+          48,
+          26,
+          2
+        ],
+        [
+          48,
+          26,
+          3
+        ],
+        [
+          48,
+          44,
+          1
+        ],
+        [
+          48,
+          28,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            26,
+            2
+          ],
+          "bbox": [
+            28,
+            21,
+            67,
+            64
+          ],
+          "duration_ms": 270
+        },
+        {
+          "head": [
+            48,
+            32,
+            2
+          ],
+          "bbox": [
+            28,
+            27,
+            69,
+            62
+          ],
+          "duration_ms": 280
+        },
+        {
+          "head": [
+            48,
+            26,
+            2
+          ],
+          "bbox": [
+            28,
+            20,
+            68,
+            64
+          ],
+          "duration_ms": 360
+        },
+        {
+          "head": [
+            48,
+            26,
+            3
+          ],
+          "bbox": [
+            27,
+            20,
+            69,
+            63
+          ],
+          "duration_ms": 380
+        },
+        {
+          "head": [
+            48,
+            44,
+            1
+          ],
+          "bbox": [
+            22,
+            27,
+            73,
+            64
+          ],
+          "duration_ms": 300
+        },
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 410
+        }
+      ],
+      "sha256": "55c1f164e478e4522101b377b7b4fd3382647cc79f97833f1b00bec12fdb7ce8"
+    },
+    "bartholomew-relocate.png": {
+      "description": "relocate",
+      "facing": "side",
+      "file": "bartholomew-relocate.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        576,
+        64
+      ],
+      "loop": true,
+      "frames": 6,
+      "frame_ms": [
+        105,
+        105,
+        105,
+        105,
+        105,
+        105
+      ],
+      "events": [],
+      "head": [
+        [
+          63,
+          24,
+          0
+        ],
+        [
+          64,
+          24,
+          0
+        ],
+        [
+          63,
+          23,
+          0
+        ],
+        [
+          64,
+          24,
+          0
+        ],
+        [
+          66,
+          25,
+          0
+        ],
+        [
+          66,
+          26,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            63,
+            24,
+            0
+          ],
+          "bbox": [
+            21,
+            16,
+            76,
+            63
+          ],
+          "duration_ms": 105
+        },
+        {
+          "head": [
+            64,
+            24,
+            0
+          ],
+          "bbox": [
+            19,
+            17,
+            77,
+            63
+          ],
+          "duration_ms": 105
+        },
+        {
+          "head": [
+            63,
+            23,
+            0
+          ],
+          "bbox": [
+            18,
+            16,
+            76,
+            62
+          ],
+          "duration_ms": 105
+        },
+        {
+          "head": [
+            64,
+            24,
+            0
+          ],
+          "bbox": [
+            22,
+            16,
+            77,
+            63
+          ],
+          "duration_ms": 105
+        },
+        {
+          "head": [
+            66,
+            25,
+            0
+          ],
+          "bbox": [
+            21,
+            17,
+            79,
+            63
+          ],
+          "duration_ms": 105
+        },
+        {
+          "head": [
+            66,
+            26,
+            0
+          ],
+          "bbox": [
+            21,
+            18,
+            79,
+            63
+          ],
+          "duration_ms": 105
+        }
+      ],
+      "sha256": "98a91f37d9c86a02067cdefe4d7e4d06d4505afc523b66fdf4d9efa3341fc580"
+    },
+    "bartholomew-death.png": {
+      "description": "death",
+      "facing": "front",
+      "file": "bartholomew-death.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        768,
+        64
+      ],
+      "loop": false,
+      "frames": 8,
+      "frame_ms": [
+        210,
+        210,
+        215,
+        190,
+        170,
+        260,
+        370,
+        750
+      ],
+      "events": [
+        {
+          "cel": 4,
+          "fx": "feathers"
+        }
+      ],
+      "head": [
+        [
+          46,
+          32,
+          3
+        ],
+        [
+          58,
+          36,
+          1
+        ],
+        [
+          46,
+          44,
+          1
+        ],
+        [
+          52,
+          52,
+          1
+        ],
+        [
+          52,
+          33,
+          3
+        ],
+        [
+          50,
+          32,
+          3
+        ],
+        [
+          48,
+          33,
+          3
+        ],
+        [
+          48,
+          31,
+          3
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            46,
+            32,
+            3
+          ],
+          "bbox": [
+            28,
+            24,
+            65,
+            64
+          ],
+          "duration_ms": 210
+        },
+        {
+          "head": [
+            58,
+            36,
+            1
+          ],
+          "bbox": [
+            26,
+            25,
+            73,
+            64
+          ],
+          "duration_ms": 210
+        },
+        {
+          "head": [
+            46,
+            44,
+            1
+          ],
+          "bbox": [
+            20,
+            27,
+            71,
+            64
+          ],
+          "duration_ms": 215
+        },
+        {
+          "head": [
+            52,
+            52,
+            1
+          ],
+          "bbox": [
+            23,
+            38,
+            79,
+            64
+          ],
+          "duration_ms": 190
+        },
+        {
+          "head": [
+            52,
+            33,
+            3
+          ],
+          "bbox": [
+            26,
+            28,
+            77,
+            64
+          ],
+          "duration_ms": 170
+        },
+        {
+          "head": [
+            50,
+            32,
+            3
+          ],
+          "bbox": [
+            24,
+            26,
+            75,
+            64
+          ],
+          "duration_ms": 260
+        },
+        {
+          "head": [
+            48,
+            33,
+            3
+          ],
+          "bbox": [
+            22,
+            27,
+            73,
+            64
+          ],
+          "duration_ms": 370
+        },
+        {
+          "head": [
+            48,
+            31,
+            3
+          ],
+          "bbox": [
+            22,
+            25,
+            73,
+            64
+          ],
+          "duration_ms": 750
+        }
+      ],
+      "sha256": "02fe177cd81c9448cb416a1b0b288ef6a7de07b81a798068b4666c29b472b46f"
+    },
+    "bartholomew-charge-windup.png": {
+      "description": "charge-windup",
+      "facing": "front",
+      "file": "bartholomew-charge-windup.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": false,
+      "frames": 4,
+      "frame_ms": [
+        140,
+        140,
+        150,
+        170
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          28,
+          0
+        ],
+        [
+          47,
+          45,
+          1
+        ],
+        [
+          49,
+          46,
+          1
+        ],
+        [
+          47,
+          45,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 140
+        },
+        {
+          "head": [
+            47,
+            45,
+            1
+          ],
+          "bbox": [
+            26,
+            31,
+            68,
+            64
+          ],
+          "duration_ms": 140
+        },
+        {
+          "head": [
+            49,
+            46,
+            1
+          ],
+          "bbox": [
+            28,
+            33,
+            70,
+            64
+          ],
+          "duration_ms": 150
+        },
+        {
+          "head": [
+            47,
+            45,
+            1
+          ],
+          "bbox": [
+            26,
+            32,
+            68,
+            64
+          ],
+          "duration_ms": 170
+        }
+      ],
+      "sha256": "7a276157ba79c61bb0340458b8dba37845ad48bbade186d80a9225eb33c160ae"
+    },
+    "bartholomew-charge-hold.png": {
+      "description": "charge-hold",
+      "facing": "front",
+      "file": "bartholomew-charge-hold.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        192,
+        64
+      ],
+      "loop": true,
+      "frames": 2,
+      "frame_ms": [
+        510,
+        490
+      ],
+      "events": [],
+      "head": [
+        [
+          47,
+          45,
+          1
+        ],
+        [
+          49,
+          46,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            47,
+            45,
+            1
+          ],
+          "bbox": [
+            26,
+            32,
+            68,
+            64
+          ],
+          "duration_ms": 510
+        },
+        {
+          "head": [
+            49,
+            46,
+            1
+          ],
+          "bbox": [
+            28,
+            33,
+            70,
+            64
+          ],
+          "duration_ms": 490
+        }
+      ],
+      "sha256": "ff438f9dab28aa58acd7bcd758bf74089ef57cf341732031fab1a826e0fa7f7a"
+    },
+    "bartholomew-charge-run.png": {
+      "description": "charge-run",
+      "facing": "front",
+      "file": "bartholomew-charge-run.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        115,
+        120,
+        125,
+        140
+      ],
+      "events": [
+        {
+          "cel": 0,
+          "fx": "dust-trail"
+        }
+      ],
+      "head": [
+        [
+          48,
+          42,
+          1
+        ],
+        [
+          47,
+          40,
+          1
+        ],
+        [
+          50,
+          43,
+          1
+        ],
+        [
+          51,
+          41,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            42,
+            1
+          ],
+          "bbox": [
+            26,
+            23,
+            67,
+            64
+          ],
+          "duration_ms": 115
+        },
+        {
+          "head": [
+            47,
+            40,
+            1
+          ],
+          "bbox": [
+            28,
+            21,
+            70,
+            62
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            50,
+            43,
+            1
+          ],
+          "bbox": [
+            24,
+            25,
+            75,
+            64
+          ],
+          "duration_ms": 125
+        },
+        {
+          "head": [
+            51,
+            41,
+            1
+          ],
+          "bbox": [
+            30,
+            22,
+            69,
+            63
+          ],
+          "duration_ms": 140
+        }
+      ],
+      "sha256": "27f0f1c4ff490614a3a50f28cc0005290553fce50cd0bdbb909516cf341ea2c1"
+    },
+    "bartholomew-charge-skid.png": {
+      "description": "charge-skid",
+      "facing": "front",
+      "file": "bartholomew-charge-skid.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        288,
+        64
+      ],
+      "loop": false,
+      "frames": 3,
+      "frame_ms": [
+        130,
+        180,
+        240
+      ],
+      "events": [
+        {
+          "cel": 0,
+          "fx": "skid-dirt"
+        }
+      ],
+      "head": [
+        [
+          50,
+          44,
+          1
+        ],
+        [
+          47,
+          46,
+          1
+        ],
+        [
+          48,
+          50,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            50,
+            44,
+            1
+          ],
+          "bbox": [
+            23,
+            27,
+            77,
+            64
+          ],
+          "duration_ms": 130
+        },
+        {
+          "head": [
+            47,
+            46,
+            1
+          ],
+          "bbox": [
+            21,
+            30,
+            72,
+            64
+          ],
+          "duration_ms": 180
+        },
+        {
+          "head": [
+            48,
+            50,
+            1
+          ],
+          "bbox": [
+            26,
+            29,
+            70,
+            64
+          ],
+          "duration_ms": 240
+        }
+      ],
+      "sha256": "9842c5ab73a60c9e6b90160717a4f49ba35eee93235acc2565c024cc2b3b2dfb"
+    },
+    "bartholomew-antlers-stuck.png": {
+      "description": "antlers-stuck",
+      "facing": "front",
+      "file": "bartholomew-antlers-stuck.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        450,
+        500,
+        480,
+        570
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          50,
+          1
+        ],
+        [
+          46,
+          50,
+          1
+        ],
+        [
+          50,
+          50,
+          1
+        ],
+        [
+          48,
+          47,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            50,
+            1
+          ],
+          "bbox": [
+            26,
+            29,
+            70,
+            64
+          ],
+          "duration_ms": 450
+        },
+        {
+          "head": [
+            46,
+            50,
+            1
+          ],
+          "bbox": [
+            24,
+            27,
+            68,
+            64
+          ],
+          "duration_ms": 500
+        },
+        {
+          "head": [
+            50,
+            50,
+            1
+          ],
+          "bbox": [
+            27,
+            29,
+            73,
+            64
+          ],
+          "duration_ms": 480
+        },
+        {
+          "head": [
+            48,
+            47,
+            1
+          ],
+          "bbox": [
+            27,
+            34,
+            69,
+            64
+          ],
+          "duration_ms": 570
+        }
+      ],
+      "sha256": "e0cdc3a580c9c72871a66a2592810f9e95b61e6d9f189f11f8a0ace54c9810d1"
+    },
+    "bartholomew-bellow-windup.png": {
+      "description": "bellow-windup",
+      "facing": "front",
+      "file": "bartholomew-bellow-windup.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        288,
+        64
+      ],
+      "loop": false,
+      "frames": 3,
+      "frame_ms": [
+        165,
+        160,
+        175
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          28,
+          0
+        ],
+        [
+          48,
+          26,
+          3
+        ],
+        [
+          49,
+          25,
+          3
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 165
+        },
+        {
+          "head": [
+            48,
+            26,
+            3
+          ],
+          "bbox": [
+            28,
+            21,
+            67,
+            64
+          ],
+          "duration_ms": 160
+        },
+        {
+          "head": [
+            49,
+            25,
+            3
+          ],
+          "bbox": [
+            28,
+            20,
+            69,
+            64
+          ],
+          "duration_ms": 175
+        }
+      ],
+      "sha256": "a7e85e73cb4b7a5de522b82a2af805a28222e34d129a5ab850f661d47068b0a7"
+    },
+    "bartholomew-bellow-hold.png": {
+      "description": "bellow-hold",
+      "facing": "front",
+      "file": "bartholomew-bellow-hold.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        192,
+        64
+      ],
+      "loop": true,
+      "frames": 2,
+      "frame_ms": [
+        510,
+        490
+      ],
+      "events": [],
+      "head": [
+        [
+          49,
+          25,
+          3
+        ],
+        [
+          50,
+          25,
+          3
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            49,
+            25,
+            3
+          ],
+          "bbox": [
+            28,
+            20,
+            69,
+            64
+          ],
+          "duration_ms": 510
+        },
+        {
+          "head": [
+            50,
+            25,
+            3
+          ],
+          "bbox": [
+            28,
+            20,
+            70,
+            64
+          ],
+          "duration_ms": 490
+        }
+      ],
+      "sha256": "6d9d25d980ad160ec4f0cb8cc0f3d25117d312463ed1f76c85bcbada61c7c4dc"
+    },
+    "bartholomew-bellow.png": {
+      "description": "bellow",
+      "facing": "front",
+      "file": "bartholomew-bellow.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        288,
+        64
+      ],
+      "loop": false,
+      "frames": 3,
+      "frame_ms": [
+        95,
+        135,
+        170
+      ],
+      "events": [
+        {
+          "cel": 0,
+          "fx": "bellow-cone"
+        }
+      ],
+      "head": [
+        [
+          48,
+          27,
+          1
+        ],
+        [
+          49,
+          25,
+          0
+        ],
+        [
+          48,
+          28,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            27,
+            1
+          ],
+          "bbox": [
+            28,
+            21,
+            69,
+            64
+          ],
+          "duration_ms": 95
+        },
+        {
+          "head": [
+            49,
+            25,
+            0
+          ],
+          "bbox": [
+            29,
+            19,
+            69,
+            64
+          ],
+          "duration_ms": 135
+        },
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 170
+        }
+      ],
+      "sha256": "a2afe2c8ccc4ff54bded18a39fcda220bb7f9588c76216c057ed10d78b1bbf26"
+    },
+    "bartholomew-charge-windup-side.png": {
+      "description": "charge-windup",
+      "facing": "side",
+      "file": "bartholomew-charge-windup-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": false,
+      "frames": 4,
+      "frame_ms": [
+        140,
+        140,
+        150,
+        170
+      ],
+      "events": [],
+      "head": [
+        [
+          62,
+          25,
+          0
+        ],
+        [
+          63,
+          40,
+          1
+        ],
+        [
+          65,
+          42,
+          1
+        ],
+        [
+          63,
+          41,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            62,
+            25,
+            0
+          ],
+          "bbox": [
+            20,
+            17,
+            75,
+            64
+          ],
+          "duration_ms": 140
+        },
+        {
+          "head": [
+            63,
+            40,
+            1
+          ],
+          "bbox": [
+            17,
+            18,
+            77,
+            64
+          ],
+          "duration_ms": 140
+        },
+        {
+          "head": [
+            65,
+            42,
+            1
+          ],
+          "bbox": [
+            19,
+            21,
+            79,
+            64
+          ],
+          "duration_ms": 150
+        },
+        {
+          "head": [
+            63,
+            41,
+            1
+          ],
+          "bbox": [
+            17,
+            20,
+            77,
+            64
+          ],
+          "duration_ms": 170
+        }
+      ],
+      "sha256": "0695afc8e0fc809d4fe0f781628e9e49be7531a2135ff84b9dfc3769154cc0d7"
+    },
+    "bartholomew-charge-hold-side.png": {
+      "description": "charge-hold",
+      "facing": "side",
+      "file": "bartholomew-charge-hold-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        192,
+        64
+      ],
+      "loop": true,
+      "frames": 2,
+      "frame_ms": [
+        510,
+        490
+      ],
+      "events": [],
+      "head": [
+        [
+          63,
+          41,
+          1
+        ],
+        [
+          65,
+          41,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            63,
+            41,
+            1
+          ],
+          "bbox": [
+            17,
+            19,
+            77,
+            64
+          ],
+          "duration_ms": 510
+        },
+        {
+          "head": [
+            65,
+            41,
+            1
+          ],
+          "bbox": [
+            19,
+            20,
+            79,
+            64
+          ],
+          "duration_ms": 490
+        }
+      ],
+      "sha256": "ebd6b62bdce5ab4a693f8b7295a3abcb0cd9c03cc7b6df0c53c6a8ed3d9e0093"
+    },
+    "bartholomew-charge-run-side.png": {
+      "description": "charge-run",
+      "facing": "side",
+      "file": "bartholomew-charge-run-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        115,
+        120,
+        125,
+        140
+      ],
+      "events": [
+        {
+          "cel": 0,
+          "fx": "dust-trail"
+        }
+      ],
+      "head": [
+        [
+          72,
+          29,
+          1
+        ],
+        [
+          75,
+          27,
+          1
+        ],
+        [
+          64,
+          38,
+          1
+        ],
+        [
+          74,
+          28,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            72,
+            29,
+            1
+          ],
+          "bbox": [
+            6,
+            21,
+            87,
+            64
+          ],
+          "duration_ms": 115
+        },
+        {
+          "head": [
+            75,
+            27,
+            1
+          ],
+          "bbox": [
+            7,
+            19,
+            91,
+            62
+          ],
+          "duration_ms": 120
+        },
+        {
+          "head": [
+            64,
+            38,
+            1
+          ],
+          "bbox": [
+            14,
+            16,
+            86,
+            64
+          ],
+          "duration_ms": 125
+        },
+        {
+          "head": [
+            74,
+            28,
+            1
+          ],
+          "bbox": [
+            11,
+            20,
+            89,
+            63
+          ],
+          "duration_ms": 140
+        }
+      ],
+      "sha256": "c0fef7725e0a1bf1b28d0f418c09b09f3302994ce7e64a4835b859bfe40e7952"
+    },
+    "bartholomew-charge-skid-side.png": {
+      "description": "charge-skid",
+      "facing": "side",
+      "file": "bartholomew-charge-skid-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        288,
+        64
+      ],
+      "loop": false,
+      "frames": 3,
+      "frame_ms": [
+        130,
+        180,
+        240
+      ],
+      "events": [
+        {
+          "cel": 0,
+          "fx": "skid-dirt"
+        }
+      ],
+      "head": [
+        [
+          64,
+          39,
+          1
+        ],
+        [
+          61,
+          41,
+          1
+        ],
+        [
+          62,
+          50,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            64,
+            39,
+            1
+          ],
+          "bbox": [
+            12,
+            18,
+            88,
+            64
+          ],
+          "duration_ms": 130
+        },
+        {
+          "head": [
+            61,
+            41,
+            1
+          ],
+          "bbox": [
+            11,
+            21,
+            83,
+            64
+          ],
+          "duration_ms": 180
+        },
+        {
+          "head": [
+            62,
+            50,
+            1
+          ],
+          "bbox": [
+            16,
+            21,
+            81,
+            64
+          ],
+          "duration_ms": 240
+        }
+      ],
+      "sha256": "e39b0ecc4e19c148cfbd5415603d13f253e2d91f675944aadfc6ac66be682c11"
+    },
+    "bartholomew-antlers-stuck-side.png": {
+      "description": "antlers-stuck",
+      "facing": "side",
+      "file": "bartholomew-antlers-stuck-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": true,
+      "frames": 4,
+      "frame_ms": [
+        450,
+        500,
+        480,
+        570
+      ],
+      "events": [],
+      "head": [
+        [
+          62,
+          50,
+          1
+        ],
+        [
+          60,
+          50,
+          1
+        ],
+        [
+          64,
+          50,
+          1
+        ],
+        [
+          64,
+          42,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            62,
+            50,
+            1
+          ],
+          "bbox": [
+            16,
+            21,
+            81,
+            64
+          ],
+          "duration_ms": 450
+        },
+        {
+          "head": [
+            60,
+            50,
+            1
+          ],
+          "bbox": [
+            14,
+            19,
+            79,
+            64
+          ],
+          "duration_ms": 500
+        },
+        {
+          "head": [
+            64,
+            50,
+            1
+          ],
+          "bbox": [
+            16,
+            21,
+            84,
+            64
+          ],
+          "duration_ms": 480
+        },
+        {
+          "head": [
+            64,
+            42,
+            1
+          ],
+          "bbox": [
+            18,
+            22,
+            78,
+            64
+          ],
+          "duration_ms": 570
+        }
+      ],
+      "sha256": "22303da8cc76c71724165dc0e069961c95f6109eb4eb024fd8489e246698b2ab"
+    },
+    "bartholomew-bellow-windup-side.png": {
+      "description": "bellow-windup",
+      "facing": "side",
+      "file": "bartholomew-bellow-windup-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        288,
+        64
+      ],
+      "loop": false,
+      "frames": 3,
+      "frame_ms": [
+        165,
+        160,
+        175
+      ],
+      "events": [],
+      "head": [
+        [
+          62,
+          25,
+          0
+        ],
+        [
+          58,
+          30,
+          3
+        ],
+        [
+          59,
+          30,
+          3
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            62,
+            25,
+            0
+          ],
+          "bbox": [
+            20,
+            17,
+            75,
+            64
+          ],
+          "duration_ms": 165
+        },
+        {
+          "head": [
+            58,
+            30,
+            3
+          ],
+          "bbox": [
+            25,
+            24,
+            71,
+            64
+          ],
+          "duration_ms": 160
+        },
+        {
+          "head": [
+            59,
+            30,
+            3
+          ],
+          "bbox": [
+            24,
+            23,
+            72,
+            64
+          ],
+          "duration_ms": 175
+        }
+      ],
+      "sha256": "7407cca2010fbd9f6a81376a21cf410572e1149337595e6927824b3b8c153977"
+    },
+    "bartholomew-bellow-hold-side.png": {
+      "description": "bellow-hold",
+      "facing": "side",
+      "file": "bartholomew-bellow-hold-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        192,
+        64
+      ],
+      "loop": true,
+      "frames": 2,
+      "frame_ms": [
+        510,
+        490
+      ],
+      "events": [],
+      "head": [
+        [
+          59,
+          30,
+          3
+        ],
+        [
+          60,
+          30,
+          3
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            59,
+            30,
+            3
+          ],
+          "bbox": [
+            24,
+            23,
+            72,
+            64
+          ],
+          "duration_ms": 510
+        },
+        {
+          "head": [
+            60,
+            30,
+            3
+          ],
+          "bbox": [
+            25,
+            23,
+            74,
+            64
+          ],
+          "duration_ms": 490
+        }
+      ],
+      "sha256": "23772598360fa3887d7c0ff9658173dfa8ccf939f992248665f7d48b89feb327"
+    },
+    "bartholomew-bellow-side.png": {
+      "description": "bellow",
+      "facing": "side",
+      "file": "bartholomew-bellow-side.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        288,
+        64
+      ],
+      "loop": false,
+      "frames": 3,
+      "frame_ms": [
+        95,
+        135,
+        170
+      ],
+      "events": [
+        {
+          "cel": 0,
+          "fx": "bellow-cone"
+        }
+      ],
+      "head": [
+        [
+          64,
+          31,
+          1
+        ],
+        [
+          67,
+          30,
+          0
+        ],
+        [
+          62,
+          25,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            64,
+            31,
+            1
+          ],
+          "bbox": [
+            21,
+            26,
+            75,
+            64
+          ],
+          "duration_ms": 95
+        },
+        {
+          "head": [
+            67,
+            30,
+            0
+          ],
+          "bbox": [
+            25,
+            25,
+            78,
+            64
+          ],
+          "duration_ms": 135
+        },
+        {
+          "head": [
+            62,
+            25,
+            0
+          ],
+          "bbox": [
+            20,
+            17,
+            75,
+            64
+          ],
+          "duration_ms": 170
+        }
+      ],
+      "sha256": "be5c8387708b25e946cee4ae488564afc619ee37b8ce768471ab41fc6ac72426"
+    },
+    "bartholomew-charge-recover.png": {
+      "description": "charge-recover",
+      "facing": "front",
+      "file": "bartholomew-charge-recover.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        288,
+        64
+      ],
+      "loop": false,
+      "frames": 3,
+      "frame_ms": [
+        230,
+        300,
+        470
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          44,
+          1
+        ],
+        [
+          46,
+          32,
+          3
+        ],
+        [
+          48,
+          28,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            44,
+            1
+          ],
+          "bbox": [
+            22,
+            27,
+            73,
+            64
+          ],
+          "duration_ms": 230
+        },
+        {
+          "head": [
+            46,
+            32,
+            3
+          ],
+          "bbox": [
+            28,
+            24,
+            65,
+            64
+          ],
+          "duration_ms": 300
+        },
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 470
+        }
+      ],
+      "sha256": "1c5052feeb57a494ec5d491056ffd57dcbb98f1205f910ad2e208a0d3d5d8c85"
+    },
+    "bartholomew-flop-windup.png": {
+      "description": "flop-windup",
+      "facing": "front",
+      "file": "bartholomew-flop-windup.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": false,
+      "frames": 4,
+      "frame_ms": [
+        185,
+        185,
+        155,
+        175
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          28,
+          0
+        ],
+        [
+          48,
+          44,
+          1
+        ],
+        [
+          47,
+          45,
+          1
+        ],
+        [
+          49,
+          47,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 185
+        },
+        {
+          "head": [
+            48,
+            44,
+            1
+          ],
+          "bbox": [
+            27,
+            30,
+            69,
+            64
+          ],
+          "duration_ms": 185
+        },
+        {
+          "head": [
+            47,
+            45,
+            1
+          ],
+          "bbox": [
+            26,
+            32,
+            68,
+            64
+          ],
+          "duration_ms": 155
+        },
+        {
+          "head": [
+            49,
+            47,
+            1
+          ],
+          "bbox": [
+            28,
+            34,
+            70,
+            64
+          ],
+          "duration_ms": 175
+        }
+      ],
+      "sha256": "95bbc89beea80943b071adc506bd9ecddd0409c8130d33abd57186e35a09c75a"
+    },
+    "bartholomew-flop-air.png": {
+      "description": "flop-air",
+      "facing": "front",
+      "file": "bartholomew-flop-air.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        192,
+        64
+      ],
+      "loop": true,
+      "frames": 2,
+      "frame_ms": [
+        180,
+        170
+      ],
+      "events": [],
+      "head": [
+        [
+          48,
+          33,
+          2
+        ],
+        [
+          48,
+          33,
+          2
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            48,
+            33,
+            2
+          ],
+          "bbox": [
+            28,
+            28,
+            69,
+            64
+          ],
+          "duration_ms": 180
+        },
+        {
+          "head": [
+            48,
+            33,
+            2
+          ],
+          "bbox": [
+            27,
+            28,
+            69,
+            63
+          ],
+          "duration_ms": 170
+        }
+      ],
+      "sha256": "50d279b69cda3f90a9abab878aefec6ceed3c1c0b0d981e8af835fe1229abfed"
+    },
+    "bartholomew-flop-land.png": {
+      "description": "flop-land",
+      "facing": "front",
+      "file": "bartholomew-flop-land.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        288,
+        64
+      ],
+      "loop": false,
+      "frames": 3,
+      "frame_ms": [
+        75,
+        100,
+        130
+      ],
+      "events": [
+        {
+          "cel": 0,
+          "fx": "shockwave-ring"
+        }
+      ],
+      "head": [
+        [
+          49,
+          52,
+          1
+        ],
+        [
+          49,
+          52,
+          1
+        ],
+        [
+          48,
+          52,
+          1
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            49,
+            52,
+            1
+          ],
+          "bbox": [
+            18,
+            40,
+            79,
+            64
+          ],
+          "duration_ms": 75
+        },
+        {
+          "head": [
+            49,
+            52,
+            1
+          ],
+          "bbox": [
+            20,
+            38,
+            76,
+            64
+          ],
+          "duration_ms": 100
+        },
+        {
+          "head": [
+            48,
+            52,
+            1
+          ],
+          "bbox": [
+            20,
+            38,
+            75,
+            64
+          ],
+          "duration_ms": 130
+        }
+      ],
+      "sha256": "2f8106f8764b438aee92ebeee4a9161d72a7fa73b6369af69c4ce603f878d120"
+    },
+    "bartholomew-flop-recovery.png": {
+      "description": "flop-recovery",
+      "facing": "front",
+      "file": "bartholomew-flop-recovery.png",
+      "cell_size": [
+        96,
+        64
+      ],
+      "file_size": [
+        384,
+        64
+      ],
+      "loop": false,
+      "frames": 4,
+      "frame_ms": [
+        245,
+        350,
+        390,
+        515
+      ],
+      "events": [],
+      "head": [
+        [
+          49,
+          52,
+          1
+        ],
+        [
+          50,
+          41,
+          1
+        ],
+        [
+          52,
+          39,
+          2
+        ],
+        [
+          48,
+          28,
+          0
+        ]
+      ],
+      "cels": [
+        {
+          "head": [
+            49,
+            52,
+            1
+          ],
+          "bbox": [
+            20,
+            38,
+            76,
+            64
+          ],
+          "duration_ms": 245
+        },
+        {
+          "head": [
+            50,
+            41,
+            1
+          ],
+          "bbox": [
+            23,
+            31,
+            70,
+            64
+          ],
+          "duration_ms": 350
+        },
+        {
+          "head": [
+            52,
+            39,
+            2
+          ],
+          "bbox": [
+            25,
+            29,
+            72,
+            64
+          ],
+          "duration_ms": 390
+        },
+        {
+          "head": [
+            48,
+            28,
+            0
+          ],
+          "bbox": [
+            28,
+            22,
+            67,
+            64
+          ],
+          "duration_ms": 515
+        }
+      ],
+      "sha256": "7e0c518a99d14507b8ed64e2c42c24bda837c5db0f9f754b14ef1c42ab89dfaa"
+    }
+  },
+  "other": {
+    "bartholomew-antler-left-broken.png": {
+      "path": "parts/bartholomew-antler-left-broken.png",
+      "cell_size": [
+        48,
+        32
+      ],
+      "frames": 4,
+      "sha256": "3bcd70df65dd3db98b40ae9253eb45a19d635ed6b8fd7c8e8c6298ed29d0d852"
+    },
+    "bartholomew-antler-left.png": {
+      "path": "parts/bartholomew-antler-left.png",
+      "cell_size": [
+        48,
+        32
+      ],
+      "frames": 4,
+      "sha256": "ae444f6d28febeec55eeba8ba92503e494e24662d79dbe69b238f9de028845c0"
+    },
+    "bartholomew-antler-right-broken.png": {
+      "path": "parts/bartholomew-antler-right-broken.png",
+      "cell_size": [
+        48,
+        32
+      ],
+      "frames": 4,
+      "sha256": "78f82966289aadccc9042d46b39cd57a2d9d8dd6d4f830655fb3b113e5a6b799"
+    },
+    "bartholomew-antler-right.png": {
+      "path": "parts/bartholomew-antler-right.png",
+      "cell_size": [
+        48,
+        32
+      ],
+      "frames": 4,
+      "sha256": "d05916891be99690f5344bb023f190b8ea63e32bc92c80668b3e728c2cd80e70"
+    },
+    "bartholomew-nest-broken.png": {
+      "path": "parts/bartholomew-nest-broken.png",
+      "cell_size": [
+        32,
+        24
+      ],
+      "frames": 4,
+      "sha256": "f409732b8a11d1ea7c2d4ae9e94b39254ee136e0dcce38e5e5dbf8a4847d4961"
+    },
+    "bartholomew-nest.png": {
+      "path": "parts/bartholomew-nest.png",
+      "cell_size": [
+        32,
+        24
+      ],
+      "frames": 4,
+      "sha256": "995d95969fbc960074f44f5612fac2819f073235a0419e27a3110bde9c758813"
+    },
+    "angry-bird-fly.png": {
+      "path": "fx/angry-bird-fly.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "sha256": "e9448d6499488b12afc5aba80579663345d8b9475b8fc1a71478cda17edf3a85"
+    },
+    "angry-bird-hurt.png": {
+      "path": "fx/angry-bird-hurt.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "sha256": "c53dfa673e7386668d3b627a6a7cc7146563b1826e2ea62e76f07cb9449c1991"
+    },
+    "angry-bird-poof.png": {
+      "path": "fx/angry-bird-poof.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "sha256": "5b3742812755ed53202c36b0b740bc3e302c7a4bafd1445e041f38ccccb085c1"
+    },
+    "angry-bird-swoop.png": {
+      "path": "fx/angry-bird-swoop.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "sha256": "6f3dd430b73ec82fe8caeb5aef46b8a26ad0df03f5f8324d97232253248544de"
+    },
+    "bartholomew-antler-break.png": {
+      "path": "fx/bartholomew-antler-break.png",
+      "cell_size": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "sha256": "f707b8ad93ebb7017b3dac3210a63824b2e98f552f50890269b7b2f1391dfeec"
+    },
+    "bartholomew-bellow-cone.png": {
+      "path": "fx/bartholomew-bellow-cone.png",
+      "cell_size": [
+        64,
+        48
+      ],
+      "frames": 4,
+      "sha256": "e07414acbe4b2de9fc8b00d147d23d00ab74c1fa96b14312eb420b7c6f6b2849"
+    },
+    "bartholomew-drool.png": {
+      "path": "fx/bartholomew-drool.png",
+      "cell_size": [
+        8,
+        8
+      ],
+      "frames": 3,
+      "sha256": "93fa9b4a7c5ec3c51886f7ba7c7e04133f7d49f5e60c522f1ae0f0968309834e"
+    },
+    "bartholomew-dust-trail.png": {
+      "path": "fx/bartholomew-dust-trail.png",
+      "cell_size": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "sha256": "6906d8c314bcbb7007bb134d71c20f6aa2e3793239fc609c174a7dc31f2222d2"
+    },
+    "bartholomew-feathers.png": {
+      "path": "fx/bartholomew-feathers.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "sha256": "e6443ac6e225ade815a925f8d95c1f524f6b0adac6e1c0775e85a0b096a9f77b"
+    },
+    "bartholomew-shockwave-ring.png": {
+      "path": "fx/bartholomew-shockwave-ring.png",
+      "cell_size": [
+        64,
+        64
+      ],
+      "frames": 5,
+      "sha256": "cdbae23a0ea146379669d90cb77508d6d86ed619d900e39ed054177e58dacd78"
+    },
+    "bartholomew-skid-dirt.png": {
+      "path": "fx/bartholomew-skid-dirt.png",
+      "cell_size": [
+        48,
+        32
+      ],
+      "frames": 4,
+      "sha256": "619ad249fa59c03b88f60dbdcffc518acb4f2efc072f0c3b33a8ef88bab7c33e"
+    },
+    "bartholomew-steam.png": {
+      "path": "fx/bartholomew-steam.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "sha256": "d0f7fad369d7eeb9644c7da77554187df5bfea346ef8b574f477b0155d0e2a2d"
+    },
+    "clue-hoofprints.png": {
+      "path": "items/clue-hoofprints.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "sha256": "527d26162985df3bfdd76b2fd82378832b51623a8cfca1a45499577f1fb89305"
+    },
+    "clue-nibbled-bush.png": {
+      "path": "items/clue-nibbled-bush.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "sha256": "b3ecadc903f91594fd5468010bc60e6ce5149bb113f6529e40e09ad85b1e2be2"
+    },
+    "clue-snapped-twigs.png": {
+      "path": "items/clue-snapped-twigs.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "sha256": "d1cce1522f43ba911adc04115a5e433e2951059c831b0454b558158dc710427d"
+    },
+    "part-bartholomew-antler-shard.png": {
+      "path": "items/part-bartholomew-antler-shard.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "sha256": "de845094857c01cd2e9e3692e040c8e32b6a9dcac23e25bb92738e526fe972ea"
+    },
+    "part-bartholomew-nest-twig.png": {
+      "path": "items/part-bartholomew-nest-twig.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "sha256": "9ec513d986493baa01f9b1e34d6ebc1cdfbb354066c97005390b2fb6b43876c9"
+    },
+    "trophy-bartholomew.png": {
+      "path": "items/trophy-bartholomew.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "sha256": "a8cb8bfefb5b68f091658ea1735949509a952e243b868f80c47532eb0abc0293"
+    },
+    "wanted-bartholomew.png": {
+      "path": "items/wanted-bartholomew.png",
+      "cell_size": [
+        64,
+        48
+      ],
+      "frames": 1,
+      "sha256": "1f451c6e428752fcf8c45fdb1e51e0d8785f5f5955ba4e5c29820967f980de84"
+    },
+    "weapon-moosebreaker-hammer.png": {
+      "path": "items/weapon-moosebreaker-hammer.png",
+      "cell_size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "sha256": "36c3412f38db8c4248498bd403de6ebfea92d3377c145026b9680fb90285a761"
+    }
+  }
+}

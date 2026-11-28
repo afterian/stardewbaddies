@@ -1,0 +1,45 @@
+{
+  // Mudmaw's rewards. Recipes unlock on the first kill; the letter arrives the next morning.
+  // Weapon band (design plan): bosses 10-30 sit at the Cutlass / Iron Edge tier.
+  "Boss": "Mudmaw",
+  "Letter": "@,^Word from the mines is that Mudmaw finally stopped wobbling. I've seen what folks make out of a bog slime's core, and I've written it down for you.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Mudmaw's remains",
+  "Items": [
+    {
+      "Key": "MudmawCore", "Kind": "Object", "Name": "Mudmaw's Core", "Price": 250,
+      "Description": "A warm, pebbly heart wrapped in a lily pad. It still wobbles a little.",
+      "Sprite": "trophy-mudmaw"
+    },
+    {
+      "Key": "EliteEssence", "Kind": "Object", "Name": "Elite Essence", "Price": 75,
+      "Description": "Swirling smoke from a monster that was tougher than it looked.",
+      "Sprite": "elite-essence"
+    },
+    {
+      "Key": "BogsloshMace", "Kind": "Weapon", "Name": "Bogslosh Mace", "Price": 600,
+      "Description": "A mud-caked stone on a stick, with a lily pad tied on for luck. Hits leave a sticky puddle that slows monsters.",
+      "Sprite": "weapon-bogslosh-mace",
+      "WeaponType": 2, "MinDamage": 12, "MaxDamage": 24, "Speed": -2, "Knockback": 1.3, "CritChance": 0.02, "CritMultiplier": 3,
+      "Effect": "mud-puddle",
+      "Recipe": { "MudmawCore": 1, "334": 3, "EliteEssence": 2 }
+    },
+    {
+      "Key": "BogstomperBoots", "Kind": "Boots", "Name": "Bogstomper Boots", "Price": 300,
+      "Description": "Squelchy boots lined with slime. Surprisingly comfy.",
+      "Sprite": "boots-bogstomper",
+      "Defense": 2, "Immunity": 1, "BootsColor": 4,
+      "Recipe": { "MudmawCore": 1, "766": 30, "334": 1 }
+    },
+    {
+      "Key": "LilyPadHat", "Kind": "Hat", "Name": "Lily Pad Hat", "Price": 150,
+      "Description": "Mudmaw's lily pad, dried and shaped into a jaunty cap.",
+      "Sprite": "hat-lily-pad",
+      "Recipe": { "MudmawCore": 1, "771": 20 }
+    },
+    {
+      "Key": "MountedMudmaw", "Kind": "Furniture", "Name": "Mounted Mudmaw", "Price": 500,
+      "Description": "A wall trophy of the floor 10 bog slime, still a bit shiny. Hang it on a wall.",
+      "Sprite": "wall-trophy-mudmaw", "Width": 2, "Height": 2,
+      "Recipe": { "MudmawCore": 1, "388": 20 }
+    }
+  ]
+}

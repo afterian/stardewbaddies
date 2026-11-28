@@ -1,6 +1,6 @@
 # Stardew Baddies - Art asset list
 
-This file is the full, shareable copy. Open it on GitHub or in `E:\Projects\stardewbaddies\docs\`. The Claude Docs version is a private working copy, so share this file instead.
+This file is the source of truth and the shareable copy. Open it on GitHub or in `E:\Projects\stardewbaddies\docs\`. (An older private Claude Docs copy exists; this file is newer.)
 
 Last updated 2026-11-28 by afterian.
 
@@ -295,6 +295,42 @@ Each part needs the 4 head poses (0 level, 1 lowered, 2 raised, 3 tilted back), 
 **Batch 2 total:** 68 files (53 rows, plus 15 side-facing copies of the front + side strips). Until they land, the code can show a tinted, scaled vanilla sprite as a placeholder, as it did for Mudmaw.
 
 Rough count: about 50-70 strips per world boss including parts and moods, so roughly 400 strips for the seven.
+
+## Batch 3: boss rewards (Mudmaw and Bartholomew)
+
+Every boss gives four craftable rewards: a **wall trophy** you hang on a wall, a **weapon**, **boots** (the only vanilla armor with stats) and a **hat**. The recipes arrive by letter after the first kill. All of these are in the game now with stand-in sprites drawn by code (`src/StardewBaddies/assets/placeholders/`). Drop a finished PNG into `artwork/exports/` with the exact file name below and the next build uses it instead; nothing else needs to change.
+
+Sizes and layouts the game expects:
+
+- **Items, weapons and boots:** 16 x 16, one frame. A weapon's swing uses the same sprite, pointing up and right like vanilla weapons (handle bottom left).
+- **Hats:** 20 x 80, four 20 x 20 cels stacked top to bottom: facing down, right, left, up. Drawn on the farmer's head like vanilla hats, so leave the bottom 4-5 px mostly empty for the face.
+- **Wall trophies:** paintings, 16 px per tile. Hang on a wall (the top of the wall is out of view, so keep the plaque in the lower two thirds). One frame.
+- **Boots on the farmer** are tinted from the game's shoe colour sheet; only the inventory icon is ours.
+
+### Mudmaw (floor 10)
+
+| # | File | Size | What it shows | Status |
+| --- | --- | --- | --- | --- |
+| R1 | `trophy-mudmaw.png` | 16 x 16 | Mudmaw's Core: the lily pad wrapped around a glowing green pebble (same as row 44) | Stand-in |
+| R2 | `elite-essence.png` | 16 x 16 | Elite Essence: small glass vial of violet-gold smoke, cork stopper (same as row 43) | Stand-in |
+| R3 | `weapon-bogslosh-mace.png` | 16 x 16 | Bogslosh Mace: club with a mud-caked stone head and a lily pad tied on with string (same as row 45). Its hits leave a mud splat (uses `mudmaw-mud-splat.png`, already delivered) | Stand-in |
+| R4 | `boots-bogstomper.png` | 16 x 16 | Bogstomper Boots: squelchy mud-brown boots with a slime-green cuff, a drip on the toe | Stand-in |
+| R5 | `hat-lily-pad.png` | 20 x 80 | Lily Pad Hat: Mudmaw's lily pad as a jaunty cap with a small pink flower, 4 facings | Stand-in |
+| R6 | `wall-trophy-mudmaw.png` | 32 x 32 (2 x 2 tiles) | Mounted Mudmaw: Mudmaw's grinning face on a wooden plaque, a bit shiny, lily pad on top | Stand-in |
+
+### Bartholomew (world boss)
+
+| # | File | Size | What it shows | Status |
+| --- | --- | --- | --- | --- |
+| R7 | `trophy-bartholomew.png` | 16 x 16 | Bartholomew's Antler (row I1) | Delivered |
+| R8 | `part-bartholomew-antler-shard.png` | 16 x 16 | Antler Shard (row I2) | Delivered |
+| R9 | `part-bartholomew-nest-twig.png` | 16 x 16 | Nest Twig (row I3) | Delivered |
+| R10 | `weapon-moosebreaker-hammer.png` | 16 x 16 | Moosebreaker Hammer (row I4) | Delivered |
+| R11 | `boots-moosehide.png` | 16 x 16 | Moosehide Boots: big fuzzy chestnut boots with cream trim and a hoof-shaped sole | Stand-in |
+| R12 | `hat-antler-helm.png` | 20 x 80 | Antler Helm: a brown fur cap with two pale-bone antlers, 4 facings (side views show one antler in front of the other) | Stand-in |
+| R13 | `wall-trophy-bartholomew.png` | 48 x 32 (3 x 2 tiles) | Mounted Bartholomew: his head on a plaque, full antlers spread wide, the nest with the grumpy bird glaring out | Stand-in |
+
+**Batch 3 total:** 9 new files to draw (R1-R6 and R11-R13); R7-R10 are already in.
 
 ## Items: trophies, essence and weapons (16 x 16, one frame each)
 

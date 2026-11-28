@@ -202,6 +202,8 @@ Every boss drops its own **trophy** (Mudmaw's Core, Rustvow's Broken Oath, Barth
 | Bosses 80-120 | Like the Obsidian Edge or Lava Katana tier | Cinderguard Sword: blocking reflects fireballs |
 | World bosses | Between the Galaxy and Infinity tiers | Moosebreaker Hammer: special attack is a short antler charge that knocks enemies back |
 
+**Every boss's reward set** (decided 2026-11-28): a wall trophy (a painting you hang up), the weapon, boots with defense and immunity in the boss's band, and a cosmetic hat. All four are crafted from the trophy; the first kill teaches all four recipes and a letter from Marlon lists them. Mudmaw: Mounted Mudmaw, Bogslosh Mace (12-24, slowing mud), Bogstomper Boots (2 defense, 1 immunity), Lily Pad Hat. Bartholomew: Mounted Bartholomew, Moosebreaker Hammer (85-105), Moosehide Boots (5 defense, 4 immunity), Antler Helm.
+
 Repeat kills drop the trophy again, so a player can craft a second copy or use trophies in later recipes (world boss weapons need a few mine trophies too). Exact damage numbers are set from the game's weapon data in the implementation spike, so the bands stay true if the game is patched.
 
 ## Settings, compatibility and multiplayer

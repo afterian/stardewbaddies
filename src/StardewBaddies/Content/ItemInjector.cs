@@ -1,46 +1,146 @@
+using Microsoft.Xna.Framework.Graphics;
+using StardewBaddies.Core.Rewards;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley.GameData.Objects;
+using StardewValley.GameData.Weapons;
 
 namespace StardewBaddies.Content;
 
-/// <summary>Adds the mod's items to the game data. Placeholder icons reuse vanilla sprites until the art batch lands.</summary>
+/// <summary>
+/// Adds the reward items, their crafting recipes and the recipe letters to the game data. Item art comes from
+/// assets/sprites (copied from artwork/exports at build) and falls back to assets/placeholders until it's delivered.
+/// </summary>
 internal sealed class ItemInjector
 {
-    private readonly IModHelper helper;
+    public const string TexturePrefix = "Mods/" + Ids.Prefix + "/Items/";
 
-    public ItemInjector(IModHelper helper) => this.helper = helper;
+    private readonly IModHelper helper;
+    private readonly RewardRegistry rewards;
+
+    public ItemInjector(IModHelper helper, RewardRegistry rewards)
+    {
+        this.helper = helper;
+        this.rewards = rewards;
+    }
 
     public void Register() => helper.Events.Content.AssetRequested += OnAssetRequested;
 
+    /// <summary>The art file to load for a sprite name: delivered art first, then the placeholder.</summary>
+    public string? SpriteFile(string sprite)
+    {
+        foreach (string folder in new[] { "sprites", "placeholders" })
+            if (File.Exists(Path.Combine(helper.DirectoryPath, "assets", folder, sprite + ".png")))
+                return $"assets/{folder}/{sprite}.png";
+        return null;
+    }
+
+    private static string Texture(RewardItem item) => TexturePrefix + item.Sprite;
+
+    private string Name(RewardItem item, string field, string fallback)
+    {
+        var t = helper.Translation.Get($"item.{item.Key}.{field}");
+        return t.HasValue() ? t.ToString() : fallback;
+    }
+
     private void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
     {
-        if (!e.NameWithoutLocale.IsEquivalentTo("Data/Objects"))
-            return;
-        var t = helper.Translation;
-        e.Edit(asset =>
+        var name = e.NameWithoutLocale;
+        if (name.BaseName.StartsWith(TexturePrefix, StringComparison.OrdinalIgnoreCase))
         {
-            var data = asset.AsDictionary<string, ObjectData>().Data;
-            data[Ids.MudmawCore] = new ObjectData
+            string sprite = name.BaseName[TexturePrefix.Length..];
+            if (sprite.IndexOfAny(new[] { '/', '\\' }) < 0 && SpriteFile(sprite) is { } file)
+                e.LoadFromModFile<Texture2D>(file, AssetLoadPriority.Exclusive);
+            return;
+        }
+
+        if (name.IsEquivalentTo("Data/Objects"))
+            e.Edit(asset =>
             {
-                Name = "Mudmaw's Core",
-                DisplayName = t.Get("item.mudmaw-core.name"),
-                Description = t.Get("item.mudmaw-core.description"),
-                Type = "Basic",
-                Category = StardewValley.Object.monsterLootCategory,
-                Price = 250,
-                SpriteIndex = 766, // placeholder: slime
-            };
-            data[Ids.EliteEssence] = new ObjectData
+                var data = asset.AsDictionary<string, ObjectData>().Data;
+                foreach (var i in rewards.Items.Where(i => i.Kind == RewardKind.Object))
+                    data[RewardRegistry.ItemId(i)] = new ObjectData
+                    {
+                        Name = i.Name,
+                        DisplayName = Name(i, "name", i.Name),
+                        Description = Name(i, "description", i.Description),
+                        Type = "Basic",
+                        Category = StardewValley.Object.monsterLootCategory,
+                        Price = i.Price,
+                        Texture = Texture(i),
+                        SpriteIndex = 0,
+                    };
+            });
+        else if (name.IsEquivalentTo("Data/Weapons"))
+            e.Edit(asset =>
             {
-                Name = "Elite Essence",
-                DisplayName = t.Get("item.elite-essence.name"),
-                Description = t.Get("item.elite-essence.description"),
-                Type = "Basic",
-                Category = StardewValley.Object.monsterLootCategory,
-                Price = 75,
-                SpriteIndex = 769, // placeholder: void essence
-            };
-        });
+                var data = asset.AsDictionary<string, WeaponData>().Data;
+                foreach (var i in rewards.Items.Where(i => i.Kind == RewardKind.Weapon))
+                    data[RewardRegistry.ItemId(i)] = new WeaponData
+                    {
+                        Name = i.Name,
+                        DisplayName = Name(i, "name", i.Name),
+                        Description = Name(i, "description", i.Description),
+                        MinDamage = i.MinDamage,
+                        MaxDamage = i.MaxDamage,
+                        Knockback = i.Knockback,
+                        Speed = i.Speed,
+                        Precision = i.Precision,
+                        Defense = i.WeaponDefense,
+                        Type = i.WeaponType,
+                        CritChance = i.CritChance,
+                        CritMultiplier = i.CritMultiplier,
+                        MineBaseLevel = -1, // never a random mine drop
+                        MineMinLevel = -1,
+                        CanBeLostOnDeath = false,
+                        Texture = Texture(i),
+                        SpriteIndex = 0,
+                    };
+            });
+        else if (name.IsEquivalentTo("Data/Boots"))
+            e.Edit(asset =>
+            {
+                var data = asset.AsDictionary<string, string>().Data;
+                foreach (var i in rewards.Items.Where(i => i.Kind == RewardKind.Boots))
+                    data[RewardRegistry.ItemId(i)] = string.Join("/",
+                        i.Name, Name(i, "description", i.Description), i.Price, i.Defense, i.Immunity, i.BootsColor,
+                        Name(i, "name", i.Name), @"Characters\Farmer\shoeColors", 0, Texture(i));
+            });
+        else if (name.IsEquivalentTo("Data/Hats"))
+            e.Edit(asset =>
+            {
+                var data = asset.AsDictionary<string, string>().Data;
+                foreach (var i in rewards.Items.Where(i => i.Kind == RewardKind.Hat))
+                    data[RewardRegistry.ItemId(i)] = string.Join("/",
+                        i.Name, Name(i, "description", i.Description), "false", "false", "", Name(i, "name", i.Name), 0, Texture(i));
+            });
+        else if (name.IsEquivalentTo("Data/Furniture"))
+            e.Edit(asset =>
+            {
+                var data = asset.AsDictionary<string, string>().Data;
+                foreach (var i in rewards.Items.Where(i => i.Kind == RewardKind.Furniture))
+                    data[RewardRegistry.ItemId(i)] = string.Join("/",
+                        i.Name, "painting", $"{i.Width} {i.Height}", $"{i.Width} {i.Height}", 1, i.Price, -1,
+                        Name(i, "name", i.Name), 0, Texture(i), "true");
+            });
+        else if (name.IsEquivalentTo("Data/CraftingRecipes"))
+            e.Edit(asset =>
+            {
+                var data = asset.AsDictionary<string, string>().Data;
+                foreach (var i in rewards.Items.Where(i => i.Recipe.Count > 0))
+                    data[RewardRegistry.RecipeKey(i)] = string.Join("/",
+                        RewardLoader.IngredientString(i, rewards.Keys, Ids.Prefix), "Home", RewardRegistry.QualifiedId(i) + " 1",
+                        "false", "none", Name(i, "name", i.Name));
+            });
+        else if (name.IsEquivalentTo("Data/Mail"))
+            e.Edit(asset =>
+            {
+                var data = asset.AsDictionary<string, string>().Data;
+                foreach (var set in rewards.Sets.Where(s => !string.IsNullOrWhiteSpace(s.Letter)))
+                {
+                    string list = string.Concat(set.Items.Where(i => i.Recipe.Count > 0).Select(i => $"- {Name(i, "name", i.Name)}^"));
+                    data[RewardRegistry.MailKey(set)] = set.Letter.Replace("{{recipes}}", list);
+                }
+            });
     }
 }

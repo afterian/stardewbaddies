@@ -37,6 +37,9 @@ internal sealed class BossManager
 
     public IReadOnlyList<BossController> Live => live;
 
+    /// <summary>Any boss this manager spawned has died (after its own Died handlers). Rewards hook in here.</summary>
+    public event Action<BossController>? Killed;
+
     public BossController? ControllerFor(Monster m) => live.FirstOrDefault(c => c.Monster == m);
 
     /// <summary>Call every tick on the host.</summary>
@@ -89,6 +92,7 @@ internal sealed class BossManager
     {
         var c = new BossController(monitor, arts, def, Difficulty.For(config().Difficulty), location, tile, seed: Game1.random.Next());
         live.Add(c);
+        c.Died += x => Killed?.Invoke(x);
         return c;
     }
 

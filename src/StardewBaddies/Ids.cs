@@ -7,9 +7,6 @@ internal static class Ids
 {
     public const string Prefix = BuildInfo.UniqueId;
 
-    public const string MudmawCore = Prefix + "_MudmawCore";
-    public const string EliteEssence = Prefix + "_EliteEssence";
-
     // Synced boss state on the monster's modData (host writes, everyone reads).
     public const string KeyBoss = Prefix + "/Boss";
     public const string KeyState = Prefix + "/State";

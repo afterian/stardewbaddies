@@ -99,7 +99,7 @@ public class ArtTests
         Assert.Equal(strike - track, pick.SpanMs);
     }
 
-    private static (int W, int H) PngSize(string path)
+    internal static (int W, int H) PngSize(string path)
     {
         var b = new byte[24];
         using (var f = File.OpenRead(path))

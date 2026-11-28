@@ -1,0 +1,48 @@
+{
+  // Bartholomew's rewards. World boss weapons sit between the Galaxy and Infinity tiers and need a mine trophy too.
+  "Boss": "Bartholomew",
+  "Letter": "@,^So the big moose is real! I found some of his antler on the path and made some notes on what it's good for.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Bartholomew's antler",
+  "Items": [
+    {
+      "Key": "BartholomewAntler", "Kind": "Object", "Name": "Bartholomew's Antler", "Price": 1500,
+      "Description": "A polished antler tip from the unreasonably large moose. Still smells of pine.",
+      "Sprite": "trophy-bartholomew"
+    },
+    {
+      "Key": "AntlerShard", "Kind": "Object", "Name": "Antler Shard", "Price": 400,
+      "Description": "A chip of bone from one of Bartholomew's antlers. Breaking an antler in the fight drops one.",
+      "Sprite": "part-bartholomew-antler-shard"
+    },
+    {
+      "Key": "NestTwig", "Kind": "Object", "Name": "Nest Twig", "Price": 300,
+      "Description": "A twig with a feather tied on, from the angry bird's nest.",
+      "Sprite": "part-bartholomew-nest-twig"
+    },
+    {
+      "Key": "MoosebreakerHammer", "Kind": "Weapon", "Name": "Moosebreaker Hammer", "Price": 5000,
+      "Description": "A club with an antler for a head. Hits like a very offended moose.",
+      "Sprite": "weapon-moosebreaker-hammer",
+      "WeaponType": 2, "MinDamage": 85, "MaxDamage": 105, "Speed": -1, "Knockback": 1.6, "CritChance": 0.02, "CritMultiplier": 3, "WeaponDefense": 2,
+      "Recipe": { "BartholomewAntler": 1, "AntlerShard": 2, "MudmawCore": 1, "337": 5, "EliteEssence": 5 }
+    },
+    {
+      "Key": "MoosehideBoots", "Kind": "Boots", "Name": "Moosehide Boots", "Price": 2000,
+      "Description": "Big, fuzzy boots that leave hoofprints. Nobody can tell you're not a moose.",
+      "Sprite": "boots-moosehide",
+      "Defense": 5, "Immunity": 4, "BootsColor": 2,
+      "Recipe": { "BartholomewAntler": 1, "NestTwig": 2, "336": 3 }
+    },
+    {
+      "Key": "AntlerHelm", "Kind": "Hat", "Name": "Antler Helm", "Price": 1000,
+      "Description": "A cap with two antlers on top. Mind the door frames.",
+      "Sprite": "hat-antler-helm",
+      "Recipe": { "BartholomewAntler": 1, "AntlerShard": 1 }
+    },
+    {
+      "Key": "MountedBartholomew", "Kind": "Furniture", "Name": "Mounted Bartholomew", "Price": 3000,
+      "Description": "Bartholomew's head on a plaque, nest and all. The bird still glares at you. Hang it on a wall.",
+      "Sprite": "wall-trophy-bartholomew", "Width": 3, "Height": 2,
+      "Recipe": { "BartholomewAntler": 1, "709": 10, "NestTwig": 1 }
+    }
+  ]
+}

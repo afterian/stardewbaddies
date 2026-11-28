@@ -33,16 +33,35 @@ public sealed class ModEntry : Mod
         var telegraphs = new TelegraphRenderer(registry, arts, () => config);
         bossBar = new BossBar(registry, arts, helper.Translation);
 
-        SlimePatches.Apply(new Harmony(ModManifest.UniqueID), Monitor, manager, renderer, telegraphs);
-        new ItemInjector(helper).Register();
+        var rewards = new RewardRegistry();
+        rewards.Load(helper, Monitor);
+        var rewardService = new RewardService(helper, Monitor, rewards);
+        rewardService.Register();
+        manager.Killed += c => rewardService.OnBossKilled(c.Def.Id, c.Location);
+
+        var harmony = new Harmony(ModManifest.UniqueID);
+        SlimePatches.Apply(harmony, Monitor, manager, renderer, telegraphs);
+        WeaponPatches.Apply(harmony, Monitor, arts, rewards);
+        new ItemInjector(helper, rewards).Register();
         new DebugCommands(helper, Monitor, registry, manager, telegraphs).Register();
 
         helper.Events.GameLoop.GameLaunched += (_, _) => Monitor.Log(Helper.Translation.Get("loaded", new { version = ModManifest.Version.ToString() }), LogLevel.Info);
         helper.Events.GameLoop.UpdateTicked += OnUpdateTicked;
         helper.Events.GameLoop.DayStarted += (_, _) => manager.Clear();
-        helper.Events.GameLoop.ReturnedToTitle += (_, _) => manager.Clear();
+        helper.Events.GameLoop.ReturnedToTitle += (_, _) => { manager.Clear(); WeaponPatches.Clear(); };
         helper.Events.GameLoop.Saving += OnSaving;
         helper.Events.Display.RenderedHud += (_, e) => { if (config.Enabled) bossBar.Draw(e.SpriteBatch); };
+        helper.ConsoleCommands.Add("baddies_rewards", "Learns a boss's recipes and gives you all its reward items. Usage: baddies_rewards [boss id, e.g. mudmaw]", (_, args) =>
+        {
+            if (!Context.IsWorldReady) { Monitor.Log("Load a save first.", LogLevel.Warn); return; }
+            string boss = args.Length > 0 ? args[0] : "Mudmaw";
+            var set = rewards.ForBoss(boss);
+            if (set == null) { Monitor.Log($"No rewards for {boss}. Known: {string.Join(", ", rewards.Sets.Select(s => s.Boss))}", LogLevel.Warn); return; }
+            rewardService.Learn(set.Boss, announce: true);
+            foreach (var item in set.Items)
+                Game1.player.addItemByMenuIfNecessary(ItemRegistry.Create(RewardRegistry.QualifiedId(item)));
+            Monitor.Log($"Gave {set.Items.Count} {set.Boss} reward items and learned its recipes.", LogLevel.Info);
+        });
         helper.ConsoleCommands.Add("baddies", "Shows the Stardew Baddies version and status.", (_, _) => LogStatus());
     }
 
@@ -53,7 +72,10 @@ public sealed class ModEntry : Mod
         int ms = Game1.currentGameTime?.ElapsedGameTime.Milliseconds ?? 16;
         // Bosses pause with the game (menus, events, dialogue in single player).
         if (Game1.shouldTimePass())
+        {
             manager.Update(Math.Clamp(ms, 1, 100));
+            WeaponPatches.Update(Math.Clamp(ms, 1, 100));
+        }
     }
 
     /// <summary>Bosses never go into the save file: remove any that are still around (debug spawns outside the mines).</summary>

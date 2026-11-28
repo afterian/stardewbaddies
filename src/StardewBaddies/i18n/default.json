@@ -1,8 +1,4 @@
 {
   "loaded": "Stardew Baddies {{version}} loaded.",
-  "banner.awakes": "{{name}} awakes",
-  "item.mudmaw-core.name": "Mudmaw's Core",
-  "item.mudmaw-core.description": "A warm, pebbly heart wrapped in a lily pad. It still wobbles a little.",
-  "item.elite-essence.name": "Elite Essence",
-  "item.elite-essence.description": "Swirling smoke from a monster that was tougher than it looked."
+  "banner.awakes": "{{name}} awakes"
 }

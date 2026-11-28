@@ -1,10 +1,13 @@
 # Stardew Baddies - instructions for Claude
 
-Start every session by reading `docs/HANDOFF.md`. It holds the status, decisions, open items and next steps.
+Start every session by reading `docs/HANDOFF.md`. It links the living design plan, art list and implementation plan, which are the source of truth.
 
-- **What:** a Stardew Valley SMAPI mod (C#, .NET 6, Stardew 1.6+). The concept is not written down yet: see the open items in `docs/HANDOFF.md` and ask the user before building features.
-- **Source of truth:** `docs/design-plan.md` (design, once agreed) and `docs/decisions.md` (confirmed decisions log). Update `docs/decisions.md` and `docs/HANDOFF.md` status as work lands.
+- **What:** a Stardew Valley SMAPI mod (C#, .NET 6, Stardew 1.6+) that makes combat deeper: elite affixes, telegraphed mine bosses every 10 floors, and optional open-world bosses. Souls-like mechanics, relaxed Stardew mood.
+- **Decisions:** `docs/decisions.md`. Update it and `docs/HANDOFF.md` as work lands.
 - **User:** first-time modder. Claude writes and tests the code; give the user short, exact steps for anything they must do on the PC or Steam Decks.
-- **Testing:** game-independent logic lives in `src/StardewBaddies.Core` (no game references; a test enforces it) with xUnit tests in `tests/`: `dotnet test tests/StardewBaddies.Tests`. The SMAPI mod itself can only be built on the PC, where ModBuildConfig finds the game.
-- **Deploy:** the mod pack loader lives in afterian/stardewmodmaster (`deploy/mods.json`). This mod reaches the Steam Decks once it has an entry there; don't add one without the user's go-ahead.
+- **Code split:** game-independent rules in `src/StardewBaddies.Core` (no game references; a test enforces it). Boss data in `src/StardewBaddies/assets/bosses/*.json`. Every attack must pass `FairnessRule` (tests check all boss files at every difficulty).
+- **Bosses:** tagged vanilla monsters, never custom monster classes (multiplayer sync and saves). Host runs AI; state goes through `modData`.
+- **Testing:** `dotnet test tests/StardewBaddies.Tests`. The mod can be compiled without the game using the DLLs in `E:\Projects\stardewenergistics\.refs\game` (`-p:GamePath=... -p:EnableModDeploy=false`). In-game checks on the PC; debug commands are listed in the handoff.
+- **Deploy:** the mod pack loader lives in afterian/stardewmodmaster (`deploy/mods.json`). Don't add this mod there without the user's go-ahead.
 - **Art:** placeholders until PNGs appear in `artwork/exports/`; the build copies them to `assets/sprites/`.
+- **Originals only:** no names, art or designs copied from other games.

@@ -1,0 +1,318 @@
+using Microsoft.Xna.Framework;
+using StardewBaddies.Core.Bosses;
+using StardewBaddies.Core.Combat;
+using StardewBaddies.Core.Loot;
+using StardewBaddies.Core.Scaling;
+using StardewModdingAPI;
+using StardewValley;
+using StardewValley.Monsters;
+
+namespace StardewBaddies.Bosses;
+
+/// <summary>
+/// Runs one live boss on the host: steps its brain, moves it, places and fires danger zones, spawns adds, and writes
+/// its state to modData so every player draws the same thing.
+/// </summary>
+internal sealed class BossController
+{
+    private const int Tile = Game1.tileSize;
+
+    private readonly IMonitor monitor;
+    private readonly Random random;
+    private readonly List<Point> zoneCenters = new();
+    private int zoneDir = 2;
+    private int contactDamage;
+    private int lastWrittenElapsed = -1000;
+
+    public GreenSlime Monster { get; }
+    public BossDef Def { get; }
+    public BossBrain Brain { get; }
+    public Difficulty Difficulty { get; }
+    public GameLocation Location { get; }
+    public bool Finished { get; private set; }
+
+    /// <summary>Called once when the boss dies (drops, chest restore).</summary>
+    public event Action<BossController>? Died;
+
+    public BossController(IMonitor monitor, BossDef def, Difficulty difficulty, GameLocation location, Vector2 tile, int seed)
+    {
+        this.monitor = monitor;
+        Def = def;
+        Difficulty = difficulty;
+        Location = location;
+        random = new Random(seed);
+        Brain = new BossBrain(def, difficulty, seed);
+
+        int players = Math.Max(1, location.farmers.Count);
+        int health = difficulty.ScaleHealth(def.Health, players);
+        contactDamage = difficulty.ScaleDamage(def.ContactDamage);
+
+        Monster = new GreenSlime(tile * Tile, ParseTint(def.Tint))
+        {
+            Health = health,
+            MaxHealth = health,
+            DamageToFarmer = 0, // asleep: harmless until it wakes
+            Scale = Math.Min(def.Scale, 1.79f), // above 1.8 vanilla splits big slimes on death
+            ExperienceGained = 20,
+        };
+        Monster.modData[Ids.KeyBoss] = def.Id;
+        Monster.modData[Ids.KeyMaxHealth] = health.ToString();
+        Monster.modData[Ids.KeyHoldScale] = difficulty.HoldScale.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        location.characters.Add(Monster);
+        Write(force: true);
+    }
+
+    /// <summary>Damage multiplier for a hit landing now (0 = invulnerable).</summary>
+    public double DamageTakenMultiplier => Brain.DamageTakenMultiplier;
+
+    public void OnHit()
+    {
+        Brain.OnHit(1);
+        Write(force: true);
+    }
+
+    public void Update(int elapsedMs)
+    {
+        if (Finished)
+            return;
+
+        if (Monster.Health <= 0 || !Location.characters.Contains(Monster))
+        {
+            Brain.Kill();
+            Finish();
+            return;
+        }
+
+        Farmer? target = NearestFarmer(out double distance);
+        double health = Monster.Health / (double)Math.Max(1, Monster.MaxHealth);
+        foreach (var ev in Brain.Step(elapsedMs, target == null ? 999 : distance, health))
+            Handle(ev, target);
+
+        if (Brain.ZoneTracking && target != null)
+            AimZones(Brain.Current!, target, keepSpread: true);
+
+        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking || InAir ? 0 : contactDamage;
+
+        if (Brain.CanMove && target != null && distance > 1.5)
+            MoveToward(target, elapsedMs);
+
+        Write(force: false);
+    }
+
+    /// <summary>The belly-flop's airborne part: the body leaves its spot and lands on the zone.</summary>
+    private bool InAir => Brain.State == BossState.Attacking && Brain.Current?.Zone.Tracks == true
+        && Brain.Beat is Beat.Track or Beat.Hold;
+
+    private void Handle(BrainEvent ev, Farmer? target)
+    {
+        switch (ev.Kind)
+        {
+            case BrainEventKind.Woke:
+                Location.playSound("slimeHit");
+                Game1.addHUDMessage(new HUDMessage(Def.Name) { noIcon = true });
+                break;
+
+            case BrainEventKind.AttackStarted:
+                zoneCenters.Clear();
+                if (ev.Attack!.Zone.OnSelf || target == null)
+                    zoneCenters.Add(Monster.TilePoint);
+                else
+                    AimZones(ev.Attack, target, keepSpread: false);
+                Monster.doEmote(16); // "!" over the head: a big move is coming
+                Location.playSound(ev.Attack.Zone.Tracks ? "dwop" : "croak");
+                break;
+
+            case BrainEventKind.ZoneLocked:
+                Location.playSound("clank");
+                break;
+
+            case BrainEventKind.Strike:
+                Strike(ev.Attack!);
+                break;
+
+            case BrainEventKind.AttackEnded:
+                zoneCenters.Clear();
+                break;
+
+            case BrainEventKind.PhaseStarted:
+                Location.playSound("slimeHit");
+                Game1.addHUDMessage(new HUDMessage($"{Def.Name} is furious!") { noIcon = true });
+                SpawnAdds(Def.Phases[ev.Phase - 1].Adds);
+                break;
+
+            case BrainEventKind.Staggered:
+                zoneCenters.Clear();
+                Location.playSound("crit");
+                break;
+        }
+    }
+
+    private void AimZones(AttackDef attack, Farmer target, bool keepSpread)
+    {
+        Point center = target.TilePoint;
+        if (!keepSpread || zoneCenters.Count == 0)
+        {
+            zoneCenters.Clear();
+            zoneCenters.Add(center);
+            for (int i = 1; i < attack.Zone.Count; i++)
+                zoneCenters.Add(new Point(
+                    center.X + random.Next(-attack.Zone.Spread, attack.Zone.Spread + 1),
+                    center.Y + random.Next(-attack.Zone.Spread, attack.Zone.Spread + 1)));
+        }
+        else
+        {
+            Point shift = new(center.X - zoneCenters[0].X, center.Y - zoneCenters[0].Y);
+            for (int i = 0; i < zoneCenters.Count; i++)
+                zoneCenters[i] = new Point(zoneCenters[i].X + shift.X, zoneCenters[i].Y + shift.Y);
+        }
+        zoneDir = DirectionTo(target);
+    }
+
+    private void Strike(AttackDef attack)
+    {
+        var tiles = ZoneTiles(attack).ToList();
+
+        if (attack.Zone.Tracks && zoneCenters.Count > 0)
+        {
+            // Belly-flop lands on the locked spot.
+            Monster.Position = new Vector2(zoneCenters[0].X * Tile, zoneCenters[0].Y * Tile);
+            Location.playSound("slimedead");
+            Game1.Multiplayer.broadcastSprites(Location, new TemporaryAnimatedSprite(44, Monster.Position, Color.SaddleBrown, 10) { interval = 60f });
+        }
+        else
+        {
+            foreach (var t in tiles)
+                Game1.Multiplayer.broadcastSprites(Location, new TemporaryAnimatedSprite(44, new Vector2(t.X * Tile, t.Y * Tile), Color.SaddleBrown * 0.8f, 6) { interval = 60f });
+            Location.playSound("slime");
+        }
+
+        int damage = Difficulty.ScaleDamage(attack.Damage);
+        foreach (Farmer f in Location.farmers)
+        {
+            Rectangle box = f.GetBoundingBox();
+            bool inside = tiles.Any(t => box.Intersects(new Rectangle(t.X * Tile, t.Y * Tile, Tile, Tile)));
+            if (!inside)
+                continue;
+            if (damage > 0)
+                f.takeDamage(damage, false, Monster);
+            else
+                PushAway(f, 12);
+        }
+    }
+
+    private IEnumerable<Point> ZoneTiles(AttackDef attack)
+    {
+        var offsets = attack.Zone.Tiles(zoneDir);
+        foreach (var c in zoneCenters)
+            foreach (var (x, y) in offsets)
+                yield return new Point(c.X + x, c.Y + y);
+    }
+
+    private void PushAway(Farmer f, int strength)
+    {
+        Vector2 d = f.getStandingPosition() - Monster.getStandingPosition();
+        if (d == Vector2.Zero) d = new Vector2(0, 1);
+        d.Normalize();
+        f.setTrajectory((int)(d.X * strength), (int)(-d.Y * strength));
+    }
+
+    private void SpawnAdds(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            var add = new GreenSlime(Monster.Position + new Vector2(random.Next(-64, 65), random.Next(-64, 65)), new Color(130, 100, 50))
+            {
+                Scale = 0.7f,
+                Health = 24,
+                MaxHealth = 24,
+            };
+            add.setTrajectory(random.Next(-10, 11), random.Next(-10, 11));
+            Location.characters.Add(add);
+        }
+    }
+
+    private void MoveToward(Farmer target, int elapsedMs)
+    {
+        Vector2 d = target.getStandingPosition() - Monster.getStandingPosition();
+        if (d.LengthSquared() < 1)
+            return;
+        d.Normalize();
+        Vector2 step = d * (float)(Def.MoveSpeed * elapsedMs / 16.0);
+        Rectangle box = Monster.GetBoundingBox();
+        box.Offset((int)step.X, (int)step.Y);
+        if (!Location.isCollidingPosition(box, Game1.viewport, false, 0, false, Monster))
+            Monster.Position += step;
+        Monster.FacingDirection = DirectionTo(target);
+    }
+
+    private int DirectionTo(Farmer target)
+    {
+        Vector2 d = target.getStandingPosition() - Monster.getStandingPosition();
+        if (Math.Abs(d.X) > Math.Abs(d.Y))
+            return d.X > 0 ? 1 : 3;
+        return d.Y > 0 ? 2 : 0;
+    }
+
+    private Farmer? NearestFarmer(out double distanceTiles)
+    {
+        Farmer? best = null;
+        double bestD = double.MaxValue;
+        foreach (Farmer f in Location.farmers)
+        {
+            double d = Vector2.Distance(f.getStandingPosition(), Monster.getStandingPosition()) / Tile;
+            if (d < bestD) { bestD = d; best = f; }
+        }
+        distanceTiles = bestD;
+        return best;
+    }
+
+    private void Finish()
+    {
+        if (Finished)
+            return;
+        Finished = true;
+        zoneCenters.Clear();
+        Write(force: true);
+        try
+        {
+            Died?.Invoke(this);
+        }
+        catch (Exception ex)
+        {
+            monitor.Log($"Error after {Def.Id} died: {ex}", LogLevel.Error);
+        }
+    }
+
+    /// <summary>Rolls the boss's drops at its last position.</summary>
+    public void DropLoot()
+    {
+        Vector2 at = Monster.getStandingPosition();
+        foreach (var (id, count) in LootRoller.Roll(Def.Drops, random))
+        {
+            Item item = ItemRegistry.Create(id, count);
+            Game1.createItemDebris(item, at, random.Next(4), Location);
+        }
+    }
+
+    private void Write(bool force)
+    {
+        int elapsed = (int)Brain.Elapsed;
+        if (!force && elapsed - lastWrittenElapsed < 50 && elapsed >= lastWrittenElapsed)
+            return;
+        lastWrittenElapsed = elapsed;
+        var data = Monster.modData;
+        data[Ids.KeyState] = Brain.State.ToString();
+        data[Ids.KeyAttack] = Brain.Current?.Id ?? "";
+        data[Ids.KeyElapsed] = elapsed.ToString();
+        data[Ids.KeyDir] = zoneDir.ToString();
+        data[Ids.KeyPoise] = ((int)(Brain.Stagger.Fraction * 100)).ToString();
+        data[Ids.KeyAir] = InAir ? "1" : "0";
+        data[Ids.KeyZones] = string.Join(";", zoneCenters.Select(c => $"{c.X},{c.Y}"));
+    }
+
+    private static Color ParseTint(string rgb)
+    {
+        var p = rgb.Split(',').Select(s => int.TryParse(s.Trim(), out int v) ? v : 255).ToArray();
+        return p.Length >= 3 ? new Color(p[0], p[1], p[2]) : Color.White;
+    }
+}

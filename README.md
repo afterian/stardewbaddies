@@ -1,10 +1,11 @@
 # Stardew Baddies
 
-A Stardew Valley SMAPI mod by afterian. Work in progress: the concept is still being decided.
+A Stardew Valley SMAPI mod by afterian that makes combat deeper: elite monsters with affixes, telegraphed mine bosses every 10 floors, and optional open-world bosses. Souls-like mechanics, relaxed Stardew mood.
 
 - [Handoff](docs/HANDOFF.md): status, decisions, next steps. **Start here.**
 - [Design plan](docs/design-plan.md): the design, once agreed.
 - [Decisions](docs/decisions.md): confirmed choices and open questions.
+- [Art asset list](docs/art-asset-list.md) and [implementation plan](docs/implementation-plan.md).
 
 ## Layout
 
@@ -21,4 +22,4 @@ Needs Stardew Valley 1.6+, SMAPI 4.5.2+ and the .NET 8 SDK (same as the other mo
 dotnet build src/StardewBaddies/StardewBaddies.csproj
 ```
 
-ModBuildConfig copies the built mod into the game's `Mods` folder. Start the game through SMAPI and type `baddies` in the SMAPI console to check it loaded.
+ModBuildConfig copies the built mod into the game's `Mods` folder. Start the game through SMAPI and type `baddies` in the SMAPI console to check it loaded. `baddies_floor10` takes you straight to the first boss.

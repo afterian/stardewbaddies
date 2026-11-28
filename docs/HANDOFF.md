@@ -3,9 +3,9 @@
 Date: 2026-11-28. Status: **M0 done, M1 done with Mudmaw's production art (batch 01) wired in; waiting for the first in-game test on the PC.**
 
 Living docs (source of truth, take precedence over the summaries in this folder):
-- Design plan: https://claude.ai/artifact/Js9jk6szMgmk6fLYu1H4aP
-- Art list: https://claude.ai/artifact/1fmPfn9h9FJnYQd8jFkGVB
-- Implementation plan: https://claude.ai/artifact/EueB8rz4W2nauukWnjAbip
+- Design plan: [docs/design-plan.md](design-plan.md)
+- Art list: [docs/art-asset-list.md](art-asset-list.md) (share this with the artist)
+- Implementation plan: [docs/implementation-plan.md](implementation-plan.md)
 
 ## What exists
 

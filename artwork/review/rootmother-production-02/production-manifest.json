@@ -1,0 +1,437 @@
+{
+  "rootmother-idle.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 4,
+    "frame_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "6db3be01d980e664f3aa0e4a9ac571a3024c1faed86c608b90d5a8a8615cca1c"
+  },
+  "rootmother-idle-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 4,
+    "frame_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "a8f2ba544aa8ab0637ce49c7cba9020d338e8cdfb576a26c439d4e90383f677e"
+  },
+  "rootmother-move.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 4,
+    "frame_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "eeac2acdbe3f2ba5c3303ad2542c1a5b25bb4e9ecb766c62d5ac5d19926fd0b7"
+  },
+  "rootmother-move-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 4,
+    "frame_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "7ede0ff8cef1d0101f05fc6211e8cf778584205891eca58f72659db32964a73c"
+  },
+  "rootmother-burrow-windup.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "4283f2ac4efcdcbce1c042bde28266d3727bf713505ad482679df2264e9e61ce"
+  },
+  "rootmother-burrow-hold.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 2,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "7b6eff03d7f2c1b4ee20fa03e54cce840d55a2c25c3ed80288cd7e11295df435"
+  },
+  "rootmother-burrow-strike.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "f00fa6f380d29e8b392fe2d44510b049d4ddf4e5e2cd9d5afefbb6408c967e18"
+  },
+  "rootmother-burrow-windup-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "fc417cac17ae3eed80ef38bbc71b3bcdb918cf309b880b85740d4c2166d17f17"
+  },
+  "rootmother-burrow-hold-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 2,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "ccd37a604ed4d49a18e29dfdc3588dd0f8fe4ccfb0bf538379c023fe1e981e1b"
+  },
+  "rootmother-burrow-strike-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "bf2d5da4a16eb09c95ad139844e5305ed10ec12014bac192b9f57fe3ce7a0573"
+  },
+  "rootmother-acid-line-windup.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "187d6ad1cdc8593a51794218dc087b6e9cb411fada91df663be1e1d63093c378"
+  },
+  "rootmother-acid-line-hold.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 2,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "6695e826419ecd75acddf1d98eccca44b82f0b143788cea8ad94e8e8f00c8984"
+  },
+  "rootmother-acid-line-strike.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "a89005d978232239c9dcf44fbc975c44fc53e01842dda8d8abc76d1b740aaf83"
+  },
+  "rootmother-acid-line-windup-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "2b289f8d44385115a10090f630cbe3559860db30f96f26eed1d5c5a6d1c653a7"
+  },
+  "rootmother-acid-line-hold-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 2,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "3169367718f0f1c531a33c48018384477b67b3d5e9788c26ee7dbdacfacd6609"
+  },
+  "rootmother-acid-line-strike-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "d2b163715af974072dd2bf015a30ed3f66008363f19755340217e63ff0f56767"
+  },
+  "rootmother-sleep.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 2,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "d78bfcf13815e5a99a724e4c28d078cd2cb7c12c623b760a95016c5c554095c1"
+  },
+  "rootmother-wake.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 4,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "890b8bd738292923356a2db38113144dff385832a830050327c1e22c08c937c8"
+  },
+  "rootmother-hurt.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 2,
+    "frame_ms": [
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "7750284f22b316f24808c9cb1d4d9c2c851340f720a258fd6b61b234e8234316"
+  },
+  "rootmother-phase-roar.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 4,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "37bd2e8f1526b7c82225309b86240e4a6f57ad723213bc2d2f9814cd0f9d7d84"
+  },
+  "rootmother-stagger.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      145,
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "d9b7fc5e1d646b3750a39e28c983fc6faf1eacd41666c2536a1abd6d64f29dab"
+  },
+  "rootmother-recovery.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 3,
+    "frame_ms": [
+      145,
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "83122ef5ba16bb842dc71f83235a50d3a7c95ad1be1ad2ca119d21ad32da4aea"
+  },
+  "rootmother-death.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "origin": [
+      28,
+      46
+    ],
+    "frames": 6,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125,
+      125,
+      125
+    ],
+    "loop": false,
+    "sha256": "28c923f9738421a2cac306f3ba2fcd4e803a7b27fcee50ca6a92d07e3f7771a0"
+  },
+  "rootmother-burrow-mound.png": {
+    "cell": [
+      56,
+      24
+    ],
+    "origin": [
+      28,
+      20
+    ],
+    "frames": 3,
+    "frame_ms": [
+      145,
+      145,
+      145
+    ],
+    "loop": true,
+    "sha256": "010dfa120c302b7d8fde95d068afc81ff65f727cb7dee19b1893f8fc3c0582a2"
+  }
+}

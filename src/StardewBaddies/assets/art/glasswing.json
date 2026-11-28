@@ -1,4 +1,4 @@
-// Glasswing's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/glasswing-production-01.
+// Glasswing's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/glasswing-production-*.
 // Don't edit by hand: change the script and run it again.
 {
   "Boss": "Glasswing",

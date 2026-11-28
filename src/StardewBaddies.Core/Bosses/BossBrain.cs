@@ -34,6 +34,9 @@ public sealed class BossBrain
     /// <summary>Answers "is every part of this group broken?" (set by the game, which tracks the parts).</summary>
     public Func<string, bool> GroupBroken { get; set; } = _ => false;
 
+    /// <summary>What's true in the world right now ("low-tide" ...), for attacks with a When.</summary>
+    public HashSet<string> Conditions { get; } = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>While Held: what's holding it ("stuck-tree", "rest", "snare", "sniff", "eat" ...).</summary>
     public string HeldKind { get; private set; } = "";
 
@@ -78,6 +81,7 @@ public sealed class BossBrain
     {
         BossState.Roaring or BossState.Waking or BossState.Dead => 0,
         BossState.Staggered => def.StaggerDamageTaken,
+        BossState.Attacking when Current!.Dive && Beat is Beat.Track or Beat.Hold => 0,
         BossState.Attacking when Beat == Beat.Recovery => Current!.RecoveryDamageTaken,
         BossState.Attacking when Beat == Beat.Hold && Current!.OpenDuringHold => Current.RecoveryDamageTaken,
         BossState.Held => heldDamage,
@@ -235,7 +239,10 @@ public sealed class BossBrain
 
     /// <summary>True when the attack may be used now: right phase, and any part it needs is still there.</summary>
     public bool Available(AttackDef a)
-        => Phase >= a.FromPhase && Phase <= a.UntilPhase && (a.NeedsPart == null || !GroupBroken(a.NeedsPart));
+        => Phase >= a.FromPhase && Phase <= a.UntilPhase
+           && (a.NeedsPart == null || !GroupBroken(a.NeedsPart))
+           && (a.NeedsBroken == null || GroupBroken(a.NeedsBroken))
+           && (string.IsNullOrEmpty(a.When) || Conditions.Contains(a.When));
 
     private void StartAttack(double distanceTiles)
     {
@@ -314,12 +321,20 @@ public sealed class BossBrain
                 Begin(next);
                 return;
             }
-            // Tired phases: a sit-down every few attacks.
-            attacksSinceRest++;
-            if (Phase > 0 && Phase <= def.Phases.Count && def.Phases[Phase - 1] is { RestEvery: > 0 } p && attacksSinceRest >= p.RestEvery)
+            if (a.RestAfterMs > 0)
             {
                 attacksSinceRest = 0;
-                Hold(Holds.Rest, p.RestMs);
+                Hold(Holds.Rest, a.RestAfterMs, def.RestDamageTaken);
+                return;
+            }
+            // Rests (a sit-down, a blink) every few attacks. Act 1 uses the boss's own setting, later acts their phase's.
+            attacksSinceRest++;
+            var (every, ms) = Phase == 0 ? (def.RestEvery, def.RestMs)
+                : Phase <= def.Phases.Count ? (def.Phases[Phase - 1].RestEvery, def.Phases[Phase - 1].RestMs) : (0, 0);
+            if (every > 0 && attacksSinceRest >= every)
+            {
+                attacksSinceRest = 0;
+                Hold(Holds.Rest, ms, def.RestDamageTaken);
             }
         }
     }

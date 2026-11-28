@@ -2,7 +2,8 @@ using StardewBaddies.Core.Combat;
 
 namespace StardewBaddies.Core.Zones;
 
-public enum ZoneShape { Circle, Ring, Line, Cross, Cone, Arc }
+/// <summary>Rays: lines out from the centre at even angles (eyes opening). Lanes: parallel bars across the arena (ink waves).</summary>
+public enum ZoneShape { Circle, Ring, Line, Cross, Cone, Arc, Rays, Lanes }
 
 /// <summary>Where an attack hurts, in whole tiles around a centre tile.</summary>
 public sealed class ZoneDef
@@ -36,6 +37,24 @@ public sealed class ZoneDef
     /// <summary>Centre the zone on the boss instead of the target.</summary>
     public bool OnSelf { get; set; }
 
+    /// <summary>Circles and rings: a safe wedge this many degrees wide, pointing the zone's way (the ink ring's gap).</summary>
+    public int GapDegrees { get; set; }
+
+    /// <summary>Rays: how many (fewer as parts break, see AttackDef.FewerWith).</summary>
+    public int Rays { get; set; } = 4;
+
+    /// <summary>Rays: turned this many degrees from the zone's way (an orbit turns a little each step).</summary>
+    public int RayTurn { get; set; }
+
+    /// <summary>Lanes: tiles from one lane to the next. Radius is how many lanes on each side of the middle one.</summary>
+    public int Spacing { get; set; } = 3;
+
+    /// <summary>Not drawn on the ground: the boss's own glow is the warning (a stare).</summary>
+    public bool Hidden { get; set; }
+
+    /// <summary>Put the zone this many tiles from the target, in a random direction (where a blink lands).</summary>
+    public int Away { get; set; }
+
     /// <summary>Worst-case walk to leave the zone, in tiles, measured from the player's centre.</summary>
     public double EscapeTiles => Shape switch
     {
@@ -45,8 +64,14 @@ public sealed class ZoneDef
         _ => Width / 2.0 + PlayerMovement.HalfBodyTiles,
     };
 
-    /// <summary>Tile offsets from the centre tile, for a zone pointing in <paramref name="dir"/> (0 up, 1 right, 2 down, 3 left).</summary>
-    public IReadOnlyList<(int X, int Y)> Tiles(int dir = 2)
+    /// <summary>Screen angle of a direction in degrees (0 right, 90 down).</summary>
+    public static double DirAngle(int dir) => dir switch { 0 => -90, 1 => 0, 3 => 180, _ => 90 };
+
+    /// <summary>
+    /// Tile offsets from the centre tile, for a zone pointing in <paramref name="dir"/> (0 up, 1 right, 2 down, 3 left).
+    /// <paramref name="fewer"/> removes that many rays (broken eyes).
+    /// </summary>
+    public IReadOnlyList<(int X, int Y)> Tiles(int dir = 2, int fewer = 0)
     {
         var tiles = new List<(int, int)>();
         switch (Shape)
@@ -74,6 +99,24 @@ public sealed class ZoneDef
             case ZoneShape.Line:
                 AddBar(tiles, dir);
                 break;
+            case ZoneShape.Rays:
+            {
+                int n = Math.Max(1, Rays - Math.Max(0, fewer));
+                double start = DirAngle(dir) + RayTurn;
+                for (int i = 0; i < n; i++)
+                {
+                    double a = (start + i * 360.0 / n) * Math.PI / 180;
+                    for (int along = 1 + Offset; along <= Length + Offset; along++)
+                        tiles.Add(((int)Math.Round(along * Math.Cos(a)), (int)Math.Round(along * Math.Sin(a))));
+                }
+                break;
+            }
+            case ZoneShape.Lanes:
+                for (int k = -Radius; k <= Radius; k++)
+                    for (int along = -Length; along <= Length; along++)
+                        for (int w = 0; w < Math.Max(1, Width); w++)
+                            tiles.Add(Point(dir, along, k * Spacing + w - Width / 2));
+                break;
             case ZoneShape.Cross:
                 for (int d = 0; d < 4; d++)
                     AddBar(tiles, d);
@@ -86,6 +129,18 @@ public sealed class ZoneDef
                         tiles.Add(Point(dir, along + Offset, across));
                 }
                 break;
+        }
+        if (GapDegrees > 0 && Shape is ZoneShape.Circle or ZoneShape.Ring)
+        {
+            double aim = DirAngle(dir);
+            tiles.RemoveAll(t =>
+            {
+                if (t.Item1 == 0 && t.Item2 == 0)
+                    return false;
+                double a = Math.Atan2(t.Item2, t.Item1) * 180 / Math.PI;
+                double diff = Math.Abs(((a - aim) % 360 + 540) % 360 - 180);
+                return diff <= GapDegrees / 2.0;
+            });
         }
         return tiles.Distinct().ToList();
     }

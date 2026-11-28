@@ -58,6 +58,7 @@ public sealed class ModEntry : Mod
         PlayerEffects.Register(helper);
         helper.Events.GameLoop.ReturnedToTitle += (_, _) => { manager.Clear(); WeaponPatches.Clear(); };
         helper.Events.GameLoop.Saving += OnSaving;
+        helper.Events.Display.RenderedWorld += (_, e) => { if (config.Enabled) renderer.DrawDark(e.SpriteBatch); };
         helper.Events.Display.RenderedHud += (_, e) => { if (config.Enabled) bossBar.Draw(e.SpriteBatch); };
         helper.ConsoleCommands.Add("baddies_world", "Brings a world boss out today and warps you near it. Usage: baddies_world [boss id] [tomorrow]", (_, args) => WorldCommand(args));
         helper.ConsoleCommands.Add("baddies_rewards", "Learns a boss's recipes and gives you all its reward items. Usage: baddies_rewards [boss id, e.g. mudmaw]", (_, args) =>

@@ -21,6 +21,9 @@ internal sealed class WorldBossManager
     private readonly BossManager manager;
     private BossController? today;
 
+    /// <summary>Due today but only comes out later (at night).</summary>
+    private BossDef? waiting;
+
     public WorldBossManager(IModHelper helper, IMonitor monitor, Func<ModConfig> config, BossRegistry registry, BossManager manager)
     {
         this.helper = helper;
@@ -38,6 +41,14 @@ internal sealed class WorldBossManager
     {
         helper.Events.GameLoop.DayStarted += (_, _) => OnDayStarted();
         helper.Events.GameLoop.DayEnding += (_, _) => OnDayEnding();
+        helper.Events.GameLoop.TimeChanged += (_, e) =>
+        {
+            if (waiting is { } def && Context.IsMainPlayer && e.NewTime >= def.World!.FromTime)
+            {
+                waiting = null;
+                SpawnToday(def);
+            }
+        };
         helper.Events.Content.AssetRequested += OnAssetRequested;
     }
 
@@ -111,6 +122,7 @@ internal sealed class WorldBossManager
     private void OnDayStarted()
     {
         today = null;
+        waiting = null;
         if (!Context.IsMainPlayer || !config().Enabled)
             return;
         if (Scheduled is not { } s)
@@ -121,7 +133,12 @@ internal sealed class WorldBossManager
             return;
         }
         if (s.Day == Today && registry.Get(s.Boss) is { World: not null } def)
-            SpawnToday(def);
+        {
+            if (def.World.FromTime > Game1.timeOfDay)
+                waiting = def;
+            else
+                SpawnToday(def);
+        }
     }
 
     /// <summary>Puts the boss in its location now. Returns null when the location doesn't exist.</summary>
@@ -136,6 +153,7 @@ internal sealed class WorldBossManager
             return null;
         }
         Vector2 tile = FindOpenSpot(location, new Point(def.World.TileX, def.World.TileY));
+        waiting = null;
         var c = manager.Spawn(def, location, tile);
         c.Died += x =>
         {

@@ -77,6 +77,56 @@ public sealed class AttackDef
     /// <summary>How long each patch lasts. Standing in one slows you.</summary>
     public int PatchMs { get; set; } = 6000;
 
+    /// <summary>Only while the game says this is true (a tide: "low-tide", "high-tide"). Empty = always.</summary>
+    public string? When { get; set; }
+
+    /// <summary>Only once every part of this group is broken (the slower stare once all the eyes are shut).</summary>
+    public string? NeedsBroken { get; set; }
+
+    /// <summary>Rays zones lose one ray per broken part of this group (one line per open eye).</summary>
+    public string? FewerWith { get; set; }
+
+    /// <summary>The boss moves to the first zone centre at the strike (a blink, a dive surfacing).</summary>
+    public bool MoveToZone { get; set; }
+
+    /// <summary>Under water (or out of sight) from the end of the windup to the strike: it can't be hit.</summary>
+    public bool Dive { get; set; }
+
+    /// <summary>A player caught is held (grabbed) instead of pushed. Others free them by hitting the boss; alone, wriggle.</summary>
+    public bool Grab { get; set; }
+
+    /// <summary>How long a grab lasts at most.</summary>
+    public int GrabMs { get; set; } = 4000;
+
+    /// <summary>A stare: at the strike, anyone in the zone facing the boss is frozen for FreezeMs. Facing away is safe.</summary>
+    public bool Gaze { get; set; }
+
+    /// <summary>The stare comes from just behind each player instead (a copy floats there), so you turn round again.</summary>
+    public bool GazeFromBehind { get; set; }
+
+    public int FreezeMs { get; set; } = 1500;
+
+    /// <summary>During the hold, players in the zone are pulled toward the boss this fast (pixels per frame).</summary>
+    public double Pull { get; set; }
+
+    /// <summary>Safe spots in the zone (glowing rings): their tiles don't get hit and aren't pulled.</summary>
+    public int SafeSpots { get; set; }
+
+    /// <summary>Rocks rise in the zone at the windup; the tiles behind each rock (away from the boss) are safe.</summary>
+    public int Rocks { get; set; }
+
+    /// <summary>Copies of the boss appear at the strike (reflections); the boss blinks to a third spot.</summary>
+    public int Decoys { get; set; }
+
+    /// <summary>The zone points a random way instead of at the target (where the ink ring's gap is).</summary>
+    public bool AimRandom { get; set; }
+
+    /// <summary>As a follow-up: keep the last attack's way turned this many quarter turns instead of aiming again.</summary>
+    public int? Turn { get; set; }
+
+    /// <summary>The boss sits (rests) this long right after the attack (the long blink after everything looks).</summary>
+    public int RestAfterMs { get; set; }
+
     /// <summary>Use only when the target is at least this far away (tiles).</summary>
     public double MinRange { get; set; }
 

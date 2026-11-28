@@ -83,17 +83,18 @@ internal sealed class ArtRegistry
     }
 
     /// <summary>Plays a one-shot strip at a world position for every player in the location (host only).</summary>
-    public void Broadcast(GameLocation location, ArtDef art, string stripName, Vector2 worldAnchor, bool flip = false, Color? color = null, float rotation = 0)
+    public void Broadcast(GameLocation location, ArtDef art, string stripName, Vector2 worldAnchor, bool flip = false, Color? color = null, float rotation = 0, float scale = 1)
     {
         if (!art.Strips.TryGetValue(stripName, out var strip) || strip.Frames == 0)
             return;
         // Temporary sprites use one interval for every frame: use the strip's average.
         float interval = strip.DurationMs / (float)strip.Frames;
-        Vector2 topLeft = worldAnchor - new Vector2(strip.AnchorX, strip.AnchorY) * art.Scale;
+        scale *= art.Scale * strip.Scale;
+        Vector2 topLeft = worldAnchor - new Vector2(strip.AnchorX, strip.AnchorY) * scale;
         var sprite = new TemporaryAnimatedSprite(AssetName(strip), new Rectangle(0, 0, strip.FrameWidth, strip.FrameHeight),
             interval, strip.Frames, 0, topLeft, false, flip)
         {
-            scale = art.Scale,
+            scale = scale,
             color = color ?? Color.White,
             layerDepth = Math.Max(0f, (worldAnchor.Y + 4) / 10000f),
             rotation = rotation,

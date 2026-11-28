@@ -1,0 +1,64 @@
+{
+  "wanted-guest.png": {
+    "row": "20.56",
+    "size": [
+      64,
+      48
+    ],
+    "sha256": "be8f6b4a0d01b13d4224550f84f0e12b2243e9942ed2292f52f592520d4f0f8d"
+  },
+  "trophy-guest.png": {
+    "row": "20.57",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "98e367b48a8238ccbc7bc0f83bf3216d604708ae6dc6a53afc53c03f38c89d70"
+  },
+  "part-guest-eye.png": {
+    "row": "20.58",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "ec03ad158ab29fce33d771bdd8138d9a13fb018e512d3a0a9d384e88b9714b59"
+  },
+  "weapon-oculus-blade.png": {
+    "row": "20.59",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "053741f6c1220b3e13833e31deaeecac912b7c8e4d508b57e61449dfc04e1b0b"
+  },
+  "boots-stargazer-boots.png": {
+    "row": "20.60",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "b3dde6a14423615dbccbe0fe75dd719c4a16a9b48cc4fedb9c5b4d98cd08d6fb"
+  },
+  "hat-third-eye-band.png": {
+    "row": "20.61",
+    "size": [
+      20,
+      80
+    ],
+    "sha256": "2e3802810d15ceccb13151f54cec9688e6700dbebb789143a4f4871cc71ef28a",
+    "facings": [
+      "down",
+      "right",
+      "left",
+      "up"
+    ]
+  },
+  "wall-trophy-guest.png": {
+    "row": "20.62",
+    "size": [
+      48,
+      32
+    ],
+    "sha256": "b3a644eb7a8914a0b9bbc7fc71da008f266463006ca9bc870d450362e3f5432d"
+  }
+}

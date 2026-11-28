@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewBaddies.Bosses;
+using StardewBaddies.Core.Art;
 using StardewBaddies.Core.Bosses;
 using StardewBaddies.Core.Combat;
 using StardewBaddies.Core.Zones;
@@ -49,7 +50,21 @@ internal sealed class TelegraphRenderer
             bool tracking = v.Attack.Zone.Tracks && beat is Beat.Windup or Beat.Track;
             double fill = tracking ? 0 : AttackTimeline.ZoneFill(v.Attack, v.Elapsed, v.HoldScale);
             bool knockbackOnly = v.Attack.Damage <= 0;
-            DrawZone(b, v.Attack.Zone, v.Zones, v.Dir, fill, tracking, beat == Beat.Strike, knockbackOnly);
+            var tiles = Tiles(v);
+            if (!v.Attack.Zone.Hidden)
+                DrawZone(b, tiles, fill, tracking, beat == Beat.Strike, knockbackOnly);
+            // Beams, ink and eye lines on every zone tile as it hits.
+            if (beat == Beat.Strike && arts.For(v.Def.Id) is { } art && art.Attacks.TryGetValue(v.Attack.Id, out var aa)
+                && aa.TileFx != null && art.Strips.TryGetValue(aa.TileFx, out var fx))
+            {
+                int frame = ArtTiming.FrameAt(fx, Game1.currentGameTime.TotalGameTime.TotalMilliseconds);
+                float scale = Tile / (float)Math.Max(fx.FrameWidth, fx.FrameHeight);
+                // Beams and waves are drawn running sideways; turn them for lanes running up and down.
+                float turn = v.Attack.Zone.Shape is ZoneShape.Line or ZoneShape.Lanes && v.Dir is 0 or 2 ? MathF.PI / 2 : 0;
+                foreach (var (x, y) in tiles)
+                    arts.DrawFrame(b, fx, frame, Game1.GlobalToLocal(Game1.viewport, new Vector2(x * Tile + 32 + (fx.AnchorX - fx.FrameWidth / 2f) * scale, y * Tile + 32 + (fx.AnchorY - fx.FrameHeight / 2f) * scale)),
+                        scale, Color.White, false, 1.3E-05f, turn);
+            }
 
             if (Debug)
             {
@@ -59,10 +74,16 @@ internal sealed class TelegraphRenderer
         }
     }
 
-    private void DrawZone(SpriteBatch b, ZoneDef zone, List<Point> centers, int dir, double fill, bool tracking, bool striking, bool knockbackOnly)
+    /// <summary>The zone's tiles, as the host will hit them: fewer rays for broken eyes, minus the safe tiles.</summary>
+    public static List<(int X, int Y)> Tiles(BossView v)
     {
-        var offsets = zone.Tiles(dir);
-        var tiles = centers.SelectMany(c => offsets.Select(o => (c.X + o.X, c.Y + o.Y))).ToList();
+        var offsets = v.Attack!.Zone.Tiles(v.Dir, v.Fewer(v.Attack));
+        var skip = v.ZoneSkip;
+        return v.Zones.SelectMany(c => offsets.Select(o => (c.X + o.X, c.Y + o.Y))).Where(t => !skip.Contains(new Point(t.Item1, t.Item2))).Distinct().ToList();
+    }
+
+    private void DrawZone(SpriteBatch b, List<(int X, int Y)> tiles, double fill, bool tracking, bool striking, bool knockbackOnly)
+    {
         var masks = ZoneDef.EdgeMasks(tiles);
         bool colorBlind = config().ColorBlindZones;
 

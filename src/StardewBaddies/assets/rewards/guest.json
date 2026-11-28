@@ -1,0 +1,44 @@
+{
+  // The Many-Eyed Guest's rewards. World boss weapons sit between the Galaxy and Infinity tiers and need a mine trophy too.
+  "Boss": "Guest",
+  "Letter": "@,^Sandy wrote to say the Guest has gone home, wherever that is. It left an eyelash behind. A very long one.^^Here's what I've worked out you can make with it:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]The Guest's eyelash",
+  "Items": [
+    {
+      "Key": "GuestEyelash", "Kind": "Object", "Name": "Guest's Eyelash", "Price": 2500,
+      "Description": "A single long glowing eyelash, curled. Make a wish.",
+      "Sprite": "trophy-guest"
+    },
+    {
+      "Key": "ClosedEye", "Kind": "Object", "Name": "Closed Eye", "Price": 600,
+      "Description": "A small closed eye, still twitching. Closing one of the Guest's eyes for good drops one.",
+      "Sprite": "part-guest-eye"
+    },
+    {
+      "Key": "OculusBlade", "Kind": "Weapon", "Name": "Oculus Blade", "Price": 6000,
+      "Description": "A sword with eyes along the blade that blink. Every 5th hit opens an eye on the target: it takes 25% more damage for a while.",
+      "Sprite": "weapon-oculus-blade",
+      "WeaponType": 3, "MinDamage": 95, "MaxDamage": 115, "Speed": 2, "Knockback": 1, "CritChance": 0.04, "CritMultiplier": 3,
+      "Effect": "mark",
+      "Recipe": { "GuestEyelash": 1, "ClosedEye": 2, "MudmawCore": 1, "337": 5, "EliteEssence": 8 }
+    },
+    {
+      "Key": "StargazerBoots", "Kind": "Boots", "Name": "Stargazer Boots", "Price": 2500,
+      "Description": "Sand-gold boots with tiny eyes on the toes. They always know where they're going.",
+      "Sprite": "boots-stargazer-boots",
+      "Defense": 7, "Immunity": 5, "BootsColor": 4,
+      "Recipe": { "GuestEyelash": 1, "ClosedEye": 1, "337": 2 }
+    },
+    {
+      "Key": "ThirdEyeBand", "Kind": "Hat", "Name": "Third Eye Band", "Price": 1200,
+      "Description": "A headband with one big polite eye. It looks where you look.",
+      "Sprite": "hat-third-eye-band",
+      "Recipe": { "GuestEyelash": 1, "66": 1 }
+    },
+    {
+      "Key": "MountedGuest", "Kind": "Furniture", "Name": "Mounted Guest", "Price": 3500,
+      "Description": "A plaque covered in eyes of different sizes, all looking at you. Hang it on a wall, if you dare.",
+      "Sprite": "wall-trophy-guest", "Width": 3, "Height": 2,
+      "Recipe": { "GuestEyelash": 1, "ClosedEye": 2, "709": 10 }
+    }
+  ]
+}

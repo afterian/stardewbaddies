@@ -30,6 +30,24 @@ internal static class Ids
     /// <summary>Marks on the ground near a boss ("kind,x,y;..."): mud patches, placed snares and lures.</summary>
     public const string KeyMarks = Prefix + "/Marks";
 
+    /// <summary>The tide: "low" or "high", then ",warn" while it's about to turn, then the progress through it (0-100).</summary>
+    public const string KeyTide = Prefix + "/Tide";
+
+    /// <summary>Zone tiles that are safe this attack ("x,y;..."): behind rocks, in safe rings.</summary>
+    public const string KeyZoneSkip = Prefix + "/ZoneSkip";
+
+    /// <summary>The player held by a grab (multiplayer id), or empty.</summary>
+    public const string KeyGrab = Prefix + "/Grab";
+
+    /// <summary>The player wearing the freed part (the sea star on their head).</summary>
+    public const string KeyRider = Prefix + "/Rider";
+
+    /// <summary>The part whose break caused the current flinch.</summary>
+    public const string KeyFlinchPart = Prefix + "/FlinchPart";
+
+    /// <summary>On a reflection: the boss id it copies (drawn like the boss, pops when hit).</summary>
+    public const string KeyDecoyOf = Prefix + "/DecoyOf";
+
     /// <summary>On a world boss: clue tiles ("x,y,kind;...") leading to it.</summary>
     public const string KeyClues = Prefix + "/Clues";
 

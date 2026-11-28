@@ -33,6 +33,30 @@ internal readonly struct BossView
     /// <summary>Marks on the ground: (kind, tile).</summary>
     public List<(string Kind, Point Tile)> Marks { get; init; }
 
+    /// <summary>The tide (bosses with one): low or high, about to turn, 0-1 through it, and the spot it started from.</summary>
+    public bool TideLow { get; init; }
+    public bool TideWarn { get; init; }
+    public double TideProgress { get; init; }
+    public Point TideHome { get; init; }
+    public bool HasTide { get; init; }
+
+    /// <summary>Zone tiles that are safe this attack.</summary>
+    public HashSet<Point> ZoneSkip { get; init; }
+
+    /// <summary>Multiplayer id of the grabbed player (0 = none), and of the one wearing the freed part.</summary>
+    public long Grabbed { get; init; }
+    public long Rider { get; init; }
+
+    public string FlinchPart { get; init; }
+
+    /// <summary>Rays lost to broken parts for this attack.</summary>
+    public int Fewer(AttackDef a)
+    {
+        if (a.FewerWith == null) return 0;
+        var broken = Broken;
+        return Def.Parts.Count(p => string.Equals(p.Group, a.FewerWith, StringComparison.OrdinalIgnoreCase) && broken.Contains(p.Id));
+    }
+
     /// <summary>Dash start in world pixels (feet), while charging.</summary>
     public Vector2? DashFrom { get; init; }
 
@@ -93,8 +117,25 @@ internal readonly struct BossView
             if (p3.Length == 3 && int.TryParse(p3[1], out int mx) && int.TryParse(p3[2], out int my))
                 marks.Add((p3[0], new Point(mx, my)));
         }
+        var skip = new HashSet<Point>();
+        foreach (string part in (d.GetValueOrDefault(Ids.KeyZoneSkip) ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var xy = part.Split(',');
+            if (xy.Length == 2 && int.TryParse(xy[0], out int x) && int.TryParse(xy[1], out int y))
+                skip.Add(new Point(x, y));
+        }
+        var tide = (d.GetValueOrDefault(Ids.KeyTide) ?? "").Split(',');
         return new BossView
         {
+            HasTide = tide.Length >= 5,
+            TideLow = tide[0] == "low",
+            TideWarn = tide.Length > 1 && tide[1] == "warn",
+            TideProgress = tide.Length > 2 && int.TryParse(tide[2], out int tp) ? tp / 100.0 : 0,
+            TideHome = tide.Length >= 5 && int.TryParse(tide[3], out int hx) && int.TryParse(tide[4], out int hy) ? new Point(hx, hy) : m.TilePoint,
+            ZoneSkip = skip,
+            Grabbed = long.TryParse(d.GetValueOrDefault(Ids.KeyGrab), out long g) ? g : 0,
+            Rider = long.TryParse(d.GetValueOrDefault(Ids.KeyRider), out long r) ? r : 0,
+            FlinchPart = d.GetValueOrDefault(Ids.KeyFlinchPart) ?? "",
             Held = d.GetValueOrDefault(Ids.KeyHeld) ?? "",
             HeldMs = int.TryParse(d.GetValueOrDefault(Ids.KeyHeldMs), out int hm) ? hm : 0,
             Marks = marks,

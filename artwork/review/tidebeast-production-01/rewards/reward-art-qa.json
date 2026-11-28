@@ -1,0 +1,67 @@
+{
+  "assets": {
+    "trophy-tidebeast.png": {
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "01407858e548856142468f6da88e3feb6a0f8d523c6f330371d67ff48cecad71"
+    },
+    "part-tidebeast-tentacle.png": {
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "780767b88f431b5483a1c111caa12ca26dad79f21a72968d4ac08d501b23403b"
+    },
+    "part-tidebeast-lens.png": {
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "9341cbdba5e582d066b11c403d97a2a45995f0ff34c50fc06d15c65568feae51"
+    },
+    "weapon-abyssal-trident.png": {
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "7e75cfdde29b315eb86422a0cae1563b0939af689be0411fdcb6c5050fbe0219"
+    },
+    "boots-tidewalker-boots.png": {
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "71128372d65a291b022fd6aad19370a5be40c61f6eec75132fc91924e1a696b4"
+    },
+    "hat-sea-star-hat.png": {
+      "size": [
+        20,
+        80
+      ],
+      "sha256": "3c82eefa780832c6ecf5d1629fdb0aba1ec18fefc49ff28931a714f74cf3f886"
+    },
+    "wall-trophy-tidebeast.png": {
+      "size": [
+        48,
+        32
+      ],
+      "sha256": "f156b8bc8d450787d785e19357be58097fb91557de55060ea1a93b3e2ae5a8dc"
+    },
+    "wanted-tidebeast.png": {
+      "size": [
+        64,
+        48
+      ],
+      "sha256": "08c51d18ec9fd4caffdfea6c607624f9a2c1388bc4c68ea23cefeea9ab5bc6c8"
+    }
+  },
+  "hat_order": [
+    "down",
+    "right",
+    "left",
+    "up"
+  ],
+  "hat_blink": "No extra cel in the specified static 20 x 80 delivery; runtime optional."
+}

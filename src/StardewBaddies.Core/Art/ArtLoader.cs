@@ -21,6 +21,8 @@ public static class ArtLoader
         art.Strips = new(art.Strips, StringComparer.OrdinalIgnoreCase);
         art.States = new(art.States, StringComparer.OrdinalIgnoreCase);
         art.Attacks = new(art.Attacks, StringComparer.OrdinalIgnoreCase);
+        foreach (var p in art.Parts)
+            p.States = new(p.States, StringComparer.OrdinalIgnoreCase);
         foreach (var a in art.Attacks.Values)
         {
             a.Beats = new(a.Beats, StringComparer.OrdinalIgnoreCase);
@@ -41,6 +43,10 @@ public static class ArtLoader
             if (s.FrameWidth <= 0 || s.FrameHeight <= 0) problems.Add($"strip {name}: bad frame size.");
             if (s.Head != null && (s.Head.Length != s.Frames || s.Head.Any(h => h.Length != 3 || h[2] is < 0 or > 3)))
                 problems.Add($"strip {name}: Head needs one [x, y, pose 0-3] per frame.");
+            if (s.Sockets != null)
+                foreach (var (socket, cels) in s.Sockets)
+                    if (cels.Length != s.Frames)
+                        problems.Add($"strip {name}: socket {socket} needs one entry per frame.");
         }
         foreach (string name in art.ReferencedStrips().Distinct())
             if (!art.Strips.ContainsKey(name))
@@ -68,6 +74,9 @@ public static class ArtLoader
             foreach (string id in ids)
                 if (!art.Attacks.ContainsKey(id))
                     problems.Add($"no art for {boss.Id}'s attack '{id}'.");
+            foreach (var p in art.Parts.Where(p => p.Socket != null))
+                foreach (var (name, strip) in art.Strips.Where(st => st.Value.Head != null && st.Value.Sockets == null))
+                    problems.Add($"strip {name}: has a head point but no sockets, and part {p.Id} needs socket {p.Socket}.");
             foreach (var p in art.Parts)
                 if (!boss.Parts.Any(bp => bp.Id == p.Id))
                     problems.Add($"art for part '{p.Id}', which {boss.Id} doesn't have.");

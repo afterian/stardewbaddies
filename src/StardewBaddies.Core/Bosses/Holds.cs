@@ -17,6 +17,9 @@ public static class Holds
     public const string LureWalk = "lure-walk";
     public const string Eat = "eat";
 
+    /// <summary>Washed up on the sand at low tide.</summary>
+    public const string Stranded = "stranded";
+
     public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        { StuckTree, Rest, Snare, Sniff, LureWalk, Eat };
+        { StuckTree, Rest, Snare, Sniff, LureWalk, Eat, Stranded };
 }

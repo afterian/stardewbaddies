@@ -1,4 +1,4 @@
-// Cindershell's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/cindershell-production-01.
+// Cindershell's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/cindershell-production-*.
 // Don't edit by hand: change the script and run it again.
 {
   "Boss": "Cindershell",

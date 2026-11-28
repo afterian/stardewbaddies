@@ -1,4 +1,4 @@
-// Rootmother's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/rootmother-production-01.
+// Rootmother's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/rootmother-production-*.
 // Don't edit by hand: change the script and run it again.
 {
   "Boss": "Rootmother",
@@ -53,10 +53,10 @@
   "Strips": {
     "sleep": {
       "File": "rootmother-sleep",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145
@@ -65,10 +65,10 @@
     },
     "wake": {
       "File": "rootmother-wake",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -79,10 +79,10 @@
     },
     "idle-side": {
       "File": "rootmother-idle-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145,
@@ -93,10 +93,10 @@
     },
     "idle": {
       "File": "rootmother-idle",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145,
@@ -108,10 +108,10 @@
     },
     "move-side": {
       "File": "rootmother-move-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145,
@@ -122,10 +122,10 @@
     },
     "move": {
       "File": "rootmother-move",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145,
@@ -137,10 +137,10 @@
     },
     "stagger": {
       "File": "rootmother-stagger",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145,
@@ -150,10 +150,10 @@
     },
     "death": {
       "File": "rootmother-death",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -166,10 +166,10 @@
     },
     "hurt": {
       "File": "rootmother-hurt",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125
@@ -178,10 +178,10 @@
     },
     "recovery": {
       "File": "rootmother-recovery",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145,
@@ -191,10 +191,10 @@
     },
     "phase-roar": {
       "File": "rootmother-phase-roar",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -205,10 +205,10 @@
     },
     "burrow-windup-side": {
       "File": "rootmother-burrow-windup-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -218,10 +218,10 @@
     },
     "burrow-windup": {
       "File": "rootmother-burrow-windup",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -232,10 +232,10 @@
     },
     "burrow-hold-side": {
       "File": "rootmother-burrow-hold-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145
@@ -244,10 +244,10 @@
     },
     "burrow-hold": {
       "File": "rootmother-burrow-hold",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145
@@ -257,10 +257,10 @@
     },
     "burrow-strike-side": {
       "File": "rootmother-burrow-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -270,10 +270,10 @@
     },
     "burrow-strike": {
       "File": "rootmother-burrow-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -284,10 +284,10 @@
     },
     "burrow-mound": {
       "File": "rootmother-burrow-mound",
-      "FrameWidth": 32,
-      "FrameHeight": 16,
-      "AnchorX": 16,
-      "AnchorY": 13,
+      "FrameWidth": 56,
+      "FrameHeight": 24,
+      "AnchorX": 28,
+      "AnchorY": 20,
       "FrameMs": [
         145,
         145,
@@ -311,10 +311,10 @@
     },
     "acid-line-windup-side": {
       "File": "rootmother-acid-line-windup-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -324,10 +324,10 @@
     },
     "acid-line-windup": {
       "File": "rootmother-acid-line-windup",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -338,10 +338,10 @@
     },
     "acid-line-hold-side": {
       "File": "rootmother-acid-line-hold-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145
@@ -350,10 +350,10 @@
     },
     "acid-line-hold": {
       "File": "rootmother-acid-line-hold",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         145,
         145
@@ -363,10 +363,10 @@
     },
     "acid-line-strike-side": {
       "File": "rootmother-acid-line-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,
@@ -376,10 +376,10 @@
     },
     "acid-line-strike": {
       "File": "rootmother-acid-line-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
       "FrameMs": [
         125,
         125,

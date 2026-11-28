@@ -1,4 +1,4 @@
-// DeepHeart's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/deepheart-production-01.
+// DeepHeart's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/deepheart-production-*.
 // Don't edit by hand: change the script and run it again.
 {
   "Boss": "DeepHeart",

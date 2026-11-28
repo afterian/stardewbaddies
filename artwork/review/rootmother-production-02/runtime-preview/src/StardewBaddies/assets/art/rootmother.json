@@ -1,0 +1,457 @@
+// Rootmother V04 local build candidate. See art process handoff.
+{
+  "Boss": "Rootmother",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    },
+    "burrow": {
+      "Beats": {
+        "Windup": "burrow-windup",
+        "Track": "burrow-hold",
+        "Hold": "burrow-hold",
+        "Strike": "burrow-strike",
+        "Recovery": "recovery"
+      },
+      "AirStrip": "burrow-mound",
+      "Hidden": true,
+      "Impact": "erupt-dirt"
+    },
+    "acid-line": {
+      "Beats": {
+        "Windup": "acid-line-windup",
+        "Track": "acid-line-hold",
+        "Hold": "acid-line-hold",
+        "Strike": "acid-line-strike",
+        "Recovery": "recovery"
+      },
+      "StrikeTiles": "acid-splash"
+    }
+  },
+  "Hurt": "hurt",
+  "Adds": {
+    "Idle": "beetle-grub-move",
+    "Hop": "beetle-grub-move",
+    "Hurt": "beetle-grub-hurt",
+    "Vanish": "beetle-grub-poof"
+  },
+  "Strips": {
+    "sleep": {
+      "File": "rootmother-sleep",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145
+      ],
+      "Loop": true
+    },
+    "wake": {
+      "File": "rootmother-wake",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "idle-side": {
+      "File": "rootmother-idle-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": true
+    },
+    "idle": {
+      "File": "rootmother-idle",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": true,
+      "Side": "idle-side"
+    },
+    "move-side": {
+      "File": "rootmother-move-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": true
+    },
+    "move": {
+      "File": "rootmother-move",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": true,
+      "Side": "move-side"
+    },
+    "stagger": {
+      "File": "rootmother-stagger",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145,
+        145
+      ],
+      "Loop": true
+    },
+    "death": {
+      "File": "rootmother-death",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "hurt": {
+      "File": "rootmother-hurt",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "recovery": {
+      "File": "rootmother-recovery",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145,
+        145
+      ],
+      "Loop": true
+    },
+    "phase-roar": {
+      "File": "rootmother-phase-roar",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "burrow-windup-side": {
+      "File": "rootmother-burrow-windup-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "burrow-windup": {
+      "File": "rootmother-burrow-windup",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125
+      ],
+      "Loop": false,
+      "Side": "burrow-windup-side"
+    },
+    "burrow-hold-side": {
+      "File": "rootmother-burrow-hold-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145
+      ],
+      "Loop": true
+    },
+    "burrow-hold": {
+      "File": "rootmother-burrow-hold",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145
+      ],
+      "Loop": true,
+      "Side": "burrow-hold-side"
+    },
+    "burrow-strike-side": {
+      "File": "rootmother-burrow-strike-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "burrow-strike": {
+      "File": "rootmother-burrow-strike",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125
+      ],
+      "Loop": false,
+      "Side": "burrow-strike-side"
+    },
+    "burrow-mound": {
+      "File": "rootmother-burrow-mound",
+      "FrameWidth": 56,
+      "FrameHeight": 24,
+      "AnchorX": 28,
+      "AnchorY": 20,
+      "FrameMs": [
+        145,
+        145,
+        145
+      ],
+      "Loop": true
+    },
+    "erupt-dirt": {
+      "File": "rootmother-erupt-dirt",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "acid-line-windup-side": {
+      "File": "rootmother-acid-line-windup-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "acid-line-windup": {
+      "File": "rootmother-acid-line-windup",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125
+      ],
+      "Loop": false,
+      "Side": "acid-line-windup-side"
+    },
+    "acid-line-hold-side": {
+      "File": "rootmother-acid-line-hold-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145
+      ],
+      "Loop": true
+    },
+    "acid-line-hold": {
+      "File": "rootmother-acid-line-hold",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        145,
+        145
+      ],
+      "Loop": true,
+      "Side": "acid-line-hold-side"
+    },
+    "acid-line-strike-side": {
+      "File": "rootmother-acid-line-strike-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "acid-line-strike": {
+      "File": "rootmother-acid-line-strike",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 46,
+      "FrameMs": [
+        125,
+        125,
+        125
+      ],
+      "Loop": false,
+      "Side": "acid-line-strike-side"
+    },
+    "acid-splash": {
+      "File": "rootmother-acid-splash",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "beetle-grub-move": {
+      "File": "beetle-grub-move",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 13,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": true
+    },
+    "beetle-grub-hurt": {
+      "File": "beetle-grub-hurt",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 13,
+      "FrameMs": [
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "beetle-grub-poof": {
+      "File": "beetle-grub-poof",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 13,
+      "FrameMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "Loop": false
+    },
+    "acid-puddle": {
+      "File": "rootmother-acid-puddle",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        145,
+        145
+      ],
+      "Loop": true
+    }
+  }
+}

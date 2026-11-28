@@ -1,6 +1,6 @@
 """Writes src/StardewBaddies/assets/art/<boss>.json for the mine bosses on floors 20-120.
 
-Reads the artists' manifests in artwork/review/<boss>-production-01 (frame sizes from the verified manifests, frame
+Reads the artists' manifests in artwork/review/<boss>-production-NN, newest round winning (frame sizes and ground origins from the verified manifests, frame
 times and loop flags from whichever timing manifest has them) and the PNGs in artwork/exports, then maps the strips
 onto each boss's states and attack beats. Run it again after new art lands:
 
@@ -28,10 +28,10 @@ def png_size(path):
     return struct.unpack(">II", head[16:24])
 
 
-cells, timing, loops = {}, {}, {}
+cells, timing, loops, origins = {}, {}, {}, {}
 
 
-def walk(x, key=None):
+def walk(x, timing, loops, key=None):
     if isinstance(x, dict):
         name = x.get("file") or x.get("path") or key
         for tk in ("frame_ms", "times_ms"):
@@ -45,20 +45,50 @@ def walk(x, key=None):
         if name and isinstance(x.get("loop"), bool):
             loops.setdefault(base(name), x["loop"])
         for k, v in x.items():
-            walk(v, k)
+            walk(v, timing, loops, k)
     elif isinstance(x, list):
         for v in x:
-            walk(v, key)
+            walk(v, timing, loops, key)
 
 
-for f in sorted(glob.glob(os.path.join(REVIEW, "*-production-01", "*.json"))):
-    with open(f, encoding="utf-8") as fh:
-        d = json.load(fh)
-    if "verified" in f:
-        for k, v in d["assets"].items():
-            cells[base(k)] = (tuple(v["cell"]), v["frames"])
-    else:
-        walk(d)
+def production_folders():
+    """Every artwork/review/<boss>-production-NN folder, oldest round first, so a newer round overrides an older one."""
+    found = []
+    for d in glob.glob(os.path.join(REVIEW, "*-production-*")):
+        tail = os.path.basename(d).rsplit("-", 1)[-1]
+        if os.path.isdir(d) and tail.isdigit():
+            found.append((int(tail), d))
+    return [d for _, d in sorted(found)]
+
+
+def is_production_manifest(d):
+    """The flat manifest the art packer writes: one entry per PNG with cell, origin, frames and timing."""
+    return isinstance(d, dict) and d and all(k.endswith(".png") and isinstance(v, dict) and "cell" in v for k, v in d.items())
+
+
+for folder in production_folders():
+    c, t, l, o = {}, {}, {}, {}
+    for f in sorted(glob.glob(os.path.join(folder, "*.json"))):
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
+        if "verified" in f:
+            for k, v in d["assets"].items():
+                c[base(k)] = (tuple(v["cell"]), v["frames"])
+        elif os.path.basename(f) == "production-manifest.json" and is_production_manifest(d):
+            for k, v in d.items():
+                c.setdefault(base(k), (tuple(v["cell"]), v["frames"]))
+                if "origin" in v:
+                    o.setdefault(base(k), tuple(v["origin"]))
+                if "frame_ms" in v:
+                    t.setdefault(base(k), [int(i) for i in v["frame_ms"]])
+                if isinstance(v.get("loop"), bool):
+                    l.setdefault(base(k), v["loop"])
+        else:
+            walk(d, t, l)
+    cells.update(c)
+    timing.update(t)
+    loops.update(l)
+    origins.update(o)
 
 
 def strip(file, anchor=None, loop=None):
@@ -73,7 +103,10 @@ def strip(file, anchor=None, loop=None):
     ms = timing.get(file) or [120] * frames
     if len(ms) != frames:
         ms = (ms * frames)[:frames]
-    ax, ay = anchor(cw, ch) if callable(anchor) else (anchor or (cw // 2, ch))
+    if file in origins:  # the artist's ground origin wins
+        ax, ay = origins[file]
+    else:
+        ax, ay = anchor(cw, ch) if callable(anchor) else (anchor or (cw // 2, ch))
     s = {"File": file, "FrameWidth": cw, "FrameHeight": ch, "AnchorX": ax, "AnchorY": ay, "FrameMs": ms,
          "Loop": loops.get(file, False) if loop is None else loop}
     return s
@@ -147,7 +180,7 @@ def build(boss_id, prefix, attacks, members=None, adds=None, extra=None, shield_
     art["Strips"] = strips
 
     header = (f"// {boss_id}'s sprite strips, written by tools/build_mine_boss_art.py from the manifests in "
-              f"artwork/review/{prefix}-production-01.\n// Don't edit by hand: change the script and run it again.\n")
+              f"artwork/review/{prefix}-production-*.\n// Don't edit by hand: change the script and run it again.\n")
     with open(os.path.join(OUT, boss_id.lower() + ".json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(header + json.dumps(art, indent=2) + "\n")
     print(f"{boss_id}: {len(strips)} strips")

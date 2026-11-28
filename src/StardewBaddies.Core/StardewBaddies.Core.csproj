@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Game-independent rules for Stardew Baddies.
+    NO Stardew, MonoGame, xTile or SMAPI references: a test enforces this so the
+    logic runs in CI and a plain shell.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>StardewBaddies.Core</AssemblyName>
+    <RootNamespace>StardewBaddies.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="StardewBaddies.Tests" />
+  </ItemGroup>
+
+</Project>

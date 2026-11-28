@@ -1,0 +1,10 @@
+{
+  "Name": "Stardew Baddies",
+  "Author": "afterian",
+  "Version": "0.0.1",
+  "Description": "Work in progress.",
+  "UniqueID": "afterian.StardewBaddies",
+  "EntryDll": "StardewBaddies.dll",
+  "MinimumApiVersion": "4.5.2",
+  "UpdateKeys": []
+}

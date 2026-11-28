@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A46300B4-B265-438F-8401-B4CBC217ECA5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StardewBaddies.Core", "src\StardewBaddies.Core\StardewBaddies.Core.csproj", "{54238B74-1469-4AB9-A713-E4988F882E29}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StardewBaddies", "src\StardewBaddies\StardewBaddies.csproj", "{A7C917F8-BF72-41C0-851A-5B8B555F5475}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{5C511570-028C-4234-A0B7-A6C26A7E9C98}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StardewBaddies.Tests", "tests\StardewBaddies.Tests\StardewBaddies.Tests.csproj", "{4550AF3A-875D-4AD7-BDE4-4FE0BB121B1F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{54238B74-1469-4AB9-A713-E4988F882E29}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{54238B74-1469-4AB9-A713-E4988F882E29}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{54238B74-1469-4AB9-A713-E4988F882E29}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{54238B74-1469-4AB9-A713-E4988F882E29}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7C917F8-BF72-41C0-851A-5B8B555F5475}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7C917F8-BF72-41C0-851A-5B8B555F5475}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7C917F8-BF72-41C0-851A-5B8B555F5475}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7C917F8-BF72-41C0-851A-5B8B555F5475}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4550AF3A-875D-4AD7-BDE4-4FE0BB121B1F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4550AF3A-875D-4AD7-BDE4-4FE0BB121B1F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4550AF3A-875D-4AD7-BDE4-4FE0BB121B1F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4550AF3A-875D-4AD7-BDE4-4FE0BB121B1F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{54238B74-1469-4AB9-A713-E4988F882E29} = {A46300B4-B265-438F-8401-B4CBC217ECA5}
+		{A7C917F8-BF72-41C0-851A-5B8B555F5475} = {A46300B4-B265-438F-8401-B4CBC217ECA5}
+		{4550AF3A-875D-4AD7-BDE4-4FE0BB121B1F} = {5C511570-028C-4234-A0B7-A6C26A7E9C98}
+	EndGlobalSection
+EndGlobal

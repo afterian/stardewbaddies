@@ -113,11 +113,8 @@ internal sealed class BossManager
 
     public bool IsDue(BossDef def)
     {
-        if (!Game1.MasterPlayer.modData.TryGetValue(Ids.KeyLastKill(def.Id), out string raw) || !int.TryParse(raw, out int last))
-            return true;
-        if (last == Today)
-            return false;
-        return config().WeeklyBossRespawn && last / 7 < Today / 7;
+        int? last = Game1.MasterPlayer.modData.TryGetValue(Ids.KeyLastKill(def.Id), out string raw) && int.TryParse(raw, out int day) ? day : null;
+        return RespawnRule.IsDue(last, Today, config().BossRespawn);
     }
 
     public void RecordKill(string bossId) => Game1.MasterPlayer.modData[Ids.KeyLastKill(bossId)] = Today.ToString();

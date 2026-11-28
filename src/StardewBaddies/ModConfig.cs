@@ -14,8 +14,8 @@ public sealed class ModConfig
     /// <summary>A boss guards mine floor 10 (later 20 ... 120) and seals its treasure chest.</summary>
     public bool MineBosses { get; set; } = true;
 
-    /// <summary>After the first kill, a mine boss comes back in a later week.</summary>
-    public bool WeeklyBossRespawn { get; set; } = true;
+    /// <summary>When a beaten mine boss comes back: Daily (every new day, the play-test default), Weekly, or Never.</summary>
+    public BossRespawn BossRespawn { get; set; } = BossRespawn.Daily;
 
     /// <summary>Danger zones in magenta stripes instead of red.</summary>
     public bool ColorBlindZones { get; set; } = false;

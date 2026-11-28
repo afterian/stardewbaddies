@@ -43,7 +43,7 @@ public sealed class ModEntry : Mod
 
         var harmony = new Harmony(ModManifest.UniqueID);
         SlimePatches.Apply(harmony, Monitor, manager, renderer, telegraphs);
-        WeaponPatches.Apply(harmony, Monitor, arts, rewards);
+        WeaponPatches.Apply(harmony, Monitor, arts, rewards, manager);
         HitBoxPatch.Apply(harmony, Monitor);
         new ItemInjector(helper, rewards).Register();
         new DebugCommands(helper, Monitor, registry, manager, telegraphs).Register();

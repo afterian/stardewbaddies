@@ -1,0 +1,444 @@
+{
+  "boss": "glasswing",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "glasswing-idle.png": {
+      "row": "7.1",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "glasswing-idle.png",
+      "sha256": "c3094fda6599ee64f12c799ace2b89134a33761248a8f7b9c826fe998264fc16"
+    },
+    "glasswing-idle-side.png": {
+      "row": "7.1",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "glasswing-idle-side.png",
+      "sha256": "f72c32269aba3d567e967c0978acf1f2d5ef7a13c18c73a2b8317244f904f384"
+    },
+    "glasswing-sleep.png": {
+      "row": "7.2",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "glasswing-sleep.png",
+      "sha256": "d264933962eeacf443303800bad2f1c38bd58f706a3bf382cb82a4839b645b7a"
+    },
+    "glasswing-wake.png": {
+      "row": "7.3",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "glasswing-wake.png",
+      "sha256": "c79a16166743708f32a7d2daf7b2427ee141e89ee369a18c1f29f1ae5db38e99"
+    },
+    "glasswing-move.png": {
+      "row": "7.4",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "glasswing-move.png",
+      "sha256": "ce3218c87ece88dc5882ebb70ed4065565df93ae8a0818325b37334dc0b9e399"
+    },
+    "glasswing-move-side.png": {
+      "row": "7.4",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "glasswing-move-side.png",
+      "sha256": "42f6d5f2d71de53efdfa448d0b2f80f0c65867fab4aa69bf51116b9e4d98a709"
+    },
+    "glasswing-hurt.png": {
+      "row": "7.5",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "glasswing-hurt.png",
+      "sha256": "1b4afbdb2bd0aca0d27c096f71b8d7e7c29c27d55f26567f70f1f4ef610e2268"
+    },
+    "glasswing-recovery.png": {
+      "row": "7.6",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-recovery.png",
+      "sha256": "c1c8269fb08780477c57c0a487d858336308e2caa2069c114478ba5b0874daf6"
+    },
+    "glasswing-stagger.png": {
+      "row": "7.7",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-stagger.png",
+      "sha256": "dc5f443a40089ba76ced4e9af863c4f3c84fe92be5b9b1eb011142cb5b0b0004"
+    },
+    "glasswing-phase-roar.png": {
+      "row": "7.8",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "glasswing-phase-roar.png",
+      "sha256": "3cdef47460f35d4642fc6fa02d5c703f0ef5c5ad3982200d3461d46e3c751e47"
+    },
+    "glasswing-death.png": {
+      "row": "7.9",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "glasswing-death.png",
+      "sha256": "1d7fbe610f0b720ca546ab759e1386eb0e7a1c541c7b4683cbd72f219a06aaf6"
+    },
+    "glasswing-dive-cross-windup.png": {
+      "row": "7.10",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-dive-cross-windup.png",
+      "sha256": "27a26b03ae8c10083fc7f830741431e9c3cc05cc7fe134212d2de7ae68320fa8"
+    },
+    "glasswing-dive-cross-windup-side.png": {
+      "row": "7.10",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-dive-cross-windup-side.png",
+      "sha256": "4d8d3deda7a057e9ed3c454984f094cd955fad02c33b0b2f6806885869203efe"
+    },
+    "glasswing-dive-cross-hold.png": {
+      "row": "7.11",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "glasswing-dive-cross-hold.png",
+      "sha256": "52241ef53ca49f2cc90db25724d87cabfbfd9dd8439220e907c7e6056fbf17b4",
+      "intentional_submerged_cels": [
+        0,
+        1
+      ]
+    },
+    "glasswing-dive-cross-hold-side.png": {
+      "row": "7.11",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "glasswing-dive-cross-hold-side.png",
+      "sha256": "52241ef53ca49f2cc90db25724d87cabfbfd9dd8439220e907c7e6056fbf17b4",
+      "intentional_submerged_cels": [
+        0,
+        1
+      ]
+    },
+    "glasswing-dive-cross-strike.png": {
+      "row": "7.12",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-dive-cross-strike.png",
+      "sha256": "a87be9180fb29203f0147a8929cbd059768a6640487e4cb19b5761271e0f7123"
+    },
+    "glasswing-dive-cross-strike-side.png": {
+      "row": "7.12",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-dive-cross-strike-side.png",
+      "sha256": "3ed9f1438e1c1c111e3270e26e804564d4886e71c43f5862dba54726ab75af58"
+    },
+    "glasswing-shadow.png": {
+      "row": "7.13",
+      "cell": [
+        48,
+        24
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "glasswing-shadow.png",
+      "sha256": "262ae9fa9c0673aa8aba537cd8bb44507416d0d92022756b12cbd65ad0cfba5b"
+    },
+    "glasswing-dust-cone-windup.png": {
+      "row": "7.14",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-dust-cone-windup.png",
+      "sha256": "543c0d9e90cb396b4f4aefa49a7ad8d552df06477f0efcd8f35a3aaf6213704c"
+    },
+    "glasswing-dust-cone-windup-side.png": {
+      "row": "7.14",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-dust-cone-windup-side.png",
+      "sha256": "94bb090807f7815c2864160d566ef1a463435b94d7ea3d084655b76d6a283d1f"
+    },
+    "glasswing-dust-cone-hold.png": {
+      "row": "7.15",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "glasswing-dust-cone-hold.png",
+      "sha256": "4ca43ef7d1a89b05f2b75855d573dad2ce05374a3d5c50e4b6e524ae19b58054"
+    },
+    "glasswing-dust-cone-hold-side.png": {
+      "row": "7.15",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "glasswing-dust-cone-hold-side.png",
+      "sha256": "d3cd8f2dc535f287ce655b02661d8951774703c2d2db2f9ca00b04478ec63808"
+    },
+    "glasswing-dust-cone-strike.png": {
+      "row": "7.16",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-dust-cone-strike.png",
+      "sha256": "ec3f675fa0396dbad24fa81910ab4ff853b87de7ed11f650861b7b135d0eecac"
+    },
+    "glasswing-dust-cone-strike-side.png": {
+      "row": "7.16",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-dust-cone-strike-side.png",
+      "sha256": "fc56963d0545834f728aa605d81df1488ce0fd24f7a63cb68d80438d7ef138be"
+    },
+    "glasswing-frost-dust.png": {
+      "row": "7.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "glasswing-frost-dust.png",
+      "sha256": "4ef94adee8f6b1399d3cabcbf41c38e75f369e2574b852880aa057b1533be9fd"
+    },
+    "glasswing-wing-shield-windup.png": {
+      "row": "7.18",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-wing-shield-windup.png",
+      "sha256": "f433438998d671bdaf32c429598299940f46b9f978889ca7c089b201633a3b54"
+    },
+    "glasswing-wing-shield-windup-side.png": {
+      "row": "7.18",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-wing-shield-windup-side.png",
+      "sha256": "05011486a6de461229b9f01847044bdfb4d15b5342a6d7544d26affbc27d50b4"
+    },
+    "glasswing-wing-shield-hold.png": {
+      "row": "7.19",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "glasswing-wing-shield-hold.png",
+      "sha256": "02e2b7d2a5a753496607beb7b8774394c4f8563d4d929eb6662f48da378d9a2b"
+    },
+    "glasswing-wing-shield-hold-side.png": {
+      "row": "7.19",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "glasswing-wing-shield-hold-side.png",
+      "sha256": "7eff5197eb1eaccab3a684750905cacbed80f62a3fd8a0e3a4f5551fad1aeb5a"
+    },
+    "glasswing-wing-shield-strike.png": {
+      "row": "7.20",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-wing-shield-strike.png",
+      "sha256": "ed23fdf41e5d9c8790f42c6f4af75aa0e9bcb704aacf927ae1fcb8e0f6b9bf47"
+    },
+    "glasswing-wing-shield-strike-side.png": {
+      "row": "7.20",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-wing-shield-strike-side.png",
+      "sha256": "d8bfb1f9c24bf6cbbe5f9f5c99197d1339ab969a72fe9ea04f0a71fff0b4d4a3"
+    },
+    "glasswing-shield-glint.png": {
+      "row": "7.21",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "glasswing-shield-glint.png",
+      "sha256": "44b8eb59fee2625509dc388b220481487c01add932d73aee55c53fa06f661b17"
+    },
+    "mothling-fly.png": {
+      "row": "7.22",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "mothling-fly.png",
+      "sha256": "2634f3ec3802231977fc385fbc558d6374eab36f9127d9a0bff6f658478e2fda"
+    },
+    "mothling-poof.png": {
+      "row": "7.23",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "mothling-poof.png",
+      "sha256": "f3acecee4740f86f38f593cb46264b2ab67838a881ff1732efd0a0e58cc62b5d"
+    },
+    "trophy-glasswing.png": {
+      "row": "7.24",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "trophy-glasswing.png",
+      "sha256": "a6b88846cb4f237450bc0d29b19873c473b683dc6f7994572cf8a8ba7432bb33"
+    },
+    "weapon-frostwing-rapier.png": {
+      "row": "7.25",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "weapon-frostwing-rapier.png",
+      "sha256": "7bb84a8983a821752a05ac033aa9c99048e4b48980be2b53a0d9807445d58ee9"
+    },
+    "boots-glasswing-slippers.png": {
+      "row": "7.26",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "boots-glasswing-slippers.png",
+      "sha256": "5994192ff57fb7b307b0b03a5f1637bd54efb5cbb204eabf4bff6ac72652feea"
+    },
+    "hat-moth-antennae-headband.png": {
+      "row": "7.27",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "hat-moth-antennae-headband.png",
+      "sha256": "0d571f6a20e53e1219a63adaf77c0c2636efe43bc00ac0ee125d3d9b9bcbf9b6"
+    },
+    "wall-trophy-glasswing.png": {
+      "row": "7.28",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "wall-trophy-glasswing.png",
+      "sha256": "e8d84ab3b526d41026713c4e59f65145e51a8c35473146fbd0638e1e61db720a"
+    }
+  }
+}

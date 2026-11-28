@@ -1,0 +1,425 @@
+{
+  "boss": "rimeback",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "rimeback-idle.png": {
+      "row": "6.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "rimeback-idle.png",
+      "sha256": "dcbbce72b67ed31e27d43c5bbb14ea1c33d3aa63537f610d9116141ad2ab6ea0"
+    },
+    "rimeback-idle-side.png": {
+      "row": "6.1",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "rimeback-idle-side.png",
+      "sha256": "10feae49a32fe8c25df2fc1ebe3a5bd8698d118cfd4868800392195293ed846c"
+    },
+    "rimeback-sleep.png": {
+      "row": "6.2",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "rimeback-sleep.png",
+      "sha256": "c59b0600287103695befbd0ea090c83754dbc74d5d26ff368698ed54efcc67e1"
+    },
+    "rimeback-wake.png": {
+      "row": "6.3",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "rimeback-wake.png",
+      "sha256": "8f208606ca08eb4f6625e9bcaa88eabbebfafc473095ae2b4490e61333ab0220"
+    },
+    "rimeback-move.png": {
+      "row": "6.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "rimeback-move.png",
+      "sha256": "980db552623a3b761ff8ab3a664bcdc8b7ba12b152bd2a63e8d0fb42e05d70a3"
+    },
+    "rimeback-move-side.png": {
+      "row": "6.4",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "rimeback-move-side.png",
+      "sha256": "a7ce43f1e0e95b5f781840601dc83c9878d5878feb0a279afe54fb9d11986e41"
+    },
+    "rimeback-hurt.png": {
+      "row": "6.5",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "rimeback-hurt.png",
+      "sha256": "b9d08c4ff00f5e457b09bd02f95d57dc4df30061ac3c87f16a220654f7840803"
+    },
+    "rimeback-recovery.png": {
+      "row": "6.6",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-recovery.png",
+      "sha256": "95ca99e80cda2e18e928fd9953ea57287773d8860cacaf40aafe52402aed864e"
+    },
+    "rimeback-stagger.png": {
+      "row": "6.7",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-stagger.png",
+      "sha256": "584786ccae76485a4e20db2b4c2806c9f45876c442aa9aedba9c31cb0ccc08ae"
+    },
+    "rimeback-phase-roar.png": {
+      "row": "6.8",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "rimeback-phase-roar.png",
+      "sha256": "8e3c9e13286cfa5c86f3d2a83f839983b9a22c126342dd439907c6b967450d8d"
+    },
+    "rimeback-death.png": {
+      "row": "6.9",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "rimeback-death.png",
+      "sha256": "6f7785676816a8e51d596ac97c67f2b7206e3ec800ae1b6dc579470178263954"
+    },
+    "rimeback-ice-ring-windup.png": {
+      "row": "6.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-ice-ring-windup.png",
+      "sha256": "e34c6d6f9fe182ac07280cba03a471fa7185c7bcf38f8bb69f0dca331383db0c"
+    },
+    "rimeback-ice-ring-windup-side.png": {
+      "row": "6.10",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-ice-ring-windup-side.png",
+      "sha256": "6cc619788dbd8e370f0926cd227666ed93c0927da3138fee6b425f9290d9eb85"
+    },
+    "rimeback-ice-ring-hold.png": {
+      "row": "6.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "rimeback-ice-ring-hold.png",
+      "sha256": "dbe56d8aac9e29e6928d32a4fbaa8ba7e9ac76bd06c2c243e5273968407720c2"
+    },
+    "rimeback-ice-ring-hold-side.png": {
+      "row": "6.11",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "rimeback-ice-ring-hold-side.png",
+      "sha256": "5f794380cafb2ec59fc952a8dcc4bab14a9d29db7b297c7fc1f72a8c51765126"
+    },
+    "rimeback-ice-ring-strike.png": {
+      "row": "6.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-ice-ring-strike.png",
+      "sha256": "c347388f4dcc2b85cb6bf51d82f5bc0980b74f00069b74d3d142e7da8a32a435"
+    },
+    "rimeback-ice-ring-strike-side.png": {
+      "row": "6.12",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-ice-ring-strike-side.png",
+      "sha256": "1c1d657d5665d36b0e6fafbfedeada3dd9910432cb941d98d2bf00ce897ea54e"
+    },
+    "rimeback-ice-ring.png": {
+      "row": "6.13",
+      "cell": [
+        80,
+        80
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "rimeback-ice-ring.png",
+      "sha256": "e35c2452048898f53091d6f3a53a437d697d512bcc8117bd1b5f7457a1d19138"
+    },
+    "rimeback-charge-windup.png": {
+      "row": "6.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-charge-windup.png",
+      "sha256": "bf3a39ffe5a83632f8a96986b5597debd047fa591a5e3bc5483dc85da40a7ab0"
+    },
+    "rimeback-charge-windup-side.png": {
+      "row": "6.14",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-charge-windup-side.png",
+      "sha256": "fe61941542a02cd0d56a67ef4396e130a94d743e41e4fd4b11e4a48d323b1858"
+    },
+    "rimeback-charge-hold.png": {
+      "row": "6.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "rimeback-charge-hold.png",
+      "sha256": "b94ae04cc19d908899e48a8d35ce4f7bb7ffe9d59e57a9d723578a47cecfacea"
+    },
+    "rimeback-charge-hold-side.png": {
+      "row": "6.15",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "rimeback-charge-hold-side.png",
+      "sha256": "e3fa9625085e0edfa1b9d0cb0561ad0ab1252696907b2eafafcb339a7150d08e"
+    },
+    "rimeback-charge-strike.png": {
+      "row": "6.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-charge-strike.png",
+      "sha256": "2c553d8b6fda33b6874578e6df1c341d8552482ba897ca8b2b961b6cd52952ed"
+    },
+    "rimeback-charge-strike-side.png": {
+      "row": "6.16",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-charge-strike-side.png",
+      "sha256": "95ac0325908f5b9e3aaf8cad72946519bf404b1c0c42bda5202adad50cb65caf"
+    },
+    "rimeback-frost-trail.png": {
+      "row": "6.17",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-frost-trail.png",
+      "sha256": "7d08b102bcb58225ced39fdbdeeeedf7880117a91272e8f4456b3d15f93a04b7"
+    },
+    "rimeback-back-shake-windup.png": {
+      "row": "6.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-back-shake-windup.png",
+      "sha256": "f9ab73edf27269a045e1c9d91f15a2736d9640eee7e054794213888af10da202"
+    },
+    "rimeback-back-shake-windup-side.png": {
+      "row": "6.18",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-back-shake-windup-side.png",
+      "sha256": "43354d6035180bd12dcf01f8bb1eec6ed9b7264e82bdf61505353bfb109846bb"
+    },
+    "rimeback-back-shake-hold.png": {
+      "row": "6.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "rimeback-back-shake-hold.png",
+      "sha256": "09c460532fe512fe3623b1ccb8c0a2c103c16aa8c21344710225f9b8e26f047e"
+    },
+    "rimeback-back-shake-hold-side.png": {
+      "row": "6.19",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "rimeback-back-shake-hold-side.png",
+      "sha256": "cbc33186e4ce0e9d0986052c72af53e9ccac93b05dbe8d8124267b42a5a7d738"
+    },
+    "rimeback-back-shake-strike.png": {
+      "row": "6.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-back-shake-strike.png",
+      "sha256": "f578be5510905f660e6a4236d7268c6789402ff699bfdbc2cd5f2b766ac779b9"
+    },
+    "rimeback-back-shake-strike-side.png": {
+      "row": "6.20",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "rimeback-back-shake-strike-side.png",
+      "sha256": "0de67a81a907f1237030864eb6a9e362d1d792a3e034796d7ef435334fb9eafd"
+    },
+    "ice-shard.png": {
+      "row": "6.21",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "ice-shard.png",
+      "sha256": "55ce6f83f8119538bec3c485ddfa21a05a7411797d8afc0d809486c7290e321e"
+    },
+    "ice-shard-shatter.png": {
+      "row": "6.22",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "ice-shard-shatter.png",
+      "sha256": "7cda332f0de2a374dd843af8eb6a2bc7de21830e44a591f0b720d3349aaa6539"
+    },
+    "trophy-rimeback.png": {
+      "row": "6.23",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "trophy-rimeback.png",
+      "sha256": "81cebc8f967ace1183cab76a16ee0a2e73d1a10731db0d8d77bc38a00111873a"
+    },
+    "weapon-rimefang-dagger.png": {
+      "row": "6.24",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "weapon-rimefang-dagger.png",
+      "sha256": "6cf40d4dbf38e748f21a294b6a0df29aa240486ef67a2293ec43502f4a723df6"
+    },
+    "boots-snowpaw-boots.png": {
+      "row": "6.25",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "boots-snowpaw-boots.png",
+      "sha256": "c5505b7e687d5e28d7c6881cc15eb4361a3b488a0f98ac27d2cf38578a9fa4ee"
+    },
+    "hat-rimeback-earmuff-hood.png": {
+      "row": "6.26",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "hat-rimeback-earmuff-hood.png",
+      "sha256": "ddc2f92c0249e9cadf81544a041f286c9e8a72135d238b254243a7314ad55592"
+    },
+    "wall-trophy-rimeback.png": {
+      "row": "6.27",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "wall-trophy-rimeback.png",
+      "sha256": "881cfbd1cc439ffed4d6b08272fc35dcdc09042024faf6fc9f3a20b5895de35d"
+    }
+  }
+}

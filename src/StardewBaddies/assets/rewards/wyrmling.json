@@ -1,0 +1,81 @@
+// Wyrmling's rewards (floor 100). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 80-120: Obsidian Edge / Lava Katana tier.
+{
+  "Boss": "Wyrmling",
+  "Letter": "@,^The Magma Wyrmling has flown off, or something like it. It left a horn behind, and I know just what to do with it.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Wyrmling Horn",
+  "Items": [
+    {
+      "Key": "WyrmlingHorn",
+      "Kind": "Object",
+      "Name": "Wyrmling Horn",
+      "Price": 1600,
+      "Description": "One of the wyrmling's oversized horns. It's warm, and far too big for its head.",
+      "Sprite": "trophy-wyrmling"
+    },
+    {
+      "Key": "WyrmfangGlaive",
+      "Kind": "Weapon",
+      "Name": "Wyrmfang Glaive",
+      "Price": 3400,
+      "Description": "A curved blade on a long haft, edged with a fang. Its special move breathes a short cone of fire.",
+      "Sprite": "weapon-wyrmfang-glaive",
+      "WeaponType": 3,
+      "MinDamage": 50,
+      "MaxDamage": 66,
+      "Speed": -1,
+      "Knockback": 1.1,
+      "CritChance": 0.04,
+      "CritMultiplier": 3,
+      "Effect": "special-breath",
+      "Recipe": {
+        "WyrmlingHorn": 1,
+        "337": 2,
+        "848": 10,
+        "EliteEssence": 5
+      }
+    },
+    {
+      "Key": "DrakescaleBoots",
+      "Kind": "Boots",
+      "Name": "Drakescale Boots",
+      "Price": 1500,
+      "Description": "Red and gold scale boots. Warm all winter.",
+      "Sprite": "boots-drakescale-boots",
+      "Defense": 5,
+      "Immunity": 3,
+      "BootsColor": 7,
+      "Recipe": {
+        "WyrmlingHorn": 1,
+        "848": 5,
+        "336": 1
+      }
+    },
+    {
+      "Key": "WyrmlingHorns",
+      "Kind": "Hat",
+      "Name": "Wyrmling Horns",
+      "Price": 450,
+      "Description": "A pair of horns slightly too big for anyone.",
+      "Sprite": "hat-wyrmling-horns",
+      "Recipe": {
+        "WyrmlingHorn": 1,
+        "848": 3
+      }
+    },
+    {
+      "Key": "MountedWyrmling",
+      "Kind": "Furniture",
+      "Name": "Mounted Wyrmling",
+      "Price": 1900,
+      "Description": "The wyrmling's head on a plaque, horns first.",
+      "Sprite": "wall-trophy-wyrmling",
+      "Width": 3,
+      "Height": 2,
+      "Recipe": {
+        "WyrmlingHorn": 1,
+        "388": 30,
+        "848": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+[
+  {
+    "id": "10.1",
+    "file": "cindershell-idle",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.2",
+    "file": "cindershell-sleep",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "loop": true,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "10.3",
+    "file": "cindershell-wake",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "10.4",
+    "file": "cindershell-move",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.5",
+    "file": "cindershell-hurt",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "loop": false,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "10.6",
+    "file": "cindershell-recovery",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "loop": true,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "10.7",
+    "file": "cindershell-stagger",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "loop": true,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "10.8",
+    "file": "cindershell-phase-roar",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "10.9",
+    "file": "cindershell-death",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 6,
+    "loop": false,
+    "kind": "body",
+    "side": false
+  },
+  {
+    "id": "10.10",
+    "file": "cindershell-fireball-volley-windup",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.11",
+    "file": "cindershell-fireball-volley-hold",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.12",
+    "file": "cindershell-fireball-volley-strike",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.13",
+    "file": "cindershell-fireball",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "loop": true,
+    "kind": "effect"
+  },
+  {
+    "id": "10.14",
+    "file": "cindershell-fire-splash",
+    "size": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "effect"
+  },
+  {
+    "id": "10.15",
+    "file": "cindershell-shell-spin-windup",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.16",
+    "file": "cindershell-shell-spin-hold",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.17",
+    "file": "cindershell-shell-spin-strike",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.18",
+    "file": "cindershell-heat-ring",
+    "size": [
+      64,
+      64
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "effect"
+  },
+  {
+    "id": "10.19",
+    "file": "cindershell-eruption-windup",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.20",
+    "file": "cindershell-eruption-hold",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "loop": true,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.21",
+    "file": "cindershell-eruption-strike",
+    "size": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "body",
+    "side": true
+  },
+  {
+    "id": "10.22",
+    "file": "cindershell-lava-crack",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 3,
+    "loop": false,
+    "kind": "effect"
+  },
+  {
+    "id": "10.23",
+    "file": "ember-sprite-move",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "loop": true,
+    "kind": "effect"
+  },
+  {
+    "id": "10.24",
+    "file": "ember-sprite-poof",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "loop": false,
+    "kind": "effect"
+  },
+  {
+    "id": "10.25",
+    "file": "trophy-cindershell",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  },
+  {
+    "id": "10.26",
+    "file": "weapon-cinderguard-sword",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  },
+  {
+    "id": "10.27",
+    "file": "boots-cinderstep-boots",
+    "size": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  },
+  {
+    "id": "10.28",
+    "file": "hat-little-volcano-hat",
+    "size": [
+      20,
+      80
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  },
+  {
+    "id": "10.29",
+    "file": "wall-trophy-cindershell",
+    "size": [
+      48,
+      32
+    ],
+    "frames": 1,
+    "loop": false,
+    "kind": "item"
+  }
+]

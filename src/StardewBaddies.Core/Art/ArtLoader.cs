@@ -42,8 +42,9 @@ public static class ArtLoader
             if (s.Head != null && (s.Head.Length != s.Frames || s.Head.Any(h => h.Length != 3 || h[2] is < 0 or > 3)))
                 problems.Add($"strip {name}: Head needs one [x, y, pose 0-3] per frame.");
         }
+        var members = boss?.Members.Select(m => m.Id).ToList() ?? new List<string>();
         foreach (string name in art.ReferencedStrips().Distinct())
-            if (!art.Strips.ContainsKey(name))
+            if (!art.Strips.ContainsKey(name) && (members.Count == 0 || !members.All(m => art.Strips.ContainsKey(name + "-" + m))))
                 problems.Add($"refers to strip '{name}', which isn't listed under Strips.");
         foreach (string state in art.States.Keys)
             if (state != "Moving" && !Enum.TryParse<BossState>(state, out _))

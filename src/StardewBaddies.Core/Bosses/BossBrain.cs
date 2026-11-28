@@ -79,6 +79,7 @@ public sealed class BossBrain
         BossState.Roaring or BossState.Waking or BossState.Dead => 0,
         BossState.Staggered => def.StaggerDamageTaken,
         BossState.Attacking when Beat == Beat.Recovery => Current!.RecoveryDamageTaken,
+        BossState.Attacking when Current!.Shielded && Beat < Beat.Recovery => 0,
         BossState.Attacking when Beat == Beat.Hold && Current!.OpenDuringHold => Current.RecoveryDamageTaken,
         BossState.Held => heldDamage,
         _ => 1,

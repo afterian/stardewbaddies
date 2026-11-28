@@ -27,7 +27,14 @@ internal sealed class DebugCommands
     public void Register()
     {
         var c = helper.ConsoleCommands;
-        c.Add("baddies_floor10", "Resets Mudmaw and warps you to mine floor 10.", (_, _) => Floor10());
+        c.Add("baddies_floor10", "Resets Mudmaw and warps you to mine floor 10.", (_, _) => Floor(10));
+        c.Add("baddies_floor", "Resets a mine boss and warps you to its floor. Usage: baddies_floor <10, 20 ... 120>", (_, args) =>
+        {
+            if (args.Length > 0 && int.TryParse(args[0], out int level))
+                Floor(level);
+            else
+                monitor.Log($"Usage: baddies_floor <floor>. Boss floors: {string.Join(", ", registry.All.Where(b => b.MineLevel > 0).OrderBy(b => b.MineLevel).Select(b => $"{b.MineLevel} ({b.Id})"))}", LogLevel.Info);
+        });
         c.Add("baddies_spawn", "Spawns a boss next to you. Usage: baddies_spawn <boss id, e.g. mudmaw>", (_, args) => Spawn(args));
         c.Add("baddies_boss", "Changes the nearest live boss. Usage: baddies_boss hp <n> | baddies_boss reset [boss id]", (_, args) => Boss(args));
         c.Add("baddies_zones", "Toggles labels on danger zones (attack, beat, time).", (_, _) =>
@@ -44,13 +51,15 @@ internal sealed class DebugCommands
         return true;
     }
 
-    private void Floor10()
+    private void Floor(int level)
     {
         if (!Ready()) return;
-        manager.ResetKill("Mudmaw");
-        Game1.player.chestConsumedMineLevels.Remove(10);
-        Game1.enterMine(10);
-        monitor.Log("Warping to floor 10 with Mudmaw reset (the floor chest is also restocked).", LogLevel.Info);
+        var def = registry.ForMineLevel(level);
+        if (def == null) { monitor.Log($"No boss on floor {level}.", LogLevel.Warn); return; }
+        manager.ResetKill(def.Id);
+        Game1.player.chestConsumedMineLevels.Remove(level);
+        Game1.enterMine(level);
+        monitor.Log($"Warping to floor {level} with {def.Id} reset (the floor chest is also restocked).", LogLevel.Info);
     }
 
     private void Spawn(string[] args)

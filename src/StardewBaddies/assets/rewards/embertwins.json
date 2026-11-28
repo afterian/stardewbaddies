@@ -1,0 +1,81 @@
+// EmberTwins's rewards (floor 90). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 80-120: Obsidian Edge / Lava Katana tier.
+{
+  "Boss": "EmberTwins",
+  "Letter": "@,^The Ember Twins have stopped bickering at last. Their embers still argue in the jar I keep them in.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Twin Embers",
+  "Items": [
+    {
+      "Key": "TwinEmbers",
+      "Kind": "Object",
+      "Name": "Twin Embers",
+      "Price": 1400,
+      "Description": "Two little flames that keep bickering in your pocket.",
+      "Sprite": "trophy-embertwins"
+    },
+    {
+      "Key": "TwinflameDaggers",
+      "Kind": "Weapon",
+      "Name": "Twinflame Daggers",
+      "Price": 3000,
+      "Description": "A pair of curved daggers, one red and one yellow. Every second hit adds a little burst of flame.",
+      "Sprite": "weapon-twinflame-daggers",
+      "WeaponType": 1,
+      "MinDamage": 44,
+      "MaxDamage": 60,
+      "Speed": 1,
+      "Knockback": 0.5,
+      "CritChance": 0.05,
+      "CritMultiplier": 3,
+      "Effect": "twin-burst",
+      "Recipe": {
+        "TwinEmbers": 1,
+        "336": 3,
+        "337": 1,
+        "EliteEssence": 4
+      }
+    },
+    {
+      "Key": "TwinstepBoots",
+      "Kind": "Boots",
+      "Name": "Twinstep Boots",
+      "Price": 1350,
+      "Description": "One red boot, one yellow boot. They match perfectly.",
+      "Sprite": "boots-twinstep-boots",
+      "Defense": 4,
+      "Immunity": 4,
+      "BootsColor": 2,
+      "Recipe": {
+        "TwinEmbers": 1,
+        "82": 1,
+        "64": 1
+      }
+    },
+    {
+      "Key": "ImpHorns",
+      "Kind": "Hat",
+      "Name": "Imp Horns",
+      "Price": 400,
+      "Description": "Two little flame-tipped horns on a band. Mischief not included.",
+      "Sprite": "hat-imp-horns",
+      "Recipe": {
+        "TwinEmbers": 1,
+        "82": 1
+      }
+    },
+    {
+      "Key": "MountedEmberTwins",
+      "Kind": "Furniture",
+      "Name": "Mounted Ember Twins",
+      "Price": 1700,
+      "Description": "Fen and Pip side by side on a plaque, still pulling faces.",
+      "Sprite": "wall-trophy-embertwins",
+      "Width": 3,
+      "Height": 2,
+      "Recipe": {
+        "TwinEmbers": 1,
+        "388": 25,
+        "82": 2
+      }
+    }
+  ]
+}

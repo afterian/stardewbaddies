@@ -1,0 +1,783 @@
+{
+  "rootmother-idle.png": {
+    "row": "4.1",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "size": [
+      128,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "sha256": "25e9b23c0aeed6c5e3573d1419b03d7accf2c2ea25f036ff41753e10796f98d6",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-idle-side.png": {
+    "row": "4.1",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "size": [
+      128,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "sha256": "64e81273f89a8fba7b5ad34fea5ec202ac868ffe934cd6b237cba2a0cfa747ad",
+    "facing": "right",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-sleep.png": {
+    "row": "4.2",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "size": [
+      64,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "sha256": "cb1e2d6be78bed06b6878a2473942a83f03190956179a8b779df9eeead23d4a6",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-wake.png": {
+    "row": "4.3",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "size": [
+      128,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "sha256": "004b673fd68c0e87a3344d783b1cae26470fd41dd95a5f79dceb429957c0a8aa",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-move.png": {
+    "row": "4.4",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "size": [
+      128,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "sha256": "b210de32aa86354d39da2a2f98dadab01dae23d8e4f1e8f41f6d6ad7aac65785",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-move-side.png": {
+    "row": "4.4",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "size": [
+      128,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "sha256": "d74ab1f85920231d86143a9b76d9bf47c7fd2dc492a4a8e5cba72cc06db46e79",
+    "facing": "right",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-hurt.png": {
+    "row": "4.5",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "size": [
+      64,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125
+    ],
+    "sha256": "cb1e2d6be78bed06b6878a2473942a83f03190956179a8b779df9eeead23d4a6",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-recovery.png": {
+    "row": "4.6",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145,
+      145
+    ],
+    "sha256": "e33ed46fb6c3e0cc141d45accd09c94895c1626b98b51cc1a385b0d4c79e2988",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-stagger.png": {
+    "row": "4.7",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145,
+      145
+    ],
+    "sha256": "dd465c6ab7ea4d1670a55284f416f40f2ba84fbab6eff2c94df20e5a93614a89",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-phase-roar.png": {
+    "row": "4.8",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "size": [
+      128,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "sha256": "121a6014ab29d3b8294795b8844dd7c4f15354d8652ed59704fc3ce6197ba4c6",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-death.png": {
+    "row": "4.9",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 6,
+    "size": [
+      192,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125,
+      125,
+      125
+    ],
+    "sha256": "4e82cbbd483e1e0c5f9568ee08e13cf54847bea5583be05ff61264fb4974591e",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-burrow-windup.png": {
+    "row": "4.10",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "sha256": "95268e28f59de39ace265873ac3d66504d618a049ec3315982682f91d7dc06e6",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-burrow-windup-side.png": {
+    "row": "4.10",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "sha256": "5ad3265ebbb71a1efbd6e316433c989a774f16fc7522f101d19dbcc3f6388f99",
+    "facing": "right",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-burrow-hold.png": {
+    "row": "4.11",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "size": [
+      64,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "sha256": "7f855e528c2e449ec3cd66b9e887ef1e71c4cd1fb1b997e8fa69c7c2d5dc3f93",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-burrow-hold-side.png": {
+    "row": "4.11",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "size": [
+      64,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "sha256": "f7d662567534b763b4204519a3c10cc4a75935571637a83dfba184029ff18b0c",
+    "facing": "right",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-burrow-strike.png": {
+    "row": "4.12",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "sha256": "b0d63ebc5be0daccad403a99303818d3831043f5e2e8c86206d2f354ee4cf71c",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-burrow-strike-side.png": {
+    "row": "4.12",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "sha256": "3ddca1f46c92f3ab8051a048eca33194cca6ee6eddf613795e63e4a3ad25511a",
+    "facing": "right",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-acid-line-windup.png": {
+    "row": "4.15",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "sha256": "11ddfd648ae3b72d7a918fdbf60274a4f3b02b7549f42d17ee6db8452f5531b9",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-acid-line-windup-side.png": {
+    "row": "4.15",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "sha256": "69735716291ca8a145abe190da2bb864a6460a12903879309bd9d788ae5537ea",
+    "facing": "right",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-acid-line-hold.png": {
+    "row": "4.16",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "size": [
+      64,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "sha256": "f31f60195b7026759177ffdc58af5e94a2e202ebbd09bffbbda0c6e4a8ff341b",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-acid-line-hold-side.png": {
+    "row": "4.16",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 2,
+    "size": [
+      64,
+      32
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "sha256": "1198358e75dd88f6e76096b5bb3ff099374e5108773a4aa73d998f3081b96688",
+    "facing": "right",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-acid-line-strike.png": {
+    "row": "4.17",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "sha256": "d7ac1c22d0604d9bc973d736decac528838d5f76cffc7f95d17d890d8119160d",
+    "facing": "down",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-acid-line-strike-side.png": {
+    "row": "4.17",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125
+    ],
+    "sha256": "8e75e192401ca8848f5f55fee58549283c6e0c642ef14543e00a25114b41b60e",
+    "facing": "right",
+    "origin": [
+      16,
+      31
+    ]
+  },
+  "rootmother-burrow-mound.png": {
+    "row": "4.13",
+    "cell": [
+      32,
+      16
+    ],
+    "frames": 3,
+    "size": [
+      96,
+      16
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145,
+      145
+    ],
+    "sha256": "4b9fe5ffb581e3fa4b24cf11538dffb164ee4bd099d4be1806666ce5b0cb04e8"
+  },
+  "rootmother-erupt-dirt.png": {
+    "row": "4.14",
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "size": [
+      192,
+      48
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "sha256": "d85fae6f933192b801ea8250a7aa8f2e6a7765fe4df025b9eeb70cc7c37dfc67"
+  },
+  "rootmother-acid-splash.png": {
+    "row": "4.18",
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "size": [
+      64,
+      16
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "sha256": "61eb866e37b62044bd2813b7e825939701653adf17ad2753e43dfe7f7cf59339"
+  },
+  "rootmother-acid-puddle.png": {
+    "row": "4.19",
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 2,
+    "size": [
+      32,
+      16
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145
+    ],
+    "sha256": "900e5fbf540f84fba94f8485a1ba0a578060847bc1c3ab7277943608119cd99e"
+  },
+  "beetle-grub-move.png": {
+    "row": "4.20",
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "size": [
+      64,
+      16
+    ],
+    "loop": true,
+    "frame_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "sha256": "e84ac9599b2ea133effcbdc959e65d0c66abcc833177f215198a9b72cfb915d1"
+  },
+  "beetle-grub-hurt.png": {
+    "row": "4.21",
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 2,
+    "size": [
+      32,
+      16
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125
+    ],
+    "sha256": "f2cca19a6e5ba9d9a06f06aca02300789086946f5461a439b43e30d7cc69dba3"
+  },
+  "beetle-grub-poof.png": {
+    "row": "4.22",
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "size": [
+      64,
+      16
+    ],
+    "loop": false,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "sha256": "104cebbb31206dece929f885f3e30c6f1ad68171b494bd1b062e16b442ed0036"
+  },
+  "trophy-rootmother.png": {
+    "row": "4.23",
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "size": [
+      16,
+      16
+    ],
+    "loop": false,
+    "frame_ms": [
+      125
+    ],
+    "sha256": "34393a1c5a8c9d1a3bc390e4cad88353d90dda17dfa4dfb10babfb142e759a1d"
+  },
+  "weapon-rootsnare-whip-sword.png": {
+    "row": "4.24",
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "size": [
+      16,
+      16
+    ],
+    "loop": false,
+    "frame_ms": [
+      125
+    ],
+    "sha256": "682293006a90aa5c1d3b1e2f0e3c47f3041aeb28e5d6c7293e77460fefaf70ad"
+  },
+  "boots-rootwalker-boots.png": {
+    "row": "4.25",
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "size": [
+      16,
+      16
+    ],
+    "loop": false,
+    "frame_ms": [
+      125
+    ],
+    "sha256": "3011b0f5f0936f3c6b8dd8b939302f36f368de25fbf0e54b93f322a5207738be"
+  },
+  "hat-mushroom-crown.png": {
+    "row": "4.26",
+    "cell": [
+      20,
+      80
+    ],
+    "frames": 1,
+    "size": [
+      20,
+      80
+    ],
+    "loop": false,
+    "frame_ms": [
+      125
+    ],
+    "sha256": "9e29c6b79447c0ece5c69abcd4b83584b12e1fd361c28c1271512f841088b4c5",
+    "facings": [
+      "down",
+      "right",
+      "left",
+      "up"
+    ]
+  },
+  "wall-trophy-rootmother.png": {
+    "row": "4.27",
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 1,
+    "size": [
+      32,
+      32
+    ],
+    "loop": false,
+    "frame_ms": [
+      125
+    ],
+    "sha256": "6fd90eb21f7dbf15e99fedf09f8cc70b51fb595b415bc28151c78ee59a7537f2"
+  }
+}

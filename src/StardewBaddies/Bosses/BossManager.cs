@@ -84,7 +84,7 @@ internal sealed class BossManager
         state.Boss = Spawn(def, mine, tile);
         state.Boss.Died += c => OnMineBossDied(c, mine, state);
         if (state.SealedChests.Count > 0)
-            Game1.addHUDMessage(new HUDMessage("The treasure chest is buried in mud.") { noIcon = true });
+            Game1.addHUDMessage(new HUDMessage($"{def.Name.Split(',')[0]} is guarding the treasure chest.") { noIcon = true });
         monitor.Log($"Spawned {def.Id} on mine floor {mine.mineLevel} at {tile}; sealed {state.SealedChests.Count} chest(s).", LogLevel.Trace);
     }
 
@@ -107,7 +107,7 @@ internal sealed class BossManager
         if (state.SealedChests.Count > 0)
         {
             mine.playSound("newArtifact");
-            Game1.addHUDMessage(new HUDMessage("The mud washes away from the chest.") { noIcon = true });
+            Game1.addHUDMessage(new HUDMessage("The treasure chest is free.") { noIcon = true });
         }
         state.SealedChests.Clear();
         RecordKill(c.Def.Id);

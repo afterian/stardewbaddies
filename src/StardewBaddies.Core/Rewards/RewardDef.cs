@@ -94,8 +94,8 @@ public static class RewardLoader
             if (i.Name.Contains('/') || i.Description.Contains('/')) problems.Add($"{who}/{i.Key}: '/' breaks the game's data format.");
             if (i.Kind == RewardKind.Weapon && (i.MinDamage <= 0 || i.MaxDamage < i.MinDamage))
                 problems.Add($"{who}/{i.Key}: weapon damage {i.MinDamage}-{i.MaxDamage} is wrong.");
-            if (i.Kind == RewardKind.Furniture && (i.Width is < 1 or > 4 || i.Height is < 1 or > 2))
-                problems.Add($"{who}/{i.Key}: wall trophies are 1-4 tiles wide and 1-2 tall.");
+            if (i.Kind == RewardKind.Furniture && (i.Width is < 1 or > 4 || i.Height is < 1 or > 3))
+                problems.Add($"{who}/{i.Key}: wall trophies are 1-4 tiles wide and 1-3 tall.");
             foreach (var (ingredient, count) in i.Recipe)
             {
                 if (count <= 0) problems.Add($"{who}/{i.Key}: ingredient {ingredient} needs a count above 0.");

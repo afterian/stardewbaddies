@@ -45,6 +45,9 @@ public sealed class BossDef
     /// <summary>Stays within this many tiles of where it spawned (0 = no limit). World bosses walk through scenery.</summary>
     public double ArenaRadius { get; set; }
 
+    /// <summary>Bosses made of several bodies (the choir, the twins), side by side. Empty = one body.</summary>
+    public List<MemberDef> Members { get; set; } = new();
+
     /// <summary>Breakable parts (antlers, nest ...).</summary>
     public List<PartDef> Parts { get; set; } = new();
 
@@ -57,6 +60,16 @@ public sealed class BossDef
     public List<PhaseDef> Phases { get; set; } = new();
     public List<AttackDef> Attacks { get; set; } = new();
     public List<DropEntry> Drops { get; set; } = new();
+}
+
+/// <summary>One body of a multi-body boss. They share one health bar and stand in a row across the arena.</summary>
+public sealed class MemberDef
+{
+    /// <summary>Art suffix (choir: low, mid, high; twins: fen, pip).</summary>
+    public string Id { get; set; } = "";
+
+    /// <summary>Tiles to the right (+) or left (-) of the boss's centre.</summary>
+    public double Offset { get; set; }
 }
 
 /// <summary>A phase change at a health fraction: a roar, optional adds, and (Normal and Souls) quicker pacing.</summary>

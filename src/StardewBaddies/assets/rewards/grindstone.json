@@ -1,0 +1,81 @@
+// Grindstone's rewards (floor 70). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 40-70: Claymore / Tempered Broadsword tier.
+{
+  "Boss": "Grindstone",
+  "Letter": "@,^Old Grindstone has finally sat down for good. His heart is still warm, and it's the toughest stone I've seen.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Grindstone Heart",
+  "Items": [
+    {
+      "Key": "GrindstoneHeart",
+      "Kind": "Object",
+      "Name": "Grindstone Heart",
+      "Price": 1000,
+      "Description": "A warm round stone that beats very, very slowly.",
+      "Sprite": "trophy-grindstone"
+    },
+    {
+      "Key": "MillstoneMaul",
+      "Kind": "Weapon",
+      "Name": "Millstone Maul",
+      "Price": 2300,
+      "Description": "A small millstone on a thick handle. Hits on a stunned or staggered monster do half again as much damage.",
+      "Sprite": "weapon-millstone-maul",
+      "WeaponType": 2,
+      "MinDamage": 34,
+      "MaxDamage": 52,
+      "Speed": -2,
+      "Knockback": 1.5,
+      "CritChance": 0.02,
+      "CritMultiplier": 3,
+      "Effect": "stagger-crush",
+      "Recipe": {
+        "GrindstoneHeart": 1,
+        "336": 3,
+        "390": 50,
+        "EliteEssence": 3
+      }
+    },
+    {
+      "Key": "GravelTreads",
+      "Kind": "Boots",
+      "Name": "Gravel Treads",
+      "Price": 1050,
+      "Description": "Heavy stone-soled boots with moss on the toes.",
+      "Sprite": "boots-gravel-treads",
+      "Defense": 4,
+      "Immunity": 3,
+      "BootsColor": 5,
+      "Recipe": {
+        "GrindstoneHeart": 1,
+        "390": 40,
+        "336": 1
+      }
+    },
+    {
+      "Key": "MossyBrowCap",
+      "Kind": "Hat",
+      "Name": "Mossy Brow Cap",
+      "Price": 350,
+      "Description": "A stone cap with two big mossy eyebrows. Looks grumpy on anyone.",
+      "Sprite": "hat-mossy-brow-cap",
+      "Recipe": {
+        "GrindstoneHeart": 1,
+        "390": 20
+      }
+    },
+    {
+      "Key": "MountedGrindstone",
+      "Kind": "Furniture",
+      "Name": "Mounted Grindstone",
+      "Price": 1300,
+      "Description": "Grindstone's grumpy face on a plaque, eyebrows and all.",
+      "Sprite": "wall-trophy-grindstone",
+      "Width": 3,
+      "Height": 2,
+      "Recipe": {
+        "GrindstoneHeart": 1,
+        "390": 40,
+        "388": 20
+      }
+    }
+  ]
+}

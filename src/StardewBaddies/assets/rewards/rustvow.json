@@ -1,0 +1,81 @@
+// Rustvow's rewards (floor 30). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 10-30: Cutlass / Iron Edge tier.
+{
+  "Boss": "Rustvow",
+  "Letter": "@,^Sir Rustvow has finally gone off duty. I found his broken oath in the scrap, and his old blacksmith's notes with it.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Rustvow's Broken Oath",
+  "Items": [
+    {
+      "Key": "RustvowOath",
+      "Kind": "Object",
+      "Name": "Rustvow's Broken Oath",
+      "Price": 450,
+      "Description": "A cracked wax seal on a rusty ribbon. He meant every word of it.",
+      "Sprite": "trophy-rustvow"
+    },
+    {
+      "Key": "OathkeeperBlade",
+      "Kind": "Weapon",
+      "Name": "Oathkeeper Blade",
+      "Price": 1000,
+      "Description": "A straight knightly sword, rust on the edge and gold on the hilt. Every third hit in a row does double damage.",
+      "Sprite": "weapon-oathkeeper-blade",
+      "WeaponType": 3,
+      "MinDamage": 16,
+      "MaxDamage": 30,
+      "Speed": 0,
+      "Knockback": 1.0,
+      "CritChance": 0.03,
+      "CritMultiplier": 3,
+      "Effect": "third-hit",
+      "Recipe": {
+        "RustvowOath": 1,
+        "335": 3,
+        "334": 2,
+        "EliteEssence": 2
+      }
+    },
+    {
+      "Key": "ClankingSabatons",
+      "Kind": "Boots",
+      "Name": "Clanking Sabatons",
+      "Price": 500,
+      "Description": "Rusty armoured boots with pointy toes. Everyone hears you coming.",
+      "Sprite": "boots-clanking-sabatons",
+      "Defense": 3,
+      "Immunity": 1,
+      "BootsColor": 6,
+      "Recipe": {
+        "RustvowOath": 1,
+        "335": 2,
+        "380": 10
+      }
+    },
+    {
+      "Key": "TooBigHelm",
+      "Kind": "Hat",
+      "Name": "Too-Big Helm",
+      "Price": 250,
+      "Description": "Sir Rustvow's helmet, a little too big. The moth still lives in the visor.",
+      "Sprite": "hat-too-big-helm",
+      "Recipe": {
+        "RustvowOath": 1,
+        "380": 5
+      }
+    },
+    {
+      "Key": "MountedRustvow",
+      "Kind": "Furniture",
+      "Name": "Mounted Rustvow",
+      "Price": 700,
+      "Description": "His helmet on a plaque with a crossed sword behind it. The moth sits on top.",
+      "Sprite": "wall-trophy-rustvow",
+      "Width": 2,
+      "Height": 2,
+      "Recipe": {
+        "RustvowOath": 1,
+        "388": 20,
+        "335": 1
+      }
+    }
+  ]
+}

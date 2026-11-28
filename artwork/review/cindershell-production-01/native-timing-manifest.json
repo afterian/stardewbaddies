@@ -1,0 +1,803 @@
+{
+  "batch": "10",
+  "spec_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "format": "RGBA, horizontal, no gutters; hats are a single native 20x80 stack",
+  "assets": {
+    "cindershell-idle": {
+      "file": "cindershell-idle.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.1",
+      "sha256": "5f8c73510b30f0c87c6459a6292cbafe6bd6750f489cfd273bd8f5e4b1db61cd"
+    },
+    "cindershell-idle-side": {
+      "file": "cindershell-idle-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.1",
+      "sha256": "c9ae9720e5d4c85b57e82b07b37c0dfeda6c817b07434f6882b4629665f5c130"
+    },
+    "cindershell-sleep": {
+      "file": "cindershell-sleep.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        550,
+        550
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.2",
+      "sha256": "186698093588463cb922df13a75385fd358074ccc40e89207570dbb7c9d1028b"
+    },
+    "cindershell-wake": {
+      "file": "cindershell-wake.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.3",
+      "sha256": "05bde70db13d9b519b3ab1cf5e0595a5f77b0a112f1a6692d0112fd5a2618970"
+    },
+    "cindershell-move": {
+      "file": "cindershell-move.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.4",
+      "sha256": "4c393f2882e8a22a02426ddbe72bd447270f928b1930413b4526111ccad0a5ad"
+    },
+    "cindershell-move-side": {
+      "file": "cindershell-move-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.4",
+      "sha256": "5f23f638d95ad94bd4d4bbb9803dd86168f75295500bb1eaff230842de722a26"
+    },
+    "cindershell-hurt": {
+      "file": "cindershell-hurt.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 2,
+      "loop": false,
+      "frame_ms": [
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.5",
+      "sha256": "9c8ff20f77bdf084caf8d2935f6558e3b116311aba8d90d1119057f5f6379a69"
+    },
+    "cindershell-recovery": {
+      "file": "cindershell-recovery.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": true,
+      "frame_ms": [
+        180,
+        180,
+        180
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.6",
+      "sha256": "da5412ea0f942024a5aa5ef561626bbae837576622b792b628c5ee126d0c406f"
+    },
+    "cindershell-stagger": {
+      "file": "cindershell-stagger.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": true,
+      "frame_ms": [
+        140,
+        140,
+        140
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.7",
+      "sha256": "98e13e5c78a72182d74cec24c8f50e71d7614c004c1fc2f5ff73064aa5e2e3fb"
+    },
+    "cindershell-phase-roar": {
+      "file": "cindershell-phase-roar.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.8",
+      "sha256": "28a3410f1c7bd7bf9f9e6201db5297e95925bdba34f36d8ddeae5ceeb27ea27e"
+    },
+    "cindershell-death": {
+      "file": "cindershell-death.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 6,
+      "loop": false,
+      "frame_ms": [
+        125,
+        125,
+        125,
+        125,
+        125,
+        185
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.9",
+      "sha256": "efa0767fbe145ff07b8f226bd11a3ba9dd5fb1456dc1f1b8004d7a4bbbad317c"
+    },
+    "cindershell-fireball-volley-windup": {
+      "file": "cindershell-fireball-volley-windup.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.10",
+      "sha256": "403cf764b00703632903af2ddf4d0de23dfcf3baef24a472bf8a5dd00effddc7"
+    },
+    "cindershell-fireball-volley-windup-side": {
+      "file": "cindershell-fireball-volley-windup-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.10",
+      "sha256": "2689783e33c642ab2d9accb56b3c94d301dc5cdecd4502074bae894f1be618e6"
+    },
+    "cindershell-fireball-volley-hold": {
+      "file": "cindershell-fireball-volley-hold.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        120,
+        120
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.11",
+      "sha256": "ad9d2cfcfb4ccfff979e266deaad004ee362fc1447ba18a982dc19893d8745b5"
+    },
+    "cindershell-fireball-volley-hold-side": {
+      "file": "cindershell-fireball-volley-hold-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        120,
+        120
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.11",
+      "sha256": "0b177df4ece0b66289057037368e812f3ef0a847c5476cc5fd5e1714f848505f"
+    },
+    "cindershell-fireball-volley-strike": {
+      "file": "cindershell-fireball-volley-strike.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.12",
+      "sha256": "779ba76f547df560e233f0f5d51e7642bc64dec64de1c6ef2eded4e29be0e1df"
+    },
+    "cindershell-fireball-volley-strike-side": {
+      "file": "cindershell-fireball-volley-strike-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.12",
+      "sha256": "dcf9f5ed60ab66043c1ac80413a3d75d956b2b9232df1021a37f29c6fa5256d2"
+    },
+    "cindershell-fireball": {
+      "file": "cindershell-fireball.png",
+      "frame_width": 16,
+      "frame_height": 16,
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "anchor_px": [
+        8,
+        8
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.13",
+      "sha256": "44d80fe65aacd7826d0bd985adb7debfa1d1c87d938a0d128c1dbb899ea484c8"
+    },
+    "cindershell-fire-splash": {
+      "file": "cindershell-fire-splash.png",
+      "frame_width": 32,
+      "frame_height": 32,
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        16,
+        28
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.14",
+      "sha256": "abe2b673c217263fa592e90a473793a6268700bf7ebde5c5e44dd7f1c118847e"
+    },
+    "cindershell-shell-spin-windup": {
+      "file": "cindershell-shell-spin-windup.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.15",
+      "sha256": "31688166d13368b380964412ee615e71f3a6b1eb256fa7ee86adc2485fa3895c"
+    },
+    "cindershell-shell-spin-windup-side": {
+      "file": "cindershell-shell-spin-windup-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.15",
+      "sha256": "4b00499581a409421ff3f75518b0a133c3d0d38bebe5e99334275fc4ee99ce50"
+    },
+    "cindershell-shell-spin-hold": {
+      "file": "cindershell-shell-spin-hold.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        120,
+        120
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.16",
+      "sha256": "46187d9a94b5a1f7ab274f7b6e534cfffde38499f15e426a1d0151557b66767b"
+    },
+    "cindershell-shell-spin-hold-side": {
+      "file": "cindershell-shell-spin-hold-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        120,
+        120
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.16",
+      "sha256": "0c21b10d9b28b5eb2db243c1913035be6fe7c2d5efd5c8dcc482c7278c67adca"
+    },
+    "cindershell-shell-spin-strike": {
+      "file": "cindershell-shell-spin-strike.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.17",
+      "sha256": "3acd4c2177768bd9f6fb08307b4ee709484967861565628d540c9c44c4c11dfb"
+    },
+    "cindershell-shell-spin-strike-side": {
+      "file": "cindershell-shell-spin-strike-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.17",
+      "sha256": "eb1ad81db8bbce0372921184d7c4246c263e4598c87ecccb11c3023172bb1449"
+    },
+    "cindershell-heat-ring": {
+      "file": "cindershell-heat-ring.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        32,
+        32
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.18",
+      "sha256": "ac83add43aced55182b6f9344203b147c5c1f92f639be2c7b954e069631901a5"
+    },
+    "cindershell-eruption-windup": {
+      "file": "cindershell-eruption-windup.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.19",
+      "sha256": "dee66f53f2fbf4a01878a08bf552356ba78c097bd2ab49568081825aba654089"
+    },
+    "cindershell-eruption-windup-side": {
+      "file": "cindershell-eruption-windup-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.19",
+      "sha256": "579a42f4bc4d3f416167e812221163de054aa665e99b389c4d58a5d15171494a"
+    },
+    "cindershell-eruption-hold": {
+      "file": "cindershell-eruption-hold.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        120,
+        120
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.20",
+      "sha256": "8dcc3b48ccaccd19ad50abaf373d42a5fe1427a185bf0da8aee9a6ebbcd2a59c"
+    },
+    "cindershell-eruption-hold-side": {
+      "file": "cindershell-eruption-hold-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 2,
+      "loop": true,
+      "frame_ms": [
+        120,
+        120
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.20",
+      "sha256": "0d484e155b29008f063334bc8ea7783d8aa143a5d3cfcb5b6509c010f30c7017"
+    },
+    "cindershell-eruption-strike": {
+      "file": "cindershell-eruption-strike.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "down",
+      "twin": null,
+      "id": "10.21",
+      "sha256": "9fb3ea0c1b13a299736741739858dd2999ea1c85b2f0e1ebdc8ae607a6488cc5"
+    },
+    "cindershell-eruption-strike-side": {
+      "file": "cindershell-eruption-strike-side.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "facing": "right",
+      "twin": null,
+      "id": "10.21",
+      "sha256": "f197c3d17e62a18ad539c8fb5dd21e05a13ef38fe91db8741855c2f3336b190c"
+    },
+    "cindershell-lava-crack": {
+      "file": "cindershell-lava-crack.png",
+      "frame_width": 16,
+      "frame_height": 16,
+      "frames": 3,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        8,
+        12
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.22",
+      "sha256": "eb141b1139546b86d765c4224b604777180322c44663e92bf12bec14358c8501"
+    },
+    "ember-sprite-move": {
+      "file": "ember-sprite-move.png",
+      "frame_width": 16,
+      "frame_height": 16,
+      "frames": 4,
+      "loop": true,
+      "frame_ms": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "anchor_px": [
+        8,
+        12
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.23",
+      "sha256": "d1324160dcd19fa620912623872cd928bc0fbbd3f0469e0a021a2149daa50515"
+    },
+    "ember-sprite-poof": {
+      "file": "ember-sprite-poof.png",
+      "frame_width": 16,
+      "frame_height": 16,
+      "frames": 4,
+      "loop": false,
+      "frame_ms": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "anchor_px": [
+        8,
+        12
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.24",
+      "sha256": "74272a81ff0f484204ac815bb8d214b0f629af0c3abb5b5b134943fa398ff069"
+    },
+    "trophy-cindershell": {
+      "file": "trophy-cindershell.png",
+      "frame_width": 16,
+      "frame_height": 16,
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        75
+      ],
+      "anchor_px": [
+        8,
+        8
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.25",
+      "sha256": "2cdb13266b873dc62c317b1731c04121fb29fd1b5edd4973415cbf7ac6056c49"
+    },
+    "weapon-cinderguard-sword": {
+      "file": "weapon-cinderguard-sword.png",
+      "frame_width": 16,
+      "frame_height": 16,
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        75
+      ],
+      "anchor_px": [
+        8,
+        8
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.26",
+      "sha256": "fe479948ee3f63a33575b4ee4b4e7ccd22626d238acf30943a98b79c0ceb78db"
+    },
+    "boots-cinderstep-boots": {
+      "file": "boots-cinderstep-boots.png",
+      "frame_width": 16,
+      "frame_height": 16,
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        75
+      ],
+      "anchor_px": [
+        8,
+        8
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.27",
+      "sha256": "53e8e987451ee37a88d5a738d4b4f979f66e1f5639902c114748da8812ad649c"
+    },
+    "hat-little-volcano-hat": {
+      "file": "hat-little-volcano-hat.png",
+      "frame_width": 20,
+      "frame_height": 80,
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        75
+      ],
+      "anchor_px": [
+        10,
+        40
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.28",
+      "sha256": "c975c3004f4751963d0a55c300863430843a9f6a20ee249fb2119abec018811e"
+    },
+    "wall-trophy-cindershell": {
+      "file": "wall-trophy-cindershell.png",
+      "frame_width": 48,
+      "frame_height": 32,
+      "frames": 1,
+      "loop": false,
+      "frame_ms": [
+        75
+      ],
+      "anchor_px": [
+        24,
+        16
+      ],
+      "facing": null,
+      "twin": null,
+      "id": "10.29",
+      "sha256": "dcaa5792625e9e4ef9d8200044e4812f7ec2c43d4f69d53baed3b088954da1f6"
+    }
+  }
+}

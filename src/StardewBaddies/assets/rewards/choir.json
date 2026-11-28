@@ -1,0 +1,81 @@
+// Choir's rewards (floor 60). Recipes unlock on the first kill; Marlon's letter arrives the next morning.
+// Weapon band (design plan): bosses 40-70: Claymore / Tempered Broadsword tier.
+{
+  "Boss": "Choir",
+  "Letter": "@,^The Frozen Choir has sung its last note. One of their candles keeps relighting itself; I've found a use for it.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Choir Candle",
+  "Items": [
+    {
+      "Key": "ChoirCandle",
+      "Kind": "Object",
+      "Name": "Choir Candle",
+      "Price": 850,
+      "Description": "A candle that relights itself and hums, slightly off-key.",
+      "Sprite": "trophy-choir"
+    },
+    {
+      "Key": "HymnalHalberd",
+      "Kind": "Weapon",
+      "Name": "Hymnal Halberd",
+      "Price": 2000,
+      "Description": "A long blade that rings like a bell. Every fourth hit sends out a ring of sound that pushes monsters back.",
+      "Sprite": "weapon-hymnal-halberd",
+      "WeaponType": 3,
+      "MinDamage": 30,
+      "MaxDamage": 46,
+      "Speed": -1,
+      "Knockback": 1.2,
+      "CritChance": 0.03,
+      "CritMultiplier": 3,
+      "Effect": "sound-ring",
+      "Recipe": {
+        "ChoirCandle": 1,
+        "336": 3,
+        "768": 3,
+        "EliteEssence": 3
+      }
+    },
+    {
+      "Key": "ChoirstepBoots",
+      "Kind": "Boots",
+      "Name": "Choirstep Boots",
+      "Price": 950,
+      "Description": "Soft robed boots. Your steps hum along with you.",
+      "Sprite": "boots-choirstep-boots",
+      "Defense": 4,
+      "Immunity": 2,
+      "BootsColor": 4,
+      "Recipe": {
+        "ChoirCandle": 1,
+        "768": 2,
+        "440": 5
+      }
+    },
+    {
+      "Key": "CandleCrown",
+      "Kind": "Hat",
+      "Name": "Candle Crown",
+      "Price": 350,
+      "Description": "A ring of three small candles. They never drip.",
+      "Sprite": "hat-candle-crown",
+      "Recipe": {
+        "ChoirCandle": 1,
+        "768": 1
+      }
+    },
+    {
+      "Key": "MountedChoir",
+      "Kind": "Furniture",
+      "Name": "Mounted Choir",
+      "Price": 1200,
+      "Description": "All three ghosts on one plaque, mouths open mid-note.",
+      "Sprite": "wall-trophy-choir",
+      "Width": 3,
+      "Height": 2,
+      "Recipe": {
+        "ChoirCandle": 1,
+        "388": 25,
+        "768": 2
+      }
+    }
+  ]
+}

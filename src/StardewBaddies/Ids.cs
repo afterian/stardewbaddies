@@ -24,6 +24,9 @@ internal static class Ids
     public const string KeyFlinchMs = Prefix + "/FlinchMs";
     public const string KeyDashFrom = Prefix + "/DashFrom";
 
+    /// <summary>Multi-body bosses: the member doing the current attack (empty = all of them).</summary>
+    public const string KeyLead = Prefix + "/Lead";
+
     public const string KeyHeld = Prefix + "/Held";
     public const string KeyHeldMs = Prefix + "/HeldMs";
 

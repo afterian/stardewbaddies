@@ -2,7 +2,8 @@ using StardewBaddies.Core.Combat;
 
 namespace StardewBaddies.Core.Zones;
 
-public enum ZoneShape { Circle, Ring, Line, Cross, Cone, Arc }
+/// <summary>Bar: a row across the boss from side to side, ignoring its facing (a beam between the choir's ghosts).</summary>
+public enum ZoneShape { Circle, Ring, Line, Cross, Cone, Arc, Bar }
 
 /// <summary>Where an attack hurts, in whole tiles around a centre tile.</summary>
 public sealed class ZoneDef
@@ -24,6 +25,9 @@ public sealed class ZoneDef
     /// <summary>Lines and cones start this many tiles ahead of the centre (in front of a big boss's mouth).</summary>
     public int Offset { get; set; }
 
+    /// <summary>Lines, crosses and bars: this many tiles down the middle are safe (two lanes side by side).</summary>
+    public int Gap { get; set; }
+
     /// <summary>The zone follows the target until the hold starts, then locks.</summary>
     public bool Tracks { get; set; }
 
@@ -42,6 +46,7 @@ public sealed class ZoneDef
         ZoneShape.Circle => Radius + 0.5 + PlayerMovement.HalfBodyTiles,
         ZoneShape.Ring => (Radius - InnerRadius + 1) / 2.0 + PlayerMovement.HalfBodyTiles,
         ZoneShape.Arc => Radius + 0.5 + PlayerMovement.HalfBodyTiles,
+        _ when Gap > 0 => Math.Max(1, (Width - Gap) / 2) / 2.0 + PlayerMovement.HalfBodyTiles,
         _ => Width / 2.0 + PlayerMovement.HalfBodyTiles,
     };
 
@@ -78,6 +83,14 @@ public sealed class ZoneDef
                 for (int d = 0; d < 4; d++)
                     AddBar(tiles, d);
                 break;
+            case ZoneShape.Bar:
+                // Side to side through the centre, Length each way, Width rows thick.
+                int rows = Width / 2;
+                for (int x = -Length; x <= Length; x++)
+                    for (int y = -rows; y <= rows; y++)
+                        if (Gap <= 0 || Math.Abs(y) > (Gap - 1) / 2)
+                            tiles.Add((x, y));
+                break;
             case ZoneShape.Cone:
                 for (int along = 0; along <= Length; along++)
                 {
@@ -95,7 +108,8 @@ public sealed class ZoneDef
         int half = Width / 2;
         for (int along = 0; along <= Length; along++)
             for (int across = -half; across <= half; across++)
-                tiles.Add(Point(dir, along + Offset, across));
+                if (Gap <= 0 || Math.Abs(across) > (Gap - 1) / 2)
+                    tiles.Add(Point(dir, along + Offset, across));
     }
 
     private static (int, int) Point(int dir, int along, int across) => dir switch

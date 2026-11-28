@@ -1,0 +1,613 @@
+// Rustvow's sprite strips, written by tools/build_mine_boss_art.py from the manifests in artwork/review/rustvow-production-01.
+// Don't edit by hand: change the script and run it again.
+{
+  "Boss": "Rustvow",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    },
+    "cleave": {
+      "Beats": {
+        "Windup": "cleave-windup",
+        "Track": "cleave-hold",
+        "Hold": "cleave-hold",
+        "Strike": "cleave-strike",
+        "Recovery": "recovery"
+      },
+      "Sweep": "cleave-arc"
+    },
+    "shield-shove": {
+      "Beats": {
+        "Windup": "shield-charge-windup",
+        "Track": "shield-charge-hold",
+        "Hold": "shield-charge-hold",
+        "Strike": "shield-charge-strike",
+        "Recovery": "recovery"
+      },
+      "Trail": "skid-sparks"
+    },
+    "combo-1": {
+      "Beats": {
+        "Windup": "combo-windup",
+        "Track": "combo-hold",
+        "Hold": "combo-hold",
+        "Strike": "combo-strike-1",
+        "Recovery": "recovery"
+      }
+    },
+    "combo-2": {
+      "Beats": {
+        "Windup": "combo-windup",
+        "Track": "combo-hold",
+        "Hold": "combo-hold",
+        "Strike": "combo-strike-2",
+        "Recovery": "recovery"
+      }
+    },
+    "combo-3": {
+      "Beats": {
+        "Windup": "combo-windup",
+        "Track": "combo-hold",
+        "Hold": "combo-hold",
+        "Strike": "combo-strike-3",
+        "Recovery": "recovery"
+      }
+    }
+  },
+  "Hurt": "hurt",
+  "Adds": {
+    "Idle": "rust-moth-fly",
+    "Hop": "rust-moth-fly",
+    "Vanish": "rust-moth-poof",
+    "Hover": 10
+  },
+  "Strips": {
+    "sleep": {
+      "File": "rustvow-sleep",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "wake": {
+      "File": "rustvow-wake",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "idle-side": {
+      "File": "rustvow-idle-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "idle-up": {
+      "File": "rustvow-idle-up",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "idle": {
+      "File": "rustvow-idle",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true,
+      "Side": "idle-side",
+      "Up": "idle-up"
+    },
+    "move-side": {
+      "File": "rustvow-move-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "move-up": {
+      "File": "rustvow-move-up",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "move": {
+      "File": "rustvow-move",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true,
+      "Side": "move-side",
+      "Up": "move-up"
+    },
+    "stagger": {
+      "File": "rustvow-stagger",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "death": {
+      "File": "rustvow-death",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "hurt": {
+      "File": "rustvow-hurt",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "recovery": {
+      "File": "rustvow-recovery",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "phase-roar": {
+      "File": "rustvow-phase-roar",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "cleave-windup-side": {
+      "File": "rustvow-cleave-windup-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "cleave-windup": {
+      "File": "rustvow-cleave-windup",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Side": "cleave-windup-side"
+    },
+    "cleave-hold-side": {
+      "File": "rustvow-cleave-hold-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "cleave-hold": {
+      "File": "rustvow-cleave-hold",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130
+      ],
+      "Loop": true,
+      "Side": "cleave-hold-side"
+    },
+    "cleave-strike-side": {
+      "File": "rustvow-cleave-strike-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "cleave-strike": {
+      "File": "rustvow-cleave-strike",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Side": "cleave-strike-side"
+    },
+    "cleave-arc": {
+      "File": "rustvow-cleave-arc",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 24,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "shield-charge-windup-side": {
+      "File": "rustvow-shield-charge-windup-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "shield-charge-windup": {
+      "File": "rustvow-shield-charge-windup",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Side": "shield-charge-windup-side"
+    },
+    "shield-charge-hold-side": {
+      "File": "rustvow-shield-charge-hold-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "shield-charge-hold": {
+      "File": "rustvow-shield-charge-hold",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130
+      ],
+      "Loop": true,
+      "Side": "shield-charge-hold-side"
+    },
+    "shield-charge-strike-side": {
+      "File": "rustvow-shield-charge-strike-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "shield-charge-strike": {
+      "File": "rustvow-shield-charge-strike",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Side": "shield-charge-strike-side"
+    },
+    "skid-sparks": {
+      "File": "rustvow-skid-sparks",
+      "FrameWidth": 32,
+      "FrameHeight": 16,
+      "AnchorX": 16,
+      "AnchorY": 13,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "combo-windup-side": {
+      "File": "rustvow-combo-windup-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "combo-windup": {
+      "File": "rustvow-combo-windup",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Side": "combo-windup-side"
+    },
+    "combo-hold-side": {
+      "File": "rustvow-combo-hold-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "combo-hold": {
+      "File": "rustvow-combo-hold",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        130,
+        130
+      ],
+      "Loop": true,
+      "Side": "combo-hold-side"
+    },
+    "rust-moth-fly": {
+      "File": "rust-moth-fly",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 13,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "rust-moth-poof": {
+      "File": "rust-moth-poof",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 13,
+      "FrameMs": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "combo-strike-1": {
+      "File": "rustvow-combo-strike",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Start": 0,
+      "Side": "combo-strike-1-side"
+    },
+    "combo-strike-1-side": {
+      "File": "rustvow-combo-strike-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Start": 0
+    },
+    "combo-strike-2": {
+      "File": "rustvow-combo-strike",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Start": 3,
+      "Side": "combo-strike-2-side"
+    },
+    "combo-strike-2-side": {
+      "File": "rustvow-combo-strike-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Start": 3
+    },
+    "combo-strike-3": {
+      "File": "rustvow-combo-strike",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Start": 6,
+      "Side": "combo-strike-3-side"
+    },
+    "combo-strike-3-side": {
+      "File": "rustvow-combo-strike-side",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Start": 6
+    }
+  }
+}

@@ -1,0 +1,920 @@
+{
+  "name": "The Deep Heart",
+  "revision": 1,
+  "source_of_truth": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "cell": [
+    48,
+    48
+  ],
+  "origin": [
+    24,
+    47
+  ],
+  "layout": "Horizontal except Crown facings stacked",
+  "body": {
+    "deepheart-idle.png": {
+      "row": 1,
+      "folder": "body",
+      "frames": 4,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        160,
+        110,
+        150,
+        200
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-idle-side.png": {
+      "row": 1,
+      "folder": "body",
+      "frames": 4,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        160,
+        110,
+        150,
+        200
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "right"
+    },
+    "deepheart-sleep.png": {
+      "row": 2,
+      "folder": "body",
+      "frames": 2,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        440,
+        540
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-wake.png": {
+      "row": 3,
+      "folder": "body",
+      "frames": 4,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-move.png": {
+      "row": 4,
+      "folder": "body",
+      "frames": 4,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-move-side.png": {
+      "row": 4,
+      "folder": "body",
+      "frames": 4,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "right"
+    },
+    "deepheart-hurt.png": {
+      "row": 5,
+      "folder": "body",
+      "frames": 2,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        85,
+        130
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-recovery.png": {
+      "row": 6,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        220,
+        115,
+        260
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-stagger.png": {
+      "row": 7,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-phase-roar.png": {
+      "row": 8,
+      "folder": "body",
+      "frames": 4,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-death.png": {
+      "row": 9,
+      "folder": "body",
+      "frames": 6,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-pulse-windup.png": {
+      "row": 10,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        130,
+        130,
+        130
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-pulse-windup-side.png": {
+      "row": 10,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        130,
+        130,
+        130
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "right"
+    },
+    "deepheart-pulse-hold.png": {
+      "row": 11,
+      "folder": "body",
+      "frames": 2,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        160,
+        160
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-pulse-hold-side.png": {
+      "row": 11,
+      "folder": "body",
+      "frames": 2,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        160,
+        160
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "right"
+    },
+    "deepheart-pulse-strike.png": {
+      "row": 12,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        120,
+        120,
+        120
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-pulse-strike-side.png": {
+      "row": 12,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        120,
+        120,
+        120
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "right"
+    },
+    "deepheart-echo-windup.png": {
+      "row": 14,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        130,
+        130,
+        130
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-echo-windup-side.png": {
+      "row": 14,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        130,
+        130,
+        130
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "right"
+    },
+    "deepheart-echo-hold.png": {
+      "row": 15,
+      "folder": "body",
+      "frames": 2,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        155,
+        155
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-echo-hold-side.png": {
+      "row": 15,
+      "folder": "body",
+      "frames": 2,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": true,
+      "times_ms": [
+        155,
+        155
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "right"
+    },
+    "deepheart-echo-strike.png": {
+      "row": 16,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        105,
+        105
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "down"
+    },
+    "deepheart-echo-strike-side.png": {
+      "row": 16,
+      "folder": "body",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        105,
+        105
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "facing": "right"
+    }
+  },
+  "other": {
+    "deepheart-pulse-ring.png": {
+      "row": 13,
+      "folder": "fx",
+      "frames": 4,
+      "cell": [
+        96,
+        96
+      ],
+      "loop": false,
+      "times_ms": [
+        75,
+        110,
+        125,
+        160
+      ],
+      "origin": [
+        48,
+        48
+      ],
+      "layout": "horizontal"
+    },
+    "deepheart-echo-mudmaw.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "mudmaw",
+      "motif": "mud-jaw",
+      "accent": "#a47b4a"
+    },
+    "deepheart-echo-rootmother.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "rootmother",
+      "motif": "root-crown",
+      "accent": "#71a451"
+    },
+    "deepheart-echo-rustvow.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "rustvow",
+      "motif": "helm",
+      "accent": "#cf693b"
+    },
+    "deepheart-echo-rimeback.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "rimeback",
+      "motif": "icy-spines",
+      "accent": "#76abd8"
+    },
+    "deepheart-echo-glasswing.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "glasswing",
+      "motif": "four-panel-wings",
+      "accent": "#8954ad"
+    },
+    "deepheart-echo-choir.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "choir",
+      "motif": "three-voices",
+      "accent": "#76abd8"
+    },
+    "deepheart-echo-grindstone.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "grindstone",
+      "motif": "millstone-and-moss",
+      "accent": "#a9a0bc"
+    },
+    "deepheart-echo-cindershell.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "cindershell",
+      "motif": "horned-carapace",
+      "accent": "#eb9f3a"
+    },
+    "deepheart-echo-embertwins.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "embertwins",
+      "motif": "twin-embers",
+      "accent": "#cf5c7b"
+    },
+    "deepheart-echo-wyrmling.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "wyrmling",
+      "motif": "dragon-head",
+      "accent": "#71a451"
+    },
+    "deepheart-echo-warden.png": {
+      "row": 17,
+      "folder": "echo",
+      "frames": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        125,
+        180
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal",
+      "boss_slug": "warden",
+      "motif": "eye",
+      "accent": "#8954ad"
+    },
+    "crystal-shard-move.png": {
+      "row": 18,
+      "folder": "fx",
+      "frames": 4,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": true,
+      "times_ms": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "origin": [
+        8,
+        15
+      ],
+      "layout": "horizontal"
+    },
+    "crystal-shard-poof.png": {
+      "row": 19,
+      "folder": "fx",
+      "frames": 4,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": false,
+      "times_ms": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "origin": [
+        8,
+        15
+      ],
+      "layout": "horizontal"
+    },
+    "trophy-deepheart.png": {
+      "row": 20,
+      "folder": "items",
+      "frames": 1,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": false,
+      "times_ms": [
+        0
+      ],
+      "origin": [
+        8,
+        15
+      ],
+      "layout": "horizontal"
+    },
+    "weapon-heartroot-blade.png": {
+      "row": 21,
+      "folder": "items",
+      "frames": 1,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": false,
+      "times_ms": [
+        0
+      ],
+      "origin": [
+        8,
+        15
+      ],
+      "layout": "horizontal"
+    },
+    "boots-heartroot-boots.png": {
+      "row": 22,
+      "folder": "items",
+      "frames": 1,
+      "cell": [
+        16,
+        16
+      ],
+      "loop": false,
+      "times_ms": [
+        0
+      ],
+      "origin": [
+        8,
+        15
+      ],
+      "layout": "horizontal"
+    },
+    "hat-crystal-circlet.png": {
+      "row": 23,
+      "folder": "items",
+      "frames": 4,
+      "cell": [
+        20,
+        20
+      ],
+      "loop": false,
+      "times_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "origin": [
+        10,
+        19
+      ],
+      "layout": "vertical",
+      "facings": [
+        "down",
+        "right",
+        "left",
+        "up"
+      ]
+    },
+    "wall-trophy-deepheart.png": {
+      "row": 24,
+      "folder": "items",
+      "frames": 1,
+      "cell": [
+        48,
+        48
+      ],
+      "loop": false,
+      "times_ms": [
+        0
+      ],
+      "origin": [
+        24,
+        47
+      ],
+      "layout": "horizontal"
+    }
+  },
+  "compositing": "Familiar boss attack zones use their original runtime FX. Echo variants are complete replacement bodies; no arenas or attack zones are baked into bodies. Idle right mirrors left. Ground pulse ring draws separately from the core."
+}

@@ -58,7 +58,7 @@ internal static class SlimePatches
 
     private static bool SkipForBoss(Monster __instance) => !BossRegistry.IsBoss(__instance);
 
-    private static bool TakeDamagePrefix(GreenSlime __instance, ref int damage, ref int __result, out double __state)
+    private static bool TakeDamagePrefix(GreenSlime __instance, ref int damage, ref int __result, out double __state, Farmer who)
     {
         __state = 1;
         if (!BossRegistry.IsBoss(__instance))
@@ -69,7 +69,10 @@ internal static class SlimePatches
         double mult = c.DamageTakenMultiplier;
         if (mult <= 0)
         {
-            __instance.currentLocation?.playSound("clank");
+            if (!c.Untouchable)
+                __instance.currentLocation?.playSound("clank");
+            if (c.Shielding)
+                c.ShieldHit(who);
             __result = -1;
             return false;
         }

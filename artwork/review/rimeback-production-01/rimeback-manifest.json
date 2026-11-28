@@ -1,0 +1,1373 @@
+{
+  "design": "original redrawn art based on approved mine roster sheet",
+  "name": "rimeback",
+  "cell": [
+    32,
+    32
+  ],
+  "origin": [
+    16,
+    31
+  ],
+  "layout": "horizontal/no padding",
+  "timing": "Preview frame timings; runtime stretches non-looping attack beats to gameplay durations. Hidden Glasswing dive hold is a verified blank body; use separate ground shadow.",
+  "strips": {
+    "rimeback-idle": {
+      "file": "rimeback-idle.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        230,
+        240,
+        200,
+        260
+      ],
+      "loop": true,
+      "duration_ms": 930,
+      "facing": "front",
+      "sha256": "dcbbce72b67ed31e27d43c5bbb14ea1c33d3aa63537f610d9116141ad2ab6ea0",
+      "celBounds": [
+        [
+          1,
+          1,
+          32,
+          32
+        ],
+        [
+          1,
+          0,
+          32,
+          32
+        ],
+        [
+          1,
+          2,
+          32,
+          32
+        ],
+        [
+          1,
+          1,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-idle-side": {
+      "file": "rimeback-idle-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        230,
+        240,
+        200,
+        260
+      ],
+      "loop": true,
+      "duration_ms": 930,
+      "facing": "side",
+      "sha256": "10feae49a32fe8c25df2fc1ebe3a5bd8698d118cfd4868800392195293ed846c",
+      "celBounds": [
+        [
+          1,
+          3,
+          32,
+          32
+        ],
+        [
+          1,
+          2,
+          32,
+          32
+        ],
+        [
+          1,
+          4,
+          32,
+          32
+        ],
+        [
+          1,
+          3,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-sleep": {
+      "file": "rimeback-sleep.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "frame_ms": [
+        620,
+        660
+      ],
+      "loop": true,
+      "duration_ms": 1280,
+      "facing": "front",
+      "sha256": "c59b0600287103695befbd0ea090c83754dbc74d5d26ff368698ed54efcc67e1",
+      "celBounds": [
+        [
+          1,
+          12,
+          32,
+          32
+        ],
+        [
+          1,
+          11,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-wake": {
+      "file": "rimeback-wake.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        230,
+        260,
+        290,
+        260
+      ],
+      "loop": false,
+      "duration_ms": 1040,
+      "facing": "front",
+      "sha256": "8f208606ca08eb4f6625e9bcaa88eabbebfafc473095ae2b4490e61333ab0220",
+      "celBounds": [
+        [
+          1,
+          12,
+          32,
+          32
+        ],
+        [
+          1,
+          7,
+          32,
+          32
+        ],
+        [
+          2,
+          1,
+          31,
+          32
+        ],
+        [
+          1,
+          1,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-move": {
+      "file": "rimeback-move.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        105,
+        105,
+        110,
+        110
+      ],
+      "loop": true,
+      "duration_ms": 430,
+      "facing": "front",
+      "sha256": "980db552623a3b761ff8ab3a664bcdc8b7ba12b152bd2a63e8d0fb42e05d70a3",
+      "celBounds": [
+        [
+          1,
+          1,
+          32,
+          32
+        ],
+        [
+          1,
+          2,
+          32,
+          32
+        ],
+        [
+          1,
+          1,
+          32,
+          32
+        ],
+        [
+          1,
+          2,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-move-side": {
+      "file": "rimeback-move-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        105,
+        105,
+        110,
+        110
+      ],
+      "loop": true,
+      "duration_ms": 430,
+      "facing": "side",
+      "sha256": "a7ce43f1e0e95b5f781840601dc83c9878d5878feb0a279afe54fb9d11986e41",
+      "celBounds": [
+        [
+          1,
+          3,
+          32,
+          32
+        ],
+        [
+          1,
+          4,
+          32,
+          32
+        ],
+        [
+          1,
+          3,
+          32,
+          32
+        ],
+        [
+          0,
+          4,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-hurt": {
+      "file": "rimeback-hurt.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "frame_ms": [
+        125,
+        150
+      ],
+      "loop": false,
+      "duration_ms": 275,
+      "facing": "front",
+      "sha256": "b9d08c4ff00f5e457b09bd02f95d57dc4df30061ac3c87f16a220654f7840803",
+      "celBounds": [
+        [
+          1,
+          6,
+          30,
+          32
+        ],
+        [
+          1,
+          1,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-recovery": {
+      "file": "rimeback-recovery.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        420,
+        330,
+        360
+      ],
+      "loop": true,
+      "duration_ms": 1110,
+      "facing": "front",
+      "sha256": "95ca99e80cda2e18e928fd9953ea57287773d8860cacaf40aafe52402aed864e",
+      "celBounds": [
+        [
+          1,
+          6,
+          32,
+          32
+        ],
+        [
+          1,
+          6,
+          32,
+          32
+        ],
+        [
+          1,
+          5,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-stagger": {
+      "file": "rimeback-stagger.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        250,
+        230,
+        240
+      ],
+      "loop": true,
+      "duration_ms": 720,
+      "facing": "front",
+      "sha256": "584786ccae76485a4e20db2b4c2806c9f45876c442aa9aedba9c31cb0ccc08ae",
+      "celBounds": [
+        [
+          1,
+          8,
+          30,
+          32
+        ],
+        [
+          2,
+          9,
+          32,
+          32
+        ],
+        [
+          1,
+          7,
+          31,
+          32
+        ]
+      ]
+    },
+    "rimeback-phase-roar": {
+      "file": "rimeback-phase-roar.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        240,
+        320,
+        440,
+        350
+      ],
+      "loop": false,
+      "duration_ms": 1350,
+      "facing": "front",
+      "sha256": "8e3c9e13286cfa5c86f3d2a83f839983b9a22c126342dd439907c6b967450d8d",
+      "celBounds": [
+        [
+          1,
+          6,
+          32,
+          32
+        ],
+        [
+          2,
+          0,
+          31,
+          30
+        ],
+        [
+          2,
+          0,
+          31,
+          31
+        ],
+        [
+          2,
+          1,
+          31,
+          31
+        ]
+      ]
+    },
+    "rimeback-death": {
+      "file": "rimeback-death.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 6,
+      "frame_ms": [
+        160,
+        160,
+        155,
+        180,
+        240,
+        390
+      ],
+      "loop": false,
+      "duration_ms": 1285,
+      "facing": "front",
+      "sha256": "6f7785676816a8e51d596ac97c67f2b7206e3ec800ae1b6dc579470178263954",
+      "celBounds": [
+        [
+          1,
+          6,
+          32,
+          32
+        ],
+        [
+          1,
+          1,
+          30,
+          32
+        ],
+        [
+          3,
+          6,
+          32,
+          32
+        ],
+        [
+          8,
+          14,
+          26,
+          32
+        ],
+        [
+          7,
+          16,
+          25,
+          32
+        ],
+        [
+          7,
+          17,
+          25,
+          32
+        ]
+      ]
+    },
+    "rimeback-ice-ring-windup": {
+      "file": "rimeback-ice-ring-windup.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        140,
+        160,
+        185
+      ],
+      "loop": false,
+      "duration_ms": 485,
+      "facing": "front",
+      "sha256": "e34c6d6f9fe182ac07280cba03a471fa7185c7bcf38f8bb69f0dca331383db0c",
+      "celBounds": [
+        [
+          1,
+          1,
+          32,
+          32
+        ],
+        [
+          2,
+          0,
+          31,
+          31
+        ],
+        [
+          2,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    "rimeback-ice-ring-windup-side": {
+      "file": "rimeback-ice-ring-windup-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        140,
+        160,
+        185
+      ],
+      "loop": false,
+      "duration_ms": 485,
+      "facing": "side",
+      "sha256": "6cc619788dbd8e370f0926cd227666ed93c0927da3138fee6b425f9290d9eb85",
+      "celBounds": [
+        [
+          1,
+          3,
+          32,
+          32
+        ],
+        [
+          2,
+          2,
+          31,
+          32
+        ],
+        [
+          2,
+          2,
+          31,
+          32
+        ]
+      ]
+    },
+    "rimeback-ice-ring-hold": {
+      "file": "rimeback-ice-ring-hold.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "frame_ms": [
+        245,
+        275
+      ],
+      "loop": true,
+      "duration_ms": 520,
+      "facing": "front",
+      "sha256": "dbe56d8aac9e29e6928d32a4fbaa8ba7e9ac76bd06c2c243e5273968407720c2",
+      "celBounds": [
+        [
+          2,
+          1,
+          31,
+          31
+        ],
+        [
+          2,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    "rimeback-ice-ring-hold-side": {
+      "file": "rimeback-ice-ring-hold-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "frame_ms": [
+        245,
+        275
+      ],
+      "loop": true,
+      "duration_ms": 520,
+      "facing": "side",
+      "sha256": "5f794380cafb2ec59fc952a8dcc4bab14a9d29db7b297c7fc1f72a8c51765126",
+      "celBounds": [
+        [
+          2,
+          3,
+          31,
+          32
+        ],
+        [
+          2,
+          2,
+          31,
+          32
+        ]
+      ]
+    },
+    "rimeback-ice-ring-strike": {
+      "file": "rimeback-ice-ring-strike.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        95,
+        100,
+        145
+      ],
+      "loop": false,
+      "duration_ms": 340,
+      "facing": "front",
+      "sha256": "c347388f4dcc2b85cb6bf51d82f5bc0980b74f00069b74d3d142e7da8a32a435",
+      "celBounds": [
+        [
+          1,
+          6,
+          32,
+          32
+        ],
+        [
+          1,
+          8,
+          31,
+          32
+        ],
+        [
+          1,
+          1,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-ice-ring-strike-side": {
+      "file": "rimeback-ice-ring-strike-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        95,
+        100,
+        145
+      ],
+      "loop": false,
+      "duration_ms": 340,
+      "facing": "side",
+      "sha256": "1c1d657d5665d36b0e6fafbfedeada3dd9910432cb941d98d2bf00ce897ea54e",
+      "celBounds": [
+        [
+          1,
+          7,
+          32,
+          32
+        ],
+        [
+          2,
+          9,
+          31,
+          32
+        ],
+        [
+          1,
+          3,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-charge-windup": {
+      "file": "rimeback-charge-windup.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        140,
+        160,
+        185
+      ],
+      "loop": false,
+      "duration_ms": 485,
+      "facing": "front",
+      "sha256": "bf3a39ffe5a83632f8a96986b5597debd047fa591a5e3bc5483dc85da40a7ab0",
+      "celBounds": [
+        [
+          1,
+          1,
+          32,
+          32
+        ],
+        [
+          0,
+          7,
+          32,
+          32
+        ],
+        [
+          0,
+          11,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-charge-windup-side": {
+      "file": "rimeback-charge-windup-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        140,
+        160,
+        185
+      ],
+      "loop": false,
+      "duration_ms": 485,
+      "facing": "side",
+      "sha256": "fe61941542a02cd0d56a67ef4396e130a94d743e41e4fd4b11e4a48d323b1858",
+      "celBounds": [
+        [
+          1,
+          3,
+          32,
+          32
+        ],
+        [
+          1,
+          8,
+          32,
+          32
+        ],
+        [
+          1,
+          13,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-charge-hold": {
+      "file": "rimeback-charge-hold.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "frame_ms": [
+        245,
+        275
+      ],
+      "loop": true,
+      "duration_ms": 520,
+      "facing": "front",
+      "sha256": "b94ae04cc19d908899e48a8d35ce4f7bb7ffe9d59e57a9d723578a47cecfacea",
+      "celBounds": [
+        [
+          0,
+          11,
+          32,
+          32
+        ],
+        [
+          1,
+          11,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-charge-hold-side": {
+      "file": "rimeback-charge-hold-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "frame_ms": [
+        245,
+        275
+      ],
+      "loop": true,
+      "duration_ms": 520,
+      "facing": "side",
+      "sha256": "e3fa9625085e0edfa1b9d0cb0561ad0ab1252696907b2eafafcb339a7150d08e",
+      "celBounds": [
+        [
+          1,
+          13,
+          32,
+          32
+        ],
+        [
+          2,
+          12,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-charge-strike": {
+      "file": "rimeback-charge-strike.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        95,
+        100,
+        145
+      ],
+      "loop": false,
+      "duration_ms": 340,
+      "facing": "front",
+      "sha256": "2c553d8b6fda33b6874578e6df1c341d8552482ba897ca8b2b961b6cd52952ed",
+      "celBounds": [
+        [
+          0,
+          11,
+          32,
+          32
+        ],
+        [
+          0,
+          10,
+          31,
+          32
+        ],
+        [
+          1,
+          8,
+          31,
+          32
+        ]
+      ]
+    },
+    "rimeback-charge-strike-side": {
+      "file": "rimeback-charge-strike-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        95,
+        100,
+        145
+      ],
+      "loop": false,
+      "duration_ms": 340,
+      "facing": "side",
+      "sha256": "95ac0325908f5b9e3aaf8cad72946519bf404b1c0c42bda5202adad50cb65caf",
+      "celBounds": [
+        [
+          1,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          12,
+          31,
+          32
+        ],
+        [
+          2,
+          10,
+          31,
+          32
+        ]
+      ]
+    },
+    "rimeback-back-shake-windup": {
+      "file": "rimeback-back-shake-windup.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        140,
+        160,
+        185
+      ],
+      "loop": false,
+      "duration_ms": 485,
+      "facing": "front",
+      "sha256": "f9ab73edf27269a045e1c9d91f15a2736d9640eee7e054794213888af10da202",
+      "celBounds": [
+        [
+          1,
+          1,
+          32,
+          32
+        ],
+        [
+          0,
+          2,
+          31,
+          32
+        ],
+        [
+          1,
+          2,
+          30,
+          32
+        ]
+      ]
+    },
+    "rimeback-back-shake-windup-side": {
+      "file": "rimeback-back-shake-windup-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        140,
+        160,
+        185
+      ],
+      "loop": false,
+      "duration_ms": 485,
+      "facing": "side",
+      "sha256": "43354d6035180bd12dcf01f8bb1eec6ed9b7264e82bdf61505353bfb109846bb",
+      "celBounds": [
+        [
+          1,
+          3,
+          32,
+          32
+        ],
+        [
+          1,
+          3,
+          31,
+          32
+        ],
+        [
+          1,
+          4,
+          30,
+          32
+        ]
+      ]
+    },
+    "rimeback-back-shake-hold": {
+      "file": "rimeback-back-shake-hold.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "frame_ms": [
+        245,
+        275
+      ],
+      "loop": true,
+      "duration_ms": 520,
+      "facing": "front",
+      "sha256": "09c460532fe512fe3623b1ccb8c0a2c103c16aa8c21344710225f9b8e26f047e",
+      "celBounds": [
+        [
+          1,
+          2,
+          30,
+          32
+        ],
+        [
+          2,
+          2,
+          30,
+          32
+        ]
+      ]
+    },
+    "rimeback-back-shake-hold-side": {
+      "file": "rimeback-back-shake-hold-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "frame_ms": [
+        245,
+        275
+      ],
+      "loop": true,
+      "duration_ms": 520,
+      "facing": "side",
+      "sha256": "cbc33186e4ce0e9d0986052c72af53e9ccac93b05dbe8d8124267b42a5a7d738",
+      "celBounds": [
+        [
+          1,
+          4,
+          30,
+          32
+        ],
+        [
+          2,
+          3,
+          30,
+          32
+        ]
+      ]
+    },
+    "rimeback-back-shake-strike": {
+      "file": "rimeback-back-shake-strike.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        95,
+        100,
+        145
+      ],
+      "loop": false,
+      "duration_ms": 340,
+      "facing": "front",
+      "sha256": "f578be5510905f660e6a4236d7268c6789402ff699bfdbc2cd5f2b766ac779b9",
+      "celBounds": [
+        [
+          3,
+          2,
+          32,
+          32
+        ],
+        [
+          1,
+          4,
+          30,
+          32
+        ],
+        [
+          1,
+          1,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-back-shake-strike-side": {
+      "file": "rimeback-back-shake-strike-side.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "frame_ms": [
+        95,
+        100,
+        145
+      ],
+      "loop": false,
+      "duration_ms": 340,
+      "facing": "side",
+      "sha256": "0de67a81a907f1237030864eb6a9e362d1d792a3e034796d7ef435334fb9eafd",
+      "celBounds": [
+        [
+          2,
+          4,
+          32,
+          32
+        ],
+        [
+          1,
+          5,
+          30,
+          32
+        ],
+        [
+          1,
+          3,
+          32,
+          32
+        ]
+      ]
+    },
+    "rimeback-ice-ring": {
+      "file": "rimeback-ice-ring.png",
+      "cell": [
+        80,
+        80
+      ],
+      "frames": 4,
+      "frame_ms": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "loop": false,
+      "duration_ms": 420,
+      "facing": "effect",
+      "sha256": "e35c2452048898f53091d6f3a53a437d697d512bcc8117bd1b5f7457a1d19138",
+      "celBounds": [
+        [
+          7,
+          11,
+          74,
+          70
+        ],
+        [
+          6,
+          6,
+          75,
+          71
+        ],
+        [
+          5,
+          2,
+          76,
+          72
+        ],
+        [
+          6,
+          7,
+          75,
+          71
+        ]
+      ]
+    },
+    "rimeback-frost-trail": {
+      "file": "rimeback-frost-trail.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "frame_ms": [
+        105,
+        105,
+        105
+      ],
+      "loop": false,
+      "duration_ms": 315,
+      "facing": "effect",
+      "sha256": "7d08b102bcb58225ced39fdbdeeeedf7880117a91272e8f4456b3d15f93a04b7",
+      "celBounds": [
+        [
+          1,
+          2,
+          15,
+          14
+        ],
+        [
+          1,
+          2,
+          15,
+          14
+        ],
+        [
+          2,
+          3,
+          12,
+          13
+        ]
+      ]
+    },
+    "ice-shard": {
+      "file": "ice-shard.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "loop": true,
+      "duration_ms": 420,
+      "facing": "effect",
+      "sha256": "55ce6f83f8119538bec3c485ddfa21a05a7411797d8afc0d809486c7290e321e",
+      "celBounds": [
+        [
+          5,
+          1,
+          11,
+          12
+        ],
+        [
+          5,
+          4,
+          14,
+          12
+        ],
+        [
+          5,
+          2,
+          11,
+          12
+        ],
+        [
+          5,
+          3,
+          13,
+          12
+        ]
+      ]
+    },
+    "ice-shard-shatter": {
+      "file": "ice-shard-shatter.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "frame_ms": [
+        105,
+        105,
+        105
+      ],
+      "loop": false,
+      "duration_ms": 315,
+      "facing": "effect",
+      "sha256": "7cda332f0de2a374dd843af8eb6a2bc7de21830e44a591f0b720d3349aaa6539",
+      "celBounds": [
+        [
+          5,
+          7,
+          13,
+          15
+        ],
+        [
+          2,
+          6,
+          16,
+          14
+        ],
+        [
+          0,
+          5,
+          16,
+          13
+        ]
+      ]
+    },
+    "trophy-rimeback": {
+      "file": "trophy-rimeback.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        0
+      ],
+      "loop": false,
+      "duration_ms": 0,
+      "facing": "item",
+      "sha256": "81cebc8f967ace1183cab76a16ee0a2e73d1a10731db0d8d77bc38a00111873a",
+      "celBounds": [
+        [
+          3,
+          0,
+          13,
+          16
+        ]
+      ]
+    },
+    "weapon-rimefang-dagger": {
+      "file": "weapon-rimefang-dagger.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        0
+      ],
+      "loop": false,
+      "duration_ms": 0,
+      "facing": "item",
+      "sha256": "6cf40d4dbf38e748f21a294b6a0df29aa240486ef67a2293ec43502f4a723df6",
+      "celBounds": [
+        [
+          0,
+          1,
+          16,
+          16
+        ]
+      ]
+    },
+    "boots-snowpaw-boots": {
+      "file": "boots-snowpaw-boots.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        0
+      ],
+      "loop": false,
+      "duration_ms": 0,
+      "facing": "item",
+      "sha256": "c5505b7e687d5e28d7c6881cc15eb4361a3b488a0f98ac27d2cf38578a9fa4ee",
+      "celBounds": [
+        [
+          1,
+          2,
+          16,
+          15
+        ]
+      ]
+    },
+    "hat-rimeback-earmuff-hood": {
+      "file": "hat-rimeback-earmuff-hood.png",
+      "cell": [
+        20,
+        80
+      ],
+      "frames": 1,
+      "frame_ms": [
+        0
+      ],
+      "loop": false,
+      "duration_ms": 0,
+      "facing": "down,right,left,up vertically",
+      "sha256": "ddc2f92c0249e9cadf81544a041f286c9e8a72135d238b254243a7314ad55592",
+      "celBounds": [
+        [
+          2,
+          3,
+          18,
+          77
+        ]
+      ]
+    },
+    "wall-trophy-rimeback": {
+      "file": "wall-trophy-rimeback.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "frame_ms": [
+        0
+      ],
+      "loop": false,
+      "duration_ms": 0,
+      "facing": "item",
+      "sha256": "881cfbd1cc439ffed4d6b08272fc35dcdc09042024faf6fc9f3a20b5895de35d",
+      "celBounds": [
+        [
+          2,
+          1,
+          30,
+          31
+        ]
+      ]
+    }
+  }
+}

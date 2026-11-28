@@ -28,6 +28,9 @@ internal readonly struct BossView
 
     /// <summary>While Held: what's holding it (stuck-tree, rest, sniff, lure-walk, eat, snare).</summary>
     public string Held { get; init; }
+
+    /// <summary>Multi-body bosses: the member doing the current attack (empty = all).</summary>
+    public string Lead { get; init; }
     public int HeldMs { get; init; }
 
     /// <summary>Marks on the ground: (kind, tile).</summary>
@@ -96,6 +99,7 @@ internal readonly struct BossView
         return new BossView
         {
             Held = d.GetValueOrDefault(Ids.KeyHeld) ?? "",
+            Lead = d.GetValueOrDefault(Ids.KeyLead) ?? "",
             HeldMs = int.TryParse(d.GetValueOrDefault(Ids.KeyHeldMs), out int hm) ? hm : 0,
             Marks = marks,
             Def = def,

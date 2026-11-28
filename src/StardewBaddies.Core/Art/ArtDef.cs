@@ -50,6 +50,15 @@ public sealed class ArtDef
     /// <summary>Strips for marks left on the ground, by kind ("mud").</summary>
     public Dictionary<string, string> Marks { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Played on the body when a hit glances off a shield (Shielded attacks).</summary>
+    public string? ShieldGlint { get; set; }
+
+    /// <summary>
+    /// The strip for one body of a multi-body boss: "name-member" when the file has it, else the shared "name".
+    /// </summary>
+    public string Resolve(string name, string? member)
+        => member != null && Strips.ContainsKey(name + "-" + member) ? name + "-" + member : name;
+
     /// <summary>Every strip name this file refers to, for validation.</summary>
     public IEnumerable<string> ReferencedStrips()
     {
@@ -85,8 +94,11 @@ public sealed class ArtDef
         foreach (var p in Parts)
             if (p.Leaving != null) yield return p.Leaving;
         foreach (var a in Attacks.Values)
-            foreach (var s in new[] { a.Sweep, a.Splash })
+            foreach (var s in new[] { a.Sweep, a.Splash, a.AirStrip, a.HoldTiles, a.StrikeTiles })
                 if (s != null) yield return s;
+        foreach (var st in Strips.Values)
+            if (st.Up != null) yield return st.Up;
+        if (ShieldGlint != null) yield return ShieldGlint;
     }
 }
 
@@ -108,6 +120,12 @@ public sealed class StripDef
 
     /// <summary>Strip to use when the boss faces right (mirrored for left; also used facing up).</summary>
     public string? Side { get; set; }
+
+    /// <summary>Strip to use when the boss faces up (optional; otherwise the side strip).</summary>
+    public string? Up { get; set; }
+
+    /// <summary>First frame of this strip in the file, for files that hold several strips in a row (combo swings).</summary>
+    public int Start { get; set; }
 
     /// <summary>Per frame: [x, y, pose] of the head point in the frame, where part layers attach (pose 0-3).</summary>
     public int[][]? Head { get; set; }
@@ -146,6 +164,19 @@ public sealed class AttackArt
 
     /// <summary>Splashes on a few zone tiles when the attack's slow applies (the belly-flop by the river).</summary>
     public string? Splash { get; set; }
+
+    /// <summary>Airborne or underground attacks: drawn on the zone centre while the zone tracks and fills
+    /// (a dirt mound, a shadow).</summary>
+    public string? AirStrip { get; set; }
+
+    /// <summary>The body is not drawn while the zone tracks and fills (burrowed). Otherwise it drops in over the hold.</summary>
+    public bool Hidden { get; set; }
+
+    /// <summary>Drawn on every zone tile while the zone is shown (cracks, beam segments, the arena edge).</summary>
+    public string? HoldTiles { get; set; }
+
+    /// <summary>Played on every zone tile at the strike (acid splashes, flames).</summary>
+    public string? StrikeTiles { get; set; }
 }
 
 /// <summary>A part layer (antler, nest) drawn at the body's head point, with a strip of 4 poses.</summary>

@@ -34,6 +34,9 @@ internal sealed class BossController
     private int lastTrailTile = -1;
     private Point? stuckAt;
 
+    /// <summary>Multi-body bosses: the member doing the current attack, or null for all of them.</summary>
+    private MemberDef? lead;
+
     /// <summary>Marks on the ground: mud patches (until a time), placed snares and lures (until used).</summary>
     private readonly List<(string Kind, Point Tile, int Until)> marks = new();
     private bool marksDirty;
@@ -91,7 +94,31 @@ internal sealed class BossController
     }
 
     /// <summary>Damage multiplier for a hit landing now (0 = invulnerable).</summary>
-    public double DamageTakenMultiplier => Brain.DamageTakenMultiplier;
+    public double DamageTakenMultiplier => InAir ? 0 : Brain.DamageTakenMultiplier;
+
+    /// <summary>A ring round the boss with a safe middle (the ice ring): standing next to it mustn't hurt.</summary>
+    private bool SafeCentre => Brain.State == BossState.Attacking && Brain.Current is { Zone: { Shape: Core.Zones.ZoneShape.Ring, OnSelf: true, InnerRadius: > 0 } }
+        && Brain.Beat < Beat.Recovery;
+
+    /// <summary>Up in the air or underground: swings at the empty spot don't even clank.</summary>
+    public bool Untouchable => InAir;
+
+    /// <summary>True while a wing shield (or the like) turns hits away.</summary>
+    public bool Shielding => Brain.State == BossState.Attacking && Brain.Current is { Shielded: true } && Brain.Beat < Beat.Recovery;
+
+    /// <summary>A hit glanced off the shield: a glint where it landed.</summary>
+    public void ShieldHit(Farmer? who)
+    {
+        if (Art is not { ShieldGlint: { } glint } art)
+            return;
+        Vector2 at = BossRenderer.Ground(Monster) + new Vector2(0, -24 * art.Scale);
+        if (who != null)
+        {
+            Vector2 d = who.getStandingPosition() - at;
+            if (d.LengthSquared() > 1) { d.Normalize(); at += d * 32; }
+        }
+        arts.Broadcast(Location, art, glint, at);
+    }
 
     public void HitSpark(Farmer? who, bool bonus)
     {
@@ -150,7 +177,12 @@ internal sealed class BossController
         {
             Brain.Kill();
             if (Art is { } art && art.States.TryGetValue("Dead", out string? death))
-                arts.Broadcast(Location, art, death, BossRenderer.Ground(Monster));
+            {
+                if (Def.Members.Count == 0)
+                    arts.Broadcast(Location, art, death, BossRenderer.Ground(Monster));
+                foreach (var m in Def.Members)
+                    arts.Broadcast(Location, art, art.Resolve(death, m.Id), BossRenderer.Ground(Monster) + new Vector2((float)(m.Offset * Tile), 0));
+            }
             Finish();
             return;
         }
@@ -171,7 +203,7 @@ internal sealed class BossController
         UpdateDash();
         bool dashing = dashFrom != null;
         // Openings (stuck, resting, eating, snared) are safe to stand next to.
-        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking or BossState.Held || InAir || dashing ? 0 : contactDamage;
+        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking or BossState.Held || InAir || dashing || SafeCentre ? 0 : contactDamage;
 
         bool wasMoving = moving;
         double reach = Def.HitWidth > 0 ? Def.HitWidth / 2 + 0.5 : 1.5;
@@ -201,11 +233,12 @@ internal sealed class BossController
 
             case BrainEventKind.AttackStarted:
                 zoneCenters.Clear();
+                lead = PickLead(ev.Attack!);
                 if (ev.Attack!.Zone.OnSelf || target == null)
                 {
-                    zoneCenters.Add(Monster.TilePoint);
                     if (target != null)
-                        Monster.FacingDirection = zoneDir = DirectionTo(target);
+                        Monster.FacingDirection = zoneDir = DirectionTo(target, ev.Attack);
+                    zoneCenters.Add(SelfTile());
                 }
                 else
                     AimZones(ev.Attack, target, keepSpread: false);
@@ -229,6 +262,7 @@ internal sealed class BossController
 
             case BrainEventKind.AttackEnded:
                 zoneCenters.Clear();
+                lead = null;
                 dashFrom = dashTo = null;
                 stuckAt = null;
                 break;
@@ -280,14 +314,52 @@ internal sealed class BossController
             for (int i = 0; i < zoneCenters.Count; i++)
                 zoneCenters[i] = new Point(zoneCenters[i].X + shift.X, zoneCenters[i].Y + shift.Y);
         }
-        zoneDir = DirectionTo(target);
+        zoneDir = DirectionTo(target, attack);
+    }
+
+    /// <summary>The member doing this attack: a named one, a random one, or none (all together).</summary>
+    private MemberDef? PickLead(AttackDef attack)
+    {
+        if (attack.Lead == null || Def.Members.Count == 0)
+            return null;
+        if (string.Equals(attack.Lead, "random", StringComparison.OrdinalIgnoreCase))
+            return Def.Members[random.Next(Def.Members.Count)];
+        return Def.Members.FirstOrDefault(m => string.Equals(m.Id, attack.Lead, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>The tile a self-centred zone starts from: the boss, or the member doing the attack.</summary>
+    private Point SelfTile()
+    {
+        Point t = TileOf(BossRenderer.Ground(Monster) - new Vector2(0, 8));
+        if (lead != null)
+            t.X += (int)Math.Round(lead.Offset);
+        return t;
+    }
+
+    /// <summary>Blinks to a random open spot about this far from where the fight began (the twins' swap).</summary>
+    private void TeleportAway(AttackDef attack)
+    {
+        Vector2 from = Monster.Position;
+        for (int i = 0; i < 24; i++)
+        {
+            double angle = random.NextDouble() * Math.PI * 2;
+            Vector2 to = home + new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * (float)(attack.Teleport * Tile);
+            Vector2 tile = new((int)(to.X / Tile), (int)(to.Y / Tile));
+            if (Vector2.Distance(to, from) < 2 * Tile || !Location.isTileOnMap(tile) || !Location.CanSpawnCharacterHere(tile))
+                continue;
+            Monster.Position = tile * Tile;
+            Location.playSound("wand");
+            if (Art is { } art && art.Attacks.TryGetValue(attack.Id, out var aa) && aa.Impact != null)
+                arts.Broadcast(Location, art, aa.Impact, BossRenderer.Ground(Monster));
+            return;
+        }
     }
 
     private void Strike(AttackDef attack)
     {
         var tiles = ZoneTiles(attack).ToList();
         // A charge stops at the first tree in its lane: hiding behind the tree is safe.
-        stuckAt = attack.Dash && zoneCenters.Count > 0 && !Parts.GroupBroken("antlers") ? FirstObstacle(attack) : null;
+        stuckAt = attack.Dash && Def.World != null && zoneCenters.Count > 0 && !Parts.GroupBroken("antlers") ? FirstObstacle(attack) : null;
         if (stuckAt is { } blocker)
         {
             int stop = Along(blocker);
@@ -354,6 +426,13 @@ internal sealed class BossController
         if (Art is { } a && a.Attacks.TryGetValue(attack.Id, out var castArt) && castArt.Cast != null)
             CastEffect(a, castArt.Cast, attack);
 
+        if (Art is { } ta && ta.Attacks.TryGetValue(attack.Id, out var tileArt) && tileArt.StrikeTiles != null)
+            foreach (var t in tiles.Distinct().Take(60))
+                arts.Broadcast(Location, ta, tileArt.StrikeTiles, new Vector2(t.X * Tile + 32, t.Y * Tile + 48));
+
+        if (attack.Teleport > 0)
+            TeleportAway(attack);
+
         if (attack.Dash && zoneCenters.Count > 0)
         {
             // Thunders down the lane: from where he stands to the far end, over the strike beat. A tree, stump or
@@ -362,6 +441,8 @@ internal sealed class BossController
             int length = attack.Zone.Length;
             if (stuckAt is { } hit)
                 length = Math.Max(0, Along(hit) - 2);
+            if (Def.World == null)
+                length = OpenRun(dx, dy, length); // mine bosses stop at the wall
             dashFrom = Monster.Position;
             dashTo = Clamp(Monster.Position + new Vector2(dx, dy) * length * Tile);
             lastTrailTile = -1;
@@ -440,6 +521,19 @@ internal sealed class BossController
             }
         }
         return best;
+    }
+
+    /// <summary>How many tiles a dash can go before it would run into a wall, rock or the map edge.</summary>
+    private int OpenRun(int dx, int dy, int length)
+    {
+        Point from = Monster.TilePoint;
+        for (int i = 1; i <= length; i++)
+        {
+            var tile = new Vector2(from.X + dx * i, from.Y + dy * i);
+            if (!Location.isTileOnMap(tile) || Location.IsTileBlockedBy(tile, CollisionMask.All & ~CollisionMask.Characters & ~CollisionMask.Farmers))
+                return i - 1;
+        }
+        return length;
     }
 
     /// <summary>Tiles from the boss to <paramref name="t"/> along the way he faces.</summary>
@@ -699,9 +793,13 @@ internal sealed class BossController
         return true;
     }
 
-    private int DirectionTo(Farmer target)
+    private int DirectionTo(Farmer target, AttackDef? attack = null)
     {
         Vector2 d = target.getStandingPosition() - Monster.getStandingPosition();
+        if (attack?.Axis == "Vertical")
+            return d.Y > 0 ? 2 : 0;
+        if (attack?.Axis == "Horizontal")
+            return d.X > 0 ? 1 : 3;
         if (Math.Abs(d.X) > Math.Abs(d.Y))
             return d.X > 0 ? 1 : 3;
         return d.Y > 0 ? 2 : 0;
@@ -770,6 +868,7 @@ internal sealed class BossController
             data[Ids.KeyBroken] = Parts.BrokenList;
         data[Ids.KeyDashFrom] = dashFrom is { } f ? FormattableString.Invariant($"{f.X + 32},{f.Y + 32}") : "";
         data[Ids.KeyHeld] = Brain.State == BossState.Held ? Brain.HeldKind : "";
+        data[Ids.KeyLead] = lead?.Id ?? "";
         data[Ids.KeyHeldMs] = Brain.HeldMs.ToString();
         if (marksDirty || force)
         {

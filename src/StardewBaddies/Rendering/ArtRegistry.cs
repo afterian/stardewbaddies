@@ -76,7 +76,7 @@ internal sealed class ArtRegistry
     /// <summary>Draws one frame with its anchor at <paramref name="local"/> (screen position).</summary>
     public void DrawFrame(SpriteBatch b, StripDef strip, int frame, Vector2 local, float scale, Color color, bool flip, float depth, float rotation = 0, Vector2? stretch = null)
     {
-        var src = new Rectangle(frame * strip.FrameWidth, 0, strip.FrameWidth, strip.FrameHeight);
+        var src = new Rectangle((strip.Start + frame) * strip.FrameWidth, 0, strip.FrameWidth, strip.FrameHeight);
         Vector2 s = (stretch ?? Vector2.One) * scale;
         Vector2 origin = new(flip ? strip.FrameWidth - strip.AnchorX : strip.AnchorX, strip.AnchorY);
         b.Draw(Texture(strip), local, src, color, rotation, origin, s, flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, depth);
@@ -90,7 +90,7 @@ internal sealed class ArtRegistry
         // Temporary sprites use one interval for every frame: use the strip's average.
         float interval = strip.DurationMs / (float)strip.Frames;
         Vector2 topLeft = worldAnchor - new Vector2(strip.AnchorX, strip.AnchorY) * art.Scale;
-        var sprite = new TemporaryAnimatedSprite(AssetName(strip), new Rectangle(0, 0, strip.FrameWidth, strip.FrameHeight),
+        var sprite = new TemporaryAnimatedSprite(AssetName(strip), new Rectangle(strip.Start * strip.FrameWidth, 0, strip.FrameWidth, strip.FrameHeight),
             interval, strip.Frames, 0, topLeft, false, flip)
         {
             scale = art.Scale,

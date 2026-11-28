@@ -1,0 +1,447 @@
+{
+  "boss": "warden",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "warden-idle.png": {
+      "row": "13.1",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/warden-idle.png",
+      "sha256": "279e8c5c27720d02eccac45bafb0572d92db974694dd70858246f31fa181f13d"
+    },
+    "warden-idle-side.png": {
+      "row": "13.1",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/warden-idle-side.png",
+      "sha256": "9f4a3b9261594a70be30a86eb7830ac693dcecb0d6b2f194b7af4fafea9ceb0c"
+    },
+    "warden-idle-up.png": {
+      "row": "13.1",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/warden-idle-up.png",
+      "sha256": "d7ddfd115c482b7fde23d2ef8f3bed74730235feea9546abb98fea87bb0690f1"
+    },
+    "warden-sleep.png": {
+      "row": "13.2",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/warden-sleep.png",
+      "sha256": "97918246f5e3877b0d126b2e96b68ef673b0dcd1c4ca505eb1e51d8e495b3fd6"
+    },
+    "warden-wake.png": {
+      "row": "13.3",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/warden-wake.png",
+      "sha256": "0b109e3a621fcbb5902ba8ac0627f85ace239372421577add597643a4385b336"
+    },
+    "warden-move.png": {
+      "row": "13.4",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/warden-move.png",
+      "sha256": "e0589ce090b9f39589b82d406476db12de224dd24984c847a286c21bd04396b4"
+    },
+    "warden-move-side.png": {
+      "row": "13.4",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/warden-move-side.png",
+      "sha256": "b1842f171e99cc3def41507ffc5e700b2641a6c020ba0b89299b66f438715e14"
+    },
+    "warden-move-up.png": {
+      "row": "13.4",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/warden-move-up.png",
+      "sha256": "dae4ca24cad913629e636b415b29da2b8c65d61d129dd386a05894aeb606e87d"
+    },
+    "warden-hurt.png": {
+      "row": "13.5",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/warden-hurt.png",
+      "sha256": "e7972ee857835a5ed924aaea8433a9e17084756d07d9419f453676c54537e0f2"
+    },
+    "warden-recovery.png": {
+      "row": "13.6",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-recovery.png",
+      "sha256": "f9b706f0db910b42e13810dc644668277f726984c611d881c9f01cd5489751fd"
+    },
+    "warden-stagger.png": {
+      "row": "13.7",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-stagger.png",
+      "sha256": "8f5704dddfaeb43fe8366f1fceb4c9edfd8a9e1b16c8df5606f2bce05863871a"
+    },
+    "warden-phase-roar.png": {
+      "row": "13.8",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/warden-phase-roar.png",
+      "sha256": "6a6e0147dba3bd159e0b16413db4ff7c9aa1153e0a9474ce63dcfd9b6e4e8dd5"
+    },
+    "warden-death.png": {
+      "row": "13.9",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/warden-death.png",
+      "sha256": "3754ee9c80850445c44a0882b5d67ff6089bc88e4986ef74d1b87b3b6a2036a0"
+    },
+    "warden-pillar-call-windup.png": {
+      "row": "13.10",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-pillar-call-windup.png",
+      "sha256": "5cb4549324295184b450d90835f80ccbc8da35200466864ed406c9ebd78c104d"
+    },
+    "warden-pillar-call-windup-side.png": {
+      "row": "13.10",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-pillar-call-windup-side.png",
+      "sha256": "6211451b84094554c81ad9a3ed18f038fb15e420dabbacf0c9c3173b68371470"
+    },
+    "warden-pillar-call-hold.png": {
+      "row": "13.11",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/warden-pillar-call-hold.png",
+      "sha256": "b53b7a60061fb4260c39063cdb79595241ef148f8df1796cd6a7ca7a3950a033"
+    },
+    "warden-pillar-call-hold-side.png": {
+      "row": "13.11",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/warden-pillar-call-hold-side.png",
+      "sha256": "2f15187bf406d9d7121966e7d79fe9522cd40c23fd74dcb34a7dfd8258e65884"
+    },
+    "warden-pillar-call-strike.png": {
+      "row": "13.12",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-pillar-call-strike.png",
+      "sha256": "6390182a95e12ea0e3bb4be6107c1f13726a684028e107cfa607879509fa6608"
+    },
+    "warden-pillar-call-strike-side.png": {
+      "row": "13.12",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-pillar-call-strike-side.png",
+      "sha256": "8f65a3e330da77f1d80155acb27283e8cfd1c6c9e347acf901e4f9ef933ebd0b"
+    },
+    "warden-obsidian-pillar.png": {
+      "row": "13.13",
+      "cell": [
+        16,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/warden-obsidian-pillar.png",
+      "sha256": "64294ab633a5e2d0b403d33487af5d198a36028d0eb3f97c55b8b0c553b5077d"
+    },
+    "warden-pillar-shadow.png": {
+      "row": "13.14",
+      "cell": [
+        16,
+        8
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/warden-pillar-shadow.png",
+      "sha256": "eef9568d369194be641446095fe9363ee33da0e14c607360eb7d61021bc962d3"
+    },
+    "warden-gaze-windup.png": {
+      "row": "13.15",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-gaze-windup.png",
+      "sha256": "6e2b26de0719e2900490ea61c0df6e5baf0643285385c4b0bd1ec838901cd1c7"
+    },
+    "warden-gaze-windup-side.png": {
+      "row": "13.15",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-gaze-windup-side.png",
+      "sha256": "455747d4b47af3a3e0ecd9e67fd5e1caef846d094542b6e9c989ae6d4f72013b"
+    },
+    "warden-gaze-hold.png": {
+      "row": "13.16",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/warden-gaze-hold.png",
+      "sha256": "6796edde64ce5666b799b7bf671864fe996489d85b3eefc2ffd7490b5de0195a"
+    },
+    "warden-gaze-hold-side.png": {
+      "row": "13.16",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/warden-gaze-hold-side.png",
+      "sha256": "ba8460dd63fdb9b73d60a2a0194e125922b8148213f319451d49b40736d823de"
+    },
+    "warden-gaze-strike.png": {
+      "row": "13.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-gaze-strike.png",
+      "sha256": "bc43de59f430aef7aca8d9ccd33d6935b731419a6710f7c5e9cf4b75b4182cb1"
+    },
+    "warden-gaze-strike-side.png": {
+      "row": "13.17",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-gaze-strike-side.png",
+      "sha256": "eb9fcc3f783fde0f7ccc54a33db36d99eb6976178591faa1f7686ffa1d6a114f"
+    },
+    "warden-gaze-beam.png": {
+      "row": "13.18",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/warden-gaze-beam.png",
+      "sha256": "d6e92ed15eeecb5d60f839359676ea30148e97147ab7a46abc167da28bf0c347"
+    },
+    "warden-arena-shrink-windup.png": {
+      "row": "13.19",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-arena-shrink-windup.png",
+      "sha256": "a7929b895c5dd438d06c0e65dab239df77f28b8796c431b5d43010d47f03ead5"
+    },
+    "warden-arena-shrink-windup-side.png": {
+      "row": "13.19",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-arena-shrink-windup-side.png",
+      "sha256": "3118b31b0410293077c37480ab5648a2a63723a8974ed3950c62754fde74387d"
+    },
+    "warden-arena-shrink-hold.png": {
+      "row": "13.20",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/warden-arena-shrink-hold.png",
+      "sha256": "36769bad3b5880bf5d1440c5b81403df99cbeaece96b7ba2d5893b6f952a0bf1"
+    },
+    "warden-arena-shrink-hold-side.png": {
+      "row": "13.20",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/warden-arena-shrink-hold-side.png",
+      "sha256": "7043c624c67419c36f2785f4587aca41ed556c9f8e4dcc3a8368e8fd8bd43745"
+    },
+    "warden-arena-shrink-strike.png": {
+      "row": "13.21",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-arena-shrink-strike.png",
+      "sha256": "152fa8cb3ba45716da78df9a608e7ee87a4ab3aea97f68c51dcb17a53d7c55d5"
+    },
+    "warden-arena-shrink-strike-side.png": {
+      "row": "13.21",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/warden-arena-shrink-strike-side.png",
+      "sha256": "a0127043c1c2ba5419620614b2ca35a4cf1fa10b9e8d08926b0f98b16e8c2e65"
+    },
+    "warden-arena-edge.png": {
+      "row": "13.22",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/warden-arena-edge.png",
+      "sha256": "cfdc0f190af75f89b6438365d32a4bd6f75057a6bc27897c104728e7e9545acf"
+    },
+    "trophy-warden.png": {
+      "row": "13.23",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/trophy-warden.png",
+      "sha256": "e270f0d32c1400da251e9b130c75311d386bd679d9f15445f323341db59e74bd"
+    },
+    "weapon-obsidian-watchblade.png": {
+      "row": "13.24",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/weapon-obsidian-watchblade.png",
+      "sha256": "dfb5c078832ab880cf3f411839f567abb9b8b0a65afa7799f5c0abf5c561abea"
+    },
+    "boots-obsidian-greaves.png": {
+      "row": "13.25",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/boots-obsidian-greaves.png",
+      "sha256": "6c0a30672ae93fef028f2a96d4a45b27e82de95f23f81a2885f1a0ce70111f63"
+    },
+    "hat-sentinel-visor.png": {
+      "row": "13.26",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "rewards/hat-sentinel-visor.png",
+      "sha256": "5f29a8ff4c919fd391ff08bf4eb243c3771c70e3662319a1bc4e9ec5ad2ff51f"
+    },
+    "wall-trophy-warden.png": {
+      "row": "13.27",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/wall-trophy-warden.png",
+      "sha256": "628b42f03da673f8606ff3119b336a92d6eeabc6b41bb3e6a9b631c4fbfb52f2"
+    }
+  }
+}

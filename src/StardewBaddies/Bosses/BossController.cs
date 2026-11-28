@@ -8,6 +8,7 @@ using StardewBaddies.Rendering;
 using StardewModdingAPI;
 using StardewValley;
 using StardewValley.Monsters;
+using StardewValley.TerrainFeatures;
 
 namespace StardewBaddies.Bosses;
 
@@ -31,6 +32,19 @@ internal sealed class BossController
     private readonly Vector2 home;
     private Vector2? dashFrom, dashTo;
     private int lastTrailTile = -1;
+    private Point? stuckAt;
+
+    /// <summary>Marks on the ground: mud patches (until a time), placed snares and lures (until used).</summary>
+    private readonly List<(string Kind, Point Tile, int Until)> marks = new();
+    private bool marksDirty;
+    private int clockMs;
+    private int lurePhase = -1, snarePhase = -1;
+    private Vector2? lureAt;
+    private Action? eatLure;
+    private int nextLureCheck, nextCrunch;
+
+    /// <summary>World bosses can be snared for this long, once per act.</summary>
+    private const int SnareMs = 3000;
 
     public GreenSlime Monster { get; }
     public BossDef Def { get; }
@@ -53,6 +67,7 @@ internal sealed class BossController
         random = new Random(seed);
         Brain = new BossBrain(def, difficulty, seed);
         Parts = new PartTracker(def.Parts);
+        Brain.GroupBroken = Parts.GroupBroken;
         home = tile * Tile;
 
         int players = Math.Max(1, location.farmers.Count);
@@ -94,7 +109,8 @@ internal sealed class BossController
 
     public void OnHit()
     {
-        var broke = Parts.Hit(Brain.Current?.Id, Brain.Beat == Beat.Recovery);
+        bool held = Brain.State == BossState.Held;
+        var broke = Parts.Hit(held ? Brain.HeldKind : Brain.Current?.Id, held || Brain.Beat == Beat.Recovery);
         Brain.OnHit(1);
         if (broke != null)
             BreakPart(broke);
@@ -105,12 +121,19 @@ internal sealed class BossController
     private void BreakPart(PartDef part)
     {
         Location.playSound(part.Group == "nest" ? "leafrustle" : "boulderBreak");
-        if (Art is { } art && art.Parts.FirstOrDefault(p => p.Id == part.Id) is { BreakEffect: { } fx })
-            arts.Broadcast(Location, art, fx, BossRenderer.Ground(Monster) + new Vector2(0, -40 * art.Scale));
+        if (Art is { } art && art.Parts.FirstOrDefault(p => p.Id == part.Id) is { } partArt)
+        {
+            Vector2 at = BossRenderer.Ground(Monster) + new Vector2(0, -40 * art.Scale);
+            if (partArt.BreakEffect != null)
+                arts.Broadcast(Location, art, partArt.BreakEffect, at);
+            if (partArt.Leaving != null)
+                arts.Broadcast(Location, art, partArt.Leaving, at + new Vector2(0, -8 * art.Scale));
+        }
         if (!string.IsNullOrWhiteSpace(part.Drop))
             Game1.createItemDebris(ItemRegistry.Create(part.Drop), Monster.getStandingPosition(), random.Next(4), Location);
         zoneCenters.Clear();
         dashFrom = dashTo = null;
+        stuckAt = null;
         Brain.Flinch(part.FlinchMs);
         Monster.modData[Ids.KeyFlinchMs] = part.FlinchMs.ToString();
         Game1.addHUDMessage(new HUDMessage(Parts.GroupBroken(part.Group) && part.Group == "antlers"
@@ -132,21 +155,30 @@ internal sealed class BossController
             return;
         }
 
+        clockMs += elapsedMs;
         Farmer? target = NearestFarmer(out double distance);
         double health = Monster.Health / (double)Math.Max(1, Monster.MaxHealth);
         foreach (var ev in Brain.Step(elapsedMs, target == null ? 999 : distance, health))
             Handle(ev, target);
+
+        UpdateMarks();
+        UpdateLure(elapsedMs);
+        CheckSnare();
 
         if (Brain.ZoneTracking && target != null)
             AimZones(Brain.Current!, target, keepSpread: true);
 
         UpdateDash();
         bool dashing = dashFrom != null;
-        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking || InAir || dashing ? 0 : contactDamage;
+        // Openings (stuck, resting, eating, snared) are safe to stand next to.
+        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking or BossState.Held || InAir || dashing ? 0 : contactDamage;
 
         bool wasMoving = moving;
         double reach = Def.HitWidth > 0 ? Def.HitWidth / 2 + 0.5 : 1.5;
-        moving = Brain.CanMove && target != null && distance > reach && MoveToward(target, elapsedMs);
+        if (Brain.State == BossState.Held && Brain.HeldKind == Holds.LureWalk)
+            moving = true; // UpdateLure walks him
+        else
+            moving = Brain.CanMove && target != null && distance > reach && MoveToward(target, elapsedMs);
 
         Write(force: moving != wasMoving);
     }
@@ -177,12 +209,18 @@ internal sealed class BossController
                 }
                 else
                     AimZones(ev.Attack, target, keepSpread: false);
-                Monster.doEmote(16); // "!" over the head: a big move is coming
+                // "!" over the head: a big move is coming. Gerald shouts it himself while his nest is intact.
+                if (Art is not { Alert: not null, AlertPart: { } alertPart } || Parts.IsBroken(alertPart))
+                    Monster.doEmote(16);
+                else
+                    Location.playSound("dustMeep");
                 Location.playSound(ev.Attack.Zone.Tracks ? "dwop" : "croak");
                 break;
 
             case BrainEventKind.ZoneLocked:
                 Location.playSound("clank");
+                if (ev.Attack!.Patches > 0)
+                    LeavePatches(ev.Attack);
                 break;
 
             case BrainEventKind.Strike:
@@ -192,17 +230,31 @@ internal sealed class BossController
             case BrainEventKind.AttackEnded:
                 zoneCenters.Clear();
                 dashFrom = dashTo = null;
+                stuckAt = null;
+                break;
+
+            case BrainEventKind.HoldEnded when ev.HoldKind == Holds.Sniff && lureAt != null:
+                Brain.Hold(Holds.LureWalk, 5000, Def.Lure?.DamageTaken ?? 1);
+                break;
+
+            case BrainEventKind.HoldEnded:
+                lureAt = null;
+                eatLure = null;
                 break;
 
             case BrainEventKind.PhaseStarted:
                 Location.playSound("slimeHit");
-                Game1.addHUDMessage(new HUDMessage($"{Def.Name} is furious!") { noIcon = true });
+                string message = Def.Phases[ev.Phase - 1].Message;
+                Game1.addHUDMessage(new HUDMessage(string.IsNullOrWhiteSpace(message) ? $"{Def.Name} is furious!" : string.Format(message, ShortName)) { noIcon = true });
                 SpawnAdds(Def.Phases[ev.Phase - 1].Adds);
                 break;
 
             case BrainEventKind.Staggered:
                 zoneCenters.Clear();
                 dashFrom = dashTo = null;
+                stuckAt = null;
+                lureAt = null;
+                eatLure = null;
                 Location.playSound("crit");
                 if (arts.Shared is { } shared)
                     arts.Broadcast(Location, shared, "poise-break", BossRenderer.Ground(Monster) + new Vector2(0, -56));
@@ -234,6 +286,13 @@ internal sealed class BossController
     private void Strike(AttackDef attack)
     {
         var tiles = ZoneTiles(attack).ToList();
+        // A charge stops at the first tree in its lane: hiding behind the tree is safe.
+        stuckAt = attack.Dash && zoneCenters.Count > 0 && !Parts.GroupBroken("antlers") ? FirstObstacle(attack) : null;
+        if (stuckAt is { } blocker)
+        {
+            int stop = Along(blocker);
+            tiles.RemoveAll(t => Along(t) >= stop);
+        }
         if (!attack.Dash && Art is { } art && art.Attacks.TryGetValue(attack.Id, out var attackArt) && attackArt.Impact != null)
             foreach (var c in zoneCenters)
                 arts.Broadcast(Location, art, attackArt.Impact, new Vector2(c.X * Tile + 32, c.Y * Tile + 48));
@@ -256,6 +315,7 @@ internal sealed class BossController
 
         double scale = attack.WeakenedWithout != null && Parts.GroupBroken(attack.WeakenedWithout) ? attack.WeakenedDamage : 1;
         int damage = Difficulty.ScaleDamage((int)Math.Round(attack.Damage * scale));
+        bool slows = attack.SlowMs > 0 && Brain.Phase >= attack.SlowFromPhase;
         foreach (Farmer f in Location.farmers)
         {
             Rectangle box = f.GetBoundingBox();
@@ -266,6 +326,29 @@ internal sealed class BossController
                 f.takeDamage(damage, false, Monster);
             if (attack.Knockback > 0 || damage <= 0)
                 PushAway(f, attack.Knockback > 0 ? attack.Knockback : 12);
+            if (slows)
+                PlayerEffects.Slow(f, attack.SlowMs);
+        }
+
+        if (Art is { } fxArt && fxArt.Attacks.TryGetValue(attack.Id, out var fx))
+        {
+            if (slows && fx.Splash != null && tiles.Count > 0)
+            {
+                Location.playSound("dropItemInWater");
+                for (int i = 0; i < 4; i++)
+                {
+                    var t = tiles[random.Next(tiles.Count)];
+                    arts.Broadcast(Location, fxArt, fx.Splash, new Vector2(t.X * Tile + 32, t.Y * Tile + 48));
+                }
+            }
+            if (fx.Sweep != null)
+            {
+                // Authored facing down; turned to the way he faces.
+                var (sx, sy) = Dir(zoneDir);
+                float turn = zoneDir switch { 0 => MathF.PI, 1 => -MathF.PI / 2, 3 => MathF.PI / 2, _ => 0 };
+                arts.Broadcast(Location, fxArt, fx.Sweep, BossRenderer.Ground(Monster) + new Vector2(sx, sy) * Tile, rotation: turn);
+                Location.playSound("swordswipe");
+            }
         }
 
         if (Art is { } a && a.Attacks.TryGetValue(attack.Id, out var castArt) && castArt.Cast != null)
@@ -273,10 +356,14 @@ internal sealed class BossController
 
         if (attack.Dash && zoneCenters.Count > 0)
         {
-            // Thunders down the lane: from where he stands to the far end, over the strike beat.
+            // Thunders down the lane: from where he stands to the far end, over the strike beat. A tree, stump or
+            // boulder in the lane stops him short, antlers first.
             var (dx, dy) = Dir(zoneDir);
+            int length = attack.Zone.Length;
+            if (stuckAt is { } hit)
+                length = Math.Max(0, Along(hit) - 2);
             dashFrom = Monster.Position;
-            dashTo = Clamp(Monster.Position + new Vector2(dx, dy) * attack.Zone.Length * Tile);
+            dashTo = Clamp(Monster.Position + new Vector2(dx, dy) * length * Tile);
             lastTrailTile = -1;
         }
 
@@ -316,11 +403,215 @@ internal sealed class BossController
         }
         if (p >= 1)
         {
+            dashFrom = dashTo = null;
+            if (stuckAt is { } tree)
+            {
+                // Antlers jammed in a tree: the big opening.
+                stuckAt = null;
+                zoneCenters.Clear();
+                Location.playSound("treethud");
+                if (Art is { StuckEffect: { } leaves } treeArt)
+                    arts.Broadcast(Location, treeArt, leaves, new Vector2(tree.X * Tile + 32, tree.Y * Tile - 32));
+                Brain.Hold(Holds.StuckTree, 4000, 1.5);
+                Game1.addHUDMessage(new HUDMessage($"{ShortName}'s antlers are stuck in the tree!") { noIcon = true });
+                return;
+            }
             if (Art is { } a && a.Attacks.TryGetValue(attack.Id, out var aa2) && aa2.Impact != null)
                 arts.Broadcast(Location, a, aa2.Impact, BossRenderer.Ground(Monster), flip: zoneDir == 3);
             Location.playSound("hammer");
-            dashFrom = dashTo = null;
         }
+    }
+
+    /// <summary>"Bartholomew" for "Bartholomew, the Unreasonably Large Moose".</summary>
+    private string ShortName => Def.Name.Split(',')[0];
+
+    /// <summary>The nearest tree, stump, log or boulder in a dash's lane, at least two tiles ahead.</summary>
+    private Point? FirstObstacle(AttackDef attack)
+    {
+        Point? best = null;
+        int bestAlong = int.MaxValue;
+        foreach (var t in ZoneTiles(attack))
+        {
+            int along = Along(t);
+            if (along >= 2 && along < bestAlong && IsObstacle(t))
+            {
+                best = t;
+                bestAlong = along;
+            }
+        }
+        return best;
+    }
+
+    /// <summary>Tiles from the boss to <paramref name="t"/> along the way he faces.</summary>
+    private int Along(Point t)
+    {
+        Point from = zoneCenters.Count > 0 ? zoneCenters[0] : Monster.TilePoint;
+        var (dx, dy) = Dir(zoneDir);
+        return (t.X - from.X) * dx + (t.Y - from.Y) * dy;
+    }
+
+    private bool IsObstacle(Point t)
+    {
+        Vector2 v = new(t.X, t.Y);
+        if (Location.terrainFeatures.TryGetValue(v, out var tf) && tf is Tree { growthStage.Value: >= Tree.treeStage } or FruitTree { growthStage.Value: >= 4 })
+            return true;
+        return Location.resourceClumps.Any(c => c.occupiesTile(t.X, t.Y));
+    }
+
+    /// <summary>Mud patches around the boss as an attack's zone locks.</summary>
+    private void LeavePatches(AttackDef attack)
+    {
+        Point c = Monster.TilePoint;
+        for (int i = 0; i < attack.Patches; i++)
+        {
+            double angle = (i + random.NextDouble() * 0.6) / attack.Patches * Math.PI * 2;
+            int r = 4 + random.Next(3);
+            var tile = new Point(c.X + (int)Math.Round(Math.Cos(angle) * r), c.Y + (int)Math.Round(Math.Sin(angle) * r));
+            marks.Add(("mud", tile, clockMs + attack.PatchMs));
+        }
+        marksDirty = true;
+    }
+
+    /// <summary>Mud slows anyone standing in it; expired patches go.</summary>
+    private void UpdateMarks()
+    {
+        if (marks.RemoveAll(m => m.Until > 0 && clockMs >= m.Until) > 0)
+            marksDirty = true;
+        foreach (var (kind, tile, _) in marks)
+        {
+            if (kind != "mud")
+                continue;
+            foreach (Farmer f in Location.farmers)
+                if (f.TilePoint == tile)
+                    PlayerEffects.Slow(f, 1500);
+        }
+    }
+
+    /// <summary>A player put a Snare or a Smelly Lure down near this boss.</summary>
+    public void PlaceKit(string kind, Point tile)
+    {
+        marks.RemoveAll(m => m.Kind == kind && m.Tile == tile);
+        marks.Add((kind, tile, 0));
+        marksDirty = true;
+        Location.playSound(kind == "snare" ? "axe" : "slimeHit");
+        Write(force: true);
+    }
+
+    /// <summary>Walking over a snare holds the boss for 3 s, once per act.</summary>
+    private void CheckSnare()
+    {
+        if (Def.World == null || snarePhase == Brain.Phase || !(Brain.CanMove || Brain.State == BossState.Held && Brain.HeldKind == Holds.LureWalk))
+            return;
+        Point feet = TileOf(BossRenderer.Ground(Monster) - new Vector2(0, 8));
+        double reach = Math.Max(1, Def.HitWidth / 2);
+        int i = marks.FindIndex(m => m.Kind == "snare" && Math.Abs(m.Tile.X - feet.X) <= reach && Math.Abs(m.Tile.Y - feet.Y) <= 1);
+        if (i < 0)
+            return;
+        var snare = marks[i];
+        marks.RemoveAt(i);
+        marksDirty = true;
+        snarePhase = Brain.Phase;
+        lureAt = null;
+        eatLure = null;
+        if (!Brain.Hold(Holds.Snare, SnareMs))
+            return;
+        Location.playSound("clank");
+        if (arts.Shared is { } shared && shared.Strips.ContainsKey("snare-snap"))
+            arts.Broadcast(Location, shared, "snare-snap", new Vector2(snare.Tile.X * Tile + 32, snare.Tile.Y * Tile + 48));
+        Game1.addHUDMessage(new HUDMessage($"{ShortName} is caught in the snare!") { noIcon = true });
+    }
+
+    private static Point TileOf(Vector2 world) => new((int)(world.X / Tile), (int)(world.Y / Tile));
+
+    /// <summary>
+    /// Lures: once per act, a free boss that notices fruit (or a Smelly Lure) on the ground sniffs, walks over and eats
+    /// it, open the whole time.
+    /// </summary>
+    private void UpdateLure(int elapsedMs)
+    {
+        var lure = Def.Lure;
+        if (lure == null)
+            return;
+        if (Brain.State == BossState.Held && lureAt is { } spot)
+        {
+            Vector2 ground = BossRenderer.Ground(Monster);
+            if (Brain.HeldKind == Holds.LureWalk)
+            {
+                Vector2 d = spot - ground;
+                if (d.Length() <= Tile * 1.5f)
+                {
+                    eatLure?.Invoke();
+                    eatLure = null;
+                    Brain.Hold(Holds.Eat, lure.EatMs, lure.DamageTaken);
+                    Location.playSound("eat");
+                    nextCrunch = clockMs + 300;
+                }
+                else
+                {
+                    d.Normalize();
+                    Monster.FacingDirection = zoneDir = Math.Abs(d.X) > Math.Abs(d.Y) ? (d.X > 0 ? 1 : 3) : (d.Y > 0 ? 2 : 0);
+                    Monster.Position = Clamp(Monster.Position + d * (float)(Def.MoveSpeed * 1.3 * elapsedMs / 16.0));
+                }
+            }
+            else if (Brain.HeldKind == Holds.Eat && clockMs >= nextCrunch)
+            {
+                nextCrunch = clockMs + 700;
+                if (Art is { EatEffect: { } crunch } art)
+                {
+                    var (dx, dy) = Dir(zoneDir);
+                    arts.Broadcast(Location, art, crunch, ground + new Vector2(dx * 1.5f, dy * 0.5f) * Tile);
+                }
+            }
+            return;
+        }
+        if (Brain.State != BossState.Idle || lurePhase == Brain.Phase || clockMs < nextLureCheck)
+            return;
+        nextLureCheck = clockMs + 500;
+        if (!FindLure(lure, out Vector2 at, out Action consume))
+            return;
+        if (!Brain.Hold(Holds.Sniff, lure.SniffMs, lure.DamageTaken))
+            return;
+        lurePhase = Brain.Phase;
+        lureAt = at;
+        eatLure = consume;
+        Vector2 toward = at - BossRenderer.Ground(Monster);
+        Monster.FacingDirection = zoneDir = Math.Abs(toward.X) > Math.Abs(toward.Y) ? (toward.X > 0 ? 1 : 3) : (toward.Y > 0 ? 2 : 0);
+        Location.playSound("cow");
+        Game1.addHUDMessage(new HUDMessage($"{ShortName} smells something tasty...") { noIcon = true });
+    }
+
+    private bool FindLure(Core.Bosses.LureDef lure, out Vector2 at, out Action consume)
+    {
+        Vector2 me = BossRenderer.Ground(Monster);
+        float range = (float)(lure.RangeTiles * Tile);
+        foreach (var (kind, tile, until) in marks)
+        {
+            Vector2 p = new(tile.X * Tile + 32, tile.Y * Tile + 48);
+            if (kind == "lure" && Vector2.Distance(p, me) <= range)
+            {
+                var mark = (kind, tile, until);
+                at = p;
+                consume = () => { marks.Remove(mark); marksDirty = true; };
+                return true;
+            }
+        }
+        foreach (var d in Location.debris)
+        {
+            if (d.item is not StardewValley.Object o || d.Chunks.Count == 0)
+                continue;
+            if (!lure.Categories.Contains(o.Category) && !lure.Items.Contains(o.QualifiedItemId))
+                continue;
+            Vector2 p = d.Chunks[0].position.Value + new Vector2(32, 32);
+            if (Vector2.Distance(p, me) > range)
+                continue;
+            var debris = d;
+            at = p;
+            consume = () => Location.debris.Remove(debris);
+            return true;
+        }
+        at = Vector2.Zero;
+        consume = () => { };
+        return false;
     }
 
     /// <summary>Keeps a boss with an arena within reach of where it spawned.</summary>
@@ -478,6 +769,13 @@ internal sealed class BossController
         if (Parts.Parts.Count > 0)
             data[Ids.KeyBroken] = Parts.BrokenList;
         data[Ids.KeyDashFrom] = dashFrom is { } f ? FormattableString.Invariant($"{f.X + 32},{f.Y + 32}") : "";
+        data[Ids.KeyHeld] = Brain.State == BossState.Held ? Brain.HeldKind : "";
+        data[Ids.KeyHeldMs] = Brain.HeldMs.ToString();
+        if (marksDirty || force)
+        {
+            marksDirty = false;
+            data[Ids.KeyMarks] = string.Join(";", marks.Select(m => $"{m.Kind},{m.Tile.X},{m.Tile.Y}"));
+        }
     }
 
     private static Color ParseTint(string rgb)

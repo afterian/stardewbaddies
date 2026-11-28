@@ -1,0 +1,86 @@
+{
+  "gerald-alert.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 3,
+    "size": [
+      48,
+      16
+    ],
+    "sha256": "59229a67ba3bd8b2fc5338500bee892ed335ace6ac5875ede25473b787979427"
+  },
+  "gerald-leaves.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 6,
+    "size": [
+      96,
+      16
+    ],
+    "sha256": "9f2cf04f87eedc9ca632d583a13d33459388d5841aea4edbe0605e91c319f16f"
+  },
+  "item-snare.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "91607bf3b4f49c5bacd55628a15ce356cb2e955677b21a9ab3abcb510a9c2678"
+  },
+  "item-smelly-lure.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "8877e20eefebb790f04c355ed1c22c5b380ba5fe6ba1aa1fa5caaff8f52d692e"
+  },
+  "snare-placed.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "9dc09c719e97ea4eda2a9da904a4223bccefed252e0b4f4a45e52524099e1ec9"
+  },
+  "snare-snap.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 3,
+    "size": [
+      48,
+      16
+    ],
+    "sha256": "96fd124856b08624caa5c905dcfd21ee8040164188623aa08572eff239295f15"
+  },
+  "snare-hold.png": {
+    "cell": [
+      48,
+      32
+    ],
+    "frames": 4,
+    "size": [
+      192,
+      32
+    ],
+    "sha256": "09e5b167bff60e6cd32cca149fc66ff7e657d0691c1d2efce339400ca86ebd4b"
+  }
+}

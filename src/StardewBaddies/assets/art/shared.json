@@ -8,6 +8,11 @@
     "poise-break": { "File": "shared-poise-break", "FrameWidth": 24, "FrameHeight": 24, "AnchorX": 12, "AnchorY": 15, "FrameMs": [55, 55, 65, 80, 100, 125], "Loop": false },
     "recovery-glint": { "File": "shared-recovery-glint", "FrameWidth": 16, "FrameHeight": 16, "AnchorX": 8, "AnchorY": 8, "FrameMs": [120, 120, 120, 120], "Loop": true },
     "elite-wake": { "File": "shared-elite-wake", "FrameWidth": 16, "FrameHeight": 16, "AnchorX": 8, "AnchorY": 12, "FrameMs": [45, 55, 65, 70, 90], "Loop": false },
-    "reward-glint": { "File": "shared-reward-glint", "FrameWidth": 16, "FrameHeight": 16, "AnchorX": 8, "AnchorY": 13, "FrameMs": [65, 65, 75, 85, 110], "Loop": false }
+    "reward-glint": { "File": "shared-reward-glint", "FrameWidth": 16, "FrameHeight": 16, "AnchorX": 8, "AnchorY": 13, "FrameMs": [65, 65, 75, 85, 110], "Loop": false },
+    // Hunter's kit (art batch 2b): placed on the ground by players, and the snare's catch.
+    "snare-placed": { "File": "snare-placed", "FrameWidth": 16, "FrameHeight": 16, "AnchorX": 8, "AnchorY": 12, "FrameMs": [1000], "Loop": true },
+    "snare-snap": { "File": "snare-snap", "FrameWidth": 16, "FrameHeight": 16, "AnchorX": 8, "AnchorY": 12, "FrameMs": [60, 80, 160], "Loop": false },
+    "snare-hold": { "File": "snare-hold", "FrameWidth": 48, "FrameHeight": 32, "AnchorX": 24, "AnchorY": 26, "FrameMs": [140, 140, 140, 140], "Loop": true },
+    "lure-placed": { "File": "item-smelly-lure", "FrameWidth": 16, "FrameHeight": 16, "AnchorX": 8, "AnchorY": 13, "FrameMs": [1000], "Loop": true }
   }
 }

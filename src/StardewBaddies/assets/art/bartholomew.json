@@ -36,6 +36,28 @@
       "Trail": "dust-trail",
       "Impact": "skid-dirt"
     },
+    "double-charge": {
+      "Beats": {
+        "Windup": "charge-windup",
+        "Hold": "charge-hold",
+        "Strike": "charge-run",
+        "Recovery": "charge-skid"
+      },
+      "Trail": "dust-trail"
+    },
+    "charge-back": {
+      "Beats": {
+        "Windup": "charge-turn",
+        "Hold": "charge-hold",
+        "Strike": "charge-run",
+        "Recovery": "antlers-stuck"
+      },
+      "BrokenBeats": {
+        "Recovery": "charge-recover"
+      },
+      "Trail": "dust-trail",
+      "Impact": "skid-dirt"
+    },
     "belly-flop": {
       "Beats": {
         "Windup": "flop-windup",
@@ -44,7 +66,33 @@
         "Recovery": "flop-recovery"
       },
       "Lift": 40,
-      "Impact": "shockwave-ring"
+      "Impact": "shockwave-ring",
+      "Splash": "river-splash"
+    },
+    "antler-sweep": {
+      "Beats": {
+        "Windup": "antler-sweep-windup",
+        "Hold": "antler-sweep-hold",
+        "Strike": "antler-sweep-strike"
+      },
+      "Sweep": "sweep-arc"
+    },
+    "mud-wallow": {
+      "Beats": {
+        "Windup": "mud-wallow-windup",
+        "Hold": "mud-wallow-hold",
+        "Strike": "mud-wallow-strike"
+      },
+      "Impact": "mud-shake"
+    },
+    "big-flop": {
+      "Beats": {
+        "Windup": "big-flop-windup",
+        "Hold": "big-flop-hold",
+        "Strike": "big-flop-strike",
+        "Recovery": "on-back"
+      },
+      "Impact": "big-shockwave"
     },
     "bellow": {
       "Beats": {
@@ -122,9 +170,23 @@
         -18,
         -10
       ],
-      "Behind": false
+      "Behind": false,
+      "Leaving": "gerald-leaves"
     }
   ],
+  "Holds": {
+    "stuck-tree": "stuck-tree",
+    "rest": "sit",
+    "sniff": "sniff",
+    "eat": "eat"
+  },
+  "Alert": "gerald-alert",
+  "AlertPart": "nest",
+  "StuckEffect": "leaves-fall",
+  "EatEffect": "fruit-crunch",
+  "Marks": {
+    "mud": "mud-patch"
+  },
   "Adds": {
     "Idle": "angry-bird-fly",
     "Hop": "angry-bird-fly",
@@ -257,6 +319,177 @@
         1000
       ],
       "Loop": true
+    },
+    "antler-sweep-hold": {
+      "File": "bartholomew-antler-sweep-hold",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        470,
+        530
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          44,
+          48,
+          3
+        ],
+        [
+          45,
+          47,
+          3
+        ]
+      ],
+      "Side": "antler-sweep-hold-side"
+    },
+    "antler-sweep-hold-side": {
+      "File": "bartholomew-antler-sweep-hold-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        470,
+        530
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          59,
+          40,
+          3
+        ],
+        [
+          60,
+          41,
+          3
+        ]
+      ]
+    },
+    "antler-sweep-strike": {
+      "File": "bartholomew-antler-sweep-strike",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        95,
+        115,
+        185
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          46,
+          46,
+          1
+        ],
+        [
+          53,
+          43,
+          0
+        ],
+        [
+          49,
+          30,
+          0
+        ]
+      ],
+      "Side": "antler-sweep-strike-side"
+    },
+    "antler-sweep-strike-side": {
+      "File": "bartholomew-antler-sweep-strike-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        95,
+        115,
+        185
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          60,
+          39,
+          1
+        ],
+        [
+          68,
+          41,
+          0
+        ],
+        [
+          63,
+          25,
+          0
+        ]
+      ]
+    },
+    "antler-sweep-windup": {
+      "File": "bartholomew-antler-sweep-windup",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        110,
+        185,
+        255
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          48,
+          28,
+          0
+        ],
+        [
+          46,
+          47,
+          1
+        ],
+        [
+          44,
+          48,
+          3
+        ]
+      ],
+      "Side": "antler-sweep-windup-side"
+    },
+    "antler-sweep-windup-side": {
+      "File": "bartholomew-antler-sweep-windup-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        110,
+        185,
+        255
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          62,
+          25,
+          0
+        ],
+        [
+          61,
+          41,
+          1
+        ],
+        [
+          59,
+          40,
+          3
+        ]
+      ]
     },
     "antlers-stuck": {
       "File": "bartholomew-antlers-stuck",
@@ -516,6 +749,192 @@
         ]
       ]
     },
+    "big-flop-hold": {
+      "File": "bartholomew-big-flop-hold",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        440,
+        560
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          43,
+          15,
+          3
+        ],
+        [
+          54,
+          15,
+          2
+        ]
+      ],
+      "Side": "big-flop-hold-side"
+    },
+    "big-flop-hold-side": {
+      "File": "bartholomew-big-flop-hold-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        440,
+        560
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          53,
+          18,
+          3
+        ],
+        [
+          62,
+          21,
+          2
+        ]
+      ]
+    },
+    "big-flop-strike": {
+      "File": "bartholomew-big-flop-strike",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        175,
+        105,
+        335
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          56,
+          21,
+          3
+        ],
+        [
+          52,
+          52,
+          1
+        ],
+        [
+          49,
+          33,
+          3
+        ]
+      ],
+      "Side": "big-flop-strike-side"
+    },
+    "big-flop-strike-side": {
+      "File": "bartholomew-big-flop-strike-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        175,
+        105,
+        335
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          81,
+          20,
+          3
+        ],
+        [
+          50,
+          52,
+          1
+        ],
+        [
+          47,
+          33,
+          3
+        ]
+      ]
+    },
+    "big-flop-windup": {
+      "File": "bartholomew-big-flop-windup",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        200,
+        225,
+        275
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          46,
+          47,
+          1
+        ],
+        [
+          51,
+          27,
+          2
+        ],
+        [
+          46,
+          17,
+          2
+        ]
+      ],
+      "Side": "big-flop-windup-side"
+    },
+    "big-flop-windup-side": {
+      "File": "bartholomew-big-flop-windup-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        200,
+        225,
+        275
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          62,
+          42,
+          1
+        ],
+        [
+          68,
+          20,
+          2
+        ],
+        [
+          60,
+          12,
+          2
+        ]
+      ]
+    },
+    "big-shockwave": {
+      "File": "bartholomew-big-shockwave",
+      "FrameWidth": 128,
+      "FrameHeight": 96,
+      "AnchorX": 64,
+      "AnchorY": 48,
+      "FrameMs": [
+        90,
+        120,
+        145,
+        180,
+        240
+      ],
+      "Loop": false
+    },
     "charge-hold": {
       "File": "bartholomew-charge-hold",
       "FrameWidth": 96,
@@ -729,6 +1148,79 @@
         ]
       ]
     },
+    "charge-turn": {
+      "File": "bartholomew-charge-turn",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        90,
+        115,
+        145,
+        200
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          52,
+          45,
+          1
+        ],
+        [
+          49,
+          45,
+          3
+        ],
+        [
+          32,
+          39,
+          1
+        ],
+        [
+          42,
+          42,
+          1
+        ]
+      ],
+      "Side": "charge-turn-side"
+    },
+    "charge-turn-side": {
+      "File": "bartholomew-charge-turn-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        90,
+        115,
+        145,
+        200
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          66,
+          40,
+          1
+        ],
+        [
+          65,
+          38,
+          3
+        ],
+        [
+          46,
+          44,
+          1
+        ],
+        [
+          18,
+          30,
+          1
+        ]
+      ]
+    },
     "charge-windup": {
       "File": "bartholomew-charge-windup",
       "FrameWidth": 96,
@@ -923,6 +1415,103 @@
         80
       ],
       "Loop": false
+    },
+    "eat": {
+      "File": "bartholomew-eat",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        320,
+        160,
+        140,
+        170,
+        155,
+        290
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          48,
+          28,
+          1
+        ],
+        [
+          49,
+          26,
+          1
+        ],
+        [
+          48,
+          28,
+          1
+        ],
+        [
+          47,
+          27,
+          1
+        ],
+        [
+          45,
+          29,
+          1
+        ],
+        [
+          51,
+          26,
+          1
+        ]
+      ],
+      "Side": "eat-side"
+    },
+    "eat-side": {
+      "File": "bartholomew-eat-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        320,
+        160,
+        140,
+        170,
+        155,
+        290
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          33,
+          49,
+          1
+        ],
+        [
+          34,
+          48,
+          1
+        ],
+        [
+          33,
+          49,
+          1
+        ],
+        [
+          32,
+          49,
+          1
+        ],
+        [
+          29,
+          50,
+          1
+        ],
+        [
+          36,
+          47,
+          1
+        ]
+      ]
     },
     "enraged-idle": {
       "File": "bartholomew-enraged-idle",
@@ -1440,6 +2029,49 @@
         ]
       ]
     },
+    "fruit-crunch": {
+      "File": "bartholomew-fruit-crunch",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 10,
+      "FrameMs": [
+        90,
+        130,
+        135,
+        175
+      ],
+      "Loop": false
+    },
+    "gerald-alert": {
+      "File": "gerald-alert",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 16,
+      "FrameMs": [
+        90,
+        110,
+        400
+      ],
+      "Loop": false
+    },
+    "gerald-leaves": {
+      "File": "gerald-leaves",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "Loop": false
+    },
     "graze": {
       "File": "bartholomew-graze",
       "FrameWidth": 96,
@@ -1610,6 +2242,217 @@
         ]
       ]
     },
+    "leaves-fall": {
+      "File": "bartholomew-leaves-fall",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 3,
+      "FrameMs": [
+        100,
+        120,
+        160,
+        230
+      ],
+      "Loop": false
+    },
+    "mud-patch": {
+      "File": "bartholomew-mud-patch",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 9,
+      "FrameMs": [
+        390,
+        410
+      ],
+      "Loop": true
+    },
+    "mud-shake": {
+      "File": "bartholomew-mud-shake",
+      "FrameWidth": 64,
+      "FrameHeight": 64,
+      "AnchorX": 32,
+      "AnchorY": 32,
+      "FrameMs": [
+        80,
+        95,
+        115,
+        180
+      ],
+      "Loop": false
+    },
+    "mud-wallow-hold": {
+      "File": "bartholomew-mud-wallow-hold",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        290,
+        320
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          59,
+          33,
+          3
+        ],
+        [
+          37,
+          32,
+          3
+        ]
+      ],
+      "Side": "mud-wallow-hold-side"
+    },
+    "mud-wallow-hold-side": {
+      "File": "bartholomew-mud-wallow-hold-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        290,
+        320
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          58,
+          32,
+          3
+        ],
+        [
+          38,
+          32,
+          3
+        ]
+      ]
+    },
+    "mud-wallow-strike": {
+      "File": "bartholomew-mud-wallow-strike",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        190,
+        140,
+        210
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          52,
+          43,
+          1
+        ],
+        [
+          49,
+          25,
+          2
+        ],
+        [
+          49,
+          28,
+          0
+        ]
+      ],
+      "Side": "mud-wallow-strike-side"
+    },
+    "mud-wallow-strike-side": {
+      "File": "bartholomew-mud-wallow-strike-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        190,
+        140,
+        210
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          45,
+          43,
+          1
+        ],
+        [
+          58,
+          31,
+          2
+        ],
+        [
+          62,
+          24,
+          0
+        ]
+      ]
+    },
+    "mud-wallow-windup": {
+      "File": "bartholomew-mud-wallow-windup",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        205,
+        190,
+        280
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          48,
+          28,
+          0
+        ],
+        [
+          52,
+          41,
+          3
+        ],
+        [
+          57,
+          35,
+          3
+        ]
+      ],
+      "Side": "mud-wallow-windup-side"
+    },
+    "mud-wallow-windup-side": {
+      "File": "bartholomew-mud-wallow-windup-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        205,
+        190,
+        280
+      ],
+      "Loop": false,
+      "Head": [
+        [
+          62,
+          25,
+          0
+        ],
+        [
+          67,
+          41,
+          3
+        ],
+        [
+          55,
+          34,
+          3
+        ]
+      ]
+    },
     "nest": {
       "File": "bartholomew-nest",
       "FrameWidth": 32,
@@ -1637,6 +2480,42 @@
         1000
       ],
       "Loop": true
+    },
+    "on-back": {
+      "File": "bartholomew-on-back",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        340,
+        195,
+        200,
+        565
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          49,
+          32,
+          3
+        ],
+        [
+          48,
+          31,
+          3
+        ],
+        [
+          46,
+          33,
+          3
+        ],
+        [
+          49,
+          33,
+          3
+        ]
+      ]
     },
     "phase-roar": {
       "File": "bartholomew-phase-roar",
@@ -1734,6 +2613,20 @@
         ]
       ]
     },
+    "river-splash": {
+      "File": "bartholomew-river-splash",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 21,
+      "FrameMs": [
+        70,
+        95,
+        140,
+        210
+      ],
+      "Loop": false
+    },
     "shockwave-ring": {
       "File": "bartholomew-shockwave-ring",
       "FrameWidth": 64,
@@ -1749,6 +2642,42 @@
       ],
       "Loop": false
     },
+    "sit": {
+      "File": "bartholomew-sit",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        320,
+        380,
+        340,
+        565
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          57,
+          44,
+          0
+        ],
+        [
+          57,
+          43,
+          0
+        ],
+        [
+          49,
+          37,
+          0
+        ],
+        [
+          58,
+          43,
+          0
+        ]
+      ]
+    },
     "skid-dirt": {
       "File": "bartholomew-skid-dirt",
       "FrameWidth": 48,
@@ -1762,6 +2691,67 @@
         80
       ],
       "Loop": false
+    },
+    "sniff": {
+      "File": "bartholomew-sniff",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        360,
+        130,
+        160
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          48,
+          28,
+          0
+        ],
+        [
+          49,
+          23,
+          2
+        ],
+        [
+          49,
+          23,
+          2
+        ]
+      ],
+      "Side": "sniff-side"
+    },
+    "sniff-side": {
+      "File": "bartholomew-sniff-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        360,
+        130,
+        160
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          62,
+          25,
+          0
+        ],
+        [
+          58,
+          28,
+          2
+        ],
+        [
+          59,
+          28,
+          2
+        ]
+      ]
     },
     "stagger": {
       "File": "bartholomew-stagger",
@@ -1854,6 +2844,93 @@
         80
       ],
       "Loop": true
+    },
+    "stuck-tree": {
+      "File": "bartholomew-stuck-tree",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        205
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          48,
+          50,
+          1
+        ],
+        [
+          49,
+          49,
+          1
+        ],
+        [
+          47,
+          51,
+          1
+        ],
+        [
+          48,
+          49,
+          1
+        ]
+      ],
+      "Side": "stuck-tree-side"
+    },
+    "stuck-tree-side": {
+      "File": "bartholomew-stuck-tree-side",
+      "FrameWidth": 96,
+      "FrameHeight": 64,
+      "AnchorX": 48,
+      "AnchorY": 63,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        205
+      ],
+      "Loop": true,
+      "Head": [
+        [
+          62,
+          50,
+          1
+        ],
+        [
+          62,
+          49,
+          1
+        ],
+        [
+          61,
+          51,
+          1
+        ],
+        [
+          62,
+          49,
+          1
+        ]
+      ]
+    },
+    "sweep-arc": {
+      "File": "bartholomew-sweep-arc",
+      "FrameWidth": 96,
+      "FrameHeight": 48,
+      "AnchorX": 48,
+      "AnchorY": 8,
+      "FrameMs": [
+        65,
+        90,
+        110,
+        120
+      ],
+      "Loop": false
     },
     "walk": {
       "File": "bartholomew-walk",

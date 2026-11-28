@@ -34,6 +34,22 @@ public sealed class ArtDef
     /// <summary>Hit flash strip: plays briefly instead of the current one when the boss is hurt (optional).</summary>
     public string? Hurt { get; set; }
 
+    /// <summary>Strip per hold kind (stuck-tree, rest, sniff, eat ...). A missing kind shows idle, or walking while it moves.</summary>
+    public Dictionary<string, string> Holds { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Pops up over a part at the start of every attack while that part is intact (Gerald's "!").</summary>
+    public string? Alert { get; set; }
+    public string? AlertPart { get; set; }
+
+    /// <summary>Played where the boss charges into a tree.</summary>
+    public string? StuckEffect { get; set; }
+
+    /// <summary>Played at the mouth now and then while it eats a lure.</summary>
+    public string? EatEffect { get; set; }
+
+    /// <summary>Strips for marks left on the ground, by kind ("mud").</summary>
+    public Dictionary<string, string> Marks { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Every strip name this file refers to, for validation.</summary>
     public IEnumerable<string> ReferencedStrips()
     {
@@ -62,6 +78,15 @@ public sealed class ArtDef
         foreach (var st in Strips.Values)
             if (st.Side != null) yield return st.Side;
         if (Hurt != null) yield return Hurt;
+        foreach (var s in Holds.Values) yield return s;
+        foreach (var s in Marks.Values) yield return s;
+        foreach (var s in new[] { Alert, StuckEffect, EatEffect })
+            if (s != null) yield return s;
+        foreach (var p in Parts)
+            if (p.Leaving != null) yield return p.Leaving;
+        foreach (var a in Attacks.Values)
+            foreach (var s in new[] { a.Sweep, a.Splash })
+                if (s != null) yield return s;
     }
 }
 
@@ -115,6 +140,12 @@ public sealed class AttackArt
 
     /// <summary>How high the body lifts during the hold, in art pixels (a hop before a belly flop).</summary>
     public float Lift { get; set; }
+
+    /// <summary>Effect played in front of the boss at the strike, drawn facing down and turned to the boss's facing.</summary>
+    public string? Sweep { get; set; }
+
+    /// <summary>Splashes on a few zone tiles when the attack's slow applies (the belly-flop by the river).</summary>
+    public string? Splash { get; set; }
 }
 
 /// <summary>A part layer (antler, nest) drawn at the body's head point, with a strip of 4 poses.</summary>
@@ -138,6 +169,9 @@ public sealed class PartArt
 
     /// <summary>Drawn behind the body (antlers) or in front (nest).</summary>
     public bool Behind { get; set; }
+
+    /// <summary>Also played when it breaks: whoever lived there leaving (Gerald flies off in a huff).</summary>
+    public string? Leaving { get; set; }
 }
 
 /// <summary>Strips for small adds.</summary>

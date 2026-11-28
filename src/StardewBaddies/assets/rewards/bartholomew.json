@@ -1,7 +1,7 @@
 {
   // Bartholomew's rewards. World boss weapons sit between the Galaxy and Infinity tiers and need a mine trophy too.
   "Boss": "Bartholomew",
-  "Letter": "@,^So the big moose is real! I found some of his antler on the path and made some notes on what it's good for.^^You learned:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Bartholomew's antler",
+  "Letter": "@,^So the big moose is real! I found some of his antler on the path and made some notes on what it's good for.^^You learned:^{{recipes}}^The snare and the lure work on any big beast you go hunting.^Craft them at any crafting menu.^^   -Marlon[#]Bartholomew's antler",
   "Items": [
     {
       "Key": "BartholomewAntler", "Kind": "Object", "Name": "Bartholomew's Antler", "Price": 1500,
@@ -17,6 +17,19 @@
       "Key": "NestTwig", "Kind": "Object", "Name": "Nest Twig", "Price": 300,
       "Description": "A twig with a feather tied on, from the angry bird's nest.",
       "Sprite": "part-bartholomew-nest-twig"
+    },
+    {
+      // The hunter's kit: comes with the first world boss kill and works on every world boss.
+      "Key": "Snare", "Kind": "Object", "Name": "Snare", "Price": 50,
+      "Description": "Use it next to a big beast to set it down in front of you. Holds whatever walks over it for a few seconds, once per fight stage.",
+      "Sprite": "item-snare",
+      "Recipe": { "771": 10, "709": 1 }
+    },
+    {
+      "Key": "SmellyLure", "Kind": "Object", "Name": "Smelly Lure", "Price": 40,
+      "Description": "Fruit and sap, rolled into a sticky ball. Use it near a big beast and some of them can't resist. Bartholomew also likes plain fruit.",
+      "Sprite": "item-smelly-lure",
+      "Recipe": { "-79": 1, "92": 2 }
     },
     {
       "Key": "MoosebreakerHammer", "Kind": "Weapon", "Name": "Moosebreaker Hammer", "Price": 5000,

@@ -1,0 +1,134 @@
+{
+  "bartholomew-sweep-arc.png": {
+    "size": [
+      96,
+      48
+    ],
+    "frame_ms": [
+      65,
+      90,
+      110,
+      120
+    ],
+    "frames": 4,
+    "loop": false,
+    "anchor": [
+      48,
+      8
+    ],
+    "sha256": "810125621ff870cfe5ae6c4d59b7dc7f10e6f50df68f9734272bfbe33c01f1fa"
+  },
+  "bartholomew-mud-patch.png": {
+    "size": [
+      16,
+      16
+    ],
+    "frame_ms": [
+      390,
+      410
+    ],
+    "frames": 2,
+    "loop": true,
+    "anchor": [
+      8,
+      9
+    ],
+    "sha256": "a613ff435dd50690dee25d450747f0f7148b91c380f5868b0cac0dfa389ec4e9"
+  },
+  "bartholomew-mud-shake.png": {
+    "size": [
+      64,
+      64
+    ],
+    "frame_ms": [
+      80,
+      95,
+      115,
+      180
+    ],
+    "frames": 4,
+    "loop": false,
+    "anchor": [
+      32,
+      32
+    ],
+    "sha256": "5bc874a55d5a538172e20ec667c0c5cd81e8bd2836c975f52617a0a0119a9dea"
+  },
+  "bartholomew-big-shockwave.png": {
+    "size": [
+      128,
+      96
+    ],
+    "frame_ms": [
+      90,
+      120,
+      145,
+      180,
+      240
+    ],
+    "frames": 5,
+    "loop": false,
+    "anchor": [
+      64,
+      48
+    ],
+    "sha256": "db97888331a3deff73c4e0c90111c1170b2eb1a08d3298438f604e0249a34cfa"
+  },
+  "bartholomew-leaves-fall.png": {
+    "size": [
+      32,
+      32
+    ],
+    "frame_ms": [
+      100,
+      120,
+      160,
+      230
+    ],
+    "frames": 4,
+    "loop": false,
+    "anchor": [
+      16,
+      3
+    ],
+    "sha256": "26b195d995530abc9ad290b18e4828ec14c70d502ed44fc88ac73c3674cb518c"
+  },
+  "bartholomew-river-splash.png": {
+    "size": [
+      32,
+      32
+    ],
+    "frame_ms": [
+      70,
+      95,
+      140,
+      210
+    ],
+    "frames": 4,
+    "loop": false,
+    "anchor": [
+      16,
+      21
+    ],
+    "sha256": "2b4d0748b1c926e8ee24e5a7cc1321a3badeba214b17aebe3bfd0319ef0fcc85"
+  },
+  "bartholomew-fruit-crunch.png": {
+    "size": [
+      16,
+      16
+    ],
+    "frame_ms": [
+      90,
+      130,
+      135,
+      175
+    ],
+    "frames": 4,
+    "loop": false,
+    "anchor": [
+      8,
+      10
+    ],
+    "sha256": "a83b43883058d65c6a304b4ef4571ae1710722fdd8b6ba8bb93ac124601ab39c"
+  }
+}

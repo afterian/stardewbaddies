@@ -3,11 +3,12 @@ using StardewBaddies.Core.Scaling;
 
 namespace StardewBaddies.Core.Bosses;
 
-public enum BossState { Asleep, Waking, Idle, Attacking, Roaring, Staggered, Dead, Flinching }
+/// <summary>Held: the boss is stuck, resting, distracted or snared for a while (HeldKind says which).</summary>
+public enum BossState { Asleep, Waking, Idle, Attacking, Roaring, Staggered, Dead, Flinching, Held }
 
-public enum BrainEventKind { Woke, AttackStarted, ZoneLocked, Strike, AttackEnded, PhaseStarted, Staggered, StaggerEnded, Died, FlinchEnded }
+public enum BrainEventKind { Woke, AttackStarted, ZoneLocked, Strike, AttackEnded, PhaseStarted, Staggered, StaggerEnded, Died, FlinchEnded, HoldEnded }
 
-public readonly record struct BrainEvent(BrainEventKind Kind, AttackDef? Attack = null, int Phase = 0);
+public readonly record struct BrainEvent(BrainEventKind Kind, AttackDef? Attack = null, int Phase = 0, string? HoldKind = null);
 
 /// <summary>
 /// The boss's decisions as a pure state machine. The game steps it with elapsed time, the distance to its target and
@@ -25,6 +26,19 @@ public sealed class BossBrain
     private string? lastAttack;
     private int sameAttackRuns;
     private bool lockedSent, strikeSent;
+    private double health = 1;
+    private int attacksSinceRest;
+    private readonly HashSet<string> forcedUsed = new(StringComparer.OrdinalIgnoreCase);
+    private double heldDamage = 1;
+
+    /// <summary>Answers "is every part of this group broken?" (set by the game, which tracks the parts).</summary>
+    public Func<string, bool> GroupBroken { get; set; } = _ => false;
+
+    /// <summary>While Held: what's holding it ("stuck-tree", "rest", "snare", "sniff", "eat" ...).</summary>
+    public string HeldKind { get; private set; } = "";
+
+    /// <summary>While Held: how long the hold lasts.</summary>
+    public int HeldMs { get; private set; }
 
     public BossState State { get; private set; } = BossState.Asleep;
 
@@ -65,6 +79,8 @@ public sealed class BossBrain
         BossState.Roaring or BossState.Waking or BossState.Dead => 0,
         BossState.Staggered => def.StaggerDamageTaken,
         BossState.Attacking when Beat == Beat.Recovery => Current!.RecoveryDamageTaken,
+        BossState.Attacking when Beat == Beat.Hold && Current!.OpenDuringHold => Current.RecoveryDamageTaken,
+        BossState.Held => heldDamage,
         _ => 1,
     };
 
@@ -103,6 +119,29 @@ public sealed class BossBrain
     /// <summary>How long the current flinch lasts.</summary>
     public int FlinchMs => flinchMs;
 
+    /// <summary>
+    /// Holds the boss for <paramref name="ms"/> (stuck in a tree, resting, snared, eating a lure), cancelling any attack.
+    /// False when it can't be held right now. A new hold replaces the current one.
+    /// </summary>
+    public bool Hold(string kind, int ms, double damageTaken = 1.25)
+    {
+        if (State is BossState.Dead or BossState.Roaring or BossState.Waking or BossState.Asleep or BossState.Staggered)
+            return false;
+        Current = null;
+        HeldKind = kind;
+        HeldMs = Math.Max(1, ms);
+        heldDamage = damageTaken;
+        Enter(BossState.Held);
+        return true;
+    }
+
+    /// <summary>Ends a hold early (the lure was eaten up, the boss reached it).</summary>
+    public void Release()
+    {
+        if (State == BossState.Held)
+            Enter(BossState.Idle);
+    }
+
     public void Kill()
     {
         if (State == BossState.Dead)
@@ -120,6 +159,7 @@ public sealed class BossBrain
             return events;
 
         Stagger.Update(elapsedMs);
+        health = healthFraction;
         int newPhase = phases.Check(healthFraction);
         if (newPhase > 0)
             pendingPhase = newPhase;
@@ -167,6 +207,15 @@ public sealed class BossBrain
                     Enter(BossState.Idle);
                 }
                 break;
+
+            case BossState.Held:
+                if (Elapsed >= HeldMs)
+                {
+                    string kind = HeldKind;
+                    Enter(BossState.Idle);
+                    events.Add(new(BrainEventKind.HoldEnded, HoldKind: kind));
+                }
+                break;
         }
         return events;
     }
@@ -184,11 +233,25 @@ public sealed class BossBrain
         events.Add(new(BrainEventKind.AttackStarted, Current));
     }
 
+    /// <summary>True when the attack may be used now: right phase, and any part it needs is still there.</summary>
+    public bool Available(AttackDef a)
+        => Phase >= a.FromPhase && Phase <= a.UntilPhase && (a.NeedsPart == null || !GroupBroken(a.NeedsPart));
+
     private void StartAttack(double distanceTiles)
     {
-        var fits = def.Attacks.Where(a => distanceTiles >= a.MinRange && distanceTiles <= a.MaxRange).ToList();
+        // A finisher at low health comes first, once.
+        var forced = def.Attacks.FirstOrDefault(a => a.ForceAtHealth > 0 && health <= a.ForceAtHealth && !forcedUsed.Contains(a.Id) && Available(a));
+        if (forced != null)
+        {
+            forcedUsed.Add(forced.Id);
+            Begin(forced);
+            return;
+        }
+
+        var pool = def.Attacks.Where(a => !a.FollowUpOnly && a.ForceAtHealth <= 0 && Available(a)).ToList();
+        var fits = pool.Where(a => distanceTiles >= a.MinRange && distanceTiles <= a.MaxRange).ToList();
         if (fits.Count == 0)
-            fits = def.Attacks.ToList();
+            fits = pool;
         if (fits.Count > 1 && sameAttackRuns >= 2)
             fits.RemoveAll(a => a.Id == lastAttack);
         if (fits.Count == 0)
@@ -205,6 +268,11 @@ public sealed class BossBrain
 
         sameAttackRuns = pick.Id == lastAttack ? sameAttackRuns + 1 : 1;
         lastAttack = pick.Id;
+        Begin(pick);
+    }
+
+    private void Begin(AttackDef pick)
+    {
         Current = pick;
         lockedSent = strikeSent = false;
         Enter(BossState.Attacking);
@@ -236,7 +304,23 @@ public sealed class BossBrain
         {
             events.Add(new(BrainEventKind.AttackEnded, a));
             Current = null;
+            bool roar = State == BossState.Roaring;
             Enter(BossState.Idle);
+            if (roar)
+                return;
+            // The second lane of a double charge and the like: straight on, no gap.
+            if (a.FollowUp != null && def.Attacks.FirstOrDefault(x => x.Id == a.FollowUp) is { } next)
+            {
+                Begin(next);
+                return;
+            }
+            // Tired phases: a sit-down every few attacks.
+            attacksSinceRest++;
+            if (Phase > 0 && Phase <= def.Phases.Count && def.Phases[Phase - 1] is { RestEvery: > 0 } p && attacksSinceRest >= p.RestEvery)
+            {
+                attacksSinceRest = 0;
+                Hold(Holds.Rest, p.RestMs);
+            }
         }
     }
 

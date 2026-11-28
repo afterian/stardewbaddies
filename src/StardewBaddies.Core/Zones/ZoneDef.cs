@@ -2,7 +2,7 @@ using StardewBaddies.Core.Combat;
 
 namespace StardewBaddies.Core.Zones;
 
-public enum ZoneShape { Circle, Ring, Line, Cross, Cone }
+public enum ZoneShape { Circle, Ring, Line, Cross, Cone, Arc }
 
 /// <summary>Where an attack hurts, in whole tiles around a centre tile.</summary>
 public sealed class ZoneDef
@@ -41,6 +41,7 @@ public sealed class ZoneDef
     {
         ZoneShape.Circle => Radius + 0.5 + PlayerMovement.HalfBodyTiles,
         ZoneShape.Ring => (Radius - InnerRadius + 1) / 2.0 + PlayerMovement.HalfBodyTiles,
+        ZoneShape.Arc => Radius + 0.5 + PlayerMovement.HalfBodyTiles,
         _ => Width / 2.0 + PlayerMovement.HalfBodyTiles,
     };
 
@@ -58,6 +59,16 @@ public sealed class ZoneDef
                         double d = Math.Sqrt(x * x + y * y);
                         if (d <= Radius + 0.5 && (Shape == ZoneShape.Circle || d > InnerRadius - 0.5))
                             tiles.Add((x, y));
+                    }
+                break;
+            case ZoneShape.Arc:
+                // The half circle in front (a sweep): tiles at least one step ahead along the facing.
+                for (int along = 1; along <= Radius; along++)
+                    for (int across = -Radius; across <= Radius; across++)
+                    {
+                        double d = Math.Sqrt(along * along + across * across);
+                        if (d <= Radius + 0.5 && d > InnerRadius - 0.5)
+                            tiles.Add(Point(dir, along + Offset, across));
                     }
                 break;
             case ZoneShape.Line:

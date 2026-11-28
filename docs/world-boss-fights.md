@@ -279,4 +279,4 @@ The engine already handles windup, hold and strike beats, line, ring, circle and
 7. **Grab:** a held player, freed by hits on the grabber or by wriggling.
 8. **Facing checks** (the stare) using the player's facing direction.
 
-Bartholomew is built already, with Act 1's three attacks. His Act 2 and Act 3 additions are the first to build, and they test items 1 and 2.
+Bartholomew's whole fight is built (2026-11-28): all three acts, the tree trick, the fruit lure, Gerald's warnings, and the Snare and Smelly Lure. The one piece still missing is relocation: in Act 2 he stays where he is instead of moving to the river bank, and the belly-flop splashes in Act 2 wherever he is.

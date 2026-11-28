@@ -54,6 +54,8 @@ public sealed class ModEntry : Mod
         // After the clear above, so today's world boss survives it.
         worldBosses = new WorldBossManager(helper, Monitor, () => config, registry, manager);
         worldBosses.Register();
+        new HuntersKit(helper, registry, manager).Register();
+        PlayerEffects.Register(helper);
         helper.Events.GameLoop.ReturnedToTitle += (_, _) => { manager.Clear(); WeaponPatches.Clear(); };
         helper.Events.GameLoop.Saving += OnSaving;
         helper.Events.Display.RenderedHud += (_, e) => { if (config.Enabled) bossBar.Draw(e.SpriteBatch); };

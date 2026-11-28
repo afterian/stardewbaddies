@@ -51,6 +51,9 @@ public sealed class BossDef
     /// <summary>Set for world bosses: where and when they appear.</summary>
     public WorldBossDef? World { get; set; }
 
+    /// <summary>What distracts it (fruit for Bartholomew). Null = it can't be lured.</summary>
+    public LureDef? Lure { get; set; }
+
     public List<PhaseDef> Phases { get; set; } = new();
     public List<AttackDef> Attacks { get; set; } = new();
     public List<DropEntry> Drops { get; set; } = new();
@@ -65,6 +68,33 @@ public sealed class PhaseDef
 
     /// <summary>Multiplier on the gap and recovery times from this phase on (Normal and Souls only).</summary>
     public double PaceScale { get; set; } = 1;
+
+    /// <summary>From this phase on, the boss rests (sits and pants) after every this many attacks (0 = never).</summary>
+    public int RestEvery { get; set; }
+
+    public int RestMs { get; set; } = 3000;
+
+    /// <summary>Shown when the phase starts ("{0} is in a mood!"; {0} is the boss's name). Empty = the default.</summary>
+    public string Message { get; set; } = "";
+}
+
+/// <summary>Things on the ground that distract a boss: it sniffs, walks over and eats (open the whole time).</summary>
+public sealed class LureDef
+{
+    /// <summary>Object categories that work (-79 is fruit).</summary>
+    public List<int> Categories { get; set; } = new();
+
+    /// <summary>Qualified item ids that work too (the Smelly Lure).</summary>
+    public List<string> Items { get; set; } = new();
+
+    /// <summary>Notices lures this close, in tiles.</summary>
+    public double RangeTiles { get; set; } = 10;
+
+    public int SniffMs { get; set; } = 900;
+    public int EatMs { get; set; } = 5000;
+
+    /// <summary>Damage taken while distracted.</summary>
+    public double DamageTaken { get; set; } = 1.25;
 }
 
 /// <summary>

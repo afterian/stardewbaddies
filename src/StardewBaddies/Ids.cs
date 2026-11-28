@@ -24,11 +24,21 @@ internal static class Ids
     public const string KeyFlinchMs = Prefix + "/FlinchMs";
     public const string KeyDashFrom = Prefix + "/DashFrom";
 
+    public const string KeyHeld = Prefix + "/Held";
+    public const string KeyHeldMs = Prefix + "/HeldMs";
+
+    /// <summary>Marks on the ground near a boss ("kind,x,y;..."): mud patches, placed snares and lures.</summary>
+    public const string KeyMarks = Prefix + "/Marks";
+
     /// <summary>On a world boss: clue tiles ("x,y,kind;...") leading to it.</summary>
     public const string KeyClues = Prefix + "/Clues";
 
     /// <summary>On a boss's add: the boss id it belongs to (its art draws the add).</summary>
     public const string KeyAddOf = Prefix + "/AddOf";
+
+    /// <summary>Hunter's kit items.</summary>
+    public const string SnareItem = "(O)" + Prefix + "_Snare";
+    public const string LureItem = "(O)" + Prefix + "_SmellyLure";
 
     // Save data on the main player.
     public static string KeyLastKill(string bossId) => $"{Prefix}/LastKill/{bossId}";

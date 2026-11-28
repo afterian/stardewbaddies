@@ -76,7 +76,7 @@ internal sealed class BossBar
 
         double hp = Math.Clamp(m.Health / (double)Math.Max(1, v.MaxHealth), 0, 1);
         double poise = Math.Clamp(v.Poise, 0, 1);
-        bool opening = v.Beat == Beat.Recovery || v.State == BossState.Staggered;
+        bool opening = v.Beat == Beat.Recovery || v.State is BossState.Staggered or BossState.Held;
 
         Texture2D? health = arts.TryTexture("ui-boss-health");
         Texture2D? stagger = arts.TryTexture("ui-boss-stagger");

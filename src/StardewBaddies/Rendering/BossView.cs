@@ -26,6 +26,13 @@ internal readonly struct BossView
     public int FlinchMs { get; init; }
     public int Facing { get; init; }
 
+    /// <summary>While Held: what's holding it (stuck-tree, rest, sniff, lure-walk, eat, snare).</summary>
+    public string Held { get; init; }
+    public int HeldMs { get; init; }
+
+    /// <summary>Marks on the ground: (kind, tile).</summary>
+    public List<(string Kind, Point Tile)> Marks { get; init; }
+
     /// <summary>Dash start in world pixels (feet), while charging.</summary>
     public Vector2? DashFrom { get; init; }
 
@@ -79,8 +86,18 @@ internal readonly struct BossView
             if (xy.Length == 2 && int.TryParse(xy[0], out int x) && int.TryParse(xy[1], out int y))
                 zones.Add(new Point(x, y));
         }
+        var marks = new List<(string, Point)>();
+        foreach (string mark in (d.GetValueOrDefault(Ids.KeyMarks) ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var p3 = mark.Split(',');
+            if (p3.Length == 3 && int.TryParse(p3[1], out int mx) && int.TryParse(p3[2], out int my))
+                marks.Add((p3[0], new Point(mx, my)));
+        }
         return new BossView
         {
+            Held = d.GetValueOrDefault(Ids.KeyHeld) ?? "",
+            HeldMs = int.TryParse(d.GetValueOrDefault(Ids.KeyHeldMs), out int hm) ? hm : 0,
+            Marks = marks,
             Def = def,
             State = state,
             Attack = attack,

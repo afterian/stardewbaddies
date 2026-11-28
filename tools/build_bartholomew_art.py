@@ -12,6 +12,8 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "artwork", "review", "bartholomew-production-02", "bartholomew-v02-animation-manifest.json")
+# Batch 2b (the deeper fight): more body strips, effects with their own anchors, Gerald's alert and the hunter's kit.
+MANIFEST_2B = os.path.join(ROOT, "artwork", "review", "bartholomew-deeper-02b", "bartholomew-batch-2b-manifest.json")
 OUT = os.path.join(ROOT, "src", "StardewBaddies", "assets", "art", "bartholomew.json")
 
 FX_MS = 80
@@ -67,13 +69,37 @@ def main():
             strips[name] = {"File": name, "FrameWidth": w, "FrameHeight": h, "AnchorX": 8, "AnchorY": 12,
                             "FrameMs": [1000] * o["frames"], "Loop": False}
 
+    m2 = json.load(open(MANIFEST_2B))
+    for file, b in m2["body"].items():
+        w, h = b["cell_size"]
+        strips[short(file)] = {
+            "File": file[:-4],
+            "FrameWidth": w, "FrameHeight": h, "AnchorX": ax, "AnchorY": ay,
+            "FrameMs": b["frame_ms"], "Loop": b["loop"],
+            "Head": b["head"],
+        }
+    for name in list(strips):
+        if not name.endswith("-side") and name + "-side" in strips:
+            strips[name]["Side"] = name + "-side"
+    for file, f in m2["fx"].items():
+        w, h = f["size"]
+        strips[short(file)] = {"File": file[:-4], "FrameWidth": w, "FrameHeight": h, "AnchorX": f["anchor"][0], "AnchorY": f["anchor"][1],
+                               "FrameMs": f["frame_ms"], "Loop": f["loop"]}
+    strips["gerald-alert"] = {"File": "gerald-alert", "FrameWidth": 16, "FrameHeight": 16, "AnchorX": 8, "AnchorY": 16,
+                              "FrameMs": [90, 110, 400], "Loop": False}
+    strips["gerald-leaves"] = {"File": "gerald-leaves", "FrameWidth": 16, "FrameHeight": 16, "AnchorX": 8, "AnchorY": 12,
+                               "FrameMs": [90] * 6, "Loop": False}
+
     comp = m["compositing"]
     side = comp["side_part_offsets"]
 
-    def part(pid, behind, offset=(0, 0), effect="antler-break"):
-        return {"Id": pid, "Strip": pid, "Broken": pid + "-broken", "BreakEffect": effect,
-                "RootX": comp[pid][0], "RootY": comp[pid][1],
-                "Offset": list(offset), "SideOffset": side[pid], "Behind": behind}
+    def part(pid, behind, offset=(0, 0), effect="antler-break", leaving=None):
+        p = {"Id": pid, "Strip": pid, "Broken": pid + "-broken", "BreakEffect": effect,
+             "RootX": comp[pid][0], "RootY": comp[pid][1],
+             "Offset": list(offset), "SideOffset": side[pid], "Behind": behind}
+        if leaving:
+            p["Leaving"] = leaving
+        return p
 
     art = {
         "Boss": "Bartholomew",
@@ -93,9 +119,31 @@ def main():
                 "BrokenBeats": {"Recovery": "charge-recover"},
                 "Trail": "dust-trail", "Impact": "skid-dirt",
             },
+            # Act 2: the first lane skids to a stop, then he turns and comes back down a second lane.
+            "double-charge": {
+                "Beats": {"Windup": "charge-windup", "Hold": "charge-hold", "Strike": "charge-run", "Recovery": "charge-skid"},
+                "Trail": "dust-trail",
+            },
+            "charge-back": {
+                "Beats": {"Windup": "charge-turn", "Hold": "charge-hold", "Strike": "charge-run", "Recovery": "antlers-stuck"},
+                "BrokenBeats": {"Recovery": "charge-recover"},
+                "Trail": "dust-trail", "Impact": "skid-dirt",
+            },
             "belly-flop": {
                 "Beats": {"Windup": "flop-windup", "Hold": "flop-air", "Strike": "flop-land", "Recovery": "flop-recovery"},
-                "Lift": 40, "Impact": "shockwave-ring",
+                "Lift": 40, "Impact": "shockwave-ring", "Splash": "river-splash",
+            },
+            "antler-sweep": {
+                "Beats": {"Windup": "antler-sweep-windup", "Hold": "antler-sweep-hold", "Strike": "antler-sweep-strike"},
+                "Sweep": "sweep-arc",
+            },
+            "mud-wallow": {
+                "Beats": {"Windup": "mud-wallow-windup", "Hold": "mud-wallow-hold", "Strike": "mud-wallow-strike"},
+                "Impact": "mud-shake",
+            },
+            "big-flop": {
+                "Beats": {"Windup": "big-flop-windup", "Hold": "big-flop-hold", "Strike": "big-flop-strike", "Recovery": "on-back"},
+                "Impact": "big-shockwave",
             },
             "bellow": {
                 "Beats": {"Windup": "bellow-windup", "Hold": "bellow-hold", "Strike": "bellow"},
@@ -107,8 +155,12 @@ def main():
         "Parts": [
             part("antler-left", True),
             part("antler-right", True),
-            part("nest", False, comp["nest_offset"], effect="feathers"),
+            part("nest", False, comp["nest_offset"], effect="feathers", leaving="gerald-leaves"),
         ],
+        "Holds": {"stuck-tree": "stuck-tree", "rest": "sit", "sniff": "sniff", "eat": "eat"},
+        "Alert": "gerald-alert", "AlertPart": "nest",
+        "StuckEffect": "leaves-fall", "EatEffect": "fruit-crunch",
+        "Marks": {"mud": "mud-patch"},
         "Adds": {"Idle": "angry-bird-fly", "Hop": "angry-bird-fly", "Hurt": "angry-bird-hurt", "Vanish": "angry-bird-poof", "Hover": 40},
         "AddSpawn": "feathers",
         "Strips": dict(sorted(strips.items())),

@@ -44,7 +44,7 @@ public static class BossLoader
         {
             if (string.IsNullOrWhiteSpace(part.Id)) problems.Add($"{boss.Id}: a part has no Id.");
             if (part.ExposedDuring.Count == 0) problems.Add($"{boss.Id}/{part.Id}: never exposed (ExposedDuring is empty).");
-            foreach (string id in part.ExposedDuring.Where(id => !attackIds.Contains(id)))
+            foreach (string id in part.ExposedDuring.Where(id => !attackIds.Contains(id) && !Bosses.Holds.All.Contains(id)))
                 problems.Add($"{boss.Id}/{part.Id}: exposed during unknown attack '{id}'.");
         }
         foreach (var a in boss.Attacks)
@@ -53,9 +53,18 @@ public static class BossLoader
                 problems.Add($"{boss.Id}/{a.Id}: WeakenedWithout names unknown part group '{a.WeakenedWithout}'.");
             if (a.SummonNeedsPart != null && !boss.Parts.Any(p => string.Equals(p.Id, a.SummonNeedsPart, StringComparison.OrdinalIgnoreCase)))
                 problems.Add($"{boss.Id}/{a.Id}: SummonNeedsPart names unknown part '{a.SummonNeedsPart}'.");
+            if (a.FollowUp != null && !attackIds.Contains(a.FollowUp))
+                problems.Add($"{boss.Id}/{a.Id}: FollowUp names unknown attack '{a.FollowUp}'.");
+            if (a.NeedsPart != null && !boss.Parts.Any(p => string.Equals(p.Group, a.NeedsPart, StringComparison.OrdinalIgnoreCase)))
+                problems.Add($"{boss.Id}/{a.Id}: NeedsPart names unknown part group '{a.NeedsPart}'.");
+            if (a.FromPhase > a.UntilPhase)
+                problems.Add($"{boss.Id}/{a.Id}: FromPhase is after UntilPhase.");
             if (a.Dash && a.Zone.Shape != Zones.ZoneShape.Line)
                 problems.Add($"{boss.Id}/{a.Id}: a dash needs a Line zone.");
         }
+        for (int phase = 0; phase <= boss.Phases.Count; phase++)
+            if (!boss.Attacks.Any(a => !a.FollowUpOnly && a.ForceAtHealth <= 0 && phase >= a.FromPhase && phase <= a.UntilPhase))
+                problems.Add($"{boss.Id}: no attacks to pick from in phase {phase}.");
         if (boss.World != null && boss.MineLevel > 0)
             problems.Add($"{boss.Id}: a boss is either a mine boss or a world boss, not both.");
         foreach (var p in boss.Phases)

@@ -39,6 +39,8 @@ internal sealed class BossRenderer
         var v = maybe.Value;
         Patches.HitBoxPatch.Ensure(slime, v.Def);
         var art = arts.For(v.Def.Id);
+        if (v.Marks.Count > 0)
+            DrawMarks(b, art, v);
         if (art != null)
         {
             DrawArt(slime, v, art, b);
@@ -158,6 +160,13 @@ internal sealed class BossRenderer
             case BossState.Asleep:
                 stripName = art.States.GetValueOrDefault("Asleep");
                 break;
+            case BossState.Held when art.Holds.TryGetValue(v.Held, out string? holdStrip):
+                stripName = holdStrip;
+                if (art.Strips.TryGetValue(holdStrip, out var hs) && !hs.Loop)
+                {
+                    t = v.Elapsed; span = v.HeldMs;
+                }
+                break;
         }
         stripName ??= v.Moving ? StateStrip(art, v, "Moving") ?? StateStrip(art, v, "Idle") : StateStrip(art, v, "Idle");
         // A short flinch strip on a hit, while it isn't doing anything bigger.
@@ -169,7 +178,7 @@ internal sealed class BossRenderer
             return;
 
         // Facing: side strips face right (mirrored for left, also used facing up); front strips face down.
-        int facing = v.State == BossState.Attacking ? v.Dir : v.Facing;
+        int facing = v.State is BossState.Attacking or BossState.Held ? v.Dir : v.Facing;
         bool sideways = facing != 2;
         bool flip = false;
         if (sideways && strip.Side != null && art.Strips.TryGetValue(strip.Side, out var sideStrip))
@@ -205,7 +214,16 @@ internal sealed class BossRenderer
         Vector2 at = local + new Vector2(0, -lift);
         DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: true);
         arts.DrawFrame(b, strip, frame, at, art.Scale, tint, flip, bodyDepth);
-        DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: false);
+        Vector2? alertAt = DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: false);
+
+        // Gerald pops up with a "!" at the start of every attack while his nest is intact.
+        if (alertAt is { } nestTop && art.Alert != null && v.State == BossState.Attacking && v.Beat == Beat.Windup
+            && art.Strips.TryGetValue(art.Alert, out var alert))
+            arts.DrawFrame(b, alert, ArtTiming.FrameAt(alert, v.Elapsed), nestTop, art.Scale, Color.White, flip, bodyDepth + 0.0001f);
+
+        // Caught in a snare: rope round his feet.
+        if (v.State == BossState.Held && v.Held == "snare" && arts.Shared is { } kit && kit.Strips.TryGetValue("snare-hold", out var rope))
+            arts.DrawFrame(b, rope, ArtTiming.FrameAt(rope, Now), local, art.Scale * Math.Max(1f, (float)v.Def.HitWidth / 2.5f), Color.White, false, bodyDepth + 0.0001f);
 
         // Recovery: a soft glint over the body says "now's your chance".
         if (v.Beat == Beat.Recovery && arts.Shared is { } shared && shared.Strips.TryGetValue("recovery-glint", out var glint))
@@ -231,16 +249,18 @@ internal sealed class BossRenderer
             var beats = new Dictionary<string, string>(a.Beats, StringComparer.OrdinalIgnoreCase);
             foreach (var (beat, strip) in a.BrokenBeats)
                 beats[beat] = strip;
-            brokenCache[a] = merged = new AttackArt { Beats = beats, Projectile = a.Projectile, Impact = a.Impact, Lift = a.Lift };
+            brokenCache[a] = merged = new AttackArt { Beats = beats, Projectile = a.Projectile, Impact = a.Impact, Lift = a.Lift, Trail = a.Trail, Cast = a.Cast, Sweep = a.Sweep, Splash = a.Splash };
         }
         return merged;
     }
 
     /// <summary>Antlers and nest, placed at the frame's head point with the matching pose, intact or broken.</summary>
-    private void DrawParts(SpriteBatch b, ArtDef art, BossView v, StripDef body, int frame, Vector2 local, bool flip, Color tint, float depth, bool behind)
+    /// <returns>The top centre of the alert part (Gerald's nest) on screen, when it's drawn intact.</returns>
+    private Vector2? DrawParts(SpriteBatch b, ArtDef art, BossView v, StripDef body, int frame, Vector2 local, bool flip, Color tint, float depth, bool behind)
     {
+        Vector2? alertAt = null;
         if (art.Parts.Count == 0 || body.Head == null || frame >= body.Head.Length)
-            return;
+            return null;
         int[] head = body.Head[frame];
         bool side = body.File.EndsWith("-side", StringComparison.OrdinalIgnoreCase);
         int i = 0;
@@ -262,6 +282,27 @@ internal sealed class BossRenderer
             var src = new Rectangle(Math.Clamp(head[2], 0, ps.Frames - 1) * ps.FrameWidth, 0, ps.FrameWidth, ps.FrameHeight);
             b.Draw(arts.Texture(ps), topLeft, src, tint, 0f, Vector2.Zero, art.Scale,
                 flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, depth + (behind ? -0.00002f : 0.00002f) + i * 0.000001f);
+            if (part.Id == art.AlertPart && !v.Broken.Contains(part.Id))
+                alertAt = topLeft + new Vector2(ps.FrameWidth * art.Scale / 2, 2 * art.Scale);
+        }
+        return alertAt;
+    }
+
+    /// <summary>Mud patches, snares and lures on the ground around a boss.</summary>
+    private void DrawMarks(SpriteBatch b, ArtDef? art, BossView v)
+    {
+        foreach (var (kind, tile) in v.Marks)
+        {
+            StripDef? strip = null;
+            ArtDef? owner = null;
+            if (art != null && art.Marks.TryGetValue(kind, out string? name) && art.Strips.TryGetValue(name, out strip))
+                owner = art;
+            else if (arts.Shared is { } shared && shared.Strips.TryGetValue(kind + "-placed", out strip))
+                owner = shared;
+            if (strip == null || owner == null)
+                continue;
+            Vector2 local = Game1.GlobalToLocal(Game1.viewport, new Vector2(tile.X * Game1.tileSize + 32, tile.Y * Game1.tileSize + 48));
+            arts.DrawFrame(b, strip, ArtTiming.FrameAt(strip, Now + tile.X * 97 + tile.Y * 31), local, owner.Scale, Color.White, false, 0.0002f);
         }
     }
 

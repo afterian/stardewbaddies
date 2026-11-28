@@ -15,6 +15,9 @@ TestResults/
 *.userprefs
 *.DotSettings.user
 
+# Copied from artwork/exports at build time
+src/StardewBaddies/assets/sprites/
+
 # Deploy packages and redundant archives
 deploy/*.zip
 artwork/**/*.zip

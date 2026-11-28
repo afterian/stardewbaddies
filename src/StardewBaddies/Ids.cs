@@ -21,6 +21,10 @@ internal static class Ids
     public const string KeyPoise = Prefix + "/Poise";
     public const string KeyAir = Prefix + "/Air";
     public const string KeyHoldScale = Prefix + "/HoldScale";
+    public const string KeyMoving = Prefix + "/Moving";
+
+    /// <summary>On a boss's add: the boss id it belongs to (its art draws the add).</summary>
+    public const string KeyAddOf = Prefix + "/AddOf";
 
     // Save data on the main player.
     public static string KeyLastKill(string bossId) => $"{Prefix}/LastKill/{bossId}";

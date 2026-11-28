@@ -90,12 +90,14 @@ internal static class SlimePatches
 
     private static bool DrawPrefix(GreenSlime __instance, SpriteBatch b)
     {
-        if (!BossRegistry.IsBoss(__instance))
-            return true;
         try
         {
-            renderer.Draw(__instance, b);
-            return false;
+            if (BossRegistry.IsBoss(__instance))
+            {
+                renderer.Draw(__instance, b);
+                return false;
+            }
+            return !renderer.DrawAdd(__instance, b);
         }
         catch (Exception ex)
         {

@@ -17,6 +17,7 @@ internal readonly struct BossView
     public double HoldScale { get; init; }
     public int Dir { get; init; }
     public bool InAir { get; init; }
+    public bool Moving { get; init; }
     public double Poise { get; init; }
     public int MaxHealth { get; init; }
     public List<Point> Zones { get; init; }
@@ -64,6 +65,7 @@ internal readonly struct BossView
             HoldScale = double.TryParse(d.GetValueOrDefault(Ids.KeyHoldScale), NumberStyles.Float, CultureInfo.InvariantCulture, out double h) ? h : 1,
             Dir = int.TryParse(d.GetValueOrDefault(Ids.KeyDir), out int dir) ? dir : 2,
             InAir = d.GetValueOrDefault(Ids.KeyAir) == "1",
+            Moving = d.GetValueOrDefault(Ids.KeyMoving) == "1",
             Poise = int.TryParse(d.GetValueOrDefault(Ids.KeyPoise), out int p) ? p / 100.0 : 0,
             MaxHealth = int.TryParse(d.GetValueOrDefault(Ids.KeyMaxHealth), out int mh) ? mh : m.MaxHealth,
             Zones = zones,

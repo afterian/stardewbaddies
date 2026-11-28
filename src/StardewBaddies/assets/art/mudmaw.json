@@ -1,0 +1,262 @@
+// Mudmaw's sprite strips (artwork/exports, production batch 01) and how they map onto the fight.
+// Frame times come from the art manifests in artwork/review/mudmaw-production-01. AnchorY is the ground line
+// (the bottom edge of the anchor pixel). One-shot strips stretch to fit their beats; looping strips play as authored.
+{
+  "Boss": "Mudmaw",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "belly-flop": {
+      "Beats": {
+        "Windup": "belly-flop-windup",
+        "Track": "belly-flop-air",
+        "Hold": "belly-flop-air",
+        "Strike": "belly-flop-land",
+        "Recovery": "belly-flop-recovery"
+      },
+      "Impact": "belly-impact"
+    },
+    "mud-spit": {
+      "Beats": {
+        "Windup": "mud-spit-windup",
+        "Hold": "mud-spit-windup",
+        "Strike": "mud-spit-release",
+        "Recovery": "mud-spit-recovery"
+      },
+      "Projectile": "mud-shot",
+      "Impact": "mud-splat"
+    },
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    }
+  },
+  "Adds": {
+    "Idle": "slimelet-idle",
+    "Hop": "slimelet-hop",
+    "HopSide": "slimelet-hop-right",
+    "Hurt": "slimelet-hurt",
+    "Vanish": "slimelet-vanish"
+  },
+  "AddSpawn": "phase-bud",
+  "Strips": {
+    "sleep": {
+      "File": "mudmaw-sleep",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [600, 600, 600, 600],
+      "Loop": true
+    },
+    "wake": {
+      "File": "mudmaw-wake",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [240, 240, 240, 240, 240],
+      "Loop": false
+    },
+    "idle": {
+      "File": "mudmaw-idle",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [220, 180, 220, 180],
+      "Loop": true
+    },
+    "move": {
+      "File": "mudmaw-move",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [125, 125, 125, 125],
+      "Loop": true
+    },
+    "belly-flop-windup": {
+      "File": "mudmaw-belly-flop-windup",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [130, 120, 120, 130],
+      "Loop": false
+    },
+    "belly-flop-air": {
+      "File": "mudmaw-belly-flop-air",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [150, 155, 150, 145],
+      "Loop": true
+    },
+    "belly-flop-land": {
+      "File": "mudmaw-belly-flop-land",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [65, 65, 70],
+      "Loop": false
+    },
+    "belly-flop-recovery": {
+      "File": "mudmaw-belly-flop-recovery",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [300, 300, 300, 300, 300],
+      "Loop": false
+    },
+    "mud-spit-windup": {
+      "File": "mudmaw-mud-spit-windup",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [230, 260, 290, 320],
+      "Loop": false
+    },
+    "mud-spit-release": {
+      "File": "mudmaw-mud-spit-release",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [85, 95, 120],
+      "Loop": false
+    },
+    "mud-spit-recovery": {
+      "File": "mudmaw-mud-spit-recovery",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [210, 230, 230, 230],
+      "Loop": false
+    },
+    "phase-roar": {
+      "File": "mudmaw-phase-roar",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [300, 300, 300, 300, 300, 250, 250],
+      "Loop": false
+    },
+    "stagger": {
+      "File": "mudmaw-stagger",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [330, 420, 450, 450, 450, 400],
+      "Loop": false
+    },
+    "death": {
+      "File": "mudmaw-death",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 32,
+      "FrameMs": [120, 150, 170, 200, 220],
+      "Loop": false
+    },
+    "slimelet-idle": {
+      "File": "mudmaw-slimelet-idle",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 16,
+      "FrameMs": [250, 140, 90, 225],
+      "Loop": true
+    },
+    "slimelet-hop": {
+      "File": "mudmaw-slimelet-hop",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 16,
+      "FrameMs": [95, 70, 90, 70, 90],
+      "Loop": true
+    },
+    "slimelet-hop-right": {
+      "File": "mudmaw-slimelet-hop-right",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 16,
+      "FrameMs": [95, 70, 90, 70, 90],
+      "Loop": true
+    },
+    "slimelet-hurt": {
+      "File": "mudmaw-slimelet-hurt",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 16,
+      "FrameMs": [95, 110, 125],
+      "Loop": false
+    },
+    "slimelet-vanish": {
+      "File": "mudmaw-slimelet-vanish",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 16,
+      "FrameMs": [80, 105, 110, 165],
+      "Loop": false
+    },
+    "mud-shot": {
+      "File": "mudmaw-mud-shot",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 8,
+      "FrameMs": [70, 70, 70, 70],
+      "Loop": true
+    },
+    "mud-splat": {
+      "File": "mudmaw-mud-splat",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 13,
+      "FrameMs": [45, 60, 75, 100, 140],
+      "Loop": false
+    },
+    "belly-impact": {
+      "File": "mudmaw-belly-impact",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 28,
+      "FrameMs": [55, 70, 90, 120, 170],
+      "Loop": false
+    },
+    "phase-bud": {
+      "File": "mudmaw-phase-bud",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 28,
+      "FrameMs": [85, 100, 105, 130, 160],
+      "Loop": false
+    }
+  }
+}

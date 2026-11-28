@@ -3,6 +3,7 @@ using StardewBaddies.Core.Bosses;
 using StardewBaddies.Core.Combat;
 using StardewBaddies.Core.Loot;
 using StardewBaddies.Core.Scaling;
+using StardewBaddies.Rendering;
 using StardewModdingAPI;
 using StardewValley;
 using StardewValley.Monsters;
@@ -18,7 +19,10 @@ internal sealed class BossController
     private const int Tile = Game1.tileSize;
 
     private readonly IMonitor monitor;
+    private readonly ArtRegistry arts;
     private readonly Random random;
+    private readonly List<GreenSlime> adds = new();
+    private bool moving;
     private readonly List<Point> zoneCenters = new();
     private int zoneDir = 2;
     private int contactDamage;
@@ -34,9 +38,10 @@ internal sealed class BossController
     /// <summary>Called once when the boss dies (drops, chest restore).</summary>
     public event Action<BossController>? Died;
 
-    public BossController(IMonitor monitor, BossDef def, Difficulty difficulty, GameLocation location, Vector2 tile, int seed)
+    public BossController(IMonitor monitor, ArtRegistry arts, BossDef def, Difficulty difficulty, GameLocation location, Vector2 tile, int seed)
     {
         this.monitor = monitor;
+        this.arts = arts;
         Def = def;
         Difficulty = difficulty;
         Location = location;
@@ -76,9 +81,12 @@ internal sealed class BossController
         if (Finished)
             return;
 
+        CheckAdds();
         if (Monster.Health <= 0 || !Location.characters.Contains(Monster))
         {
             Brain.Kill();
+            if (Art is { } art && art.States.TryGetValue("Dead", out string? death))
+                arts.Broadcast(Location, art, death, BossRenderer.Ground(Monster));
             Finish();
             return;
         }
@@ -93,13 +101,15 @@ internal sealed class BossController
 
         Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking || InAir ? 0 : contactDamage;
 
-        if (Brain.CanMove && target != null && distance > 1.5)
-            MoveToward(target, elapsedMs);
+        bool wasMoving = moving;
+        moving = Brain.CanMove && target != null && distance > 1.5 && MoveToward(target, elapsedMs);
 
-        Write(force: false);
+        Write(force: moving != wasMoving);
     }
 
     /// <summary>The belly-flop's airborne part: the body leaves its spot and lands on the zone.</summary>
+    private Core.Art.ArtDef? Art => arts.For(Def.Id);
+
     private bool InAir => Brain.State == BossState.Attacking && Brain.Current?.Zone.Tracks == true
         && Brain.Beat is Beat.Track or Beat.Hold;
 
@@ -171,17 +181,22 @@ internal sealed class BossController
     private void Strike(AttackDef attack)
     {
         var tiles = ZoneTiles(attack).ToList();
+        if (Art is { } art && art.Attacks.TryGetValue(attack.Id, out var attackArt) && attackArt.Impact != null)
+            foreach (var c in zoneCenters)
+                arts.Broadcast(Location, art, attackArt.Impact, new Vector2(c.X * Tile + 32, c.Y * Tile + 48));
+        bool hasArt = Art != null;
 
         if (attack.Zone.Tracks && zoneCenters.Count > 0)
         {
             // Belly-flop lands on the locked spot.
             Monster.Position = new Vector2(zoneCenters[0].X * Tile, zoneCenters[0].Y * Tile);
             Location.playSound("slimedead");
-            Game1.Multiplayer.broadcastSprites(Location, new TemporaryAnimatedSprite(44, Monster.Position, Color.SaddleBrown, 10) { interval = 60f });
+            if (!hasArt)
+                Game1.Multiplayer.broadcastSprites(Location, new TemporaryAnimatedSprite(44, Monster.Position, Color.SaddleBrown, 10) { interval = 60f });
         }
         else
         {
-            foreach (var t in tiles)
+            foreach (var t in hasArt ? Enumerable.Empty<Point>() : tiles)
                 Game1.Multiplayer.broadcastSprites(Location, new TemporaryAnimatedSprite(44, new Vector2(t.X * Tile, t.Y * Tile), Color.SaddleBrown * 0.8f, 6) { interval = 60f });
             Location.playSound("slime");
         }
@@ -226,23 +241,44 @@ internal sealed class BossController
                 Health = 24,
                 MaxHealth = 24,
             };
+            add.modData[Ids.KeyAddOf] = Def.Id;
             add.setTrajectory(random.Next(-10, 11), random.Next(-10, 11));
             Location.characters.Add(add);
+            adds.Add(add);
+            if (Art is { AddSpawn: { } bud } art)
+                arts.Broadcast(Location, art, bud, BossRenderer.Ground(add));
         }
     }
 
-    private void MoveToward(Farmer target, int elapsedMs)
+    /// <summary>Adds that died since the last tick vanish with their art's puff.</summary>
+    private void CheckAdds()
+    {
+        for (int i = adds.Count - 1; i >= 0; i--)
+        {
+            var add = adds[i];
+            if (add.Health > 0 && Location.characters.Contains(add))
+                continue;
+            adds.RemoveAt(i);
+            if (add.Health <= 0 && Art is { Adds.Vanish: { } vanish } art)
+                arts.Broadcast(Location, art, vanish, BossRenderer.Ground(add));
+        }
+    }
+
+    /// <summary>Steps toward the target. False when blocked.</summary>
+    private bool MoveToward(Farmer target, int elapsedMs)
     {
         Vector2 d = target.getStandingPosition() - Monster.getStandingPosition();
         if (d.LengthSquared() < 1)
-            return;
+            return false;
         d.Normalize();
         Vector2 step = d * (float)(Def.MoveSpeed * elapsedMs / 16.0);
         Rectangle box = Monster.GetBoundingBox();
         box.Offset((int)step.X, (int)step.Y);
-        if (!Location.isCollidingPosition(box, Game1.viewport, false, 0, false, Monster))
-            Monster.Position += step;
         Monster.FacingDirection = DirectionTo(target);
+        if (Location.isCollidingPosition(box, Game1.viewport, false, 0, false, Monster))
+            return false;
+        Monster.Position += step;
+        return true;
     }
 
     private int DirectionTo(Farmer target)
@@ -307,6 +343,7 @@ internal sealed class BossController
         data[Ids.KeyDir] = zoneDir.ToString();
         data[Ids.KeyPoise] = ((int)(Brain.Stagger.Fraction * 100)).ToString();
         data[Ids.KeyAir] = InAir ? "1" : "0";
+        data[Ids.KeyMoving] = moving ? "1" : "0";
         data[Ids.KeyZones] = string.Join(";", zoneCenters.Select(c => $"{c.X},{c.Y}"));
     }
 

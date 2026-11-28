@@ -26,8 +26,10 @@ public sealed class ModEntry : Mod
 
         registry = new BossRegistry();
         registry.Load(helper, Monitor);
-        manager = new BossManager(Monitor, () => config, registry);
-        var renderer = new BossRenderer(registry);
+        var arts = new ArtRegistry();
+        arts.Load(helper, Monitor, registry);
+        manager = new BossManager(Monitor, () => config, registry, arts);
+        var renderer = new BossRenderer(registry, arts);
         var telegraphs = new TelegraphRenderer(registry, () => config);
         bossBar = new BossBar(registry);
 

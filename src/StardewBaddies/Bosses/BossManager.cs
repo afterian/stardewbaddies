@@ -17,6 +17,7 @@ internal sealed class BossManager
     private readonly IMonitor monitor;
     private readonly Func<ModConfig> config;
     private readonly BossRegistry registry;
+    private readonly Rendering.ArtRegistry arts;
     private readonly List<BossController> live = new();
     private readonly ConditionalWeakTable<MineShaft, FloorState> floors = new();
 
@@ -26,8 +27,9 @@ internal sealed class BossManager
         public readonly Dictionary<Vector2, StardewValley.Object> SealedChests = new();
     }
 
-    public BossManager(IMonitor monitor, Func<ModConfig> config, BossRegistry registry)
+    public BossManager(IMonitor monitor, Func<ModConfig> config, BossRegistry registry, Rendering.ArtRegistry arts)
     {
+        this.arts = arts;
         this.monitor = monitor;
         this.config = config;
         this.registry = registry;
@@ -85,7 +87,7 @@ internal sealed class BossManager
 
     public BossController Spawn(BossDef def, GameLocation location, Vector2 tile)
     {
-        var c = new BossController(monitor, def, Difficulty.For(config().Difficulty), location, tile, seed: Game1.random.Next());
+        var c = new BossController(monitor, arts, def, Difficulty.For(config().Difficulty), location, tile, seed: Game1.random.Next());
         live.Add(c);
         return c;
     }

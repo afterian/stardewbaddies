@@ -18,10 +18,17 @@
     <ProjectReference Include="..\StardewBaddies.Core\StardewBaddies.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <!-- Final art: every PNG in artwork/exports/ is copied to assets/sprites/ in the built mod. -->
-    <None Include="..\..\artwork\exports\*.png" Link="assets\sprites\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
-  </ItemGroup>
+  <!--
+    Final art: every PNG in artwork/exports/ is copied into this project's assets/sprites/ before each build
+    (that folder is git-ignored). ModBuildConfig packages the project's assets/ folder as-is and ignores
+    assets/ in the build output, so the copy has to land here rather than in bin/.
+  -->
+  <Target Name="CopyArtExports" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <ArtExport Include="..\..\artwork\exports\*.png" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ArtExport)" DestinationFolder="$(ProjectDir)assets\sprites" SkipUnchangedFiles="true" />
+  </Target>
 
   <ItemGroup>
     <None Update="i18n\*.json" CopyToOutputDirectory="PreserveNewest" />

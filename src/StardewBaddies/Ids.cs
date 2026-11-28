@@ -66,6 +66,21 @@ internal static class Ids
     /// <summary>On a helper our code moves: "1" while it walks, "0" while it stands (cheering).</summary>
     public const string KeyAddMoving = Prefix + "/AddMoving";
 
+    /// <summary>On a boss's partner (Doctor Drizzle): the boss id. Our code moves it and BossRenderer draws it.</summary>
+    public const string KeyPartnerOf = Prefix + "/PartnerOf";
+
+    /// <summary>On a partner: what it's doing (idle, walk, hop, repair, pocket).</summary>
+    public const string KeyPartnerState = Prefix + "/PartnerState";
+
+    /// <summary>On a boss with a partner: "engine" or "partner" once that one is down, else empty.</summary>
+    public const string KeyDown = Prefix + "/Down";
+
+    /// <summary>On a boss with a partner: the partner's "health,max", for the name bar.</summary>
+    public const string KeyPartnerHealth = Prefix + "/PartnerHealth";
+
+    /// <summary>On a boss with a weather dial: "Rain+Storm;Wind;warn;percent" (on now, next, about to turn, progress).</summary>
+    public const string KeyWeather = Prefix + "/Weather";
+
     /// <summary>Hunter's kit items.</summary>
     public const string SnareItem = "(O)" + Prefix + "_Snare";
     public const string LureItem = "(O)" + Prefix + "_SmellyLure";

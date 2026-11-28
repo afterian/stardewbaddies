@@ -77,9 +77,53 @@ public sealed class BossDef
     /// <summary>A world meter that fills over the fight (the Foreman's dam). Null = none.</summary>
     public MeterDef? Meter { get; set; }
 
+    /// <summary>A second, separate body with its own health that moves on its own (Doctor Drizzle). Null = none.</summary>
+    public PartnerDef? Partner { get; set; }
+
+    /// <summary>A weather dial that turns over the fight (the Weather Engine). Null = none.</summary>
+    public WeatherDef? Weather { get; set; }
+
     public List<PhaseDef> Phases { get; set; } = new();
     public List<AttackDef> Attacks { get; set; } = new();
     public List<DropEntry> Drops { get; set; } = new();
+}
+
+/// <summary>
+/// A boss's partner: a squishy second body with its own health that hops about near the boss, and when left alone
+/// runs over and repairs it. Attacks with Lead set to its Id come from it. Whichever falls first, the other one
+/// fights on alone in the last act; the fight ends when both are down.
+/// </summary>
+public sealed class PartnerDef
+{
+    /// <summary>Art suffix ("doctor": idle-doctor, walk-doctor ...).</summary>
+    public string Id { get; set; } = "partner";
+    public string Name { get; set; } = "";
+    public int Health { get; set; } = 1000;
+    public double MoveSpeed { get; set; } = 2.5;
+
+    /// <summary>Hit box in tiles.</summary>
+    public double HitWidth { get; set; } = 1;
+    public double HitHeight { get; set; } = 1.5;
+
+    /// <summary>Where it starts, in tiles from the boss.</summary>
+    public int OffsetX { get; set; } = 3;
+    public int OffsetY { get; set; } = 1;
+
+    /// <summary>It hops away when a player comes this close, and after every hit (slippery).</summary>
+    public double HopFromTiles { get; set; } = 2.5;
+    public double HopTiles { get; set; } = 3;
+    public int HopMs { get; set; } = 450;
+
+    /// <summary>Left unhit this long, it runs to the boss and repairs it: this fraction of its health a second.</summary>
+    public int RepairAfterMs { get; set; } = 8000;
+    public double RepairPerSecond { get; set; } = 0.02;
+
+    /// <summary>Items that, dropped near it, it runs to pocket: open for LureMs, and no repairs for NoRepairMs. Once per act.</summary>
+    public List<string> LureItems { get; set; } = new();
+    public double LureRangeTiles { get; set; } = 7;
+    public int LureMs { get; set; } = 4000;
+    public int NoRepairMs { get; set; } = 15000;
+    public string LureMessage { get; set; } = "{0}: \"Ooh, a spare!\"";
 }
 
 /// <summary>One body of a multi-body boss. They share one health bar and stand in a row across the arena.</summary>
@@ -218,6 +262,9 @@ public sealed class WorldBossDef
 
     /// <summary>Only comes out from this time of day (1800 = 6 PM; 0 = all day).</summary>
     public int FromTime { get; set; }
+
+    /// <summary>Only shows up on rainy (or stormy) days.</summary>
+    public bool RainOnly { get; set; }
 
     /// <summary>The sighting letter (vanilla mail markup).</summary>
     public string Letter { get; set; } = "";

@@ -37,6 +37,14 @@ internal static class HitBoxPatch
         sizes.Add(m, new Size { W = (int)(def.HitWidth * Game1.tileSize), H = (int)(def.HitHeight * Game1.tileSize) });
     }
 
+    /// <summary>Gives a smaller body (a boss's partner) its own hit box.</summary>
+    public static void Ensure(Monster m, double widthTiles, double heightTiles)
+    {
+        if (widthTiles <= 0 || heightTiles <= 0 || sizes.TryGetValue(m, out _))
+            return;
+        sizes.Add(m, new Size { W = (int)(widthTiles * Game1.tileSize), H = (int)(heightTiles * Game1.tileSize) });
+    }
+
     private static void Postfix(Character __instance, ref Rectangle __result)
     {
         if (__instance is not GreenSlime slime || !sizes.TryGetValue(slime, out var size))

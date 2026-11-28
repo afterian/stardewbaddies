@@ -181,6 +181,15 @@ internal sealed class BossRenderer
         {
             stripName = art.Hurt; t = Now; span = null;
         }
+        // A partner leading the attack plays it; the body idles. A broken-down body is a wreck.
+        if (v.Def.Partner != null && string.Equals(v.Lead, v.Def.Partner.Id, StringComparison.OrdinalIgnoreCase) && v.State is BossState.Attacking or BossState.Roaring)
+        {
+            stripName = restName ?? stripName; t = Now; span = null;
+        }
+        if (v.Down == "engine" && art.States.TryGetValue("Dead", out string? wreck))
+        {
+            stripName = wreck; t = 1e7; span = null;
+        }
         if (stripName == null)
             return;
 
@@ -279,7 +288,12 @@ internal sealed class BossRenderer
             arts.DrawFrame(b, glint, ArtTiming.FrameAt(glint, Now), local + new Vector2(0, -lift - 30 * art.Scale), shared.Scale, Color.White, false, depth + 0.0001f);
 
         if (attackArt?.Projectile != null && v.Attack != null && v.Beat == Beat.Hold && art.Strips.TryGetValue(attackArt.Projectile, out var shot))
-            DrawShots(b, art, shot, v, Ground(slime));
+        {
+            // Thrown by the partner when it leads the attack.
+            var thrower = v.Def.Partner != null && string.Equals(v.Lead, v.Def.Partner.Id, StringComparison.OrdinalIgnoreCase)
+                ? slime.currentLocation?.characters.OfType<GreenSlime>().FirstOrDefault(p => p.modData.GetValueOrDefault(Ids.KeyPartnerOf) == v.Def.Id) : null;
+            DrawShots(b, art, shot, v, Ground(thrower ?? slime));
+        }
     }
 
     /// <summary>The strip to draw for a facing: the up or side version when there is one (side mirrored for left).</summary>
@@ -315,8 +329,16 @@ internal sealed class BossRenderer
             }
     }
 
-    private string? StateStrip(ArtDef art, BossView v, string state)
+    private string? StateStrip(ArtDef art, BossView v, string state, bool body = true)
     {
+        if (body && state == "Idle")
+        {
+            if (v.Down == "partner" && art.Haywire != null)
+                return art.Haywire;
+            foreach (string w in v.Weather ?? new())
+                if (art.WeatherStates.TryGetValue(w, out string? look))
+                    return look;
+        }
         if (v.Phase > 0 && art.PhaseStates.TryGetValue(v.Phase.ToString(), out var mood) && mood.TryGetValue(state, out string? s))
             return s;
         return art.States.GetValueOrDefault(state);
@@ -403,6 +425,8 @@ internal sealed class BossRenderer
             if (!art.Strips.TryGetValue(name, out var ps))
                 continue;
             int pf = part.Animate || ps.Frames != 4 ? ArtTiming.FrameAt(ps, Now + i * 211) : Math.Clamp(cel.Pose, 0, ps.Frames - 1);
+            if (part.Strip == art.Dial)
+                pf = DialFrame(v, ps);
             float anchorX = flip ? body.FrameWidth - body.AnchorX : body.AnchorX;
             float px = flip ? body.FrameWidth - cel.X : cel.X;
             Vector2 pivot = local + new Vector2(px - anchorX, cel.Y - body.AnchorY) * art.Scale;
@@ -483,6 +507,73 @@ internal sealed class BossRenderer
     }
 
     private GreenSlime currentSlime = null!;
+
+    /// <summary>The dial points at the next weather (one cel per weather, in order).</summary>
+    private static int DialFrame(BossView v, StripDef dial)
+    {
+        if (v.Def.Weather is not { } wd || v.NextWeather == null || v.NextWeather.Count == 0)
+            return 0;
+        int i = wd.Order.FindIndex(w => string.Equals(w, v.NextWeather[0], StringComparison.OrdinalIgnoreCase));
+        return Math.Clamp(i, 0, dial.Frames - 1);
+    }
+
+    /// <summary>
+    /// A boss's partner (Doctor Drizzle), drawn with the boss's art (its -doctor strips): his own strips while he
+    /// repairs, pockets or hops, the boss's attack while he leads it, else his idle or walk.
+    /// </summary>
+    public bool DrawPartner(GreenSlime slime, SpriteBatch b)
+    {
+        string? bossId = slime.modData.GetValueOrDefault(Ids.KeyPartnerOf);
+        var def = registry.Get(bossId);
+        var art = arts.For(bossId);
+        if (def?.Partner is not { } pd || art == null)
+            return false;
+        Patches.HitBoxPatch.Ensure(slime, pd.HitWidth, pd.HitHeight);
+        var boss = slime.currentLocation?.characters.OfType<Monster>().FirstOrDefault(m => m.modData.GetValueOrDefault(Ids.KeyBoss) == bossId);
+        BossView? maybe = boss != null ? BossView.Read(boss, registry) : null;
+        string state = slime.modData.GetValueOrDefault(Ids.KeyPartnerState) ?? "idle";
+        string? name = null;
+        double t = Now;
+        double? span = null;
+        int facing = slime.FacingDirection;
+        float lift = 0;
+        string Own(string? strip) => strip != null && art.Strips.ContainsKey(strip + "-" + pd.Id) ? strip + "-" + pd.Id : "idle-" + pd.Id;
+
+        if (maybe is { } v)
+        {
+            bool acting = v.State == BossState.Roaring || v.State == BossState.Attacking && state == "attack";
+            if (acting && v.Attack != null && art.Attacks.TryGetValue(v.Attack.Id, out var aa) && ArtTiming.ForAttack(aa, v.Attack, v.Elapsed, v.HoldScale) is { } pick)
+            {
+                name = Own(pick.Strip); t = pick.T; span = pick.SpanMs; facing = v.Dir;
+                if (v.Attack.Zone.Tracks && v.Beat is Beat.Track or Beat.Hold)
+                    lift = v.Beat == Beat.Track ? AirHeight * 0.5f : (float)(AirHeight * 0.5f * (1 - AttackTimeline.ZoneFill(v.Attack, v.Elapsed, v.HoldScale)));
+            }
+            else if (state == "asleep")
+                name = Own(art.States.GetValueOrDefault("Asleep"));
+            else if (art.PartnerHolds.TryGetValue(state, out string? hold) && art.Strips.TryGetValue(hold, out var hs))
+            {
+                name = hold;
+                if (!hs.Loop)
+                    t = Now % Math.Max(1, hs.DurationMs);
+            }
+            else
+                name = Own(StateStrip(art, v, state == "walk" ? "Moving" : "Idle", body: false));
+        }
+        if (slime.isInvincible() && art.Hurt != null && state != "attack")
+        {
+            name = Own(art.Hurt); t = Now % 400; span = 400;
+        }
+        if (!PickStrip(art, name ?? "idle-" + pd.Id, facing, out var strip, out bool flip))
+            return false;
+        Vector2 ground = Ground(slime);
+        Vector2 local = Game1.GlobalToLocal(Game1.viewport, ground);
+        float depth = Math.Max(0f, ground.Y / 10000f);
+        b.Draw(Game1.shadowTexture, local, Game1.shadowTexture.Bounds, Color.White * 0.6f, 0f,
+            new Vector2(Game1.shadowTexture.Bounds.Center.X, Game1.shadowTexture.Bounds.Center.Y), Math.Max(1.5f, 2.5f - lift / 160f), SpriteEffects.None, depth - 0.0001f);
+        Color tint = slime.isInvincible() ? Color.Lerp(Color.White, Color.Red, 0.35f) : Color.White;
+        arts.DrawFrame(b, strip, ArtTiming.FrameAt(strip, t, span), local + new Vector2(0, -lift), art.Scale, tint, flip, lift > 0 ? 0.99f : depth);
+        return true;
+    }
 
     /// <summary>A reflection: the boss's idle look (with its eyes) and no shadow.</summary>
     public bool DrawDecoy(GreenSlime slime, SpriteBatch b)

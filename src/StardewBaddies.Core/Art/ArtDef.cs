@@ -107,6 +107,25 @@ public sealed class ArtDef
     /// <summary>Looping over a napping boss (Zzz).</summary>
     public string? NapEffect { get; set; }
 
+    /// <summary>The partner's own strips while it repairs, pockets a lure or hops away (keys: repair, pocket, hop, hop-side, flight).</summary>
+    public Dictionary<string, string> PartnerHolds { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The body's idle look while a weather is on (Sun: the overheating engine).</summary>
+    public Dictionary<string, string> WeatherStates { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The body's idle look once the partner is down (the haywire engine).</summary>
+    public string? Haywire { get; set; }
+
+    /// <summary>The weather dial on the body's "dial" socket, one cel per weather in order; it shows the next one.</summary>
+    public string? Dial { get; set; }
+
+    /// <summary>Played on the ground while the wind blows, and over the arena while the sun shines.</summary>
+    public string? WindFx { get; set; }
+    public string? SunFx { get; set; }
+
+    /// <summary>Played over the body while the partner repairs it.</summary>
+    public string? RepairFx { get; set; }
+
     /// <summary>Every strip name this file refers to, for validation.</summary>
     public IEnumerable<string> ReferencedStrips()
     {
@@ -164,6 +183,10 @@ public sealed class ArtDef
         foreach (var st in Strips.Values)
             if (st.Up != null) yield return st.Up;
         if (ShieldGlint != null) yield return ShieldGlint;
+        foreach (var s in PartnerHolds.Values) yield return s;
+        foreach (var s in WeatherStates.Values) yield return s;
+        foreach (var s in new[] { Haywire, Dial, WindFx, SunFx, RepairFx })
+            if (s != null) yield return s;
     }
 }
 

@@ -1,0 +1,72 @@
+{
+  "wanted-drizzle.png": {
+    "row": "18.59",
+    "size": [
+      64,
+      48
+    ],
+    "sha256": "3e9e5866deecfca810db5c72d95cdeaa197c44fb32ca4fe0eda9638af0a066a7"
+  },
+  "trophy-drizzle.png": {
+    "row": "18.60",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "8025671f0c946f5c7640e6a5153dce0f3312486bffd2775f8a6bda9b87c3dd5b"
+  },
+  "part-drizzle-dish.png": {
+    "row": "18.61",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "484ff057207ad1d31e941330d0da617f2de7f2e8b0b0738bec5ed5f6399faeb7"
+  },
+  "part-drizzle-rod.png": {
+    "row": "18.62",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "802351831190f89baa559519e792225d9a4906e9a832ae92e548b3b0c9f5b7ea"
+  },
+  "weapon-stormcaller-rod.png": {
+    "row": "18.63",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "ba6e72cecdcad2f8972cbb929a441db071aabbe245b06f54e01598d41a16cec5"
+  },
+  "boots-galoshes-of-doom.png": {
+    "row": "18.64",
+    "size": [
+      16,
+      16
+    ],
+    "sha256": "6d788f9085a170bfa8d29bc702746be70b365fcb8db1168c813429c6e02e5a4d"
+  },
+  "hat-weather-goggles.png": {
+    "row": "18.65",
+    "size": [
+      20,
+      80
+    ],
+    "sha256": "c54f4c44f1724452f09dee861da2eac908ce4909597f8bdd1ba880dfe25cdd8b",
+    "facings": [
+      "down",
+      "right",
+      "left",
+      "up"
+    ]
+  },
+  "wall-trophy-drizzle.png": {
+    "row": "18.66",
+    "size": [
+      48,
+      32
+    ],
+    "sha256": "edee19a0a996527ae6368debcc054b7d208a00e4bddddcb49135f44c11113312"
+  }
+}

@@ -58,6 +58,17 @@ internal readonly struct BossView
     public int MeterSections { get; init; }
     public Point MeterTile { get; init; }
 
+    /// <summary>A boss with a partner: "engine" or "partner" once that one is down; the partner's health.</summary>
+    public string Down { get; init; }
+    public int PartnerHealth { get; init; }
+    public int PartnerMax { get; init; }
+
+    /// <summary>The weather dial: what's on now, what's next, and whether it's about to turn.</summary>
+    public List<string> Weather { get; init; }
+    public List<string> NextWeather { get; init; }
+    public bool WeatherWarn { get; init; }
+    public bool HasWeather => Def.Weather != null && Weather != null;
+
     /// <summary>Rays lost to broken parts for this attack.</summary>
     public int Fewer(AttackDef a)
     {
@@ -136,6 +147,8 @@ internal readonly struct BossView
         var tide = (d.GetValueOrDefault(Ids.KeyTide) ?? "").Split(',');
         var meter = (d.GetValueOrDefault(Ids.KeyMeter) ?? "").Split(',');
         bool hasMeter = meter.Length == 4 && int.TryParse(meter[0], out _);
+        var partnerHp = (d.GetValueOrDefault(Ids.KeyPartnerHealth) ?? "").Split(',');
+        var sky = (d.GetValueOrDefault(Ids.KeyWeather) ?? "").Split(';');
         return new BossView
         {
             HasTide = tide.Length >= 5,
@@ -144,6 +157,12 @@ internal readonly struct BossView
             TideProgress = tide.Length > 2 && int.TryParse(tide[2], out int tp) ? tp / 100.0 : 0,
             TideHome = tide.Length >= 5 && int.TryParse(tide[3], out int hx) && int.TryParse(tide[4], out int hy) ? new Point(hx, hy) : m.TilePoint,
             ZoneSkip = skip,
+            Down = d.GetValueOrDefault(Ids.KeyDown) ?? "",
+            PartnerHealth = partnerHp.Length == 2 && int.TryParse(partnerHp[0], out int php) ? php : 0,
+            PartnerMax = partnerHp.Length == 2 && int.TryParse(partnerHp[1], out int pmx) ? pmx : 0,
+            Weather = sky.Length >= 4 ? sky[0].Split('+', StringSplitOptions.RemoveEmptyEntries).ToList() : new(),
+            NextWeather = sky.Length >= 4 ? sky[1].Split('+', StringSplitOptions.RemoveEmptyEntries).ToList() : new(),
+            WeatherWarn = sky.Length >= 4 && sky[2] == "warn",
             HasMeter = hasMeter,
             MeterFill = hasMeter ? int.Parse(meter[0]) / 100.0 : 0,
             MeterSections = hasMeter && int.TryParse(meter[1], out int ms) ? ms : 0,

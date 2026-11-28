@@ -194,6 +194,21 @@ public sealed class AttackDef
     public bool Sidekick { get; set; }
 
     /// <summary>Use only when the target is at least this far away (tiles).</summary>
+    /// <summary>Lightning: besides the target, the zone also lands on every other player and every puddle.</summary>
+    public bool Chain { get; set; }
+
+    /// <summary>Leaves this mark on each zone centre at the strike ("puddle", "big-puddle"). Puddles stay until the Sun dries them.</summary>
+    public string? LeavesMark { get; set; }
+
+    /// <summary>Clears puddles on the zone's tiles (a twister picks them up).</summary>
+    public bool Dries { get; set; }
+
+    /// <summary>The partner is shielded from the front for the whole attack (an open umbrella): hit it from behind.</summary>
+    public bool PartnerShield { get; set; }
+
+    /// <summary>Shown when the attack starts ({0} is the boss's short name, {1} the partner's).</summary>
+    public string? Announce { get; set; }
+
     public double MinRange { get; set; }
 
     /// <summary>Use only when the target is at most this far away (tiles).</summary>

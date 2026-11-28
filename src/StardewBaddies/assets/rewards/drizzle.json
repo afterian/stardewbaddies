@@ -1,0 +1,49 @@
+{
+  // Doctor Drizzle's rewards. World boss weapons need a mine trophy too.
+  "Boss": "Drizzle",
+  "Letter": "@,^Demetrius says the weather in town is back to normal. Doctor Drizzle left his barometer behind in the square. The needle still twitches.^^Here's what I've worked out you can make with it:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]A barometer",
+  "Items": [
+    {
+      "Key": "DrizzleBarometer", "Kind": "Object", "Name": "Drizzle's Barometer", "Price": 2500,
+      "Description": "A brass barometer off the Weather Engine. The needle points at whatever the weather is about to do.",
+      "Sprite": "trophy-drizzle"
+    },
+    {
+      "Key": "DishFragment", "Kind": "Object", "Name": "Rain Dish Fragment", "Price": 600,
+      "Description": "A dented piece of the Engine's rain dish. Breaking the rain dish in the fight drops one.",
+      "Sprite": "part-drizzle-dish"
+    },
+    {
+      "Key": "RodTip", "Kind": "Object", "Name": "Lightning Rod Tip", "Price": 600,
+      "Description": "The scorched tip of the Engine's lightning rod. Your hair stands up. Breaking the lightning rod in the fight drops one.",
+      "Sprite": "part-drizzle-rod"
+    },
+    {
+      "Key": "StormcallerRod", "Kind": "Weapon", "Name": "Stormcaller Rod", "Price": 6000,
+      "Description": "A copper rod that crackles in the rain. Every fourth hit calls a little lightning down on the monster.",
+      "Sprite": "weapon-stormcaller-rod",
+      "WeaponType": 3, "MinDamage": 80, "MaxDamage": 100, "Speed": 0, "Knockback": 1, "CritChance": 0.04, "CritMultiplier": 3, "Precision": 0,
+      "Effect": "storm-bolt",
+      "Recipe": { "DrizzleBarometer": 1, "RodTip": 1, "GrindstoneHeart": 1, "337": 2, "EliteEssence": 8 }
+    },
+    {
+      "Key": "GaloshesOfDoom", "Kind": "Boots", "Name": "Galoshes of Doom", "Price": 2500,
+      "Description": "Heavy yellow galoshes. Puddles are no match for you.",
+      "Sprite": "boots-galoshes-of-doom",
+      "Defense": 5, "Immunity": 6, "BootsColor": 4,
+      "Recipe": { "DrizzleBarometer": 1, "DishFragment": 1, "787": 1 }
+    },
+    {
+      "Key": "WeatherGoggles", "Kind": "Hat", "Name": "Weather Goggles", "Price": 1200,
+      "Description": "Brass goggles with little rain gauges on the side. You can see the forecast. Probably.",
+      "Sprite": "hat-weather-goggles",
+      "Recipe": { "DrizzleBarometer": 1, "DishFragment": 1 }
+    },
+    {
+      "Key": "MountedEngine", "Kind": "Furniture", "Name": "Mounted Weather Engine", "Price": 3500,
+      "Description": "The Engine's dial on a plaque, with Drizzle's umbrella hung under it. Hang it on a wall.",
+      "Sprite": "wall-trophy-drizzle", "Width": 3, "Height": 2,
+      "Recipe": { "DrizzleBarometer": 1, "787": 1, "EliteEssence": 5 }
+    }
+  ]
+}

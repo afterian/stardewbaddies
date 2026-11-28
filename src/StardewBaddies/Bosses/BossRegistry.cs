@@ -49,5 +49,8 @@ internal sealed class BossRegistry
     /// <summary>A helper walking to a boss's meter (a beaver apprentice): our code moves it.</summary>
     public static bool IsCarrier(Monster m) => m.modData.ContainsKey(Ids.KeyCarrierOf);
 
+    /// <summary>A boss's partner (Doctor Drizzle): our code moves it, the boss's art draws it.</summary>
+    public static bool IsPartner(Monster m) => m.modData.ContainsKey(Ids.KeyPartnerOf);
+
     public BossDef? DefOf(Monster m) => m.modData.TryGetValue(Ids.KeyBoss, out string id) ? Get(id) : null;
 }

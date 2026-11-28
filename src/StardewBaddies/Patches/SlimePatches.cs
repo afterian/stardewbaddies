@@ -56,11 +56,21 @@ internal static class SlimePatches
         }
     }
 
-    private static bool SkipForBoss(Monster __instance) => !BossRegistry.IsBoss(__instance) && !BossRegistry.IsDecoy(__instance) && !BossRegistry.IsCarrier(__instance);
+    private static bool SkipForBoss(Monster __instance) => !BossRegistry.IsBoss(__instance) && !BossRegistry.IsDecoy(__instance) && !BossRegistry.IsCarrier(__instance) && !BossRegistry.IsPartner(__instance);
 
     private static bool TakeDamagePrefix(GreenSlime __instance, ref int damage, ref int __result, out double __state, Farmer who)
     {
         __state = 1;
+        if (BossRegistry.IsPartner(__instance))
+        {
+            // The partner: shielded from the front by an open umbrella, out of reach while flying.
+            if (manager.ControllerForPartner(__instance) is { } owner && !owner.PartnerTakesHit(who))
+            {
+                __result = -1;
+                return false;
+            }
+            return true;
+        }
         if (!BossRegistry.IsBoss(__instance))
             return true;
         var c = manager.ControllerFor(__instance);
@@ -88,6 +98,7 @@ internal static class SlimePatches
         var c = manager.ControllerFor(__instance);
         if (c == null)
             return;
+        c.GuardDeath();
         c.OnHit(who);
         // Spark where the hit landed: on the body, on the side facing the player. Gold when the hit got a bonus
         // (recovery or stagger), so players learn when to swing.
@@ -105,6 +116,8 @@ internal static class SlimePatches
             }
             if (BossRegistry.IsDecoy(__instance))
                 return !renderer.DrawDecoy(__instance, b);
+            if (BossRegistry.IsPartner(__instance))
+                return !renderer.DrawPartner(__instance, b);
             return !renderer.DrawAdd(__instance, b);
         }
         catch (Exception ex)

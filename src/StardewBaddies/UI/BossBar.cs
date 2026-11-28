@@ -86,6 +86,9 @@ internal sealed class BossBar
         if (v.HasMeter && v.Def.Meter is { } md)
             DrawMeter(b, v, md, centerX, y + 16 * BarScale + 9 * BarScale + 6);
 
+        if (v.Def.Partner is { } pd)
+            DrawPartner(b, v, pd, centerX, y + 16 * BarScale + 9 * BarScale + 6);
+
         double hp = Math.Clamp(m.Health / (double)Math.Max(1, v.MaxHealth), 0, 1);
         double poise = Math.Clamp(v.Poise, 0, 1);
         bool opening = v.Beat == Beat.Recovery || v.State is BossState.Staggered or BossState.Held;
@@ -108,6 +111,27 @@ internal sealed class BossBar
         var staggerBox = new Rectangle(centerX - sw / 2, healthBox.Bottom + 2, sw, StaggerFrame.Height * BarScale);
         var sInner = NineSlice(b, stagger, StaggerFrame, 4, 3, 4, 3, staggerBox, BarScale);
         Bar(b, stagger, StaggerTrack, StaggerFill, sInner, poise, BarScale);
+    }
+
+    /// <summary>The partner's name and a thin health bar under the boss's bars, then the weather dial's forecast.</summary>
+    private static void DrawPartner(SpriteBatch b, BossView v, Core.Bosses.PartnerDef pd, int centerX, int y)
+    {
+        const int barW = 200, barH = 10;
+        string label = v.Down == "partner" ? $"{pd.Name} (down)" : pd.Name;
+        Vector2 ls = Game1.smallFont.MeasureString(label);
+        int x = centerX - (int)(ls.X + 8 + barW) / 2;
+        Utility.drawTextWithShadow(b, label, Game1.smallFont, new Vector2(x, y), Game1.textColor);
+        x += (int)ls.X + 8;
+        int by = y + (int)ls.Y / 2 - barH / 2;
+        b.Draw(Game1.staminaRect, new Rectangle(x - 2, by - 2, barW + 4, barH + 4), new Color(60, 20, 20));
+        double hp = v.PartnerMax > 0 ? Math.Clamp(v.PartnerHealth / (double)v.PartnerMax, 0, 1) : 0;
+        b.Draw(Game1.staminaRect, new Rectangle(x, by, (int)(barW * hp), barH), new Color(200, 60, 60));
+        if (!v.HasWeather || v.Weather.Count == 0)
+            return;
+        string sky = $"Weather: {string.Join(" + ", v.Weather)}   Next: {string.Join(" + ", v.NextWeather)}";
+        Vector2 ss = Game1.smallFont.MeasureString(sky);
+        Color c = v.WeatherWarn && (int)(Now / 300) % 2 == 0 ? new Color(250, 230, 140) : new Color(170, 210, 240);
+        Utility.drawTextWithShadow(b, sky, Game1.smallFont, new Vector2(centerX - ss.X / 2, y + ls.Y + 4), c);
     }
 
     /// <summary>The boss's meter under the bars: its icon, name and a small fill bar, flashing when it's full.</summary>

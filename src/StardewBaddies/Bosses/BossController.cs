@@ -16,7 +16,7 @@ namespace StardewBaddies.Bosses;
 /// Runs one live boss on the host: steps its brain, moves it, places and fires danger zones, spawns adds, and writes
 /// its state to modData so every player draws the same thing.
 /// </summary>
-internal sealed class BossController
+internal sealed partial class BossController
 {
     private const int Tile = Game1.tileSize;
 
@@ -138,6 +138,9 @@ internal sealed class BossController
         Monster.modData[Ids.KeyHoldScale] = difficulty.HoldScale.ToString(System.Globalization.CultureInfo.InvariantCulture);
         Patches.HitBoxPatch.Ensure(Monster, def);
         location.characters.Add(Monster);
+        SetUpPartner(tile, players);
+        if (def.Weather != null)
+            weather = new WeatherClock(def.Weather);
         Write(force: true);
     }
 
@@ -146,9 +149,11 @@ internal sealed class BossController
     {
         get
         {
-            if (InAir)
-                return 0; // up in the air or underground: nothing to hit
+            if (InAir || engineDown)
+                return 0; // up in the air or underground (or broken down): nothing to hit
             double m = Brain.DamageTakenMultiplier;
+            if (SunOut)
+                m *= Def.Weather!.SunDamageTaken; // overheating
             // High tide: the body is out of reach. Full damage only while it's open (a tentacle down after an attack).
             bool open = Brain.State is BossState.Held or BossState.Staggered || Brain.Beat == Beat.Recovery;
             if (tide is { IsLow: false } && !open)
@@ -162,7 +167,7 @@ internal sealed class BossController
         && Brain.Beat < Beat.Recovery;
 
     /// <summary>Up in the air or underground: swings at the empty spot don't even clank.</summary>
-    public bool Untouchable => InAir;
+    public bool Untouchable => InAir || engineDown;
 
     /// <summary>True while a wing shield (or the like) turns hits away.</summary>
     public bool Shielding => Brain.State == BossState.Attacking && Brain.Current is { Shielded: true } && Brain.Beat < Beat.Recovery;
@@ -297,14 +302,16 @@ internal sealed class BossController
 
         CheckAdds();
         UpdateDecoys();
+        CheckPartnerAlive();
         if (Monster.Health <= 0 || !Location.characters.Contains(Monster))
         {
             if (grabbed != null)
                 ReleaseGrab(null);
             RemoveDecoys();
             RemoveCarriers();
+            RemovePartner();
             Brain.Kill();
-            if (Art is { } art && art.States.TryGetValue("Dead", out string? death))
+            if (!engineDown && Art is { } art && art.States.TryGetValue("Dead", out string? death))
             {
                 if (Def.Members.Count == 0)
                     arts.Broadcast(Location, art, death, BossRenderer.Ground(Monster));
@@ -317,7 +324,8 @@ internal sealed class BossController
 
         clockMs += elapsedMs;
         Farmer? target = NearestFarmer(out double distance);
-        double health = Monster.Health / (double)Math.Max(1, Monster.MaxHealth);
+        double health = CombinedHealth();
+        UpdateWeather(elapsedMs);
         foreach (var ev in Brain.Step(elapsedMs, target == null ? 999 : distance, health))
             Handle(ev, target);
 
@@ -328,6 +336,7 @@ internal sealed class BossController
         UpdateHiding();
         CheckSnare();
         UpdateGrab();
+        UpdatePartner(elapsedMs);
 
         if (Brain.ZoneTracking && target != null)
             AimZones(Brain.Current!, target, keepSpread: true);
@@ -335,14 +344,14 @@ internal sealed class BossController
         UpdateDash();
         bool dashing = dashFrom != null;
         // Openings (stuck, resting, eating, snared) are safe to stand next to.
-        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking or BossState.Held || InAir || dashing || SafeCentre ? 0 : contactDamage;
+        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking or BossState.Held || InAir || dashing || SafeCentre || engineDown ? 0 : contactDamage;
 
         bool wasMoving = moving;
         double reach = Def.HitWidth > 0 ? Def.HitWidth / 2 + 0.5 : 1.5;
         if (Brain.State == BossState.Held && Brain.HeldKind == Holds.LureWalk)
             moving = true; // UpdateLure walks him
         else
-            moving = Brain.CanMove && target != null && distance > reach && MoveToward(target, elapsedMs);
+            moving = !engineDown && Brain.CanMove && target != null && distance > reach && MoveToward(target, elapsedMs);
 
         Write(force: moving != wasMoving);
     }
@@ -350,7 +359,7 @@ internal sealed class BossController
     /// <summary>The belly-flop's airborne part: the body leaves its spot and lands on the zone.</summary>
     private Core.Art.ArtDef? Art => arts.For(Def.Id);
 
-    private bool InAir => Brain.State == BossState.Attacking && Brain.Current?.Zone.Tracks == true
+    private bool InAir => !partnerLed && Brain.State == BossState.Attacking && Brain.Current?.Zone.Tracks == true
         && Brain.Beat is Beat.Track or Beat.Hold;
 
     private void Handle(BrainEvent ev, Farmer? target)
@@ -367,7 +376,10 @@ internal sealed class BossController
                 int lastDir = zoneDir;
                 ClearZones();
                 lead = PickLead(ev.Attack!);
+                partnerLed = partner != null && !partnerDown && (engineDown || string.Equals(ev.Attack!.Lead, Def.Partner!.Id, StringComparison.OrdinalIgnoreCase));
                 interruptHits = 0;
+                if (ev.Attack!.Announce != null)
+                    Game1.addHUDMessage(new HUDMessage(string.Format(ev.Attack.Announce, ShortName, Def.Partner?.Name ?? ShortName)) { noIcon = true });
                 if (ev.Attack!.Lines.Count > 0)
                     Game1.addHUDMessage(new HUDMessage($"{ShortName}: \"{ev.Attack.Lines[random.Next(ev.Attack.Lines.Count)]}\"") { noIcon = true });
                 if (ev.Attack!.Zone.OnSelf || target == null)
@@ -379,11 +391,18 @@ internal sealed class BossController
                     else if (target != null)
                         zoneDir = DirectionTo(target, ev.Attack);
                     if (target != null && !ev.Attack.AimRandom && ev.Attack.Turn == null)
-                        Monster.FacingDirection = zoneDir;
+                    {
+                        if (partnerLed)
+                            partner!.FacingDirection = zoneDir;
+                        else
+                            Monster.FacingDirection = zoneDir;
+                    }
                     zoneCenters.Add(SelfTile());
                 }
                 else
                     AimZones(ev.Attack, target, keepSpread: false);
+                if (ev.Attack.Chain)
+                    ChainZones();
                 if (ev.Attack.Rocks > 0)
                     RaiseRocks(ev.Attack);
                 if (ev.Attack.SafeSpots > 0)
@@ -429,6 +448,7 @@ internal sealed class BossController
             case BrainEventKind.AttackEnded:
                 ClearZones();
                 lead = null;
+                partnerLed = false;
                 if (grabbed != null)
                     ReleaseGrab(null);
                 break;
@@ -529,6 +549,8 @@ internal sealed class BossController
     /// <summary>The tile a self-centred zone starts from: the boss, or the member doing the attack.</summary>
     private Point SelfTile()
     {
+        if (partnerLed && partner != null)
+            return partner.TilePoint;
         Point t = Monster.TilePoint;
         if (lead != null)
             t.X += (int)Math.Round(lead.Offset);
@@ -582,7 +604,10 @@ internal sealed class BossController
         if ((attack.Zone.Tracks || attack.MoveToZone) && zoneCenters.Count > 0)
         {
             // Belly-flop lands on the locked spot; a dive surfaces there; a blink reappears there.
-            Monster.Position = Clamp(new Vector2(zoneCenters[0].X * Tile, zoneCenters[0].Y * Tile));
+            if (partnerLed && partner != null)
+                partner.Position = Clamp(new Vector2(zoneCenters[0].X * Tile, zoneCenters[0].Y * Tile));
+            else
+                Monster.Position = Clamp(new Vector2(zoneCenters[0].X * Tile, zoneCenters[0].Y * Tile));
             Location.playSound(attack.Dive ? "waterSlosh" : attack.MoveToZone ? "wand" : "slimedead");
             if (!hasArt)
                 Game1.Multiplayer.broadcastSprites(Location, new TemporaryAnimatedSprite(44, Monster.Position, Color.SaddleBrown, 10) { interval = 60f });
@@ -668,6 +693,9 @@ internal sealed class BossController
 
         if (attack.Decoys > 0)
             SpawnDecoys(attack);
+
+        if (attack.LeavesMark != null || attack.Dries)
+            WeatherMarks(attack, tiles);
 
         if (big)
         {
@@ -1669,7 +1697,7 @@ internal sealed class BossController
 
     private void PushAway(Farmer f, int strength)
     {
-        Vector2 d = f.getStandingPosition() - Monster.getStandingPosition();
+        Vector2 d = f.getStandingPosition() - (partnerLed && partner != null ? partner.getStandingPosition() : Monster.getStandingPosition());
         if (d == Vector2.Zero) d = new Vector2(0, 1);
         d.Normalize();
         f.setTrajectory((int)(d.X * strength), (int)(-d.Y * strength));
@@ -1736,7 +1764,8 @@ internal sealed class BossController
 
     private int DirectionTo(Farmer target, AttackDef? attack = null)
     {
-        Vector2 d = target.getStandingPosition() - Monster.getStandingPosition();
+        Vector2 from = partnerLed && partner != null ? partner.getStandingPosition() : Monster.getStandingPosition();
+        Vector2 d = target.getStandingPosition() - from;
         if (attack?.Axis == "Vertical")
             return d.Y > 0 ? 2 : 0;
         if (attack?.Axis == "Horizontal")
@@ -1809,7 +1838,8 @@ internal sealed class BossController
             data[Ids.KeyBroken] = Parts.BrokenList;
         data[Ids.KeyDashFrom] = dashFrom is { } f ? FormattableString.Invariant($"{f.X + 32},{f.Y + 32}") : "";
         data[Ids.KeyHeld] = Brain.State == BossState.Held ? Brain.HeldKind : "";
-        data[Ids.KeyLead] = lead?.Id ?? "";
+        data[Ids.KeyLead] = partnerLed ? Def.Partner!.Id : lead?.Id ?? "";
+        WritePartner(data);
         data[Ids.KeyHeldMs] = Brain.HeldMs.ToString();
         if (tide != null)
             data[Ids.KeyTide] = FormattableString.Invariant($"{(tide.IsLow ? "low" : "high")},{(tide.Warning ? "warn" : "")},{(int)(tide.Progress(Brain.Phase) * 100)},{(int)(home.X / Tile)},{(int)(home.Y / Tile)}");

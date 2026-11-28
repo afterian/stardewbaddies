@@ -1,0 +1,254 @@
+{
+  "frame_order": {
+    "drizzle-weather-dial.png": [
+      "Rain",
+      "Storm",
+      "Wind",
+      "Sun"
+    ]
+  },
+  "notes": {
+    "drizzle-lightning.png": "Vertical native strip cell. Stretch/rotate between targets. Top and bottom center are x=7.",
+    "clues": "Two quiet alternating variants each."
+  },
+  "assets": {
+    "drizzle-lightning.png": {
+      "row": "18.18",
+      "cell": [
+        16,
+        64
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "loop": false,
+      "sha256": "55f500c98b71453f9da534b33d055362196753c1489919e1450cc815eda884a1"
+    },
+    "drizzle-rain-burst.png": {
+      "row": "18.22",
+      "cell": [
+        32,
+        32
+      ],
+      "size": [
+        128,
+        32
+      ],
+      "frames": 4,
+      "loop": false,
+      "sha256": "9fa7af2d6b7dec836242ef953e4b03f9b26358cfc0a0dee7cbcc7266b4b1e705"
+    },
+    "drizzle-twister.png": {
+      "row": "18.30",
+      "cell": [
+        32,
+        48
+      ],
+      "size": [
+        192,
+        48
+      ],
+      "frames": 6,
+      "loop": true,
+      "sha256": "04b96dc7e24fd8f48f648054c1f4cb7dfd3b9e05bf5d81a07baba3033477eb1a"
+    },
+    "drizzle-puddle-bomb.png": {
+      "row": "18.34",
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "sha256": "c5ce32c9e9bf6253f4f58c96661350755f1db01bdf23e4a79600256d02d40cbf"
+    },
+    "drizzle-big-puddle.png": {
+      "row": "18.35",
+      "cell": [
+        48,
+        32
+      ],
+      "size": [
+        96,
+        32
+      ],
+      "frames": 2,
+      "loop": true,
+      "sha256": "e3f390377ce7a5781256b8370bd30e907ac3bab32d07b76624d76aa6ef3629f1"
+    },
+    "drizzle-jet-puff.png": {
+      "row": "18.39",
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        48,
+        16
+      ],
+      "frames": 3,
+      "loop": false,
+      "sha256": "aad651a02792dcd511ece5cbe42f2126ab592e4d09073b4c7d57d6b355392470"
+    },
+    "drizzle-weather-dial.png": {
+      "row": "18.40",
+      "cell": [
+        32,
+        32
+      ],
+      "size": [
+        128,
+        32
+      ],
+      "frames": 4,
+      "loop": false,
+      "sha256": "c3807f8c51ccd2b26b11ac4621d79197d67522f4d2a511d38d00a9e165d04655"
+    },
+    "drizzle-wind-arrows.png": {
+      "row": "18.41",
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "sha256": "3b1aa943af842f523a76381704ac85aeeada247aae795101740a67dc4053fa6d"
+    },
+    "drizzle-sun-glare.png": {
+      "row": "18.42",
+      "cell": [
+        64,
+        64
+      ],
+      "size": [
+        128,
+        64
+      ],
+      "frames": 2,
+      "loop": true,
+      "sha256": "5848c732d986c4966e4d3f90a9cc8645314ec6f7723838bc00f17d708e1c44a3"
+    },
+    "drizzle-puddle.png": {
+      "row": "18.43",
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        32,
+        16
+      ],
+      "frames": 2,
+      "loop": true,
+      "sha256": "f49119e3c049bd15675ef71c09fa10dadcbfe582cbf3b906621926ec84648add"
+    },
+    "drizzle-repair-sparkle.png": {
+      "row": "18.47",
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "sha256": "7f14bd9c3fae09a527a0491a57190d97f4d3894faaf605897757c10e23edb48f"
+    },
+    "drizzle-part-break.png": {
+      "row": "18.54",
+      "cell": [
+        32,
+        32
+      ],
+      "size": [
+        160,
+        32
+      ],
+      "frames": 5,
+      "loop": false,
+      "sha256": "c72af059b2a22fd884861e2fd65b8eca6cd396f7c396bd603160225e8957cdea"
+    },
+    "drizzle-raincloud.png": {
+      "row": "18.55",
+      "cell": [
+        48,
+        32
+      ],
+      "size": [
+        192,
+        32
+      ],
+      "frames": 4,
+      "loop": true,
+      "sha256": "912c47d72577197f5a2f79d2e42ec7269b67e612cea315dd04ef2e5bc9d25284"
+    },
+    "clue-puddle.png": {
+      "row": "18.56",
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        32,
+        16
+      ],
+      "frames": 2,
+      "loop": false,
+      "sha256": "a8be9f85f678c2ebfbfcb08a990ab41c71f432032b723be3411345cb51c843f4"
+    },
+    "clue-wet-footprint.png": {
+      "row": "18.57",
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        32,
+        16
+      ],
+      "frames": 2,
+      "loop": false,
+      "sha256": "1de7de53235df314275038a80660356f894488719001f6b27a7b36c67b991f44"
+    },
+    "drizzle-mood-fx-enraged.png": {
+      "row": "18.58",
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "sha256": "0b27a5d9db941c0d8800a7953bbac3fc240ef4a3eb1a07803886537ed7ada33c"
+    },
+    "drizzle-mood-fx-exhausted.png": {
+      "row": "18.58",
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "sha256": "c9521eb345363c02aa660ba69530a64ef8de5bab45994862d9cca09427ae238f"
+    }
+  }
+}

@@ -1,0 +1,9975 @@
+{
+  "contract": "Batch 18 native body, Doctor, parts, effects, clues and rewards. No runtime install.",
+  "engine_origin": [
+    24,
+    63
+  ],
+  "doctor_origin": [
+    16,
+    47
+  ],
+  "facings": "front=down, side=right; mirror side for left; use side for up",
+  "part_pose": [
+    "level",
+    "lowered",
+    "raised",
+    "tilted back"
+  ],
+  "timing_note": "One-shots stretch to gameplay beat. Gadget hold has three authored cels to display all three gadgets. Weather cycles every 15000 ms.",
+  "assets": {
+    "drizzle-graze": {
+      "file": "engine/drizzle-graze.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        460,
+        420,
+        460,
+        500
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "28fb651ed987fea393ac9a4ff49c3aa8ec8d28211e57bbe15e65c99057f9c1e1",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            25,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              31,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              31,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            38
+          ]
+        }
+      ]
+    },
+    "drizzle-graze-doctor": {
+      "file": "doctor/drizzle-graze-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        460,
+        420,
+        460,
+        500
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "8a39d0e2676f1bea39690542022db99a27881605e0379eab2a565dbaff375e1b",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            16,
+            1
+          ],
+          "hand": [
+            6,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-graze-side": {
+      "file": "engine/drizzle-graze-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        460,
+        420,
+        460,
+        500
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "1046fc2d775680669c78738b911611559d65347ba9f2e1f3918ead4060e957ed",
+      "cels": [
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            25,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              31,
+              1
+            ],
+            "lightning-rod": [
+              44,
+              31,
+              1
+            ]
+          },
+          "dial": [
+            25,
+            38
+          ]
+        }
+      ]
+    },
+    "drizzle-graze-doctor-side": {
+      "file": "doctor/drizzle-graze-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        460,
+        420,
+        460,
+        500
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "fadea9ce812fd62dec71772591083624038dc99c197987b01c7641090f227f7c",
+      "cels": [
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            16,
+            1
+          ],
+          "hand": [
+            7,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-startled": {
+      "file": "engine/drizzle-startled.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 5,
+      "frame_ms": [
+        240,
+        250,
+        300,
+        330,
+        380
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "f0e940f7f5a464e192c250b5ccf62a84ceb9ecefc8d2aae01c130a1ea9a141e4",
+      "cels": [
+        {
+          "head": [
+            24,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-startled-doctor": {
+      "file": "doctor/drizzle-startled-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 5,
+      "frame_ms": [
+        240,
+        250,
+        300,
+        330,
+        380
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "7fe8da2167d7db9d5a0d7aea86152047cd9935c3d2ac66257bec713611076aac",
+      "cels": [
+        {
+          "head": [
+            16,
+            15,
+            1
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            2
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-idle": {
+      "file": "engine/drizzle-idle.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        200,
+        190,
+        200,
+        180
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "cd643d114473e3f6ef94679e5571449d6629f028482272f684c28ed86175aed4",
+      "cels": [
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        }
+      ]
+    },
+    "drizzle-idle-doctor": {
+      "file": "doctor/drizzle-idle-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        200,
+        190,
+        200,
+        180
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "6a54f2733fa9b1aab113bab6d1ed1653af94ed7c5ce98a80acc6ce7658fa0d5b",
+      "cels": [
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            2
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        }
+      ]
+    },
+    "drizzle-idle-side": {
+      "file": "engine/drizzle-idle-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        200,
+        190,
+        200,
+        180
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "c48282eddd3efedde970e1496a6dd5f7e04962963de44d8309bfbd67a97a31c8",
+      "cels": [
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        }
+      ]
+    },
+    "drizzle-idle-doctor-side": {
+      "file": "doctor/drizzle-idle-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        200,
+        190,
+        200,
+        180
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "4253ef7cdf12748647e80f45d352f7528db60bb34f40eb18ac23f33666990c56",
+      "cels": [
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            2
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        }
+      ]
+    },
+    "drizzle-walk": {
+      "file": "engine/drizzle-walk.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "frame_ms": [
+        92,
+        90,
+        96,
+        92,
+        96,
+        100
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "d822fc42651ab1fc6ab077f11639a0dcbcdb4cb386e2eceb463bc6bd9e1c5772",
+      "cels": [
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        }
+      ]
+    },
+    "drizzle-walk-doctor": {
+      "file": "doctor/drizzle-walk-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "frame_ms": [
+        92,
+        90,
+        96,
+        92,
+        96,
+        100
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "6434e51d47f4d6322fe95b5f58d0f0ab79a39e3433e688cb029d70d721d26a3d",
+      "cels": [
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        }
+      ]
+    },
+    "drizzle-walk-side": {
+      "file": "engine/drizzle-walk-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "frame_ms": [
+        92,
+        90,
+        96,
+        92,
+        96,
+        100
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "254d8456f26a4de45136f476102695d3678c5344acf59996add86af01e676396",
+      "cels": [
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        }
+      ]
+    },
+    "drizzle-walk-doctor-side": {
+      "file": "doctor/drizzle-walk-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "frame_ms": [
+        92,
+        90,
+        96,
+        92,
+        96,
+        100
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "ebb59f28d0f84cfcca75feb608a20cd231a831b4ebb20376552252f705df250b",
+      "cels": [
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        }
+      ]
+    },
+    "drizzle-hurt": {
+      "file": "engine/drizzle-hurt.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        120,
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "2466bd6e7da88fa39fefdb8a223a0738c24c92b75a5b0aa7064fafea310998b5",
+      "cels": [
+        {
+          "head": [
+            24,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        }
+      ]
+    },
+    "drizzle-hurt-doctor": {
+      "file": "doctor/drizzle-hurt-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        120,
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "2eee23ce2dc14f50ba84573b136ef89f868cec9ac1cc52601d05d1479c30b4cf",
+      "cels": [
+        {
+          "head": [
+            16,
+            15,
+            1
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        }
+      ]
+    },
+    "drizzle-flinch": {
+      "file": "engine/drizzle-flinch.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        290,
+        330,
+        390,
+        490
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "a1895b345672f6b95b3153f57d2f8faca948df2283fb9b361396bb3c70f7b2fc",
+      "cels": [
+        {
+          "head": [
+            24,
+            25,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              31,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              31,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            38
+          ]
+        },
+        {
+          "head": [
+            24,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            32
+          ]
+        },
+        {
+          "head": [
+            24,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        },
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        }
+      ]
+    },
+    "drizzle-flinch-doctor": {
+      "file": "doctor/drizzle-flinch-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        290,
+        330,
+        390,
+        490
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "c98c464a4daeac126cb194486c5d9d7cc5cf346b50585a29893ab5792845af7d",
+      "cels": [
+        {
+          "head": [
+            16,
+            16,
+            1
+          ],
+          "hand": [
+            6,
+            32
+          ]
+        },
+        {
+          "head": [
+            16,
+            10,
+            2
+          ],
+          "hand": [
+            6,
+            26
+          ]
+        },
+        {
+          "head": [
+            16,
+            15,
+            1
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        },
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        }
+      ]
+    },
+    "drizzle-stagger": {
+      "file": "engine/drizzle-stagger.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        260,
+        260,
+        260,
+        260
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "78f5861a5386d997ce9f0d8e69a0adcccfee4a463308687c7e541b8f4e0308ff",
+      "cels": [
+        {
+          "head": [
+            24,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            25,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              31,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              31,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            38
+          ]
+        },
+        {
+          "head": [
+            24,
+            25,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              31,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              31,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            38
+          ]
+        }
+      ]
+    },
+    "drizzle-stagger-doctor": {
+      "file": "doctor/drizzle-stagger-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        260,
+        260,
+        260,
+        260
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "86fab142a20743112655fa6baa0deb9d70a6da30b857f1fd1ed4b8005f5c8af3",
+      "cels": [
+        {
+          "head": [
+            16,
+            15,
+            1
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            16,
+            1
+          ],
+          "hand": [
+            6,
+            32
+          ]
+        },
+        {
+          "head": [
+            16,
+            16,
+            1
+          ],
+          "hand": [
+            6,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-phase-roar": {
+      "file": "engine/drizzle-phase-roar.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "frame_ms": [
+        230,
+        260,
+        300,
+        380,
+        390,
+        440
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "849bc45e4a35df21481d60e7599b371a56eac2c8b016185d0bc1613bdb545bf9",
+      "cels": [
+        {
+          "head": [
+            24,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-phase-roar-doctor": {
+      "file": "doctor/drizzle-phase-roar-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "frame_ms": [
+        230,
+        260,
+        300,
+        380,
+        390,
+        440
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "b3327acca62e10801910b31b631a2ef29d9296d268d852af63fa8ecdb7285fb6",
+      "cels": [
+        {
+          "head": [
+            16,
+            15,
+            1
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            2
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-relocate": {
+      "file": "engine/drizzle-relocate.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "frame_ms": [
+        95,
+        92,
+        96,
+        94,
+        95,
+        105
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "254d8456f26a4de45136f476102695d3678c5344acf59996add86af01e676396",
+      "cels": [
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        }
+      ]
+    },
+    "drizzle-relocate-doctor": {
+      "file": "doctor/drizzle-relocate-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "frame_ms": [
+        95,
+        92,
+        96,
+        94,
+        95,
+        105
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "ebb59f28d0f84cfcca75feb608a20cd231a831b4ebb20376552252f705df250b",
+      "cels": [
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        }
+      ]
+    },
+    "drizzle-death": {
+      "file": "engine/drizzle-death.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 8,
+      "frame_ms": [
+        140,
+        155,
+        175,
+        190,
+        220,
+        245,
+        325,
+        440
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "c2acf8f82bed1c060bcbfb830e06e6385d06bab9a93d0e9964b9fadff592a03f",
+      "cels": [
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        },
+        {
+          "head": [
+            24,
+            25,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              31,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              31,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            38
+          ]
+        },
+        {
+          "head": [
+            24,
+            25,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              31,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              31,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            38
+          ]
+        },
+        {
+          "head": [
+            24,
+            25,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              31,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              31,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            38
+          ]
+        },
+        {
+          "head": [
+            24,
+            26,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              32,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              32,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            39
+          ]
+        },
+        {
+          "head": [
+            24,
+            26,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              32,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              32,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            39
+          ]
+        }
+      ]
+    },
+    "drizzle-death-doctor": {
+      "file": "doctor/drizzle-death-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 8,
+      "frame_ms": [
+        140,
+        155,
+        175,
+        190,
+        220,
+        245,
+        325,
+        440
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "8c46c0141d3b149abc30a4d799f5cf70be198b62df1ee3ec777b2a7a929528ab",
+      "cels": [
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            15,
+            1
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        },
+        {
+          "head": [
+            16,
+            16,
+            1
+          ],
+          "hand": [
+            6,
+            32
+          ]
+        },
+        {
+          "head": [
+            16,
+            16,
+            1
+          ],
+          "hand": [
+            6,
+            32
+          ]
+        },
+        {
+          "head": [
+            16,
+            16,
+            1
+          ],
+          "hand": [
+            6,
+            32
+          ]
+        },
+        {
+          "head": [
+            16,
+            17,
+            1
+          ],
+          "hand": [
+            6,
+            33
+          ]
+        },
+        {
+          "head": [
+            16,
+            17,
+            1
+          ],
+          "hand": [
+            6,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-enraged-idle": {
+      "file": "engine/drizzle-enraged-idle.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "92ed58f1e435e4097cca76e112a34223f833ed28b8d141fc9d87126338c0290f",
+      "cels": [
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-enraged-idle-doctor": {
+      "file": "doctor/drizzle-enraged-idle-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "55a974141d9c05bd10b7e79ee959ef614d1355b60a4e20e3af9e9721819d7cb5",
+      "cels": [
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            2
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-enraged-idle-side": {
+      "file": "engine/drizzle-enraged-idle-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "f4260436ebfaf1d11a9845b4153ba186557cafffd1b307dda97e55bdcca3f4b8",
+      "cels": [
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-enraged-idle-doctor-side": {
+      "file": "doctor/drizzle-enraged-idle-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "d859e1e06d6f03c8aeb6a06fcbbf65d8158f7ccb65c6d9b809c5315a724b550a",
+      "cels": [
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            2
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-enraged-walk": {
+      "file": "engine/drizzle-enraged-walk.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "frame_ms": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "ab67633aaafeff7f182ed1961c6e274be555018abc20d51697f5a58f3c6eb4c1",
+      "cels": [
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        }
+      ]
+    },
+    "drizzle-enraged-walk-doctor": {
+      "file": "doctor/drizzle-enraged-walk-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "frame_ms": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "cdf30a7a6f60012d6f2cc7807f491c4a1ca1c744efb8fc37ceb16085ff1ac09d",
+      "cels": [
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            2
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        }
+      ]
+    },
+    "drizzle-enraged-walk-side": {
+      "file": "engine/drizzle-enraged-walk-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "frame_ms": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "2e56df0080b8a6834fcd10441badacf367a8a0fbbbdc69084a07dd156651299e",
+      "cels": [
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        }
+      ]
+    },
+    "drizzle-enraged-walk-doctor-side": {
+      "file": "doctor/drizzle-enraged-walk-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "frame_ms": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "5fb9dede4079df4c85182d35d9dd384addce64b1f010030726eee4524abdba85",
+      "cels": [
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            2
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        }
+      ]
+    },
+    "drizzle-exhausted-idle": {
+      "file": "engine/drizzle-exhausted-idle.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        310,
+        310,
+        310,
+        310
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "5afcea3d5556b1f5d1ed4420409ac37d5b0e13f7b7c46508a6a0ee12f2fd24db",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            23,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        },
+        {
+          "head": [
+            24,
+            24,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        }
+      ]
+    },
+    "drizzle-exhausted-idle-doctor": {
+      "file": "doctor/drizzle-exhausted-idle-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        310,
+        310,
+        310,
+        310
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "4d46102a0c6283e8bc9cfb7ff377ce2480ea326aba12702bb536679f938b4d4f",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            14,
+            1
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            15,
+            1
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        },
+        {
+          "head": [
+            16,
+            15,
+            0
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        }
+      ]
+    },
+    "drizzle-exhausted-idle-side": {
+      "file": "engine/drizzle-exhausted-idle-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        310,
+        310,
+        310,
+        310
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "ad60cd83f2323c00d331d5a078c6463ccfe60a5c055b2ebe3d269ea42da2711a",
+      "cels": [
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            23,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              1
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              1
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              44,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            25,
+            37
+          ]
+        },
+        {
+          "head": [
+            25,
+            24,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              30,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              30,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            37
+          ]
+        }
+      ]
+    },
+    "drizzle-exhausted-idle-doctor-side": {
+      "file": "doctor/drizzle-exhausted-idle-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        310,
+        310,
+        310,
+        310
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "a10800160aa9fb169ea1d4f4eae080b7c255aa87ab3a842483600a70dea21900",
+      "cels": [
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            14,
+            1
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            15,
+            1
+          ],
+          "hand": [
+            7,
+            31
+          ]
+        },
+        {
+          "head": [
+            17,
+            15,
+            0
+          ],
+          "hand": [
+            7,
+            31
+          ]
+        }
+      ]
+    },
+    "drizzle-exhausted-walk": {
+      "file": "engine/drizzle-exhausted-walk.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "frame_ms": [
+        138,
+        138,
+        138,
+        138,
+        138,
+        138
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "1488f1e906ccb850eafed470570abca2dba7442842f93606cb947147d85642f7",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            24,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        },
+        {
+          "head": [
+            24,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-exhausted-walk-doctor": {
+      "file": "doctor/drizzle-exhausted-walk-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "frame_ms": [
+        138,
+        138,
+        138,
+        138,
+        138,
+        138
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "d961b58f9158f2c1997433df592609fe3971664f2c84a8f5e45cda7db90a816d",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            15,
+            0
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        },
+        {
+          "head": [
+            16,
+            15,
+            1
+          ],
+          "hand": [
+            6,
+            31
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-exhausted-walk-side": {
+      "file": "engine/drizzle-exhausted-walk-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "frame_ms": [
+        138,
+        138,
+        138,
+        138,
+        138,
+        138
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "dcc5e6a294784a42e513eb83100b5c2c0801820ee7374805b82bcdb8b812f462",
+      "cels": [
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            24,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              30,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              30,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            37
+          ]
+        },
+        {
+          "head": [
+            25,
+            24,
+            1
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              30,
+              1
+            ],
+            "lightning-rod": [
+              44,
+              30,
+              1
+            ]
+          },
+          "dial": [
+            25,
+            37
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-exhausted-walk-doctor-side": {
+      "file": "doctor/drizzle-exhausted-walk-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "frame_ms": [
+        138,
+        138,
+        138,
+        138,
+        138,
+        138
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "35e5574da8fc5230b44dba8fa5aa935513cad564dc69003da9a151ed10969b17",
+      "cels": [
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            15,
+            0
+          ],
+          "hand": [
+            7,
+            31
+          ]
+        },
+        {
+          "head": [
+            17,
+            15,
+            1
+          ],
+          "hand": [
+            7,
+            31
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-windup": {
+      "file": "engine/drizzle-lightning-chain-windup.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "17ce6684863cd2ba3fc70b9545088d3dce7a94ded885d3f05778756edf89f0af",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-windup-doctor": {
+      "file": "doctor/drizzle-lightning-chain-windup-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "298461e33e9ba75cd4c0dc1e0879d2c9c0bc0f83d87aa5127afdca6a81f47a78",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-windup-side": {
+      "file": "engine/drizzle-lightning-chain-windup-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe",
+      "cels": [
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-windup-doctor-side": {
+      "file": "doctor/drizzle-lightning-chain-windup-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "d473b718143074637eef250dc54c999ff84ffb81f01603f607e5f3e026879422",
+      "cels": [
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-hold": {
+      "file": "engine/drizzle-lightning-chain-hold.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "88db30f1139e494e956470a0bc45a637631247240545112276ca7f7e599d8e71",
+      "cels": [
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-hold-doctor": {
+      "file": "doctor/drizzle-lightning-chain-hold-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "1c2d7567b3a2c78af8829bfdc4909fedc896ebffee8b00d7534e80f7ba9b9c7d",
+      "cels": [
+        {
+          "head": [
+            16,
+            12,
+            2
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            10,
+            2
+          ],
+          "hand": [
+            6,
+            26
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-hold-side": {
+      "file": "engine/drizzle-lightning-chain-hold-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "8f070e856339b94fe3ba53fcc9e22ff63114507d2944e1c8680227cd0320e71b",
+      "cels": [
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-hold-doctor-side": {
+      "file": "doctor/drizzle-lightning-chain-hold-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "d9c04d910f6f574a5b749476e6c6a09a87da54f8e54ac485169819f967c4be4a",
+      "cels": [
+        {
+          "head": [
+            17,
+            12,
+            2
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            10,
+            2
+          ],
+          "hand": [
+            7,
+            26
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-strike": {
+      "file": "engine/drizzle-lightning-chain-strike.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "8a313cc25348d47b39948f21f48bec966972dbb16852bee41e584bdf90b4b78c",
+      "cels": [
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-strike-doctor": {
+      "file": "doctor/drizzle-lightning-chain-strike-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "4dadf02f9e300a3ffce8f5bc10f7d1267db3feb47f780e1676c7e85e5d6c6938",
+      "cels": [
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-strike-side": {
+      "file": "engine/drizzle-lightning-chain-strike-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188",
+      "cels": [
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-lightning-chain-strike-doctor-side": {
+      "file": "doctor/drizzle-lightning-chain-strike-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "106701bdab75a6c73b386079bc41023b6d09ea958e12bcc56387becd1a4c31e8",
+      "cels": [
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-windup": {
+      "file": "engine/drizzle-rain-call-windup.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "a1faa3b310b2f2ccd7fc448d1d86c5dd6c9f1e0838b4c44a5271e66a207079c2",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              2
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              2
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              2
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              2
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-windup-doctor": {
+      "file": "doctor/drizzle-rain-call-windup-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "298461e33e9ba75cd4c0dc1e0879d2c9c0bc0f83d87aa5127afdca6a81f47a78",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-windup-side": {
+      "file": "engine/drizzle-rain-call-windup-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "25aced5b11c8e5bfa16f51c8395305b21d489e4c0a595f06043447846ea2b465",
+      "cels": [
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              2
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              2
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              2
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              2
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-windup-doctor-side": {
+      "file": "doctor/drizzle-rain-call-windup-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "d473b718143074637eef250dc54c999ff84ffb81f01603f607e5f3e026879422",
+      "cels": [
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-hold": {
+      "file": "engine/drizzle-rain-call-hold.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "e5d7f358a3850c92515613a36c6bf456acb59050700ad9a4d20f25c4eabd40c4",
+      "cels": [
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            19,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              25,
+              2
+            ],
+            "lightning-rod": [
+              43,
+              25,
+              2
+            ]
+          },
+          "dial": [
+            24,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-hold-doctor": {
+      "file": "doctor/drizzle-rain-call-hold-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "1c2d7567b3a2c78af8829bfdc4909fedc896ebffee8b00d7534e80f7ba9b9c7d",
+      "cels": [
+        {
+          "head": [
+            16,
+            12,
+            2
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            10,
+            2
+          ],
+          "hand": [
+            6,
+            26
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-hold-side": {
+      "file": "engine/drizzle-rain-call-hold-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "6664694dc3034ce9477c23d3ba3bfc2b60652af9ce705a6ba07c43dcba0e51f5",
+      "cels": [
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            19,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              25,
+              2
+            ],
+            "lightning-rod": [
+              44,
+              25,
+              2
+            ]
+          },
+          "dial": [
+            25,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-hold-doctor-side": {
+      "file": "doctor/drizzle-rain-call-hold-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "d9c04d910f6f574a5b749476e6c6a09a87da54f8e54ac485169819f967c4be4a",
+      "cels": [
+        {
+          "head": [
+            17,
+            12,
+            2
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            10,
+            2
+          ],
+          "hand": [
+            7,
+            26
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-strike": {
+      "file": "engine/drizzle-rain-call-strike.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "727f8cdeafae8bbf5ca9772be69302dedad88816a1717c6fbd0d75bfd71f6b13",
+      "cels": [
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              2
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              2
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              2
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              2
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-strike-doctor": {
+      "file": "doctor/drizzle-rain-call-strike-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "4dadf02f9e300a3ffce8f5bc10f7d1267db3feb47f780e1676c7e85e5d6c6938",
+      "cels": [
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-strike-side": {
+      "file": "engine/drizzle-rain-call-strike-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "c6e79e88653898cb8eacceeb4ce679f9475d3fb0ac483086d64bb8e957b5e877",
+      "cels": [
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              2
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              2
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            2
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              2
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              2
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-call-strike-doctor-side": {
+      "file": "doctor/drizzle-rain-call-strike-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "106701bdab75a6c73b386079bc41023b6d09ea958e12bcc56387becd1a4c31e8",
+      "cels": [
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-windup": {
+      "file": "engine/drizzle-gadget-swap-windup.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "9f938d2555abd52b05d6562520c9c068421ee1a2b520ed96d77411d647096211",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-windup-doctor": {
+      "file": "doctor/drizzle-gadget-swap-windup-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "7981e2de8c565de200daaa5d2c73db371876457135f35dc9091f1704b8283eb3",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            19,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            19,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            19,
+            25
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-windup-side": {
+      "file": "engine/drizzle-gadget-swap-windup-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe",
+      "cels": [
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-windup-doctor-side": {
+      "file": "doctor/drizzle-gadget-swap-windup-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "f249464f0956b354ff2a90f731c63656786521e223a3279803306e811f97f1cf",
+      "cels": [
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            20,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            20,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            20,
+            25
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-hold": {
+      "file": "engine/drizzle-gadget-swap-hold.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        330,
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "ca091add23e967f5140323ba54649da2b925633ac8d16ebfda3c5a5d57a71e45",
+      "cels": [
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            32
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-hold-doctor": {
+      "file": "doctor/drizzle-gadget-swap-hold-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        330,
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "9c035399caa632b1dfefd52c9e0f3b46527e864db4611d514a7a99d831658c01",
+      "cels": [
+        {
+          "head": [
+            16,
+            12,
+            2
+          ],
+          "hand": [
+            19,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            10,
+            2
+          ],
+          "hand": [
+            19,
+            25
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            19,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-hold-side": {
+      "file": "engine/drizzle-gadget-swap-hold-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        330,
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "a129ac1ae10ffde35d6236ccd3eb66b9be7a70d51d41ee03760348e35860247b",
+      "cels": [
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            32
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-hold-doctor-side": {
+      "file": "doctor/drizzle-gadget-swap-hold-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        330,
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "805abd9018c60c3da16425b0a6ac35309ba7a8285863911e06b0a5533592f79f",
+      "cels": [
+        {
+          "head": [
+            17,
+            12,
+            2
+          ],
+          "hand": [
+            20,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            10,
+            2
+          ],
+          "hand": [
+            20,
+            25
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            20,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-strike": {
+      "file": "engine/drizzle-gadget-swap-strike.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "c87d55b676ca54210bc6cff9c73515c8ab07c38c8fd742b7c0e6b8ac6ae48bbe",
+      "cels": [
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-strike-doctor": {
+      "file": "doctor/drizzle-gadget-swap-strike-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "f9bf0f7341ceaae3b99fdd1917c69fe751d92329732acc19439d1b4dd3871d3a",
+      "cels": [
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            19,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            19,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            19,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-strike-side": {
+      "file": "engine/drizzle-gadget-swap-strike-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188",
+      "cels": [
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-gadget-swap-strike-doctor-side": {
+      "file": "doctor/drizzle-gadget-swap-strike-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "274698ca146a35915fe14e2918f650dfb6c7671137682a1ebd508cfc43b27ab6",
+      "cels": [
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            20,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            20,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            20,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-windup": {
+      "file": "engine/drizzle-twister-windup.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "9fcfbf75a9d4435979e844527658acc35fea56c5c2480e7723a32cdcc23c6651",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-windup-doctor": {
+      "file": "doctor/drizzle-twister-windup-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "298461e33e9ba75cd4c0dc1e0879d2c9c0bc0f83d87aa5127afdca6a81f47a78",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            6,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-windup-side": {
+      "file": "engine/drizzle-twister-windup-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe",
+      "cels": [
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-windup-doctor-side": {
+      "file": "doctor/drizzle-twister-windup-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "d473b718143074637eef250dc54c999ff84ffb81f01603f607e5f3e026879422",
+      "cels": [
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            7,
+            30
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-hold": {
+      "file": "engine/drizzle-twister-hold.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "b69f03abd72e7a5c17554cef1c554b6a676ce45f7b97021b5890e560807ce551",
+      "cels": [
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-hold-doctor": {
+      "file": "doctor/drizzle-twister-hold-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "1c2d7567b3a2c78af8829bfdc4909fedc896ebffee8b00d7534e80f7ba9b9c7d",
+      "cels": [
+        {
+          "head": [
+            16,
+            12,
+            2
+          ],
+          "hand": [
+            6,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            10,
+            2
+          ],
+          "hand": [
+            6,
+            26
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-hold-side": {
+      "file": "engine/drizzle-twister-hold-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "8f070e856339b94fe3ba53fcc9e22ff63114507d2944e1c8680227cd0320e71b",
+      "cels": [
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-hold-doctor-side": {
+      "file": "doctor/drizzle-twister-hold-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "d9c04d910f6f574a5b749476e6c6a09a87da54f8e54ac485169819f967c4be4a",
+      "cels": [
+        {
+          "head": [
+            17,
+            12,
+            2
+          ],
+          "hand": [
+            7,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            10,
+            2
+          ],
+          "hand": [
+            7,
+            26
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-strike": {
+      "file": "engine/drizzle-twister-strike.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "988fa75611f4404a71dfe30ac1428d6ac69442d8534f66f234684bd4a875a429",
+      "cels": [
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-strike-doctor": {
+      "file": "doctor/drizzle-twister-strike-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "4dadf02f9e300a3ffce8f5bc10f7d1267db3feb47f780e1676c7e85e5d6c6938",
+      "cels": [
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            6,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            6,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-strike-side": {
+      "file": "engine/drizzle-twister-strike-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188",
+      "cels": [
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-twister-strike-doctor-side": {
+      "file": "doctor/drizzle-twister-strike-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "106701bdab75a6c73b386079bc41023b6d09ea958e12bcc56387becd1a4c31e8",
+      "cels": [
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            7,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            7,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-windup": {
+      "file": "engine/drizzle-puddle-bomb-windup.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "9f938d2555abd52b05d6562520c9c068421ee1a2b520ed96d77411d647096211",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-windup-doctor": {
+      "file": "doctor/drizzle-puddle-bomb-windup-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "1382c434d4a84699d5a283747aef81a942f5eb0d0e6ddb21886ea808b2b034b6",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            10,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            13,
+            21
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            16,
+            25
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-windup-side": {
+      "file": "engine/drizzle-puddle-bomb-windup-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe",
+      "cels": [
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-windup-doctor-side": {
+      "file": "doctor/drizzle-puddle-bomb-windup-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "7e972e3f07e6e1b0cb6fe9f34d33dfe02bf25498a4a103ff809786da12c823c9",
+      "cels": [
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            11,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            14,
+            21
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            17,
+            25
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-hold": {
+      "file": "engine/drizzle-puddle-bomb-hold.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "ad28c50c9acaadcf5796a22c6f64313e904b9d6e26aa3ef8c7410ee1b0183959",
+      "cels": [
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-hold-doctor": {
+      "file": "doctor/drizzle-puddle-bomb-hold-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "91ef1abc3a3daef9dbb20f1870f72439d11999220401e66d9dea6cac2c578192",
+      "cels": [
+        {
+          "head": [
+            16,
+            12,
+            2
+          ],
+          "hand": [
+            10,
+            26
+          ]
+        },
+        {
+          "head": [
+            16,
+            10,
+            2
+          ],
+          "hand": [
+            13,
+            19
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-hold-side": {
+      "file": "engine/drizzle-puddle-bomb-hold-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "8f070e856339b94fe3ba53fcc9e22ff63114507d2944e1c8680227cd0320e71b",
+      "cels": [
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-hold-doctor-side": {
+      "file": "doctor/drizzle-puddle-bomb-hold-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "d43e2039f8d014c33804758b9fb305c435141fb7d50f1e14100b880c66cda7c6",
+      "cels": [
+        {
+          "head": [
+            17,
+            12,
+            2
+          ],
+          "hand": [
+            11,
+            26
+          ]
+        },
+        {
+          "head": [
+            17,
+            10,
+            2
+          ],
+          "hand": [
+            14,
+            19
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-strike": {
+      "file": "engine/drizzle-puddle-bomb-strike.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "c87d55b676ca54210bc6cff9c73515c8ab07c38c8fd742b7c0e6b8ac6ae48bbe",
+      "cels": [
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-strike-doctor": {
+      "file": "doctor/drizzle-puddle-bomb-strike-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "55c9ea4a9ff351fbd8221d1a6f40218ef348b019d85fc854061557f1d12fa72f",
+      "cels": [
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            10,
+            25
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            13,
+            22
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            16,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-strike-side": {
+      "file": "engine/drizzle-puddle-bomb-strike-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188",
+      "cels": [
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-puddle-bomb-strike-doctor-side": {
+      "file": "doctor/drizzle-puddle-bomb-strike-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "a20e55f38461106db32a0ab137408f9d47bec23c7dd643d63878bea1d284cdd3",
+      "cels": [
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            11,
+            25
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            14,
+            22
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            17,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-windup": {
+      "file": "engine/drizzle-umbrella-flight-windup.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "9f938d2555abd52b05d6562520c9c068421ee1a2b520ed96d77411d647096211",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-windup-doctor": {
+      "file": "doctor/drizzle-umbrella-flight-windup-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "355db274badb51074f121c352818971cf988c16e05b59add0c3a4897c628da56",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            10,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            12,
+            0
+          ],
+          "hand": [
+            13,
+            21
+          ]
+        },
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            16,
+            25
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-windup-side": {
+      "file": "engine/drizzle-umbrella-flight-windup-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe",
+      "cels": [
+        {
+          "head": [
+            25,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            36
+          ]
+        },
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-windup-doctor-side": {
+      "file": "doctor/drizzle-umbrella-flight-windup-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        145,
+        155,
+        190
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "42ef69dc6b34fb9e1a6b378469b0b9785d3ce4b067b4e3be9956167ff46eaa58",
+      "cels": [
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            11,
+            28
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            14,
+            21
+          ]
+        },
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            17,
+            25
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-hold": {
+      "file": "engine/drizzle-umbrella-flight-hold.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "ad28c50c9acaadcf5796a22c6f64313e904b9d6e26aa3ef8c7410ee1b0183959",
+      "cels": [
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-hold-doctor": {
+      "file": "doctor/drizzle-umbrella-flight-hold-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "24c14a28250676347a7090c776095cce0207c8d2dde0573e2336d509de537707",
+      "cels": [
+        {
+          "head": [
+            16,
+            10,
+            2
+          ],
+          "hand": [
+            10,
+            24
+          ]
+        },
+        {
+          "head": [
+            16,
+            8,
+            2
+          ],
+          "hand": [
+            13,
+            17
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-hold-side": {
+      "file": "engine/drizzle-umbrella-flight-hold-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "8f070e856339b94fe3ba53fcc9e22ff63114507d2944e1c8680227cd0320e71b",
+      "cels": [
+        {
+          "head": [
+            25,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            34
+          ]
+        },
+        {
+          "head": [
+            25,
+            19,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              25,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              25,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            32
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-hold-doctor-side": {
+      "file": "doctor/drizzle-umbrella-flight-hold-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "frame_ms": [
+        330,
+        330
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "00ac0e8b1e14c9626340e5665f8288cc2b5277088de1a618694ee77775f541a9",
+      "cels": [
+        {
+          "head": [
+            17,
+            10,
+            2
+          ],
+          "hand": [
+            11,
+            24
+          ]
+        },
+        {
+          "head": [
+            17,
+            8,
+            2
+          ],
+          "hand": [
+            14,
+            17
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-strike": {
+      "file": "engine/drizzle-umbrella-flight-strike.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "c87d55b676ca54210bc6cff9c73515c8ab07c38c8fd742b7c0e6b8ac6ae48bbe",
+      "cels": [
+        {
+          "head": [
+            24,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              43,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            24,
+            33
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-strike-doctor": {
+      "file": "doctor/drizzle-umbrella-flight-strike-doctor.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "5d19befe55137a31b2e523027b67f9ab1741963ee9adf2d1bd4656034205d1c7",
+      "cels": [
+        {
+          "head": [
+            16,
+            11,
+            2
+          ],
+          "hand": [
+            10,
+            25
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            13,
+            22
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            16,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-strike-side": {
+      "file": "engine/drizzle-umbrella-flight-strike-side.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188",
+      "cels": [
+        {
+          "head": [
+            25,
+            20,
+            3
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              26,
+              3
+            ],
+            "lightning-rod": [
+              44,
+              26,
+              3
+            ]
+          },
+          "dial": [
+            25,
+            33
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        },
+        {
+          "head": [
+            25,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              6,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              44,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            25,
+            35
+          ]
+        }
+      ]
+    },
+    "drizzle-umbrella-flight-strike-doctor-side": {
+      "file": "doctor/drizzle-umbrella-flight-strike-doctor-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        110,
+        130,
+        160
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "4a83d59b970799f83bb7199475441ddf24741107d8031b82169fb8a55c4fb35b",
+      "cels": [
+        {
+          "head": [
+            17,
+            11,
+            2
+          ],
+          "hand": [
+            11,
+            25
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            14,
+            22
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            17,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-engine-overheat": {
+      "file": "engine/drizzle-engine-overheat.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        185,
+        185,
+        185,
+        185
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "0f155182a71bee798605a6e32f99682d4367c7eb9c8ecf6aa23f68f24433e600",
+      "cels": [
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        },
+        {
+          "head": [
+            24,
+            24,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              30,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              30,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            37
+          ]
+        }
+      ]
+    },
+    "drizzle-engine-haywire": {
+      "file": "engine/drizzle-engine-haywire.png",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "d0bad266d0dc3bc7cbcad0f2100d1c5da90787d60ca3990f94c76a335ebd17e4",
+      "cels": [
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            21,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              27,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              27,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            34
+          ]
+        },
+        {
+          "head": [
+            24,
+            22,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              28,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              28,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            35
+          ]
+        },
+        {
+          "head": [
+            24,
+            23,
+            0
+          ],
+          "parts": {
+            "rain-dish": [
+              5,
+              29,
+              0
+            ],
+            "lightning-rod": [
+              43,
+              29,
+              0
+            ]
+          },
+          "dial": [
+            24,
+            36
+          ]
+        }
+      ]
+    },
+    "drizzle-doctor-gadgets": {
+      "file": "doctor/drizzle-doctor-gadgets.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "frame_ms": [
+        330,
+        330,
+        330
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "360414358971cbe25db0b753b82173a0db326b4415e9cdb4c65a92b4dc7d4126",
+      "cels": [
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            19,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            19,
+            29
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            19,
+            29
+          ]
+        }
+      ]
+    },
+    "drizzle-repair": {
+      "file": "doctor/drizzle-repair.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        190,
+        190,
+        190,
+        190
+      ],
+      "loop": true,
+      "facing": "side",
+      "sha256": "cdde63ba776db8726b7f97203d2a9d2a71275e1c1cc42f386d63c7fd09d56011",
+      "cels": [
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            21,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            12,
+            0
+          ],
+          "hand": [
+            23,
+            25
+          ]
+        },
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            21,
+            29
+          ]
+        },
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            23,
+            27
+          ]
+        }
+      ]
+    },
+    "drizzle-pocket": {
+      "file": "doctor/drizzle-pocket.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "96c2d8f4cb7a452fb35f5e8ece3b7db5ab5c6e6377582ca7f30378e0eb970e09",
+      "cels": [
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            19,
+            30
+          ]
+        },
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            19,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            19,
+            28
+          ]
+        },
+        {
+          "head": [
+            16,
+            15,
+            0
+          ],
+          "hand": [
+            19,
+            28
+          ]
+        }
+      ]
+    },
+    "drizzle-hop": {
+      "file": "doctor/drizzle-hop.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        155,
+        175
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "c2db0ee0114c3c3b620a0b2aa9b03a4615f1d9d575804045911d1207950186df",
+      "cels": [
+        {
+          "head": [
+            16,
+            13,
+            0
+          ],
+          "hand": [
+            10,
+            27
+          ]
+        },
+        {
+          "head": [
+            16,
+            9,
+            2
+          ],
+          "hand": [
+            13,
+            18
+          ]
+        },
+        {
+          "head": [
+            16,
+            8,
+            2
+          ],
+          "hand": [
+            16,
+            22
+          ]
+        },
+        {
+          "head": [
+            16,
+            14,
+            0
+          ],
+          "hand": [
+            19,
+            23
+          ]
+        }
+      ]
+    },
+    "drizzle-hop-side": {
+      "file": "doctor/drizzle-hop-side.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        155,
+        175
+      ],
+      "loop": false,
+      "facing": "side",
+      "sha256": "e08304e39caa778c1988bfb40dcc071ce7cf90c385520e2a18b28b729e980d55",
+      "cels": [
+        {
+          "head": [
+            17,
+            13,
+            0
+          ],
+          "hand": [
+            11,
+            27
+          ]
+        },
+        {
+          "head": [
+            17,
+            9,
+            2
+          ],
+          "hand": [
+            14,
+            18
+          ]
+        },
+        {
+          "head": [
+            17,
+            8,
+            2
+          ],
+          "hand": [
+            17,
+            22
+          ]
+        },
+        {
+          "head": [
+            17,
+            14,
+            0
+          ],
+          "hand": [
+            20,
+            23
+          ]
+        }
+      ]
+    },
+    "drizzle-rain-dish": {
+      "file": "parts/drizzle-rain-dish.png",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "c01fe1c499272e400bf2030cdf4cbdcd7f057c2cbf506fffed167841cb3956c4",
+      "part_root": [
+        23,
+        15
+      ]
+    },
+    "drizzle-rain-dish-broken": {
+      "file": "parts/drizzle-rain-dish-broken.png",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "9d3fb6912659b2f1529f24be168718dd84a0a1540ab0425ca9f0f7cbf0b608be",
+      "part_root": [
+        23,
+        15
+      ]
+    },
+    "drizzle-lightning-rod": {
+      "file": "parts/drizzle-lightning-rod.png",
+      "cell": [
+        16,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "a01fb90d77a2a9e4004f48a681b495a13ce3f486fa97c8178be00b3009a35e6f",
+      "part_root": [
+        8,
+        31
+      ]
+    },
+    "drizzle-lightning-rod-broken": {
+      "file": "parts/drizzle-lightning-rod-broken.png",
+      "cell": [
+        16,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "1d382c28fd58694303c2eea21cac966294405e1258774570b6c70415af81b9d2",
+      "part_root": [
+        8,
+        31
+      ]
+    },
+    "drizzle-weather-dial": {
+      "file": "effects/drizzle-weather-dial.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        15000,
+        15000,
+        15000,
+        15000
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "7d7e66c76de3cd5b519b50166c991d7f4f90a54cea32f311e5025c2ddeb962f9"
+    },
+    "drizzle-lightning": {
+      "file": "effects/drizzle-lightning.png",
+      "cell": [
+        16,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        86,
+        86,
+        86,
+        86
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "6dc90210510c0b287b9e561ebc2e3afdcdf8865bd06ef6265fc939687a3ceef6"
+    },
+    "drizzle-rain-burst": {
+      "file": "effects/drizzle-rain-burst.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "3aaef70de07c36894f9fc7e2bf1aa2c13b1c04f5356dc0d6172932c3c09a645c"
+    },
+    "drizzle-twister": {
+      "file": "effects/drizzle-twister.png",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "dda8914cd05e743531f41664d461f626c512e51d8827466610a4efa24bb9cf94"
+    },
+    "drizzle-puddle-bomb": {
+      "file": "effects/drizzle-puddle-bomb.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "88d2ae9fab3c246a9a50b38c23a36f6aeaf0cec0ad37760f62313eea8676b8fb"
+    },
+    "drizzle-big-puddle": {
+      "file": "effects/drizzle-big-puddle.png",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 2,
+      "frame_ms": [
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "340d27333cdc0c7ae978dd1fa54d7ba799de4c01e19925fabd0ce42b91456ab2"
+    },
+    "drizzle-jet-puff": {
+      "file": "effects/drizzle-jet-puff.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "frame_ms": [
+        135,
+        135,
+        135
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "d0a32577305add8df602a934de2355675d2fc3931c210ce5c14c2791820f5c6b"
+    },
+    "drizzle-wind-arrows": {
+      "file": "effects/drizzle-wind-arrows.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "716effde724c633ca61412e27477b67d62474a40c95a26392bf8bb255165adba"
+    },
+    "drizzle-sun-glare": {
+      "file": "effects/drizzle-sun-glare.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "1c332b3f6471e9c8437005c798c5705fc0155a68bf6449d6f67f6075525e27a3"
+    },
+    "drizzle-puddle": {
+      "file": "effects/drizzle-puddle.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "frame_ms": [
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "6ba54190ed0dbb18bb4bd043993d8f0e6be4ddf849cd305c265f17d3656c1891"
+    },
+    "drizzle-repair-sparkle": {
+      "file": "effects/drizzle-repair-sparkle.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "a3fa886b9355c11e574472fb874962b98296aca08badf7182786934ba4765a1b"
+    },
+    "drizzle-part-break": {
+      "file": "effects/drizzle-part-break.png",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "frame_ms": [
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "668b7ade15f5087f8eb076b728a63d4ca46175d72f9fb5694d6a1b0aa1c8aa04"
+    },
+    "drizzle-raincloud": {
+      "file": "effects/drizzle-raincloud.png",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "2288211b792d1bb25a4971c2c2471a7670e6af733e9ffb90a92511eb69a16e1a"
+    },
+    "drizzle-mood-fx-enraged": {
+      "file": "effects/drizzle-mood-fx-enraged.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "663decff1cb7c308b5447be50735e150862cfd9f166e95cb18ee5eba6ddf1c0d"
+    },
+    "drizzle-mood-fx-exhausted": {
+      "file": "effects/drizzle-mood-fx-exhausted.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": true,
+      "facing": "front",
+      "sha256": "f764101edcf77e82da3bf660f979aba8bc543ae05a9225b3377ba21e7cf804d5"
+    },
+    "clue-puddle": {
+      "file": "items/clue-puddle.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "frame_ms": [
+        130,
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "9121d05eed0c96eddcdacad85f04d230bd75b769810046d48efc6906c8f3fbd9"
+    },
+    "clue-wet-footprint": {
+      "file": "items/clue-wet-footprint.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "frame_ms": [
+        130,
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "f1de963f3cb409c9af09a785fcf194585d9d87bd7c61e4ef2c739bbfcb5e2d10"
+    },
+    "trophy-drizzle": {
+      "file": "items/trophy-drizzle.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "2d94e9aa7600e10d13035443723c3cc393add1450c3a2945d66620fbe74d33a0"
+    },
+    "part-drizzle-dish": {
+      "file": "items/part-drizzle-dish.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "25e3e37baf3806942efca5ca5e691f79744c20076fa68ffff16e2b23dad91c7a"
+    },
+    "part-drizzle-rod": {
+      "file": "items/part-drizzle-rod.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "ce9532b0419bd1448672e78de68f5fc1db7b116c8ffd169bc43512b299b983e6"
+    },
+    "weapon-stormcaller-rod": {
+      "file": "items/weapon-stormcaller-rod.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "ce9532b0419bd1448672e78de68f5fc1db7b116c8ffd169bc43512b299b983e6"
+    },
+    "boots-galoshes-of-doom": {
+      "file": "items/boots-galoshes-of-doom.png",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "441d99571e6d449b2e783fe1d4d7e91a1408aad6999edf93ec599c05cb53d1d4"
+    },
+    "hat-weather-goggles": {
+      "file": "items/hat-weather-goggles.png",
+      "cell": [
+        20,
+        80
+      ],
+      "frames": 1,
+      "frame_ms": [
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "d322836820270798348250ff479dbd70c66bdda88e761a770b81a756b90c4b8b",
+      "vertical_facings": [
+        "down",
+        "right",
+        "left",
+        "up"
+      ]
+    },
+    "wall-trophy-drizzle": {
+      "file": "items/wall-trophy-drizzle.png",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "frame_ms": [
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "e43364a1a665133091e9cc768f0fa310a4841ac985852dc690510df2757fa98e"
+    },
+    "wanted-drizzle": {
+      "file": "items/wanted-drizzle.png",
+      "cell": [
+        64,
+        48
+      ],
+      "frames": 1,
+      "frame_ms": [
+        130
+      ],
+      "loop": false,
+      "facing": "front",
+      "sha256": "42b7b21186967dbca1fd6422595269b4ef83e00fb60a404706e1ca55670f7eb9"
+    }
+  }
+}

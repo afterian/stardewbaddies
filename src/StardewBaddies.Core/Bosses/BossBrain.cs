@@ -250,7 +250,7 @@ public sealed class BossBrain
         => Phase >= a.FromPhase && Phase <= a.UntilPhase
            && (a.NeedsPart == null || !GroupBroken(a.NeedsPart))
            && (a.NeedsBroken == null || GroupBroken(a.NeedsBroken))
-           && (string.IsNullOrEmpty(a.When) || Conditions.Contains(a.When));
+           && (string.IsNullOrEmpty(a.When) || a.When.Split('+').All(Conditions.Contains));
 
     private void StartAttack(double distanceTiles)
     {

@@ -1,0 +1,205 @@
+{
+  // Doctor Drizzle and the Weather Engine: a world boss in the town square on rainy days (unlocks at mine floor 100).
+  // Values are for Normal; Relaxed (default) and Souls scale them. Times in ms, distances in tiles.
+  // Three acts (docs/world-boss-fights.md). Signature: the weather dial. It clicks round every 15 s (Rain, Storm,
+  // Wind, Sun) and points at what's next. Rain marks circles that leave puddles; Storm chains lightning between
+  // players and into puddles; Wind pushes everyone one way; Sun dries the puddles and the Engine overheats (double
+  // damage). Two targets: the Engine is the body, Doctor Drizzle is a squishy partner who hops away and, left alone
+  // for 8 s, repairs the Engine. Whichever falls first, the other fights on alone in Act 3.
+  "Id": "Drizzle",
+  "Name": "Doctor Drizzle and the Weather Engine",
+  "Health": 7000,
+  "ContactDamage": 10,
+  "MoveSpeed": 0.6,
+  "WakeRangeTiles": 7,
+  "WakeMs": 1500,
+  "GapMs": 1100,
+  "Poise": 22,
+  "StaggerMs": 2500,
+  "StaggerDamageTaken": 1.5,
+  "Scale": 1.75,
+  "Tint": "90,120,170",
+  "HitWidth": 2.5,
+  "HitHeight": 2.5,
+  "ArenaRadius": 10,
+  "World": {
+    "Location": "Town",
+    "TileX": 50,
+    "TileY": 64,
+    "UnlockMineLevel": 100,
+    "RainOnly": true,
+    "Letter": "@,^Someone has parked a humming machine in the town square, and the weather around it is doing whatever it likes. My barometer has given up.^^Watch the dial on top: it points at the weather that's coming next. Spread out in a storm, and save your big hits for the sun. The machine overheats.^^The little man in the raincoat fixes it if you leave him alone. Rumour is he'd do anything for a spare battery.^^   -Demetrius[#]Weather report"
+  },
+  // Doctor Drizzle: hops about near the Engine, hops away after every hit, and repairs the Engine (2% a second) if
+  // nobody hits him for 8 s. A dropped Battery Pack has him scramble over to pocket it: no repairs for 15 s.
+  "Partner": {
+    "Id": "doctor",
+    "Name": "Doctor Drizzle",
+    "Health": 3500,
+    "MoveSpeed": 2.2,
+    "HitWidth": 1,
+    "HitHeight": 1.5,
+    "OffsetX": 3,
+    "OffsetY": 1,
+    "HopFromTiles": 2.5,
+    "HopTiles": 3,
+    "HopMs": 450,
+    "RepairAfterMs": 8000,
+    "RepairPerSecond": 0.02,
+    "LureItems": ["(O)787"],
+    "LureRangeTiles": 7,
+    "LureMs": 4000,
+    "NoRepairMs": 15000
+  },
+  // Act 2 skips: two weathers at once. With Drizzle down the Engine goes haywire: quicker turns, longer Sun.
+  "Weather": {
+    "Order": ["Rain", "Storm", "Wind", "Sun"],
+    "TurnMs": [15000, 13000, 13000],
+    "WarnMs": 3000,
+    "DoubleFromPhase": 1,
+    "HaywireScale": 0.6,
+    "HaywireSunScale": 1.6,
+    "SunDamageTaken": 2,
+    "WindPush": 0.8
+  },
+  "Attacks": [
+    {
+      // Rain: the dish turns up, then circles appear round you. Leave them. Each leaves a puddle. Gone once the
+      // rain dish breaks.
+      "Id": "rain-call",
+      "When": "Rain+engine",
+      "WindupMs": 700,
+      "HoldMs": 1100,
+      "StrikeMs": 300,
+      "RecoveryMs": 900,
+      "Zone": { "Shape": "Circle", "Radius": 1, "Count": 5, "Spread": 4 },
+      "NeedsPart": "rain-dish",
+      "LeavesMark": "puddle",
+      "Damage": 16,
+      "Weight": 3,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Storm: the rod sparks, then a circle is marked on every player and every puddle. Spread out and stay off
+      // the puddles. Gone once the lightning rod breaks (storms just rumble).
+      "Id": "lightning-chain",
+      "When": "Storm+engine",
+      "WindupMs": 800,
+      "HoldMs": 1100,
+      "StrikeMs": 250,
+      "RecoveryMs": 1000,
+      "Zone": { "Shape": "Circle", "Radius": 1 },
+      "Chain": true,
+      "NeedsPart": "lightning-rod",
+      "Damage": 20,
+      "Weight": 3,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Gadget: an umbrella. He's shielded from the front for a few seconds: get behind him.
+      "Id": "umbrella",
+      "Lead": "doctor",
+      "When": "partner",
+      "WindupMs": 500,
+      "HoldMs": 3000,
+      "StrikeMs": 200,
+      "RecoveryMs": 600,
+      "Zone": { "Shape": "Circle", "Radius": 0, "OnSelf": true },
+      "PartnerShield": true,
+      "Announce": "{1} pulls out... an umbrella! Get behind him.",
+      "Damage": 0,
+      "Weight": 2
+    },
+    {
+      // Gadget: a fan. A wide lane in front of him pushes you back.
+      "Id": "fan",
+      "Lead": "doctor",
+      "When": "partner",
+      "WindupMs": 600,
+      "HoldMs": 1000,
+      "StrikeMs": 400,
+      "RecoveryMs": 900,
+      "Zone": { "Shape": "Line", "Length": 6, "Width": 3, "OnSelf": true },
+      "Announce": "{1} pulls out... a fan!",
+      "Knockback": 18,
+      "Damage": 8,
+      "Weight": 2
+    },
+    {
+      // Act 2 gadget: a puddle bomb. He lobs it, then the landing circle is marked. It leaves a big puddle.
+      "Id": "puddle-bomb",
+      "Lead": "doctor",
+      "When": "partner",
+      "FromPhase": 1,
+      "WindupMs": 600,
+      "HoldMs": 1200,
+      "StrikeMs": 300,
+      "RecoveryMs": 900,
+      "Zone": { "Shape": "Circle", "Radius": 2 },
+      "LeavesMark": "big-puddle",
+      "Announce": "{1} pulls out... a puddle bomb!",
+      "Damage": 18,
+      "Weight": 2
+    },
+    {
+      // Act 2: a small twister forms and its path is drawn. Stay off it. It picks up the puddles on its way.
+      "Id": "twister",
+      "When": "engine",
+      "FromPhase": 1,
+      "WindupMs": 800,
+      "HoldMs": 1300,
+      "StrikeMs": 600,
+      "RecoveryMs": 1000,
+      "Zone": { "Shape": "Line", "Length": 9, "Width": 1, "OnSelf": true },
+      "Dries": true,
+      "Damage": 18,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Act 3 with the Engine down: Drizzle floats about on his umbrella jetpack. His shadow follows you, then
+      // locks. Leave it. Long landings.
+      "Id": "umbrella-flight",
+      "Lead": "doctor",
+      "When": "engine-down",
+      "FromPhase": 2,
+      "WindupMs": 600,
+      "TrackMs": 1500,
+      "HoldMs": 1200,
+      "StrikeMs": 300,
+      "RecoveryMs": 2500,
+      "Zone": { "Shape": "Circle", "Radius": 2, "Tracks": true },
+      "Damage": 22,
+      "Weight": 3,
+      "RecoveryDamageTaken": 1.5
+    }
+  ],
+  "Parts": [
+    // Exposed during rain calls. Breaking it ends the rain circles, so storms have fewer puddles to use.
+    { "Id": "rain-dish", "Group": "rain-dish", "Hits": 6, "ExposedDuring": ["rain-call"], "Drop": "(O)afterian.StardewBaddies_DishFragment" },
+    // Exposed during lightning chains. Breaking it ends the chains: storms just rumble.
+    { "Id": "lightning-rod", "Group": "lightning-rod", "Hits": 6, "ExposedDuring": ["lightning-chain"], "Drop": "(O)afterian.StardewBaddies_RodTip" }
+  ],
+  "Phases": [
+    {
+      // Act 2, Severe Weather Warning: enraged. The dial skips (two weathers at once). Twisters and puddle bombs.
+      "AtHealth": 0.6,
+      "PaceScale": 0.9,
+      "Message": "Severe weather warning! The dial is skipping...",
+      "Roar": { "Id": "warning-roar", "WindupMs": 300, "HoldMs": 1400, "StrikeMs": 0, "RecoveryMs": 500, "Zone": { "Shape": "Circle", "Radius": 2, "OnSelf": true }, "Damage": 0 }
+    },
+    {
+      // Act 3, Plan B: exhausted. Also starts as soon as either of them is down.
+      "AtHealth": 0.25,
+      "PaceScale": 1.15,
+      "Message": "Plan B!",
+      "Roar": { "Id": "plan-b-roar", "WindupMs": 300, "HoldMs": 1200, "StrikeMs": 0, "RecoveryMs": 600, "Zone": { "Shape": "Circle", "Radius": 1, "OnSelf": true }, "Damage": 0 }
+    }
+  ],
+  "Drops": [
+    { "ItemId": "(O)afterian.StardewBaddies_DrizzleBarometer", "Min": 1, "Max": 1, "Chance": 1 },
+    { "ItemId": "(O)afterian.StardewBaddies_EliteEssence", "Min": 5, "Max": 8, "Chance": 1 },
+    { "ItemId": "(O)787", "Min": 1, "Max": 2, "Chance": 0.5 },
+    { "ItemId": "(O)337", "Min": 1, "Max": 1, "Chance": 0.3 }
+  ]
+}

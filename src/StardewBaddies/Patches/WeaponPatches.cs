@@ -259,6 +259,12 @@ internal static class WeaponPatches
                     arts.Broadcast(location, guest, "sand-eye", m.getStandingPosition() + new Vector2(0, -48));
                 break;
 
+            case "storm-bolt":
+            case "storm-bolt-now":
+                if (effect == "storm-bolt-now" || count % 4 == 0)
+                    Bolt(location, who, m, Math.Max(1, dealt / 2));
+                break;
+
             case "phantom-tree":
             case "phantom-tree-now":
                 if (effect == "phantom-tree-now" || count % 8 == 0)
@@ -384,6 +390,15 @@ internal static class WeaponPatches
         Hurt(location, new Rectangle((int)at.X - 80, (int)at.Y - 80, 160, 160), damage, who);
         location.playSound("fireball");
         Effect(location, "EmberTwins", "ember-twins-fire-tile", target, Color.White);
+    }
+
+    /// <summary>The Stormcaller Rod's little lightning bolt: extra damage on the monster and anything right next to it.</summary>
+    private static void Bolt(GameLocation location, Farmer who, Monster target, int damage)
+    {
+        Vector2 at = target.getStandingPosition();
+        Hurt(location, new Rectangle((int)at.X - 48, (int)at.Y - 48, 96, 96), damage, who);
+        location.playSound("thunder_small");
+        Effect(location, "Drizzle", "lightning", target, Color.LightBlue);
     }
 
     private static void Splat(GameLocation location, Monster m, string effect = "mud-puddle")

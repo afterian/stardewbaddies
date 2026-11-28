@@ -1,0 +1,1657 @@
+{
+  "boss": "drizzle",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "drizzle-graze.png": {
+      "row": "18.1",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-graze.png",
+      "sha256": "28fb651ed987fea393ac9a4ff49c3aa8ec8d28211e57bbe15e65c99057f9c1e1"
+    },
+    "drizzle-graze-side.png": {
+      "row": "18.1",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-graze-side.png",
+      "sha256": "1046fc2d775680669c78738b911611559d65347ba9f2e1f3918ead4060e957ed"
+    },
+    "drizzle-startled.png": {
+      "row": "18.2",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "engine/drizzle-startled.png",
+      "sha256": "f0e940f7f5a464e192c250b5ccf62a84ceb9ecefc8d2aae01c130a1ea9a141e4"
+    },
+    "drizzle-idle.png": {
+      "row": "18.3",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-idle.png",
+      "sha256": "cd643d114473e3f6ef94679e5571449d6629f028482272f684c28ed86175aed4"
+    },
+    "drizzle-idle-side.png": {
+      "row": "18.3",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-idle-side.png",
+      "sha256": "c48282eddd3efedde970e1496a6dd5f7e04962963de44d8309bfbd67a97a31c8"
+    },
+    "drizzle-walk.png": {
+      "row": "18.4",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "engine/drizzle-walk.png",
+      "sha256": "d822fc42651ab1fc6ab077f11639a0dcbcdb4cb386e2eceb463bc6bd9e1c5772"
+    },
+    "drizzle-walk-side.png": {
+      "row": "18.4",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "engine/drizzle-walk-side.png",
+      "sha256": "254d8456f26a4de45136f476102695d3678c5344acf59996add86af01e676396"
+    },
+    "drizzle-hurt.png": {
+      "row": "18.5",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-hurt.png",
+      "sha256": "2466bd6e7da88fa39fefdb8a223a0738c24c92b75a5b0aa7064fafea310998b5"
+    },
+    "drizzle-flinch.png": {
+      "row": "18.6",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-flinch.png",
+      "sha256": "a1895b345672f6b95b3153f57d2f8faca948df2283fb9b361396bb3c70f7b2fc"
+    },
+    "drizzle-stagger.png": {
+      "row": "18.7",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-stagger.png",
+      "sha256": "78f5861a5386d997ce9f0d8e69a0adcccfee4a463308687c7e541b8f4e0308ff"
+    },
+    "drizzle-phase-roar.png": {
+      "row": "18.8",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "engine/drizzle-phase-roar.png",
+      "sha256": "849bc45e4a35df21481d60e7599b371a56eac2c8b016185d0bc1613bdb545bf9"
+    },
+    "drizzle-relocate.png": {
+      "row": "18.9",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "engine/drizzle-relocate.png",
+      "sha256": "254d8456f26a4de45136f476102695d3678c5344acf59996add86af01e676396"
+    },
+    "drizzle-death.png": {
+      "row": "18.10",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 8,
+      "layout": "horizontal",
+      "file": "engine/drizzle-death.png",
+      "sha256": "c2acf8f82bed1c060bcbfb830e06e6385d06bab9a93d0e9964b9fadff592a03f"
+    },
+    "drizzle-enraged-idle.png": {
+      "row": "18.11",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-enraged-idle.png",
+      "sha256": "92ed58f1e435e4097cca76e112a34223f833ed28b8d141fc9d87126338c0290f"
+    },
+    "drizzle-enraged-idle-side.png": {
+      "row": "18.11",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-enraged-idle-side.png",
+      "sha256": "f4260436ebfaf1d11a9845b4153ba186557cafffd1b307dda97e55bdcca3f4b8"
+    },
+    "drizzle-enraged-walk.png": {
+      "row": "18.12",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "engine/drizzle-enraged-walk.png",
+      "sha256": "ab67633aaafeff7f182ed1961c6e274be555018abc20d51697f5a58f3c6eb4c1"
+    },
+    "drizzle-enraged-walk-side.png": {
+      "row": "18.12",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "engine/drizzle-enraged-walk-side.png",
+      "sha256": "2e56df0080b8a6834fcd10441badacf367a8a0fbbbdc69084a07dd156651299e"
+    },
+    "drizzle-exhausted-idle.png": {
+      "row": "18.13",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-exhausted-idle.png",
+      "sha256": "5afcea3d5556b1f5d1ed4420409ac37d5b0e13f7b7c46508a6a0ee12f2fd24db"
+    },
+    "drizzle-exhausted-idle-side.png": {
+      "row": "18.13",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-exhausted-idle-side.png",
+      "sha256": "ad60cd83f2323c00d331d5a078c6463ccfe60a5c055b2ebe3d269ea42da2711a"
+    },
+    "drizzle-exhausted-walk.png": {
+      "row": "18.14",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "engine/drizzle-exhausted-walk.png",
+      "sha256": "1488f1e906ccb850eafed470570abca2dba7442842f93606cb947147d85642f7"
+    },
+    "drizzle-exhausted-walk-side.png": {
+      "row": "18.14",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "engine/drizzle-exhausted-walk-side.png",
+      "sha256": "dcc5e6a294784a42e513eb83100b5c2c0801820ee7374805b82bcdb8b812f462"
+    },
+    "drizzle-lightning-chain-windup.png": {
+      "row": "18.15",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-lightning-chain-windup.png",
+      "sha256": "17ce6684863cd2ba3fc70b9545088d3dce7a94ded885d3f05778756edf89f0af"
+    },
+    "drizzle-lightning-chain-windup-side.png": {
+      "row": "18.15",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-lightning-chain-windup-side.png",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe"
+    },
+    "drizzle-lightning-chain-hold.png": {
+      "row": "18.16",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-lightning-chain-hold.png",
+      "sha256": "88db30f1139e494e956470a0bc45a637631247240545112276ca7f7e599d8e71"
+    },
+    "drizzle-lightning-chain-hold-side.png": {
+      "row": "18.16",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-lightning-chain-hold-side.png",
+      "sha256": "8f070e856339b94fe3ba53fcc9e22ff63114507d2944e1c8680227cd0320e71b"
+    },
+    "drizzle-lightning-chain-strike.png": {
+      "row": "18.17",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-lightning-chain-strike.png",
+      "sha256": "8a313cc25348d47b39948f21f48bec966972dbb16852bee41e584bdf90b4b78c"
+    },
+    "drizzle-lightning-chain-strike-side.png": {
+      "row": "18.17",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-lightning-chain-strike-side.png",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188"
+    },
+    "drizzle-lightning.png": {
+      "row": "18.18",
+      "cell": [
+        16,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/drizzle-lightning.png",
+      "sha256": "55f500c98b71453f9da534b33d055362196753c1489919e1450cc815eda884a1"
+    },
+    "drizzle-rain-call-windup.png": {
+      "row": "18.19",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-rain-call-windup.png",
+      "sha256": "a1faa3b310b2f2ccd7fc448d1d86c5dd6c9f1e0838b4c44a5271e66a207079c2"
+    },
+    "drizzle-rain-call-windup-side.png": {
+      "row": "18.19",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-rain-call-windup-side.png",
+      "sha256": "25aced5b11c8e5bfa16f51c8395305b21d489e4c0a595f06043447846ea2b465"
+    },
+    "drizzle-rain-call-hold.png": {
+      "row": "18.20",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-rain-call-hold.png",
+      "sha256": "e5d7f358a3850c92515613a36c6bf456acb59050700ad9a4d20f25c4eabd40c4"
+    },
+    "drizzle-rain-call-hold-side.png": {
+      "row": "18.20",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-rain-call-hold-side.png",
+      "sha256": "6664694dc3034ce9477c23d3ba3bfc2b60652af9ce705a6ba07c43dcba0e51f5"
+    },
+    "drizzle-rain-call-strike.png": {
+      "row": "18.21",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-rain-call-strike.png",
+      "sha256": "727f8cdeafae8bbf5ca9772be69302dedad88816a1717c6fbd0d75bfd71f6b13"
+    },
+    "drizzle-rain-call-strike-side.png": {
+      "row": "18.21",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-rain-call-strike-side.png",
+      "sha256": "c6e79e88653898cb8eacceeb4ce679f9475d3fb0ac483086d64bb8e957b5e877"
+    },
+    "drizzle-rain-burst.png": {
+      "row": "18.22",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/drizzle-rain-burst.png",
+      "sha256": "9fa7af2d6b7dec836242ef953e4b03f9b26358cfc0a0dee7cbcc7266b4b1e705"
+    },
+    "drizzle-gadget-swap-windup.png": {
+      "row": "18.23",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-gadget-swap-windup.png",
+      "sha256": "9f938d2555abd52b05d6562520c9c068421ee1a2b520ed96d77411d647096211"
+    },
+    "drizzle-gadget-swap-windup-side.png": {
+      "row": "18.23",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-gadget-swap-windup-side.png",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe"
+    },
+    "drizzle-gadget-swap-hold.png": {
+      "row": "18.24",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-gadget-swap-hold.png",
+      "sha256": "ca091add23e967f5140323ba54649da2b925633ac8d16ebfda3c5a5d57a71e45"
+    },
+    "drizzle-gadget-swap-hold-side.png": {
+      "row": "18.24",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-gadget-swap-hold-side.png",
+      "sha256": "a129ac1ae10ffde35d6236ccd3eb66b9be7a70d51d41ee03760348e35860247b"
+    },
+    "drizzle-gadget-swap-strike.png": {
+      "row": "18.25",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-gadget-swap-strike.png",
+      "sha256": "c87d55b676ca54210bc6cff9c73515c8ab07c38c8fd742b7c0e6b8ac6ae48bbe"
+    },
+    "drizzle-gadget-swap-strike-side.png": {
+      "row": "18.25",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-gadget-swap-strike-side.png",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188"
+    },
+    "drizzle-doctor-gadgets.png": {
+      "row": "18.26",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-doctor-gadgets.png",
+      "sha256": "360414358971cbe25db0b753b82173a0db326b4415e9cdb4c65a92b4dc7d4126"
+    },
+    "drizzle-twister-windup.png": {
+      "row": "18.27",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-twister-windup.png",
+      "sha256": "9fcfbf75a9d4435979e844527658acc35fea56c5c2480e7723a32cdcc23c6651"
+    },
+    "drizzle-twister-windup-side.png": {
+      "row": "18.27",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-twister-windup-side.png",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe"
+    },
+    "drizzle-twister-hold.png": {
+      "row": "18.28",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-twister-hold.png",
+      "sha256": "b69f03abd72e7a5c17554cef1c554b6a676ce45f7b97021b5890e560807ce551"
+    },
+    "drizzle-twister-hold-side.png": {
+      "row": "18.28",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-twister-hold-side.png",
+      "sha256": "8f070e856339b94fe3ba53fcc9e22ff63114507d2944e1c8680227cd0320e71b"
+    },
+    "drizzle-twister-strike.png": {
+      "row": "18.29",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-twister-strike.png",
+      "sha256": "988fa75611f4404a71dfe30ac1428d6ac69442d8534f66f234684bd4a875a429"
+    },
+    "drizzle-twister-strike-side.png": {
+      "row": "18.29",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-twister-strike-side.png",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188"
+    },
+    "drizzle-twister.png": {
+      "row": "18.30",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "fx/drizzle-twister.png",
+      "sha256": "04b96dc7e24fd8f48f648054c1f4cb7dfd3b9e05bf5d81a07baba3033477eb1a"
+    },
+    "drizzle-puddle-bomb-windup.png": {
+      "row": "18.31",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-puddle-bomb-windup.png",
+      "sha256": "9f938d2555abd52b05d6562520c9c068421ee1a2b520ed96d77411d647096211"
+    },
+    "drizzle-puddle-bomb-windup-side.png": {
+      "row": "18.31",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-puddle-bomb-windup-side.png",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe"
+    },
+    "drizzle-puddle-bomb-hold.png": {
+      "row": "18.32",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-puddle-bomb-hold.png",
+      "sha256": "ad28c50c9acaadcf5796a22c6f64313e904b9d6e26aa3ef8c7410ee1b0183959"
+    },
+    "drizzle-puddle-bomb-hold-side.png": {
+      "row": "18.32",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-puddle-bomb-hold-side.png",
+      "sha256": "8f070e856339b94fe3ba53fcc9e22ff63114507d2944e1c8680227cd0320e71b"
+    },
+    "drizzle-puddle-bomb-strike.png": {
+      "row": "18.33",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-puddle-bomb-strike.png",
+      "sha256": "c87d55b676ca54210bc6cff9c73515c8ab07c38c8fd742b7c0e6b8ac6ae48bbe"
+    },
+    "drizzle-puddle-bomb-strike-side.png": {
+      "row": "18.33",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-puddle-bomb-strike-side.png",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188"
+    },
+    "drizzle-puddle-bomb.png": {
+      "row": "18.34",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/drizzle-puddle-bomb.png",
+      "sha256": "c5ce32c9e9bf6253f4f58c96661350755f1db01bdf23e4a79600256d02d40cbf"
+    },
+    "drizzle-big-puddle.png": {
+      "row": "18.35",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/drizzle-big-puddle.png",
+      "sha256": "e3f390377ce7a5781256b8370bd30e907ac3bab32d07b76624d76aa6ef3629f1"
+    },
+    "drizzle-umbrella-flight-windup.png": {
+      "row": "18.36",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-umbrella-flight-windup.png",
+      "sha256": "9f938d2555abd52b05d6562520c9c068421ee1a2b520ed96d77411d647096211"
+    },
+    "drizzle-umbrella-flight-windup-side.png": {
+      "row": "18.36",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-umbrella-flight-windup-side.png",
+      "sha256": "fd93b992d0d6f37017677b556e69a26378516b14d503e3a4fd7ba2a243ce09fe"
+    },
+    "drizzle-umbrella-flight-hold.png": {
+      "row": "18.37",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-umbrella-flight-hold.png",
+      "sha256": "ad28c50c9acaadcf5796a22c6f64313e904b9d6e26aa3ef8c7410ee1b0183959"
+    },
+    "drizzle-umbrella-flight-hold-side.png": {
+      "row": "18.37",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "engine/drizzle-umbrella-flight-hold-side.png",
+      "sha256": "8f070e856339b94fe3ba53fcc9e22ff63114507d2944e1c8680227cd0320e71b"
+    },
+    "drizzle-umbrella-flight-strike.png": {
+      "row": "18.38",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-umbrella-flight-strike.png",
+      "sha256": "c87d55b676ca54210bc6cff9c73515c8ab07c38c8fd742b7c0e6b8ac6ae48bbe"
+    },
+    "drizzle-umbrella-flight-strike-side.png": {
+      "row": "18.38",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "engine/drizzle-umbrella-flight-strike-side.png",
+      "sha256": "0d4044094db943af998d078af7ca192420cd30967f670b66b353ca3b7eec5188"
+    },
+    "drizzle-jet-puff.png": {
+      "row": "18.39",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/drizzle-jet-puff.png",
+      "sha256": "aad651a02792dcd511ece5cbe42f2126ab592e4d09073b4c7d57d6b355392470"
+    },
+    "drizzle-weather-dial.png": {
+      "row": "18.40",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/drizzle-weather-dial.png",
+      "sha256": "c3807f8c51ccd2b26b11ac4621d79197d67522f4d2a511d38d00a9e165d04655"
+    },
+    "drizzle-wind-arrows.png": {
+      "row": "18.41",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/drizzle-wind-arrows.png",
+      "sha256": "3b1aa943af842f523a76381704ac85aeeada247aae795101740a67dc4053fa6d"
+    },
+    "drizzle-sun-glare.png": {
+      "row": "18.42",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/drizzle-sun-glare.png",
+      "sha256": "5848c732d986c4966e4d3f90a9cc8645314ec6f7723838bc00f17d708e1c44a3"
+    },
+    "drizzle-puddle.png": {
+      "row": "18.43",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/drizzle-puddle.png",
+      "sha256": "f49119e3c049bd15675ef71c09fa10dadcbfe582cbf3b906621926ec84648add"
+    },
+    "drizzle-engine-overheat.png": {
+      "row": "18.44",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-engine-overheat.png",
+      "sha256": "0f155182a71bee798605a6e32f99682d4367c7eb9c8ecf6aa23f68f24433e600"
+    },
+    "drizzle-engine-haywire.png": {
+      "row": "18.45",
+      "cell": [
+        48,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "engine/drizzle-engine-haywire.png",
+      "sha256": "d0bad266d0dc3bc7cbcad0f2100d1c5da90787d60ca3990f94c76a335ebd17e4"
+    },
+    "drizzle-repair.png": {
+      "row": "18.46",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-repair.png",
+      "sha256": "cdde63ba776db8726b7f97203d2a9d2a71275e1c1cc42f386d63c7fd09d56011"
+    },
+    "drizzle-repair-sparkle.png": {
+      "row": "18.47",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/drizzle-repair-sparkle.png",
+      "sha256": "7f14bd9c3fae09a527a0491a57190d97f4d3894faaf605897757c10e23edb48f"
+    },
+    "drizzle-pocket.png": {
+      "row": "18.48",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-pocket.png",
+      "sha256": "96c2d8f4cb7a452fb35f5e8ece3b7db5ab5c6e6377582ca7f30378e0eb970e09"
+    },
+    "drizzle-hop.png": {
+      "row": "18.49",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-hop.png",
+      "sha256": "c2db0ee0114c3c3b620a0b2aa9b03a4615f1d9d575804045911d1207950186df"
+    },
+    "drizzle-hop-side.png": {
+      "row": "18.49",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-hop-side.png",
+      "sha256": "e08304e39caa778c1988bfb40dcc071ce7cf90c385520e2a18b28b729e980d55"
+    },
+    "drizzle-rain-dish.png": {
+      "row": "18.50",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/drizzle-rain-dish.png",
+      "sha256": "c01fe1c499272e400bf2030cdf4cbdcd7f057c2cbf506fffed167841cb3956c4"
+    },
+    "drizzle-rain-dish-broken.png": {
+      "row": "18.51",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/drizzle-rain-dish-broken.png",
+      "sha256": "9d3fb6912659b2f1529f24be168718dd84a0a1540ab0425ca9f0f7cbf0b608be"
+    },
+    "drizzle-lightning-rod.png": {
+      "row": "18.52",
+      "cell": [
+        16,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/drizzle-lightning-rod.png",
+      "sha256": "a01fb90d77a2a9e4004f48a681b495a13ce3f486fa97c8178be00b3009a35e6f"
+    },
+    "drizzle-lightning-rod-broken.png": {
+      "row": "18.53",
+      "cell": [
+        16,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/drizzle-lightning-rod-broken.png",
+      "sha256": "1d382c28fd58694303c2eea21cac966294405e1258774570b6c70415af81b9d2"
+    },
+    "drizzle-part-break.png": {
+      "row": "18.54",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "fx/drizzle-part-break.png",
+      "sha256": "c72af059b2a22fd884861e2fd65b8eca6cd396f7c396bd603160225e8957cdea"
+    },
+    "drizzle-raincloud.png": {
+      "row": "18.55",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/drizzle-raincloud.png",
+      "sha256": "912c47d72577197f5a2f79d2e42ec7269b67e612cea315dd04ef2e5bc9d25284"
+    },
+    "clue-puddle.png": {
+      "row": "18.56",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/clue-puddle.png",
+      "sha256": "a8be9f85f678c2ebfbfcb08a990ab41c71f432032b723be3411345cb51c843f4"
+    },
+    "clue-wet-footprint.png": {
+      "row": "18.57",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/clue-wet-footprint.png",
+      "sha256": "1de7de53235df314275038a80660356f894488719001f6b27a7b36c67b991f44"
+    },
+    "drizzle-mood-fx-enraged.png": {
+      "row": "18.58",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/drizzle-mood-fx-enraged.png",
+      "sha256": "0b27a5d9db941c0d8800a7953bbac3fc240ef4a3eb1a07803886537ed7ada33c"
+    },
+    "drizzle-mood-fx-exhausted.png": {
+      "row": "18.58",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/drizzle-mood-fx-exhausted.png",
+      "sha256": "c9521eb345363c02aa660ba69530a64ef8de5bab45994862d9cca09427ae238f"
+    },
+    "wanted-drizzle.png": {
+      "row": "18.59",
+      "cell": [
+        64,
+        48
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/wanted-drizzle.png",
+      "sha256": "3e9e5866deecfca810db5c72d95cdeaa197c44fb32ca4fe0eda9638af0a066a7"
+    },
+    "trophy-drizzle.png": {
+      "row": "18.60",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/trophy-drizzle.png",
+      "sha256": "8025671f0c946f5c7640e6a5153dce0f3312486bffd2775f8a6bda9b87c3dd5b"
+    },
+    "part-drizzle-dish.png": {
+      "row": "18.61",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/part-drizzle-dish.png",
+      "sha256": "484ff057207ad1d31e941330d0da617f2de7f2e8b0b0738bec5ed5f6399faeb7"
+    },
+    "part-drizzle-rod.png": {
+      "row": "18.62",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/part-drizzle-rod.png",
+      "sha256": "802351831190f89baa559519e792225d9a4906e9a832ae92e548b3b0c9f5b7ea"
+    },
+    "weapon-stormcaller-rod.png": {
+      "row": "18.63",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/weapon-stormcaller-rod.png",
+      "sha256": "ba6e72cecdcad2f8972cbb929a441db071aabbe245b06f54e01598d41a16cec5"
+    },
+    "boots-galoshes-of-doom.png": {
+      "row": "18.64",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/boots-galoshes-of-doom.png",
+      "sha256": "6d788f9085a170bfa8d29bc702746be70b365fcb8db1168c813429c6e02e5a4d"
+    },
+    "hat-weather-goggles.png": {
+      "row": "18.65",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "rewards/hat-weather-goggles.png",
+      "sha256": "c54f4c44f1724452f09dee861da2eac908ce4909597f8bdd1ba880dfe25cdd8b"
+    },
+    "wall-trophy-drizzle.png": {
+      "row": "18.66",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/wall-trophy-drizzle.png",
+      "sha256": "edee19a0a996527ae6368debcc054b7d208a00e4bddddcb49135f44c11113312"
+    },
+    "drizzle-death-doctor.png": {
+      "row": "Doctor body / 18.10",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 8,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-death-doctor.png",
+      "sha256": "8c46c0141d3b149abc30a4d799f5cf70be198b62df1ee3ec777b2a7a929528ab"
+    },
+    "drizzle-enraged-idle-doctor-side.png": {
+      "row": "Doctor body / 18.11",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-enraged-idle-doctor-side.png",
+      "sha256": "d859e1e06d6f03c8aeb6a06fcbbf65d8158f7ccb65c6d9b809c5315a724b550a"
+    },
+    "drizzle-enraged-idle-doctor.png": {
+      "row": "Doctor body / 18.11",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-enraged-idle-doctor.png",
+      "sha256": "55a974141d9c05bd10b7e79ee959ef614d1355b60a4e20e3af9e9721819d7cb5"
+    },
+    "drizzle-enraged-walk-doctor-side.png": {
+      "row": "Doctor body / 18.12",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-enraged-walk-doctor-side.png",
+      "sha256": "5fb9dede4079df4c85182d35d9dd384addce64b1f010030726eee4524abdba85"
+    },
+    "drizzle-enraged-walk-doctor.png": {
+      "row": "Doctor body / 18.12",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-enraged-walk-doctor.png",
+      "sha256": "cdf30a7a6f60012d6f2cc7807f491c4a1ca1c744efb8fc37ceb16085ff1ac09d"
+    },
+    "drizzle-exhausted-idle-doctor-side.png": {
+      "row": "Doctor body / 18.13",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-exhausted-idle-doctor-side.png",
+      "sha256": "a10800160aa9fb169ea1d4f4eae080b7c255aa87ab3a842483600a70dea21900"
+    },
+    "drizzle-exhausted-idle-doctor.png": {
+      "row": "Doctor body / 18.13",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-exhausted-idle-doctor.png",
+      "sha256": "4d46102a0c6283e8bc9cfb7ff377ce2480ea326aba12702bb536679f938b4d4f"
+    },
+    "drizzle-exhausted-walk-doctor-side.png": {
+      "row": "Doctor body / 18.14",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-exhausted-walk-doctor-side.png",
+      "sha256": "35e5574da8fc5230b44dba8fa5aa935513cad564dc69003da9a151ed10969b17"
+    },
+    "drizzle-exhausted-walk-doctor.png": {
+      "row": "Doctor body / 18.14",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-exhausted-walk-doctor.png",
+      "sha256": "d961b58f9158f2c1997433df592609fe3971664f2c84a8f5e45cda7db90a816d"
+    },
+    "drizzle-flinch-doctor.png": {
+      "row": "Doctor body / 18.6",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-flinch-doctor.png",
+      "sha256": "c98c464a4daeac126cb194486c5d9d7cc5cf346b50585a29893ab5792845af7d"
+    },
+    "drizzle-gadget-swap-hold-doctor-side.png": {
+      "row": "Doctor body / 18.24",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-gadget-swap-hold-doctor-side.png",
+      "sha256": "805abd9018c60c3da16425b0a6ac35309ba7a8285863911e06b0a5533592f79f"
+    },
+    "drizzle-gadget-swap-hold-doctor.png": {
+      "row": "Doctor body / 18.24",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-gadget-swap-hold-doctor.png",
+      "sha256": "9c035399caa632b1dfefd52c9e0f3b46527e864db4611d514a7a99d831658c01"
+    },
+    "drizzle-gadget-swap-strike-doctor-side.png": {
+      "row": "Doctor body / 18.25",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-gadget-swap-strike-doctor-side.png",
+      "sha256": "274698ca146a35915fe14e2918f650dfb6c7671137682a1ebd508cfc43b27ab6"
+    },
+    "drizzle-gadget-swap-strike-doctor.png": {
+      "row": "Doctor body / 18.25",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-gadget-swap-strike-doctor.png",
+      "sha256": "f9bf0f7341ceaae3b99fdd1917c69fe751d92329732acc19439d1b4dd3871d3a"
+    },
+    "drizzle-gadget-swap-windup-doctor-side.png": {
+      "row": "Doctor body / 18.23",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-gadget-swap-windup-doctor-side.png",
+      "sha256": "f249464f0956b354ff2a90f731c63656786521e223a3279803306e811f97f1cf"
+    },
+    "drizzle-gadget-swap-windup-doctor.png": {
+      "row": "Doctor body / 18.23",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-gadget-swap-windup-doctor.png",
+      "sha256": "7981e2de8c565de200daaa5d2c73db371876457135f35dc9091f1704b8283eb3"
+    },
+    "drizzle-graze-doctor-side.png": {
+      "row": "Doctor body / 18.1",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-graze-doctor-side.png",
+      "sha256": "fadea9ce812fd62dec71772591083624038dc99c197987b01c7641090f227f7c"
+    },
+    "drizzle-graze-doctor.png": {
+      "row": "Doctor body / 18.1",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-graze-doctor.png",
+      "sha256": "8a39d0e2676f1bea39690542022db99a27881605e0379eab2a565dbaff375e1b"
+    },
+    "drizzle-hurt-doctor.png": {
+      "row": "Doctor body / 18.5",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-hurt-doctor.png",
+      "sha256": "2eee23ce2dc14f50ba84573b136ef89f868cec9ac1cc52601d05d1479c30b4cf"
+    },
+    "drizzle-idle-doctor-side.png": {
+      "row": "Doctor body / 18.3",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-idle-doctor-side.png",
+      "sha256": "4253ef7cdf12748647e80f45d352f7528db60bb34f40eb18ac23f33666990c56"
+    },
+    "drizzle-idle-doctor.png": {
+      "row": "Doctor body / 18.3",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-idle-doctor.png",
+      "sha256": "6a54f2733fa9b1aab113bab6d1ed1653af94ed7c5ce98a80acc6ce7658fa0d5b"
+    },
+    "drizzle-lightning-chain-hold-doctor-side.png": {
+      "row": "Doctor body / 18.16",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-lightning-chain-hold-doctor-side.png",
+      "sha256": "d9c04d910f6f574a5b749476e6c6a09a87da54f8e54ac485169819f967c4be4a"
+    },
+    "drizzle-lightning-chain-hold-doctor.png": {
+      "row": "Doctor body / 18.16",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-lightning-chain-hold-doctor.png",
+      "sha256": "1c2d7567b3a2c78af8829bfdc4909fedc896ebffee8b00d7534e80f7ba9b9c7d"
+    },
+    "drizzle-lightning-chain-strike-doctor-side.png": {
+      "row": "Doctor body / 18.17",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-lightning-chain-strike-doctor-side.png",
+      "sha256": "106701bdab75a6c73b386079bc41023b6d09ea958e12bcc56387becd1a4c31e8"
+    },
+    "drizzle-lightning-chain-strike-doctor.png": {
+      "row": "Doctor body / 18.17",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-lightning-chain-strike-doctor.png",
+      "sha256": "4dadf02f9e300a3ffce8f5bc10f7d1267db3feb47f780e1676c7e85e5d6c6938"
+    },
+    "drizzle-lightning-chain-windup-doctor-side.png": {
+      "row": "Doctor body / 18.15",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-lightning-chain-windup-doctor-side.png",
+      "sha256": "d473b718143074637eef250dc54c999ff84ffb81f01603f607e5f3e026879422"
+    },
+    "drizzle-lightning-chain-windup-doctor.png": {
+      "row": "Doctor body / 18.15",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-lightning-chain-windup-doctor.png",
+      "sha256": "298461e33e9ba75cd4c0dc1e0879d2c9c0bc0f83d87aa5127afdca6a81f47a78"
+    },
+    "drizzle-phase-roar-doctor.png": {
+      "row": "Doctor body / 18.8",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-phase-roar-doctor.png",
+      "sha256": "b3327acca62e10801910b31b631a2ef29d9296d268d852af63fa8ecdb7285fb6"
+    },
+    "drizzle-puddle-bomb-hold-doctor-side.png": {
+      "row": "Doctor body / 18.32",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-puddle-bomb-hold-doctor-side.png",
+      "sha256": "d43e2039f8d014c33804758b9fb305c435141fb7d50f1e14100b880c66cda7c6"
+    },
+    "drizzle-puddle-bomb-hold-doctor.png": {
+      "row": "Doctor body / 18.32",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-puddle-bomb-hold-doctor.png",
+      "sha256": "91ef1abc3a3daef9dbb20f1870f72439d11999220401e66d9dea6cac2c578192"
+    },
+    "drizzle-puddle-bomb-strike-doctor-side.png": {
+      "row": "Doctor body / 18.33",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-puddle-bomb-strike-doctor-side.png",
+      "sha256": "a20e55f38461106db32a0ab137408f9d47bec23c7dd643d63878bea1d284cdd3"
+    },
+    "drizzle-puddle-bomb-strike-doctor.png": {
+      "row": "Doctor body / 18.33",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-puddle-bomb-strike-doctor.png",
+      "sha256": "55c9ea4a9ff351fbd8221d1a6f40218ef348b019d85fc854061557f1d12fa72f"
+    },
+    "drizzle-puddle-bomb-windup-doctor-side.png": {
+      "row": "Doctor body / 18.31",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-puddle-bomb-windup-doctor-side.png",
+      "sha256": "7e972e3f07e6e1b0cb6fe9f34d33dfe02bf25498a4a103ff809786da12c823c9"
+    },
+    "drizzle-puddle-bomb-windup-doctor.png": {
+      "row": "Doctor body / 18.31",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-puddle-bomb-windup-doctor.png",
+      "sha256": "1382c434d4a84699d5a283747aef81a942f5eb0d0e6ddb21886ea808b2b034b6"
+    },
+    "drizzle-rain-call-hold-doctor-side.png": {
+      "row": "Doctor body / 18.20",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-rain-call-hold-doctor-side.png",
+      "sha256": "d9c04d910f6f574a5b749476e6c6a09a87da54f8e54ac485169819f967c4be4a"
+    },
+    "drizzle-rain-call-hold-doctor.png": {
+      "row": "Doctor body / 18.20",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-rain-call-hold-doctor.png",
+      "sha256": "1c2d7567b3a2c78af8829bfdc4909fedc896ebffee8b00d7534e80f7ba9b9c7d"
+    },
+    "drizzle-rain-call-strike-doctor-side.png": {
+      "row": "Doctor body / 18.21",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-rain-call-strike-doctor-side.png",
+      "sha256": "106701bdab75a6c73b386079bc41023b6d09ea958e12bcc56387becd1a4c31e8"
+    },
+    "drizzle-rain-call-strike-doctor.png": {
+      "row": "Doctor body / 18.21",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-rain-call-strike-doctor.png",
+      "sha256": "4dadf02f9e300a3ffce8f5bc10f7d1267db3feb47f780e1676c7e85e5d6c6938"
+    },
+    "drizzle-rain-call-windup-doctor-side.png": {
+      "row": "Doctor body / 18.19",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-rain-call-windup-doctor-side.png",
+      "sha256": "d473b718143074637eef250dc54c999ff84ffb81f01603f607e5f3e026879422"
+    },
+    "drizzle-rain-call-windup-doctor.png": {
+      "row": "Doctor body / 18.19",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-rain-call-windup-doctor.png",
+      "sha256": "298461e33e9ba75cd4c0dc1e0879d2c9c0bc0f83d87aa5127afdca6a81f47a78"
+    },
+    "drizzle-relocate-doctor.png": {
+      "row": "Doctor body / 18.9",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-relocate-doctor.png",
+      "sha256": "ebb59f28d0f84cfcca75feb608a20cd231a831b4ebb20376552252f705df250b"
+    },
+    "drizzle-stagger-doctor.png": {
+      "row": "Doctor body / 18.7",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-stagger-doctor.png",
+      "sha256": "86fab142a20743112655fa6baa0deb9d70a6da30b857f1fd1ed4b8005f5c8af3"
+    },
+    "drizzle-startled-doctor.png": {
+      "row": "Doctor body / 18.2",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-startled-doctor.png",
+      "sha256": "7fe8da2167d7db9d5a0d7aea86152047cd9935c3d2ac66257bec713611076aac"
+    },
+    "drizzle-twister-hold-doctor-side.png": {
+      "row": "Doctor body / 18.28",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-twister-hold-doctor-side.png",
+      "sha256": "d9c04d910f6f574a5b749476e6c6a09a87da54f8e54ac485169819f967c4be4a"
+    },
+    "drizzle-twister-hold-doctor.png": {
+      "row": "Doctor body / 18.28",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-twister-hold-doctor.png",
+      "sha256": "1c2d7567b3a2c78af8829bfdc4909fedc896ebffee8b00d7534e80f7ba9b9c7d"
+    },
+    "drizzle-twister-strike-doctor-side.png": {
+      "row": "Doctor body / 18.29",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-twister-strike-doctor-side.png",
+      "sha256": "106701bdab75a6c73b386079bc41023b6d09ea958e12bcc56387becd1a4c31e8"
+    },
+    "drizzle-twister-strike-doctor.png": {
+      "row": "Doctor body / 18.29",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-twister-strike-doctor.png",
+      "sha256": "4dadf02f9e300a3ffce8f5bc10f7d1267db3feb47f780e1676c7e85e5d6c6938"
+    },
+    "drizzle-twister-windup-doctor-side.png": {
+      "row": "Doctor body / 18.27",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-twister-windup-doctor-side.png",
+      "sha256": "d473b718143074637eef250dc54c999ff84ffb81f01603f607e5f3e026879422"
+    },
+    "drizzle-twister-windup-doctor.png": {
+      "row": "Doctor body / 18.27",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-twister-windup-doctor.png",
+      "sha256": "298461e33e9ba75cd4c0dc1e0879d2c9c0bc0f83d87aa5127afdca6a81f47a78"
+    },
+    "drizzle-umbrella-flight-hold-doctor-side.png": {
+      "row": "Doctor body / 18.37",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-umbrella-flight-hold-doctor-side.png",
+      "sha256": "00ac0e8b1e14c9626340e5665f8288cc2b5277088de1a618694ee77775f541a9"
+    },
+    "drizzle-umbrella-flight-hold-doctor.png": {
+      "row": "Doctor body / 18.37",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-umbrella-flight-hold-doctor.png",
+      "sha256": "24c14a28250676347a7090c776095cce0207c8d2dde0573e2336d509de537707"
+    },
+    "drizzle-umbrella-flight-strike-doctor-side.png": {
+      "row": "Doctor body / 18.38",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-umbrella-flight-strike-doctor-side.png",
+      "sha256": "4a83d59b970799f83bb7199475441ddf24741107d8031b82169fb8a55c4fb35b"
+    },
+    "drizzle-umbrella-flight-strike-doctor.png": {
+      "row": "Doctor body / 18.38",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-umbrella-flight-strike-doctor.png",
+      "sha256": "5d19befe55137a31b2e523027b67f9ab1741963ee9adf2d1bd4656034205d1c7"
+    },
+    "drizzle-umbrella-flight-windup-doctor-side.png": {
+      "row": "Doctor body / 18.36",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-umbrella-flight-windup-doctor-side.png",
+      "sha256": "42ef69dc6b34fb9e1a6b378469b0b9785d3ce4b067b4e3be9956167ff46eaa58"
+    },
+    "drizzle-umbrella-flight-windup-doctor.png": {
+      "row": "Doctor body / 18.36",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-umbrella-flight-windup-doctor.png",
+      "sha256": "355db274badb51074f121c352818971cf988c16e05b59add0c3a4897c628da56"
+    },
+    "drizzle-walk-doctor-side.png": {
+      "row": "Doctor body / 18.4",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-walk-doctor-side.png",
+      "sha256": "ebb59f28d0f84cfcca75feb608a20cd231a831b4ebb20376552252f705df250b"
+    },
+    "drizzle-walk-doctor.png": {
+      "row": "Doctor body / 18.4",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "doctor/drizzle-walk-doctor.png",
+      "sha256": "6434e51d47f4d6322fe95b5f58d0f0ab79a39e3433e688cb029d70d721d26a3d"
+    }
+  }
+}

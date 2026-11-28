@@ -42,6 +42,9 @@ internal sealed class BossManager
 
     public BossController? ControllerFor(Monster m) => live.FirstOrDefault(c => c.Monster == m);
 
+    /// <summary>The boss whose partner this is.</summary>
+    public BossController? ControllerForPartner(Monster m) => live.FirstOrDefault(c => c.Partner == m);
+
     /// <summary>Call every tick on the host.</summary>
     public void Update(int elapsedMs)
     {

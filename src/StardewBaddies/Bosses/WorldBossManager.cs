@@ -104,7 +104,8 @@ internal sealed class WorldBossManager
         Season season = day == 1 ? (Season)(((int)Game1.season + 1) % 4) : Game1.season;
         if (Utility.isFestivalDay(day, season))
             return;
-        var candidates = WorldBosses.Where(Unlocked).ToList();
+        bool rainTomorrow = Game1.weatherForTomorrow is Game1.weather_rain or Game1.weather_lightning;
+        var candidates = WorldBosses.Where(b => Unlocked(b) && (!b.World!.RainOnly || rainTomorrow)).ToList();
         if (candidates.Count == 0 || Game1.random.NextDouble() >= DailyChance)
             return;
         var pick = candidates[Game1.random.Next(candidates.Count)];

@@ -4,7 +4,7 @@
   "Id": "Mudmaw",
   "Name": "Mudmaw, the Bog Slime",
   "MineLevel": 10,
-  "Health": 225,
+  "Health": 2250,
   "ContactDamage": 6,
   "MoveSpeed": 1.5,
   "WakeRangeTiles": 6,

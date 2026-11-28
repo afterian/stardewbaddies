@@ -50,7 +50,7 @@ We build the shared combat framework and one complete boss, Mudmaw on mine floor
 
 A two-minute lesson in the rhythm: see the mark, step out, hit it while it's stuck, step back. Times below are at Normal; Relaxed (the default) holds 1.5x longer.
 
-**Stats (Relaxed):** 180 health (about 30 hits with a floor-10 sword), contact damage 5, stagger after about 12 hits. Players at floor 10 have about 100 health, so three belly-flops in a row are needed to pass out.
+**Stats (Relaxed):** 1800 health (raised from 180 after the first play-test on 2026-11-28, where he died far too soon), contact damage 5, stagger after about 12 hits. Players at floor 10 have about 100 health, so three belly-flops in a row are needed to pass out.
 
 **Flow**
 

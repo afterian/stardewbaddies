@@ -78,10 +78,10 @@
   "Strips": {
     "sleep": {
       "File": "rustvow-sleep",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130
@@ -90,10 +90,10 @@
     },
     "wake": {
       "File": "rustvow-wake",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -104,10 +104,10 @@
     },
     "idle-side": {
       "File": "rustvow-idle-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130,
@@ -118,10 +118,10 @@
     },
     "idle-up": {
       "File": "rustvow-idle-up",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130,
@@ -132,10 +132,10 @@
     },
     "idle": {
       "File": "rustvow-idle",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130,
@@ -148,10 +148,10 @@
     },
     "move-side": {
       "File": "rustvow-move-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130,
@@ -162,10 +162,10 @@
     },
     "move-up": {
       "File": "rustvow-move-up",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130,
@@ -176,10 +176,10 @@
     },
     "move": {
       "File": "rustvow-move",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130,
@@ -192,10 +192,10 @@
     },
     "stagger": {
       "File": "rustvow-stagger",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130,
@@ -205,10 +205,10 @@
     },
     "death": {
       "File": "rustvow-death",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -221,10 +221,10 @@
     },
     "hurt": {
       "File": "rustvow-hurt",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110
@@ -233,10 +233,10 @@
     },
     "recovery": {
       "File": "rustvow-recovery",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130,
@@ -246,10 +246,10 @@
     },
     "phase-roar": {
       "File": "rustvow-phase-roar",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -260,10 +260,10 @@
     },
     "cleave-windup-side": {
       "File": "rustvow-cleave-windup-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -273,10 +273,10 @@
     },
     "cleave-windup": {
       "File": "rustvow-cleave-windup",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -287,10 +287,10 @@
     },
     "cleave-hold-side": {
       "File": "rustvow-cleave-hold-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130
@@ -299,10 +299,10 @@
     },
     "cleave-hold": {
       "File": "rustvow-cleave-hold",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130
@@ -312,10 +312,10 @@
     },
     "cleave-strike-side": {
       "File": "rustvow-cleave-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -325,10 +325,10 @@
     },
     "cleave-strike": {
       "File": "rustvow-cleave-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -352,10 +352,10 @@
     },
     "shield-charge-windup-side": {
       "File": "rustvow-shield-charge-windup-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -365,10 +365,10 @@
     },
     "shield-charge-windup": {
       "File": "rustvow-shield-charge-windup",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -379,10 +379,10 @@
     },
     "shield-charge-hold-side": {
       "File": "rustvow-shield-charge-hold-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130
@@ -391,10 +391,10 @@
     },
     "shield-charge-hold": {
       "File": "rustvow-shield-charge-hold",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130
@@ -404,10 +404,10 @@
     },
     "shield-charge-strike-side": {
       "File": "rustvow-shield-charge-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -417,10 +417,10 @@
     },
     "shield-charge-strike": {
       "File": "rustvow-shield-charge-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -444,10 +444,10 @@
     },
     "combo-windup-side": {
       "File": "rustvow-combo-windup-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -457,10 +457,10 @@
     },
     "combo-windup": {
       "File": "rustvow-combo-windup",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -471,10 +471,10 @@
     },
     "combo-hold-side": {
       "File": "rustvow-combo-hold-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130
@@ -483,10 +483,10 @@
     },
     "combo-hold": {
       "File": "rustvow-combo-hold",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         130,
         130
@@ -524,10 +524,10 @@
     },
     "combo-strike-1": {
       "File": "rustvow-combo-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -539,10 +539,10 @@
     },
     "combo-strike-1-side": {
       "File": "rustvow-combo-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -553,10 +553,10 @@
     },
     "combo-strike-2": {
       "File": "rustvow-combo-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -568,10 +568,10 @@
     },
     "combo-strike-2-side": {
       "File": "rustvow-combo-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -582,10 +582,10 @@
     },
     "combo-strike-3": {
       "File": "rustvow-combo-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,
@@ -597,10 +597,10 @@
     },
     "combo-strike-3-side": {
       "File": "rustvow-combo-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         110,
         110,

@@ -30,6 +30,13 @@ public sealed class BossBrain
     private int attacksSinceRest;
     private readonly HashSet<string> forcedUsed = new(StringComparer.OrdinalIgnoreCase);
     private double heldDamage = 1;
+    private string? queued;
+
+    /// <summary>Makes this attack the next one, whatever the phase (the flood once the dam is finished).</summary>
+    public void Queue(string attackId) => queued = attackId;
+
+    /// <summary>The attack waiting to go next, if any.</summary>
+    public string? Queued => queued;
 
     /// <summary>Answers "is every part of this group broken?" (set by the game, which tracks the parts).</summary>
     public Func<string, bool> GroupBroken { get; set; } = _ => false;
@@ -247,6 +254,17 @@ public sealed class BossBrain
 
     private void StartAttack(double distanceTiles)
     {
+        if (queued != null)
+        {
+            var next = def.Attacks.FirstOrDefault(a => a.Id == queued);
+            queued = null;
+            if (next != null)
+            {
+                Begin(next);
+                return;
+            }
+        }
+
         // A finisher at low health comes first, once.
         var forced = def.Attacks.FirstOrDefault(a => a.ForceAtHealth > 0 && health <= a.ForceAtHealth && !forcedUsed.Contains(a.Id) && Available(a));
         if (forced != null)
@@ -322,10 +340,10 @@ public sealed class BossBrain
                 Begin(next);
                 return;
             }
-            if (a.RestAfterMs > 0)
+            if (a.RestAfterMs > 0 && (a.RestNeedsPart == null || !GroupBroken(a.RestNeedsPart)))
             {
                 attacksSinceRest = 0;
-                Hold(Holds.Rest, a.RestAfterMs, def.RestDamageTaken);
+                Hold(string.IsNullOrEmpty(a.RestAs) ? Holds.Rest : a.RestAs, a.RestAfterMs, def.RestDamageTaken);
                 return;
             }
             // Rests (a sit-down, a blink) every few attacks. Act 1 uses the boss's own setting, later acts their phase's.

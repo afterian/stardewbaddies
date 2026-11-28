@@ -1,0 +1,1041 @@
+{
+  "boss": "foreman",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "foreman-graze.png": {
+      "row": "15.1",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-graze.png",
+      "sha256": "4e9023f842153ee20c16e05d7eb5ba473911c41dc2469549ecf9453cb648361f"
+    },
+    "foreman-graze-side.png": {
+      "row": "15.1",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-graze-side.png",
+      "sha256": "6e7f84d155c858fc981e00de13605190b10b80573154d9a177ed9bcc4f8cbf35"
+    },
+    "foreman-startled.png": {
+      "row": "15.2",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "body/foreman-startled.png",
+      "sha256": "856e5b2dfb7af49db92836c408f833785b1d2ef3930367e94b3dd439cfdc6244"
+    },
+    "foreman-idle.png": {
+      "row": "15.3",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-idle.png",
+      "sha256": "78fe7621459bfa9dc343ff4adaa30f9c1a1a909786936fc34761bb24b646d1c8"
+    },
+    "foreman-idle-side.png": {
+      "row": "15.3",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-idle-side.png",
+      "sha256": "38385c05c84eb8893c2becdd8272ec441fae0bc3e250fbdaeddb0fb750e5da0e"
+    },
+    "foreman-walk.png": {
+      "row": "15.4",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-walk.png",
+      "sha256": "6c0d67f09aa9b2c12bcbc978ac956c57e7d332d2f637d0438a6b491a71935fcf"
+    },
+    "foreman-walk-side.png": {
+      "row": "15.4",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-walk-side.png",
+      "sha256": "b9331d56e8879c610c5f4174d940f29f14100df39fa0fc4cf35614a1f272ba0d"
+    },
+    "foreman-hurt.png": {
+      "row": "15.5",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-hurt.png",
+      "sha256": "3aa516ff779a63699784f25d34dbc3678212559e5d58ca4ada41d9688ae5fe29"
+    },
+    "foreman-flinch.png": {
+      "row": "15.6",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-flinch.png",
+      "sha256": "ce33b5039b7eb7420b0ad04a2d2f49aef0a7840b0a47361ab1bd6807e84af90d"
+    },
+    "foreman-stagger.png": {
+      "row": "15.7",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-stagger.png",
+      "sha256": "ef7fae3fe42b8898f405c1dbf4e0b10de9032f5e91cdd25becd37be13a86814f"
+    },
+    "foreman-phase-roar.png": {
+      "row": "15.8",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-phase-roar.png",
+      "sha256": "b0774e2894aeb0edb7ed524c1bdb8258d5e8f5f8076ea43ea2e96941b1693a2c"
+    },
+    "foreman-relocate.png": {
+      "row": "15.9",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-relocate.png",
+      "sha256": "7c7863b55d897c2b8aa04d756746b81cf941704e1ed6fe5732b29139d4244bac"
+    },
+    "foreman-death.png": {
+      "row": "15.10",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "layout": "horizontal",
+      "file": "body/foreman-death.png",
+      "sha256": "a0d9a959d61c9134dde80978e336e7f8babcec764214747aebdd6e50b0a8e51b"
+    },
+    "foreman-enraged-idle.png": {
+      "row": "15.11",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-enraged-idle.png",
+      "sha256": "b99a67a416d5d982072515ecb5601b843c24c9f2272b4ed425785dd3e8f6dfbc"
+    },
+    "foreman-enraged-idle-side.png": {
+      "row": "15.11",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-enraged-idle-side.png",
+      "sha256": "8cad0abd5b027b0826b86a69ba977ab84eacbc38cb112c30fd96e7450f40db5c"
+    },
+    "foreman-enraged-walk.png": {
+      "row": "15.12",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-enraged-walk.png",
+      "sha256": "fdfafb490113dcdf2ee4f7807da1af4be03330eaa4d0e044d9cff787c58a3190"
+    },
+    "foreman-enraged-walk-side.png": {
+      "row": "15.12",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-enraged-walk-side.png",
+      "sha256": "f2ab8ef9b767b35e387e998f78b28894260be1ac6de7e4ec81b0e8135a69294a"
+    },
+    "foreman-exhausted-idle.png": {
+      "row": "15.13",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-exhausted-idle.png",
+      "sha256": "d7c29d7670328b19fcc123323c8207783a7dd9695eb674c18c3a5d074da11137"
+    },
+    "foreman-exhausted-idle-side.png": {
+      "row": "15.13",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-exhausted-idle-side.png",
+      "sha256": "b70dfce87352bf3daf8f638c16c505df50af3b8b926756f94d1d25241fc96cca"
+    },
+    "foreman-exhausted-walk.png": {
+      "row": "15.14",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-exhausted-walk.png",
+      "sha256": "df5cf6f46968e1883c453c49b6e0a838330747217d0fb152945df57c439f6554"
+    },
+    "foreman-exhausted-walk-side.png": {
+      "row": "15.14",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-exhausted-walk-side.png",
+      "sha256": "3b6766fde60611bab3dcc6f9378a73fb38caef2c7b167cc313d96959ad2c4fd4"
+    },
+    "foreman-gnaw-windup.png": {
+      "row": "15.15",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-windup.png",
+      "sha256": "428a6010c39174d54513b3667ebd6041be7f02cfc0f09a86fce1c3e648c614f2"
+    },
+    "foreman-gnaw-windup-side.png": {
+      "row": "15.15",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-windup-side.png",
+      "sha256": "80cd2dd8259d58acf7095a70449ea730fe399e2108abd54eb34ccb9d78519056"
+    },
+    "foreman-gnaw-hold.png": {
+      "row": "15.16",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-hold.png",
+      "sha256": "db9a734f04f2d398f5f7bd02ede56befeed84e7f31ff688b9c7217d068281164"
+    },
+    "foreman-gnaw-hold-side.png": {
+      "row": "15.16",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-hold-side.png",
+      "sha256": "fbc6679e67d7c7b0ec30f913f47389d4b6fc09264704531ac4d22866ef3a201d"
+    },
+    "foreman-gnaw-strike.png": {
+      "row": "15.17",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-strike.png",
+      "sha256": "b5acf2fc7c41dd42f36709f3efd15965e7c03f6968f70219442c86efe77daebe"
+    },
+    "foreman-gnaw-strike-side.png": {
+      "row": "15.17",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-strike-side.png",
+      "sha256": "07283928c38b652e7d009e11a166a41c4561ce0c394aea234864ccbe4021535a"
+    },
+    "foreman-phantom-tree.png": {
+      "row": "15.18",
+      "cell": [
+        32,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/foreman-phantom-tree.png",
+      "sha256": "7f8b3554f0c69c114daf02fd2d3d48aa94b607e3883782f0563de52e221d5e3c"
+    },
+    "foreman-wood-chips.png": {
+      "row": "15.19",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/foreman-wood-chips.png",
+      "sha256": "2ca1033bd232e7b37bee4827b4009b58093dd69aaae32e2cd18399802cdb0f65"
+    },
+    "foreman-wall-build-windup.png": {
+      "row": "15.20",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-wall-build-windup.png",
+      "sha256": "4dfa636482828aabec8c0a345998871471e6bdc788907bc8d0684675a2bf3ba9"
+    },
+    "foreman-wall-build-windup-side.png": {
+      "row": "15.20",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-wall-build-windup-side.png",
+      "sha256": "dc531c77f8f78fff7edeb2b744e1df330b190ad44e796ba1b82326536c01c754"
+    },
+    "foreman-wall-build-hold.png": {
+      "row": "15.21",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-wall-build-hold.png",
+      "sha256": "f1910bcf30b0d72c7441dbab0f318d6adef3241b12bb797b642423957adf2626"
+    },
+    "foreman-wall-build-hold-side.png": {
+      "row": "15.21",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-wall-build-hold-side.png",
+      "sha256": "ab7a4cf999bd35e4987bb341757b2a5222d18e1d19bac0fda4d3264d1032e315"
+    },
+    "foreman-wall-build-strike.png": {
+      "row": "15.22",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-wall-build-strike.png",
+      "sha256": "5de7b50f028e9f5951b5e01fb6602c814263d5548bb1f1552b57d1c63267359f"
+    },
+    "foreman-wall-build-strike-side.png": {
+      "row": "15.22",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-wall-build-strike-side.png",
+      "sha256": "a29d10148890427f4f72727b467942680df4dc71c68a882bb6dc934334d83ce1"
+    },
+    "foreman-log-wall.png": {
+      "row": "15.23",
+      "cell": [
+        16,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/foreman-log-wall.png",
+      "sha256": "d3b03f053606abb72d343d276209e30ce685eff9edc75ea5af66f2ec42203112"
+    },
+    "foreman-tail-slap-windup.png": {
+      "row": "15.24",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-tail-slap-windup.png",
+      "sha256": "52f4f1a7de7c845831fff07ea8a6eb1b20b3b16c243c153e535906347395c954"
+    },
+    "foreman-tail-slap-windup-side.png": {
+      "row": "15.24",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-tail-slap-windup-side.png",
+      "sha256": "f194dbeedbd49ab1540a990f3fb67cdbaae6cf2d307bc059b0a977904d772076"
+    },
+    "foreman-tail-slap-hold.png": {
+      "row": "15.25",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-tail-slap-hold.png",
+      "sha256": "fe60b5bea6e66819157e5779fb32a80406982b42c1547f5e8e917b79f1484bff"
+    },
+    "foreman-tail-slap-hold-side.png": {
+      "row": "15.25",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-tail-slap-hold-side.png",
+      "sha256": "3f103871e0ac615a74d76334c34776e8a54a4ca2e85a5aa1f181b607425e14b4"
+    },
+    "foreman-tail-slap-strike.png": {
+      "row": "15.26",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-tail-slap-strike.png",
+      "sha256": "52f4f1a7de7c845831fff07ea8a6eb1b20b3b16c243c153e535906347395c954"
+    },
+    "foreman-tail-slap-strike-side.png": {
+      "row": "15.26",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-tail-slap-strike-side.png",
+      "sha256": "f194dbeedbd49ab1540a990f3fb67cdbaae6cf2d307bc059b0a977904d772076"
+    },
+    "foreman-splash.png": {
+      "row": "15.27",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/foreman-splash.png",
+      "sha256": "ed074f30fe99b47e5c5634dcc0661ea3ae1fd8fcf6679fc63371c4c1ecbd971a"
+    },
+    "foreman-log-roll-windup.png": {
+      "row": "15.28",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-log-roll-windup.png",
+      "sha256": "df5dc81020c10291d10040f9620f35a1a6f7b964f1e5e57eba10ec46f9cc0abb"
+    },
+    "foreman-log-roll-windup-side.png": {
+      "row": "15.28",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-log-roll-windup-side.png",
+      "sha256": "53df0b7e9fd01854f3edae6d8b74575878fde2a09d8e6b9ac0c10a6e53656975"
+    },
+    "foreman-log-roll-hold.png": {
+      "row": "15.29",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-log-roll-hold.png",
+      "sha256": "453fa9aa41bf1b7e791aabc908e19ba9dacfd5f5cc3eb7b54ac6d2ba249dcecc"
+    },
+    "foreman-log-roll-hold-side.png": {
+      "row": "15.29",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-log-roll-hold-side.png",
+      "sha256": "f39abeaff88393d86ed2bf3dd983eaa85bd0e0a7f9fc2d2848dfa6645f04db07"
+    },
+    "foreman-log-roll-strike.png": {
+      "row": "15.30",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-log-roll-strike.png",
+      "sha256": "df5dc81020c10291d10040f9620f35a1a6f7b964f1e5e57eba10ec46f9cc0abb"
+    },
+    "foreman-log-roll-strike-side.png": {
+      "row": "15.30",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-log-roll-strike-side.png",
+      "sha256": "53df0b7e9fd01854f3edae6d8b74575878fde2a09d8e6b9ac0c10a6e53656975"
+    },
+    "foreman-rolling-log.png": {
+      "row": "15.31",
+      "cell": [
+        48,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/foreman-rolling-log.png",
+      "sha256": "cc9b542bbe63d393e269f34b65f75d080953454e0af5fbe211029ccee1dc4a7d"
+    },
+    "foreman-gnaw-dash-windup.png": {
+      "row": "15.32",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-dash-windup.png",
+      "sha256": "35018d12f74a24815c62c3c6b9602e686ac54a338ee65ecd6ebe1e62068c509f"
+    },
+    "foreman-gnaw-dash-windup-side.png": {
+      "row": "15.32",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-dash-windup-side.png",
+      "sha256": "83fa8b498a451d3b19c5ee33034717830ef4e1bc474934eefec43729010bd3fe"
+    },
+    "foreman-gnaw-dash-hold.png": {
+      "row": "15.33",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-dash-hold.png",
+      "sha256": "bd87cb4bfd5c8f44785fbd3335acafc5b5dc8e80c5d27a70a07110061a94395c"
+    },
+    "foreman-gnaw-dash-hold-side.png": {
+      "row": "15.33",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-dash-hold-side.png",
+      "sha256": "c59f0bab4b2f3587abbf958ae0f530a88d9ce61a2cc2e9f8939d9e286f6a9601"
+    },
+    "foreman-gnaw-dash-strike.png": {
+      "row": "15.34",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-dash-strike.png",
+      "sha256": "3ac44a1d622c02cf56a5278707fe1a591b771aa46df0f032e9c77845134ea9b5"
+    },
+    "foreman-gnaw-dash-strike-side.png": {
+      "row": "15.34",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-gnaw-dash-strike-side.png",
+      "sha256": "48469b41ef5192e0ee1b10ce74fd632588840a040e4a83c8960e2e0a99f0ceb9"
+    },
+    "foreman-sawdust-trail.png": {
+      "row": "15.35",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/foreman-sawdust-trail.png",
+      "sha256": "a708fab246490a53e93753e3c4bb8619ac10f1748a5845586da4a564ae9e74fb"
+    },
+    "foreman-flood-windup.png": {
+      "row": "15.36",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-flood-windup.png",
+      "sha256": "d0148608f1ce17caf1c0fa942ad73ede729aa48dcc4cdf3b3733194f9e0b48ec"
+    },
+    "foreman-flood-windup-side.png": {
+      "row": "15.36",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-flood-windup-side.png",
+      "sha256": "261e8e22d529d47450e5e6d9a8da18309d8162c68b1e48b00e2dedb5cfbdfb78"
+    },
+    "foreman-flood-hold.png": {
+      "row": "15.37",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-flood-hold.png",
+      "sha256": "8ef0cf8f3398ae0793371113c4d35bea910b7950bf838c4fcaa42c2d3951df49"
+    },
+    "foreman-flood-hold-side.png": {
+      "row": "15.37",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/foreman-flood-hold-side.png",
+      "sha256": "635e79749d9821803ba6bf623bd6d2e9d86690695039050043a90816ffaa893c"
+    },
+    "foreman-flood-strike.png": {
+      "row": "15.38",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-flood-strike.png",
+      "sha256": "c19689c15733761fc41ad6a3fd3b15a9a6cb0a1376c9be133de2c970d114f6fe"
+    },
+    "foreman-flood-strike-side.png": {
+      "row": "15.38",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/foreman-flood-strike-side.png",
+      "sha256": "a09da6f2c460b1800d5755b124f1fcdbd542e17d148f92e374c4904e87496dba"
+    },
+    "foreman-flood-wave.png": {
+      "row": "15.39",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/foreman-flood-wave.png",
+      "sha256": "4dd073258c68c850941fd4a16804f4e225c12ff07b53109d31059cf04a1f2a45"
+    },
+    "foreman-high-ground.png": {
+      "row": "15.40",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/foreman-high-ground.png",
+      "sha256": "9d9d048baf82ce2ca5a8cc800d4e1b4f4b63342dea8babe3b832dffb08029326"
+    },
+    "foreman-dam-section.png": {
+      "row": "15.41",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/foreman-dam-section.png",
+      "sha256": "3665868a77e20938246797be4a0e2f29ee2d13387c3ebff5ef6e67b4c6936f81"
+    },
+    "foreman-dam-smash.png": {
+      "row": "15.42",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "fx/foreman-dam-smash.png",
+      "sha256": "63611deb4be6b2db24af30faa14f369f6f62ab8727f61160acfd9d3b29c153aa"
+    },
+    "foreman-sulk.png": {
+      "row": "15.43",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-sulk.png",
+      "sha256": "07f8c16b0433f5de622f8132e61484a336df0a80dde41b492248690030d41992"
+    },
+    "foreman-coffee-break.png": {
+      "row": "15.44",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-coffee-break.png",
+      "sha256": "b418138a14f409422e9a244a71685a705d4ecc44a4c6575804edb58d6a9bf8fc"
+    },
+    "foreman-coffee-spill.png": {
+      "row": "15.45",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/foreman-coffee-spill.png",
+      "sha256": "e66093193e239a0dfa860f9081186256283c29d2ac72c1537d540be84d9ade28"
+    },
+    "foreman-drag-wood.png": {
+      "row": "15.46",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/foreman-drag-wood.png",
+      "sha256": "f8fb108cfe2992e4d216ee8cb579a5b8528a2c746002df7cf5a2657a94bea478"
+    },
+    "beaver-apprentice-carry.png": {
+      "row": "15.47",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "adds/beaver-apprentice-carry.png",
+      "sha256": "051969915d5f9747029ff98a726ba3d5005cdcf7c9893fa51853271920e47c85"
+    },
+    "beaver-apprentice-drop.png": {
+      "row": "15.48",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "adds/beaver-apprentice-drop.png",
+      "sha256": "848eb2625daad4e1128634a1152d2c00ef028c5e857d8d32c3ebf094813fc9f0"
+    },
+    "meter-dam.png": {
+      "row": "15.49",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "fx/meter-dam.png",
+      "sha256": "584226534d23900f287494a48484dc55e5816ff59358acbcd0145d520cee6e58"
+    },
+    "foreman-hard-hat.png": {
+      "row": "15.50",
+      "cell": [
+        32,
+        24
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/foreman-hard-hat.png",
+      "sha256": "e87802d82b5f87115cf3d0f75373c07b3d76e39550fdd80e8307455bf316e1ba"
+    },
+    "foreman-hard-hat-broken.png": {
+      "row": "15.51",
+      "cell": [
+        32,
+        24
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/foreman-hard-hat-broken.png",
+      "sha256": "e9c5f125af682fce13f669cd8bf1dec0f4f66d86b749bb4093e73ad632c36079"
+    },
+    "foreman-tail.png": {
+      "row": "15.52",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/foreman-tail.png",
+      "sha256": "6f53e3a07e15dd366a0dfcf7974138594ded7218372af92fb6c5e819857b8faa"
+    },
+    "foreman-tail-broken.png": {
+      "row": "15.53",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/foreman-tail-broken.png",
+      "sha256": "af6fc5cd9fb2e2a15e8186246b986542ba7aa7943527bf88180a7a105aaa38b8"
+    },
+    "foreman-part-break.png": {
+      "row": "15.54",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "fx/foreman-part-break.png",
+      "sha256": "ca5afa4124894c266105a311e526f5f3059a3a9c85dea5ea0e1ac3b4f047ea7c"
+    },
+    "beaver-apprentice-move.png": {
+      "row": "15.55",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "adds/beaver-apprentice-move.png",
+      "sha256": "051969915d5f9747029ff98a726ba3d5005cdcf7c9893fa51853271920e47c85"
+    },
+    "beaver-apprentice-poof.png": {
+      "row": "15.56",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "adds/beaver-apprentice-poof.png",
+      "sha256": "e3f8281dff7c44e3aa5d6bf76362a4533c591653acea01050447902dd90c7aaa"
+    },
+    "clue-gnawed-stump.png": {
+      "row": "15.57",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "fx/clue-gnawed-stump.png",
+      "sha256": "fb1462b150af2dc73a17ad68ea3f393101fb405c6c9161d22c031e9b17d0b74c"
+    },
+    "clue-wood-chips.png": {
+      "row": "15.58",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/clue-wood-chips.png",
+      "sha256": "cb84a9150f9620ac77c7b8a44bb62001fbe977afc9cb0b5989035039fb7af590"
+    },
+    "clue-safety-cone.png": {
+      "row": "15.59",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "fx/clue-safety-cone.png",
+      "sha256": "2780fb80b3c88f60183c9aa0faf58f34c4bfba98ba2389258c839272bfc46fcc"
+    },
+    "foreman-mood-fx-enraged.png": {
+      "row": "15.60",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/foreman-mood-fx-enraged.png",
+      "sha256": "bd4e23a63d4c0300e8e425089db4501976448a04a04d1cae94f304aae2fc9d0c"
+    },
+    "foreman-mood-fx-exhausted.png": {
+      "row": "15.60",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/foreman-mood-fx-exhausted.png",
+      "sha256": "b760a2359895efc19f0422a582c3d58a927b70d04f127414685208cd6377ee5e"
+    },
+    "wanted-foreman.png": {
+      "row": "15.61",
+      "cell": [
+        64,
+        48
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/wanted-foreman.png",
+      "sha256": "ae14e15107181aef2185bc20b3d4184c3892212ec8a40b20f30f4344ee69c4e8"
+    },
+    "trophy-foreman.png": {
+      "row": "15.62",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/trophy-foreman.png",
+      "sha256": "9869e70e1635739000833cad96ff6c1b08c0ec98061084007a0c06945bb38480"
+    },
+    "part-foreman-lamp.png": {
+      "row": "15.63",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/part-foreman-lamp.png",
+      "sha256": "aa888876ae1c546088399dd4f65838955b72e3a3d2e7dd8f38ccdccc2758d8eb"
+    },
+    "part-foreman-tail-scale.png": {
+      "row": "15.64",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/part-foreman-tail-scale.png",
+      "sha256": "364f1eac0e8695c42cf53f6cc5d0a16b7857f361b5a0a56fd41e1c7a6a56620a"
+    },
+    "weapon-dambreaker-axe.png": {
+      "row": "15.65",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/weapon-dambreaker-axe.png",
+      "sha256": "44a46b078a2d9ddcdad846b51ea54a18f47edd671588c3b08f16056a4cc40495"
+    },
+    "boots-wader-boots.png": {
+      "row": "15.66",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/boots-wader-boots.png",
+      "sha256": "be202514f8ad01f772c80ebbefbce3e2daa53c6cc1fcb30d2085cd97762a9d75"
+    },
+    "hat-foremans-hard-hat.png": {
+      "row": "15.67",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "rewards/hat-foremans-hard-hat.png",
+      "sha256": "afb9c2d0959cf47dd03eff3ab34f12acc1214f9a3bd5257520bbfe7c40d053f5"
+    },
+    "wall-trophy-foreman.png": {
+      "row": "15.68",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/wall-trophy-foreman.png",
+      "sha256": "9b0591eb392cf950382ab9987a43dc67af3a6a4073b78164d3632d7ffd88c5a2"
+    }
+  }
+}

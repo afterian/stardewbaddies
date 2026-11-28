@@ -1,0 +1,4223 @@
+{
+  "frame_size": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    63
+  ],
+  "strips": {
+    "foreman-graze.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            16,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            16,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        300,
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    "foreman-graze-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            16,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            16,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        300,
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    "foreman-startled.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            14,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            11,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            9,
+            3
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-idle.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            11,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        220,
+        220,
+        220,
+        220
+      ],
+      "loop": true
+    },
+    "foreman-idle-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            12,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            11,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            10,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            12,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        220,
+        220,
+        220,
+        220
+      ],
+      "loop": true
+    },
+    "foreman-walk.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            33,
+            12,
+            0
+          ],
+          "tail": [
+            22,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            11,
+            0
+          ],
+          "tail": [
+            21,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            31,
+            10,
+            0
+          ],
+          "tail": [
+            20,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            31,
+            11,
+            0
+          ],
+          "tail": [
+            20,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            33,
+            13,
+            0
+          ],
+          "tail": [
+            22,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "loop": true
+    },
+    "foreman-walk-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            42,
+            12,
+            0
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            11,
+            0
+          ],
+          "tail": [
+            17,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            40,
+            10,
+            0
+          ],
+          "tail": [
+            16,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            40,
+            11,
+            0
+          ],
+          "tail": [
+            16,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            12,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            42,
+            13,
+            0
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "loop": true
+    },
+    "foreman-hurt.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            27,
+            10,
+            3
+          ],
+          "tail": [
+            16,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            3
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-flinch.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            27,
+            10,
+            3
+          ],
+          "tail": [
+            16,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            29,
+            13,
+            3
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            30,
+            13,
+            3
+          ],
+          "tail": [
+            19,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            3
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-stagger.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            29,
+            10,
+            3
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            13,
+            3
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            35,
+            13,
+            3
+          ],
+          "tail": [
+            24,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            3
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-phase-roar.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            12,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            9,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            7,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            7,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            9,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            12,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-relocate.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            39,
+            12,
+            3
+          ],
+          "tail": [
+            15,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            38,
+            11,
+            3
+          ],
+          "tail": [
+            14,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            37,
+            10,
+            3
+          ],
+          "tail": [
+            13,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            37,
+            11,
+            3
+          ],
+          "tail": [
+            13,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            38,
+            12,
+            3
+          ],
+          "tail": [
+            14,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            39,
+            13,
+            3
+          ],
+          "tail": [
+            15,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-death.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            12,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            31,
+            14,
+            1
+          ],
+          "tail": [
+            20,
+            48,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            30,
+            17,
+            1
+          ],
+          "tail": [
+            19,
+            49,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            29,
+            20,
+            1
+          ],
+          "tail": [
+            18,
+            50,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            28,
+            22,
+            1
+          ],
+          "tail": [
+            17,
+            51,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            27,
+            25,
+            1
+          ],
+          "tail": [
+            16,
+            52,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            26,
+            27,
+            1
+          ],
+          "tail": [
+            15,
+            53,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            26,
+            27,
+            1
+          ],
+          "tail": [
+            15,
+            53,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-enraged-idle.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            11,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-enraged-idle-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            12,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            11,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            10,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            12,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-enraged-walk.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            33,
+            12,
+            0
+          ],
+          "tail": [
+            22,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            11,
+            0
+          ],
+          "tail": [
+            21,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            31,
+            10,
+            0
+          ],
+          "tail": [
+            20,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            31,
+            11,
+            0
+          ],
+          "tail": [
+            20,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            33,
+            13,
+            0
+          ],
+          "tail": [
+            22,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "loop": true
+    },
+    "foreman-enraged-walk-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            42,
+            12,
+            0
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            11,
+            0
+          ],
+          "tail": [
+            17,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            40,
+            10,
+            0
+          ],
+          "tail": [
+            16,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            40,
+            11,
+            0
+          ],
+          "tail": [
+            16,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            12,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            42,
+            13,
+            0
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "loop": true
+    },
+    "foreman-exhausted-idle.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            13,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            16,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-exhausted-idle-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            13,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            16,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-exhausted-walk.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            33,
+            15,
+            1
+          ],
+          "tail": [
+            22,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            31,
+            13,
+            1
+          ],
+          "tail": [
+            20,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            31,
+            15,
+            1
+          ],
+          "tail": [
+            20,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            33,
+            17,
+            1
+          ],
+          "tail": [
+            22,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        148,
+        148,
+        148,
+        148,
+        148,
+        148
+      ],
+      "loop": true
+    },
+    "foreman-exhausted-walk-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            42,
+            15,
+            1
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            40,
+            13,
+            1
+          ],
+          "tail": [
+            16,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            40,
+            15,
+            1
+          ],
+          "tail": [
+            16,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            42,
+            17,
+            1
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        148,
+        148,
+        148,
+        148,
+        148,
+        148
+      ],
+      "loop": true
+    },
+    "foreman-gnaw-windup.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            13,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            14,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-gnaw-windup-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            13,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            14,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-gnaw-hold.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            13,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            16,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-gnaw-hold-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            13,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            16,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-gnaw-strike.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            33,
+            14,
+            1
+          ],
+          "tail": [
+            22,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            36,
+            12,
+            1
+          ],
+          "tail": [
+            25,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            34,
+            10,
+            1
+          ],
+          "tail": [
+            23,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-gnaw-strike-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            42,
+            14,
+            1
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            45,
+            12,
+            1
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            43,
+            10,
+            1
+          ],
+          "tail": [
+            19,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-wall-build-windup.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            14,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            14,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-wall-build-windup-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            14,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            14,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            10,
+            2
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-wall-build-hold.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            10,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-wall-build-hold-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            10,
+            2
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            10,
+            2
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-wall-build-strike.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            10,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            14,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            14,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-wall-build-strike-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            10,
+            2
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            14,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            14,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-tail-slap-windup.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            31,
+            14,
+            1
+          ],
+          "tail": [
+            20,
+            48,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            48,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            33,
+            15,
+            1
+          ],
+          "tail": [
+            22,
+            49,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-tail-slap-windup-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            40,
+            14,
+            1
+          ],
+          "tail": [
+            16,
+            48,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            48,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            42,
+            15,
+            1
+          ],
+          "tail": [
+            18,
+            49,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-tail-slap-hold.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            31,
+            14,
+            1
+          ],
+          "tail": [
+            20,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            48,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-tail-slap-hold-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            40,
+            14,
+            1
+          ],
+          "tail": [
+            16,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            48,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-tail-slap-strike.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            31,
+            14,
+            1
+          ],
+          "tail": [
+            20,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            1
+          ],
+          "tail": [
+            21,
+            48,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            33,
+            15,
+            1
+          ],
+          "tail": [
+            22,
+            49,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-tail-slap-strike-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            40,
+            14,
+            1
+          ],
+          "tail": [
+            16,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            48,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            42,
+            15,
+            1
+          ],
+          "tail": [
+            18,
+            49,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-log-roll-windup.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            15,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-log-roll-windup-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            15,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-log-roll-hold.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            15,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-log-roll-hold-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            15,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-log-roll-strike.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            15,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            15,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-log-roll-strike-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            15,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-gnaw-dash-windup.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            30,
+            16,
+            1
+          ],
+          "tail": [
+            19,
+            48,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            34,
+            17,
+            1
+          ],
+          "tail": [
+            23,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            33,
+            17,
+            1
+          ],
+          "tail": [
+            22,
+            49,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-gnaw-dash-windup-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            39,
+            16,
+            1
+          ],
+          "tail": [
+            15,
+            48,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            43,
+            17,
+            1
+          ],
+          "tail": [
+            19,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            42,
+            17,
+            1
+          ],
+          "tail": [
+            18,
+            49,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-gnaw-dash-hold.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            30,
+            16,
+            1
+          ],
+          "tail": [
+            19,
+            48,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            34,
+            17,
+            1
+          ],
+          "tail": [
+            23,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-gnaw-dash-hold-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            39,
+            16,
+            1
+          ],
+          "tail": [
+            15,
+            48,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            43,
+            17,
+            1
+          ],
+          "tail": [
+            19,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-gnaw-dash-strike.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            30,
+            16,
+            1
+          ],
+          "tail": [
+            19,
+            48,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            34,
+            17,
+            1
+          ],
+          "tail": [
+            23,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            33,
+            17,
+            1
+          ],
+          "tail": [
+            22,
+            49,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-gnaw-dash-strike-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            39,
+            16,
+            1
+          ],
+          "tail": [
+            15,
+            48,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            43,
+            17,
+            1
+          ],
+          "tail": [
+            19,
+            48,
+            2
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            42,
+            17,
+            1
+          ],
+          "tail": [
+            18,
+            49,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-flood-windup.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            11,
+            3
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-flood-windup-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            12,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            10,
+            2
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            11,
+            3
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-flood-hold.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            10,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-flood-hold-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            12,
+            0
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            10,
+            2
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "foreman-flood-strike.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            9,
+            0
+          ],
+          "tail": [
+            21,
+            45,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            9,
+            2
+          ],
+          "tail": [
+            21,
+            46,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            9,
+            3
+          ],
+          "tail": [
+            21,
+            46,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-flood-strike-side.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            41,
+            9,
+            0
+          ],
+          "tail": [
+            17,
+            45,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            9,
+            2
+          ],
+          "tail": [
+            17,
+            46,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            9,
+            3
+          ],
+          "tail": [
+            17,
+            46,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        96,
+        96,
+        96
+      ],
+      "loop": false
+    },
+    "foreman-sulk.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            17,
+            1
+          ],
+          "tail": [
+            21,
+            49,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            18,
+            1
+          ],
+          "tail": [
+            21,
+            49,
+            1
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            17,
+            1
+          ],
+          "tail": [
+            21,
+            49,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            18,
+            1
+          ],
+          "tail": [
+            21,
+            49,
+            3
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        280,
+        280,
+        280,
+        280
+      ],
+      "loop": true
+    },
+    "foreman-coffee-break.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            18,
+            1
+          ],
+          "tail": [
+            21,
+            50,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            18,
+            1
+          ],
+          "tail": [
+            21,
+            50,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            18,
+            1
+          ],
+          "tail": [
+            21,
+            50,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            18,
+            1
+          ],
+          "tail": [
+            21,
+            50,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            18,
+            1
+          ],
+          "tail": [
+            21,
+            50,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            18,
+            1
+          ],
+          "tail": [
+            21,
+            50,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        420,
+        420,
+        420,
+        420,
+        420,
+        420
+      ],
+      "loop": true
+    },
+    "foreman-coffee-spill.png": {
+      "facing": "down",
+      "frames": [
+        {
+          "head": [
+            32,
+            18,
+            1
+          ],
+          "tail": [
+            21,
+            50,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            14,
+            0
+          ],
+          "tail": [
+            21,
+            49,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            9,
+            2
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            32,
+            12,
+            0
+          ],
+          "tail": [
+            21,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": false
+    },
+    "foreman-drag-wood.png": {
+      "facing": "right",
+      "frames": [
+        {
+          "head": [
+            42,
+            16,
+            1
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            15,
+            1
+          ],
+          "tail": [
+            17,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            40,
+            14,
+            1
+          ],
+          "tail": [
+            16,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            40,
+            15,
+            1
+          ],
+          "tail": [
+            16,
+            46,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            41,
+            16,
+            1
+          ],
+          "tail": [
+            17,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        },
+        {
+          "head": [
+            42,
+            17,
+            1
+          ],
+          "tail": [
+            18,
+            47,
+            0
+          ],
+          "foot_anchor": [
+            32,
+            63
+          ]
+        }
+      ],
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    }
+  }
+}

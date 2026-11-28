@@ -257,6 +257,12 @@ internal static class WeaponPatches
                     arts.Broadcast(location, guest, "sand-eye", m.getStandingPosition() + new Vector2(0, -48));
                 break;
 
+            case "phantom-tree":
+            case "phantom-tree-now":
+                if (effect == "phantom-tree-now" || count % 8 == 0)
+                    TreeFall(location, who, Math.Max(1, dealt));
+                break;
+
             case "violet-mark":
                 if (alive)
                 {
@@ -312,6 +318,27 @@ internal static class WeaponPatches
         {
             inner = false;
         }
+    }
+
+    /// <summary>The Dambreaker Axe: a phantom tree falls on a line ahead of the player and hits everything on it.</summary>
+    private static void TreeFall(GameLocation location, Farmer who, int damage)
+    {
+        Vector2 at = who.getStandingPosition();
+        var (dx, dy) = who.FacingDirection switch { 0 => (0, -1), 1 => (1, 0), 3 => (-1, 0), _ => (0, 1) };
+        const int length = 5 * Game1.tileSize;
+        var area = dx != 0
+            ? new Rectangle(dx > 0 ? (int)at.X : (int)at.X - length, (int)at.Y - 32, length, 64)
+            : new Rectangle((int)at.X - 32, dy > 0 ? (int)at.Y : (int)at.Y - length, 64, length);
+        location.playSound("treethud");
+        if (arts.For("Foreman") is { } art)
+        {
+            if (art.Strips.ContainsKey("phantom-tree"))
+                arts.Broadcast(location, art, "phantom-tree", at + new Vector2(dx, dy) * Game1.tileSize, flip: dx < 0);
+            if (art.Strips.ContainsKey("wood-chips"))
+                for (int i = 1; i <= 5; i++)
+                    arts.Broadcast(location, art, "wood-chips", at + new Vector2(dx, dy) * i * Game1.tileSize);
+        }
+        Hurt(location, area, damage, who);
     }
 
     private static void FrostCone(GameLocation location, Farmer who, Monster target, int damage)

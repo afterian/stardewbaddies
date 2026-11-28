@@ -46,5 +46,8 @@ internal sealed class BossRegistry
     /// <summary>A boss's reflection: looks like the boss, does nothing, pops when hit.</summary>
     public static bool IsDecoy(Monster m) => m.modData.ContainsKey(Ids.KeyDecoyOf);
 
+    /// <summary>A helper walking to a boss's meter (a beaver apprentice): our code moves it.</summary>
+    public static bool IsCarrier(Monster m) => m.modData.ContainsKey(Ids.KeyCarrierOf);
+
     public BossDef? DefOf(Monster m) => m.modData.TryGetValue(Ids.KeyBoss, out string id) ? Get(id) : null;
 }

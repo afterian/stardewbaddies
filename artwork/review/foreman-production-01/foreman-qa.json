@@ -1,0 +1,499 @@
+{
+  "batch_rows": 68,
+  "total_required_pngs": 94,
+  "body_cels": 219,
+  "body_layout": "body/foreman-body-layout.json",
+  "part_layout": "parts/foreman-part-layout.json",
+  "other_sheets": {
+    "foreman-hard-hat.png": {
+      "folder": "parts",
+      "cell": [
+        32,
+        24
+      ],
+      "cels": 4,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "e87802d82b5f87115cf3d0f75373c07b3d76e39550fdd80e8307455bf316e1ba"
+    },
+    "foreman-tail.png": {
+      "folder": "parts",
+      "cell": [
+        32,
+        32
+      ],
+      "cels": 4,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "6f53e3a07e15dd366a0dfcf7974138594ded7218372af92fb6c5e819857b8faa"
+    },
+    "foreman-hard-hat-broken.png": {
+      "folder": "parts",
+      "cell": [
+        32,
+        24
+      ],
+      "cels": 4,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "e9c5f125af682fce13f669cd8bf1dec0f4f66d86b749bb4093e73ad632c36079"
+    },
+    "foreman-tail-broken.png": {
+      "folder": "parts",
+      "cell": [
+        32,
+        32
+      ],
+      "cels": 4,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "af6fc5cd9fb2e2a15e8186246b986542ba7aa7943527bf88180a7a105aaa38b8"
+    },
+    "foreman-phantom-tree.png": {
+      "folder": "fx",
+      "cell": [
+        32,
+        64
+      ],
+      "cels": 4,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "7f8b3554f0c69c114daf02fd2d3d48aa94b607e3883782f0563de52e221d5e3c"
+    },
+    "foreman-wood-chips.png": {
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 3,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100
+      ],
+      "sha256": "2ca1033bd232e7b37bee4827b4009b58093dd69aaae32e2cd18399802cdb0f65"
+    },
+    "foreman-log-wall.png": {
+      "folder": "fx",
+      "cell": [
+        16,
+        32
+      ],
+      "cels": 3,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100
+      ],
+      "sha256": "d3b03f053606abb72d343d276209e30ce685eff9edc75ea5af66f2ec42203112"
+    },
+    "foreman-splash.png": {
+      "folder": "fx",
+      "cell": [
+        48,
+        48
+      ],
+      "cels": 4,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "ed074f30fe99b47e5c5634dcc0661ea3ae1fd8fcf6679fc63371c4c1ecbd971a"
+    },
+    "foreman-rolling-log.png": {
+      "folder": "fx",
+      "cell": [
+        48,
+        16
+      ],
+      "cels": 4,
+      "loop": true,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "cc9b542bbe63d393e269f34b65f75d080953454e0af5fbe211029ccee1dc4a7d"
+    },
+    "foreman-sawdust-trail.png": {
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 3,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100
+      ],
+      "sha256": "a708fab246490a53e93753e3c4bb8619ac10f1748a5845586da4a564ae9e74fb"
+    },
+    "foreman-flood-wave.png": {
+      "folder": "fx",
+      "cell": [
+        64,
+        32
+      ],
+      "cels": 4,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "4dd073258c68c850941fd4a16804f4e225c12ff07b53109d31059cf04a1f2a45"
+    },
+    "foreman-high-ground.png": {
+      "folder": "fx",
+      "cell": [
+        32,
+        32
+      ],
+      "cels": 2,
+      "loop": true,
+      "frame_ms": [
+        100,
+        100
+      ],
+      "sha256": "9d9d048baf82ce2ca5a8cc800d4e1b4f4b63342dea8babe3b832dffb08029326"
+    },
+    "foreman-dam-section.png": {
+      "folder": "fx",
+      "cell": [
+        48,
+        32
+      ],
+      "cels": 4,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "3665868a77e20938246797be4a0e2f29ee2d13387c3ebff5ef6e67b4c6936f81"
+    },
+    "foreman-dam-smash.png": {
+      "folder": "fx",
+      "cell": [
+        48,
+        48
+      ],
+      "cels": 5,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "63611deb4be6b2db24af30faa14f369f6f62ab8727f61160acfd9d3b29c153aa"
+    },
+    "foreman-part-break.png": {
+      "folder": "fx",
+      "cell": [
+        32,
+        32
+      ],
+      "cels": 5,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "ca5afa4124894c266105a311e526f5f3059a3a9c85dea5ea0e1ac3b4f047ea7c"
+    },
+    "foreman-mood-fx-enraged.png": {
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 4,
+      "loop": true,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "bd4e23a63d4c0300e8e425089db4501976448a04a04d1cae94f304aae2fc9d0c"
+    },
+    "foreman-mood-fx-exhausted.png": {
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 4,
+      "loop": true,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "b760a2359895efc19f0422a582c3d58a927b70d04f127414685208cd6377ee5e"
+    },
+    "beaver-apprentice-move.png": {
+      "folder": "adds",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 4,
+      "loop": true,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "051969915d5f9747029ff98a726ba3d5005cdcf7c9893fa51853271920e47c85"
+    },
+    "beaver-apprentice-carry.png": {
+      "folder": "adds",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 4,
+      "loop": true,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "051969915d5f9747029ff98a726ba3d5005cdcf7c9893fa51853271920e47c85"
+    },
+    "beaver-apprentice-drop.png": {
+      "folder": "adds",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 3,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100
+      ],
+      "sha256": "848eb2625daad4e1128634a1152d2c00ef028c5e857d8d32c3ebf094813fc9f0"
+    },
+    "beaver-apprentice-poof.png": {
+      "folder": "adds",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 4,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "sha256": "e3f8281dff7c44e3aa5d6bf76362a4533c591653acea01050447902dd90c7aaa"
+    },
+    "clue-gnawed-stump.png": {
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "fb1462b150af2dc73a17ad68ea3f393101fb405c6c9161d22c031e9b17d0b74c"
+    },
+    "clue-wood-chips.png": {
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 2,
+      "loop": false,
+      "frame_ms": [
+        100,
+        100
+      ],
+      "sha256": "cb84a9150f9620ac77c7b8a44bb62001fbe977afc9cb0b5989035039fb7af590"
+    },
+    "clue-safety-cone.png": {
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "2780fb80b3c88f60183c9aa0faf58f34c4bfba98ba2389258c839272bfc46fcc"
+    },
+    "meter-dam.png": {
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "584226534d23900f287494a48484dc55e5816ff59358acbcd0145d520cee6e58"
+    },
+    "part-foreman-lamp.png": {
+      "folder": "rewards",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "aa888876ae1c546088399dd4f65838955b72e3a3d2e7dd8f38ccdccc2758d8eb"
+    },
+    "part-foreman-tail-scale.png": {
+      "folder": "rewards",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "364f1eac0e8695c42cf53f6cc5d0a16b7857f361b5a0a56fd41e1c7a6a56620a"
+    },
+    "weapon-dambreaker-axe.png": {
+      "folder": "rewards",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "44a46b078a2d9ddcdad846b51ea54a18f47edd671588c3b08f16056a4cc40495"
+    },
+    "boots-wader-boots.png": {
+      "folder": "rewards",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "be202514f8ad01f772c80ebbefbce3e2daa53c6cc1fcb30d2085cd97762a9d75"
+    },
+    "trophy-foreman.png": {
+      "folder": "rewards",
+      "cell": [
+        16,
+        16
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "9869e70e1635739000833cad96ff6c1b08c0ec98061084007a0c06945bb38480"
+    },
+    "hat-foremans-hard-hat.png": {
+      "folder": "rewards",
+      "size": [
+        20,
+        80
+      ],
+      "facings": [
+        "down",
+        "right",
+        "left",
+        "up"
+      ],
+      "sha256": "afb9c2d0959cf47dd03eff3ab34f12acc1214f9a3bd5257520bbfe7c40d053f5"
+    },
+    "wanted-foreman.png": {
+      "folder": "rewards",
+      "cell": [
+        64,
+        48
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "ae14e15107181aef2185bc20b3d4184c3892212ec8a40b20f30f4344ee69c4e8"
+    },
+    "wall-trophy-foreman.png": {
+      "folder": "rewards",
+      "cell": [
+        48,
+        32
+      ],
+      "cels": 1,
+      "loop": false,
+      "frame_ms": [
+        100
+      ],
+      "sha256": "9b0591eb392cf950382ab9987a43dc67af3a6a4073b78164d3632d7ffd88c5a2"
+    }
+  }
+}

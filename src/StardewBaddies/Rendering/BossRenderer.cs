@@ -42,6 +42,8 @@ internal sealed class BossRenderer
         currentSlime = slime;
         if (v.Marks.Count > 0)
             DrawMarks(b, art, v);
+        if (v.HasMeter && art != null)
+            DrawMeter(b, art, v);
         if (art != null)
         {
             DrawArt(slime, v, art, b);
@@ -586,6 +588,31 @@ internal sealed class BossRenderer
         return tex;
     }
 
+    /// <summary>The boss's meter on the ground (the dam, one log row per section), and Act 2's shallow water round it.</summary>
+    private void DrawMeter(SpriteBatch b, ArtDef art, BossView v)
+    {
+        if (v.State is BossState.Asleep || art.Meter == null || !art.Strips.TryGetValue(art.Meter, out var strip))
+            return;
+        var md = v.Def.Meter;
+        Vector2 at = new(v.MeterTile.X * Game1.tileSize + 32, v.MeterTile.Y * Game1.tileSize + 64);
+        if (md != null && md.SlowFromPhase >= 0 && v.Phase >= md.SlowFromPhase)
+        {
+            int r = md.SlowRadius;
+            for (int y = -r; y <= r; y++)
+                for (int x = -r; x <= r; x++)
+                    if (x * x + y * y <= r * r)
+                    {
+                        Vector2 top = Game1.GlobalToLocal(Game1.viewport, new Vector2((v.MeterTile.X + x) * Game1.tileSize, (v.MeterTile.Y + y) * Game1.tileSize));
+                        b.Draw(Game1.staminaRect, new Rectangle((int)top.X, (int)top.Y, Game1.tileSize, Game1.tileSize), null,
+                            new Color(70, 140, 150) * 0.25f, 0, Vector2.Zero, SpriteEffects.None, 1.4E-05f);
+                    }
+        }
+        int frame = Math.Clamp(v.MeterSections, 0, strip.Frames - 1);
+        // A full dam glows while the flood is coming.
+        Color tint = v.MeterFill >= 0.999 ? Color.Lerp(Color.White, Color.LightSkyBlue, 0.5f + 0.5f * MathF.Sin((float)(Now / 150.0))) : Color.White;
+        arts.DrawFrame(b, strip, frame, Game1.GlobalToLocal(Game1.viewport, at), art.Scale, tint, false, Math.Max(0f, at.Y / 10000f));
+    }
+
     /// <summary>Mud patches, snares and lures on the ground around a boss.</summary>
     private void DrawMarks(SpriteBatch b, ArtDef? art, BossView v)
     {
@@ -607,7 +634,7 @@ internal sealed class BossRenderer
                 _ => new Vector2(tile.X * Game1.tileSize + 32, tile.Y * Game1.tileSize + 48),
             };
             Vector2 local = Game1.GlobalToLocal(Game1.viewport, at);
-            bool standing = kind is "rock" or "rock-v";
+            bool standing = kind is "rock" or "rock-v" or "wall";
             float markDepth = standing ? Math.Max(0f, at.Y / 10000f) : 0.0002f;
             arts.DrawFrame(b, strip, ArtTiming.FrameAt(strip, standing ? v.Elapsed : Now + tile.X * 97 + tile.Y * 31, standing ? 400 : null), local, owner.Scale, Color.White, false, markDepth);
         }
@@ -662,7 +689,19 @@ internal sealed class BossRenderer
     /// <summary>Draws a boss's add with the boss's add art. False when there is none (vanilla draws it).</summary>
     public bool DrawAdd(GreenSlime slime, SpriteBatch b)
     {
-        if (!slime.modData.TryGetValue(Ids.KeyAddOf, out string bossId) || arts.For(bossId) is not { Adds: { } adds } art)
+        AddArt? adds;
+        ArtDef? art;
+        if (slime.modData.TryGetValue(Ids.KeyCarrierOf, out string carrierOf))
+        {
+            art = arts.For(carrierOf);
+            adds = art?.Carriers;
+        }
+        else
+        {
+            art = slime.modData.TryGetValue(Ids.KeyAddOf, out string bossId) ? arts.For(bossId) : null;
+            adds = art?.Adds;
+        }
+        if (art == null || adds == null)
             return false;
 
         bool moving = slime.isMoving() || Math.Abs(slime.xVelocity) + Math.Abs(slime.yVelocity) > 0.5f || slime.yJumpOffset != 0;

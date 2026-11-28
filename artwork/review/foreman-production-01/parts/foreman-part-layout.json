@@ -1,0 +1,27 @@
+{
+  "part_roots": {
+    "hat": [
+      16,
+      16
+    ],
+    "tail": [
+      27,
+      9
+    ]
+  },
+  "pose_order": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "layer_order": [
+    "tail",
+    "body",
+    "hat"
+  ],
+  "socket_keys": {
+    "hat": "head",
+    "tail": "tail"
+  }
+}

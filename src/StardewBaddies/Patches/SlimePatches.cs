@@ -56,7 +56,7 @@ internal static class SlimePatches
         }
     }
 
-    private static bool SkipForBoss(Monster __instance) => !BossRegistry.IsBoss(__instance) && !BossRegistry.IsDecoy(__instance);
+    private static bool SkipForBoss(Monster __instance) => !BossRegistry.IsBoss(__instance) && !BossRegistry.IsDecoy(__instance) && !BossRegistry.IsCarrier(__instance);
 
     private static bool TakeDamagePrefix(GreenSlime __instance, ref int damage, ref int __result, out double __state, Farmer who)
     {

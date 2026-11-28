@@ -20,6 +20,12 @@ public static class Holds
     /// <summary>Washed up on the sand at low tide.</summary>
     public const string Stranded = "stranded";
 
+    /// <summary>Spun round dizzy after a dash.</summary>
+    public const string Dizzy = "dizzy";
+
+    /// <summary>Sulking after his own tree smashed his dam.</summary>
+    public const string Sulk = "sulk";
+
     public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        { StuckTree, Rest, Snare, Sniff, LureWalk, Eat, Stranded };
+        { StuckTree, Rest, Snare, Sniff, LureWalk, Eat, Stranded, Dizzy, Sulk };
 }

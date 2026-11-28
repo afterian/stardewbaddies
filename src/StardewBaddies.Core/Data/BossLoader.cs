@@ -75,6 +75,17 @@ public static class BossLoader
             if (a.Dash && a.Zone.Shape != Zones.ZoneShape.Line)
                 problems.Add($"{boss.Id}/{a.Id}: a dash needs a Line zone.");
         }
+        if (boss.Meter is { } meter)
+        {
+            if (meter.Max <= 0) problems.Add($"{boss.Id}: Meter.Max must be above 0.");
+            if (meter.Sections < 1) problems.Add($"{boss.Id}: Meter.Sections must be at least 1.");
+            if (meter.FullAttack != null && !attackIds.Contains(meter.FullAttack))
+                problems.Add($"{boss.Id}: Meter.FullAttack names unknown attack '{meter.FullAttack}'.");
+        }
+        foreach (var a in boss.Attacks.Where(a => a.Fells && boss.Meter == null))
+            problems.Add($"{boss.Id}/{a.Id}: Fells needs a Meter to smash.");
+        foreach (var a in boss.Attacks.Where(a => a.RestNeedsPart != null && !boss.Parts.Any(p => string.Equals(p.Group, a.RestNeedsPart, StringComparison.OrdinalIgnoreCase))))
+            problems.Add($"{boss.Id}/{a.Id}: RestNeedsPart names unknown part group '{a.RestNeedsPart}'.");
         for (int phase = 0; phase <= boss.Phases.Count; phase++)
             if (!boss.Attacks.Any(a => !a.FollowUpOnly && a.ForceAtHealth <= 0 && phase >= a.FromPhase && phase <= a.UntilPhase))
                 problems.Add($"{boss.Id}: no attacks to pick from in phase {phase}.");

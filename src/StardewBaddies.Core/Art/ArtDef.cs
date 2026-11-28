@@ -83,12 +83,21 @@ public sealed class ArtDef
     /// <summary>Clue strips for the trail leading to a world boss (empty = Bartholomew's hoofprints, twigs and bush).</summary>
     public List<string> Clues { get; set; } = new();
 
+    /// <summary>Helpers that carry to the boss's meter (the beaver apprentices), and what they drop when bonked.</summary>
+    public AddArt? Carriers { get; set; }
+    public string? CarrierDrop { get; set; }
+
+    /// <summary>The boss's meter on the ground: one cel per sections built (0 = empty). Played where it gets smashed. On the name bar.</summary>
+    public string? Meter { get; set; }
+    public string? MeterSmash { get; set; }
+    public string? MeterIcon { get; set; }
+
     /// <summary>Every strip name this file refers to, for validation.</summary>
     public IEnumerable<string> ReferencedStrips()
     {
         foreach (var s in Clues) yield return s;
         foreach (var s in Mood.Values) yield return s;
-        foreach (var s in new[] { TideLine, TideShimmer, Grab, GrabFree, Stared, DecoyPop, Rider })
+        foreach (var s in new[] { TideLine, TideShimmer, Grab, GrabFree, Stared, DecoyPop, Rider, CarrierDrop, Meter, MeterSmash, MeterIcon })
             if (s != null) yield return s;
         foreach (var p in Parts)
         {
@@ -107,6 +116,9 @@ public sealed class ArtDef
         }
         if (Adds != null)
             foreach (var s in new[] { Adds.Idle, Adds.Hop, Adds.HopSide, Adds.Hurt, Adds.Vanish })
+                if (s != null) yield return s;
+        if (Carriers != null)
+            foreach (var s in new[] { Carriers.Idle, Carriers.Hop, Carriers.HopSide, Carriers.Hurt, Carriers.Vanish })
                 if (s != null) yield return s;
         if (AddSpawn != null) yield return AddSpawn;
         foreach (var states in PhaseStates.Values)

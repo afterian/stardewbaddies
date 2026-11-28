@@ -53,6 +53,9 @@ public sealed class ZoneDef
     /// <summary>Lanes: tiles from one lane to the next. Radius is how many lanes on each side of the middle one.</summary>
     public int Spacing { get; set; } = 3;
 
+    /// <summary>Lanes: moved this many tiles sideways (a log roll steps across, one lane at a time).</summary>
+    public int Shift { get; set; }
+
     /// <summary>Not drawn on the ground: the boss's own glow is the warning (a stare).</summary>
     public bool Hidden { get; set; }
 
@@ -120,7 +123,7 @@ public sealed class ZoneDef
                 for (int k = -Radius; k <= Radius; k++)
                     for (int along = -Length; along <= Length; along++)
                         for (int w = 0; w < Math.Max(1, Width); w++)
-                            tiles.Add(Point(dir, along, k * Spacing + w - Width / 2));
+                            tiles.Add(Point(dir, along, k * Spacing + w - Width / 2 + Shift));
                 break;
             case ZoneShape.Cross:
                 for (int d = 0; d < 4; d++)

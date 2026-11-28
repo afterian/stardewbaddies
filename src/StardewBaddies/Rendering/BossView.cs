@@ -52,6 +52,12 @@ internal readonly struct BossView
 
     public string FlinchPart { get; init; }
 
+    /// <summary>The boss's meter (the dam): 0-1 full, whole sections built, and the tile it stands on.</summary>
+    public bool HasMeter { get; init; }
+    public double MeterFill { get; init; }
+    public int MeterSections { get; init; }
+    public Point MeterTile { get; init; }
+
     /// <summary>Rays lost to broken parts for this attack.</summary>
     public int Fewer(AttackDef a)
     {
@@ -128,6 +134,8 @@ internal readonly struct BossView
                 skip.Add(new Point(x, y));
         }
         var tide = (d.GetValueOrDefault(Ids.KeyTide) ?? "").Split(',');
+        var meter = (d.GetValueOrDefault(Ids.KeyMeter) ?? "").Split(',');
+        bool hasMeter = meter.Length == 4 && int.TryParse(meter[0], out _);
         return new BossView
         {
             HasTide = tide.Length >= 5,
@@ -136,6 +144,10 @@ internal readonly struct BossView
             TideProgress = tide.Length > 2 && int.TryParse(tide[2], out int tp) ? tp / 100.0 : 0,
             TideHome = tide.Length >= 5 && int.TryParse(tide[3], out int hx) && int.TryParse(tide[4], out int hy) ? new Point(hx, hy) : m.TilePoint,
             ZoneSkip = skip,
+            HasMeter = hasMeter,
+            MeterFill = hasMeter ? int.Parse(meter[0]) / 100.0 : 0,
+            MeterSections = hasMeter && int.TryParse(meter[1], out int ms) ? ms : 0,
+            MeterTile = hasMeter && int.TryParse(meter[2], out int mtx) && int.TryParse(meter[3], out int mty) ? new Point(mtx, mty) : Point.Zero,
             Grabbed = long.TryParse(d.GetValueOrDefault(Ids.KeyGrab), out long g) ? g : 0,
             Rider = long.TryParse(d.GetValueOrDefault(Ids.KeyRider), out long r) ? r : 0,
             FlinchPart = d.GetValueOrDefault(Ids.KeyFlinchPart) ?? "",

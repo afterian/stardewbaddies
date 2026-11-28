@@ -1,0 +1,238 @@
+{
+  // The Dam Foreman, a deranged beaver: a world boss by the mountain lake (unlocks at mine floor 40).
+  // Values are for Normal; Relaxed (default) and Souls scale them. Times in ms, distances in tiles.
+  // Three acts (docs/world-boss-fights.md). Signature: the dam. A meter fills over the fight as his apprentices carry
+  // sticks to it; bonk an apprentice and it drops its stick. When he fells a tree, its line is marked: line it up
+  // with the dam and the tree smashes a section, and he sulks for 3 s, open. If the dam is ever finished he floods
+  // the low ground: stand on one of the high-ground circles.
+  "Id": "Foreman",
+  "Name": "The Dam Foreman",
+  "Health": 7000,
+  "ContactDamage": 10,
+  "MoveSpeed": 1.6,
+  "WakeRangeTiles": 7,
+  "WakeMs": 1500,
+  "GapMs": 1000,
+  "Poise": 18,
+  "StaggerMs": 2500,
+  "StaggerDamageTaken": 1.5,
+  "Scale": 1.75,
+  "Tint": "160,100,60",
+  "HitWidth": 2.5,
+  "HitHeight": 2,
+  "ArenaRadius": 10,
+  "RestDamageTaken": 1.5,
+  "World": {
+    "Location": "Mountain",
+    "TileX": 52,
+    "TileY": 12,
+    "UnlockMineLevel": 40,
+    "Letter": "@,^There's a beaver up by the lake in a hard hat. He's building a dam across the outflow, and he's got APPRENTICES.^^If he finishes it, the whole lake floods. Bonk the little ones so they drop their sticks. And if he starts gnawing a tree, see if you can get it to fall on his dam.^^He doesn't care for fruit, but leave a bit of wood lying about and see what happens.^^   -Robin[#]A beaver with a plan"
+  },
+  "Meter": {
+    "Name": "Dam",
+    "Max": 100,
+    "Start": 34,
+    "Sections": 3,
+    "FullAttack": "flood",
+    "ResetTo": 34,
+    // The dam sits by the lake, down and to the left of where he starts.
+    "OffsetX": -6,
+    "OffsetY": 3,
+    "Width": 3,
+    "Height": 2,
+    "CarryGain": 11,
+    "SmashLoss": 34,
+    "SulkMs": 3000,
+    "SulkDamageTaken": 1.5,
+    // Apprentices two at a time: every 16 s in Act 1, every 11 s in Act 2, none in Act 3.
+    "CarrierEveryMs": [16000, 11000, 0],
+    "CarrierCount": 2,
+    "CarrierSpeed": 1.3,
+    "CarrierFromTiles": 10,
+    // Act 2: the shallow water round the dam slows you.
+    "SlowFromPhase": 1,
+    "SlowRadius": 4
+  },
+  // He ignores fruit (and the Smelly Lure). Dropped wood or hardwood is irresistible: he drags it off for 4 s with
+  // his back turned, but it adds a little to the dam.
+  "Lure": { "Categories": [], "Items": ["(O)388", "(O)709"], "RangeTiles": 9, "SniffMs": 700, "EatMs": 4000, "DamageTaken": 1.4, "MeterGain": 6, "KitLure": false, "Message": "{0} spots some wood. He can't help himself..." },
+  "Attacks": [
+    {
+      // He gnaws a see-through tree, then its fall line is marked. Step off the line. Line it up with the dam and
+      // the tree smashes a section. No more trees once the hard hat breaks ("Safety first!").
+      "Id": "gnaw",
+      "WindupMs": 900,
+      "HoldMs": 1200,
+      "StrikeMs": 300,
+      "RecoveryMs": 1600,
+      "Zone": { "Shape": "Line", "Length": 9, "Width": 1, "Offset": 1, "OnSelf": true },
+      "Fells": true,
+      "NeedsPart": "hard-hat",
+      "Damage": 22,
+      "MinRange": 2,
+      "Weight": 3,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // He lifts a log, then short wall sections rise on the marked tiles near you. Go round. They block walking
+      // (and his log rolls) for a while, but do no damage.
+      "Id": "log-wall",
+      "WindupMs": 700,
+      "HoldMs": 900,
+      "StrikeMs": 200,
+      "RecoveryMs": 900,
+      "Zone": { "Shape": "Bar", "Length": 1, "Width": 1, "Count": 3, "Spread": 4, "Away": 2 },
+      "WallMs": 9000,
+      "Damage": 0,
+      "Knockback": 8,
+      "Weight": 2
+    },
+    {
+      // He turns away with his tail high, then a splash circle. Leave it. Smaller and weaker with the tail broken.
+      "Id": "tail-slap",
+      "WindupMs": 700,
+      "HoldMs": 1000,
+      "StrikeMs": 250,
+      "RecoveryMs": 1300,
+      "Zone": { "Shape": "Circle", "Radius": 2, "OnSelf": true },
+      "WeakenedWithout": "tail",
+      "WeakenedDamage": 0.5,
+      "Damage": 16,
+      "SlowMs": 1500,
+      "MaxRange": 4,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Act 2: three logs lined up, then lanes light up with gaps between them. The lanes step across one tile at a
+      // time, three rolls in a row, like a rhythm: keep stepping into the gap. A log wall blocks a lane behind it.
+      "Id": "log-roll",
+      "FromPhase": 1,
+      "WindupMs": 900,
+      "HoldMs": 1100,
+      "StrikeMs": 300,
+      "RecoveryMs": 0,
+      "Zone": { "Shape": "Lanes", "Radius": 2, "Spacing": 4, "Width": 1, "Length": 7, "OnSelf": true },
+      "FollowUp": "log-roll-2",
+      "Damage": 14,
+      "Weight": 2
+    },
+    {
+      "Id": "log-roll-2",
+      "FollowUpOnly": true,
+      "Turn": 0,
+      "WindupMs": 200,
+      "HoldMs": 900,
+      "StrikeMs": 300,
+      "RecoveryMs": 0,
+      "Zone": { "Shape": "Lanes", "Radius": 2, "Spacing": 4, "Width": 1, "Length": 7, "OnSelf": true, "Shift": 1 },
+      "FollowUp": "log-roll-3",
+      "Damage": 14
+    },
+    {
+      "Id": "log-roll-3",
+      "FollowUpOnly": true,
+      "Turn": 0,
+      "WindupMs": 200,
+      "HoldMs": 900,
+      "StrikeMs": 300,
+      "RecoveryMs": 1600,
+      "Zone": { "Shape": "Lanes", "Radius": 2, "Spacing": 4, "Width": 1, "Length": 7, "OnSelf": true, "Shift": 2 },
+      "Damage": 14,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Act 2: teeth chatter, then a zigzag of three short marked dashes. Step off each one. He spins at the end,
+      // dizzy for 1.5 s (not once the tail is broken).
+      "Id": "gnaw-dash",
+      "FromPhase": 1,
+      "WindupMs": 700,
+      "HoldMs": 900,
+      "StrikeMs": 400,
+      "RecoveryMs": 0,
+      "Zone": { "Shape": "Line", "Length": 4, "Width": 1, "OnSelf": true },
+      "Dash": true,
+      "FollowUp": "gnaw-dash-2",
+      "Damage": 16,
+      "MinRange": 2,
+      "Weight": 2
+    },
+    {
+      "Id": "gnaw-dash-2",
+      "FollowUpOnly": true,
+      "Turn": 1,
+      "WindupMs": 150,
+      "HoldMs": 800,
+      "StrikeMs": 400,
+      "RecoveryMs": 0,
+      "Zone": { "Shape": "Line", "Length": 4, "Width": 1, "OnSelf": true },
+      "Dash": true,
+      "FollowUp": "gnaw-dash-3",
+      "Damage": 16
+    },
+    {
+      "Id": "gnaw-dash-3",
+      "FollowUpOnly": true,
+      "Turn": 3,
+      "WindupMs": 150,
+      "HoldMs": 800,
+      "StrikeMs": 400,
+      "RecoveryMs": 500,
+      "Zone": { "Shape": "Line", "Length": 4, "Width": 1, "OnSelf": true },
+      "Dash": true,
+      "RestAfterMs": 1500,
+      "RestAs": "dizzy",
+      "RestNeedsPart": "tail",
+      "Damage": 16
+    },
+    {
+      // Only when the dam is finished: a whistle blast, then the dam glows and the low ground is marked. Stand on
+      // one of the high-ground circles. Big damage if you're caught, so it's very well signposted. The dam then
+      // drops back to one section.
+      "Id": "flood",
+      "FollowUpOnly": true,
+      "WindupMs": 1400,
+      "HoldMs": 2600,
+      "StrikeMs": 400,
+      "RecoveryMs": 1800,
+      "Zone": { "Shape": "Circle", "Radius": 8, "OnSelf": true },
+      "SafeSpots": 3,
+      "Damage": 45,
+      "SlowMs": 3000,
+      "RecoveryDamageTaken": 1.25
+    }
+  ],
+  "Parts": [
+    // Exposed while he gnaws. Breaking it ends the tree falls, which are also your best dam-breaker.
+    { "Id": "hard-hat", "Group": "hard-hat", "Hits": 6, "ExposedDuring": ["gnaw", "sulk"], "Drop": "(O)afterian.StardewBaddies_ForemanLamp" },
+    // Exposed during the tail slap. Breaking it weakens the slap and stops the gnaw dash's spin.
+    { "Id": "tail", "Group": "tail", "Hits": 6, "ExposedDuring": ["tail-slap", "dizzy"], "Drop": "(O)afterian.StardewBaddies_TailScale" }
+  ],
+  "Phases": [
+    {
+      // Act 2, Overtime: enraged. Log rolls and gnaw dashes join in, apprentices come faster, and the shallow
+      // water round the dam slows you.
+      "AtHealth": 0.65,
+      "PaceScale": 0.9,
+      "Message": "Overtime! {0} is furious!",
+      "Roar": { "Id": "overtime-roar", "WindupMs": 300, "HoldMs": 1400, "StrikeMs": 0, "RecoveryMs": 500, "Zone": { "Shape": "Circle", "Radius": 2, "OnSelf": true }, "Damage": 0 }
+    },
+    {
+      // Act 3, Union Break: exhausted. He pours a thermos of coffee and sits for 4 s after every third attack.
+      // No new apprentices.
+      "AtHealth": 0.3,
+      "PaceScale": 1.1,
+      "RestEvery": 3,
+      "RestMs": 4000,
+      "Message": "Union break! {0} needs a coffee.",
+      "Roar": { "Id": "break-roar", "WindupMs": 300, "HoldMs": 1200, "StrikeMs": 0, "RecoveryMs": 600, "Zone": { "Shape": "Circle", "Radius": 1, "OnSelf": true }, "Damage": 0 }
+    }
+  ],
+  "Drops": [
+    { "ItemId": "(O)afterian.StardewBaddies_ForemanHardHatTrophy", "Min": 1, "Max": 1, "Chance": 1 },
+    { "ItemId": "(O)afterian.StardewBaddies_EliteEssence", "Min": 3, "Max": 5, "Chance": 1 },
+    { "ItemId": "(O)709", "Min": 5, "Max": 10, "Chance": 1 },
+    { "ItemId": "(O)388", "Min": 20, "Max": 40, "Chance": 0.6 }
+  ]
+}

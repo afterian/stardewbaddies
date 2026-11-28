@@ -140,6 +140,21 @@ public sealed class AttackDef
     /// <summary>The boss sits (rests) this long right after the attack (the long blink after everything looks).</summary>
     public int RestAfterMs { get; set; }
 
+    /// <summary>Hold kind for RestAfterMs ("rest" by default; "dizzy" after the gnaw dash's spin).</summary>
+    public string RestAs { get; set; } = "rest";
+
+    /// <summary>RestAfterMs only while a part of this group is intact (no spin once the tail is broken).</summary>
+    public string? RestNeedsPart { get; set; }
+
+    /// <summary>A dash that stops at the first tree in its lane and gets stuck (Bartholomew's antlers).</summary>
+    public bool StopsAtTrees { get; set; }
+
+    /// <summary>Fells a tree along the zone at the strike. If it lands on the boss's meter (the dam) it smashes a section.</summary>
+    public bool Fells { get; set; }
+
+    /// <summary>The zone's tiles become walls for this long: nobody walks through, and they shield the tiles behind them from lanes.</summary>
+    public int WallMs { get; set; }
+
     /// <summary>Use only when the target is at least this far away (tiles).</summary>
     public double MinRange { get; set; }
 

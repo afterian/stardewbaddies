@@ -43,6 +43,7 @@
       "Damage": 25,
       "Knockback": 10,
       "Dash": true,
+      "StopsAtTrees": true,
       "WeakenedWithout": "antlers",
       "WeakenedDamage": 0.6,
       "MinRange": 3,
@@ -61,6 +62,7 @@
       "Damage": 25,
       "Knockback": 10,
       "Dash": true,
+      "StopsAtTrees": true,
       "WeakenedWithout": "antlers",
       "WeakenedDamage": 0.6,
       "FollowUp": "charge-back",
@@ -80,6 +82,7 @@
       "Damage": 25,
       "Knockback": 10,
       "Dash": true,
+      "StopsAtTrees": true,
       "WeakenedWithout": "antlers",
       "WeakenedDamage": 0.6,
       "RecoveryDamageTaken": 1.25

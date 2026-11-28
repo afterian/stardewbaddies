@@ -63,6 +63,13 @@ internal sealed class BossController
     private readonly List<GreenSlime> decoys = new();
     private int decoysUntil;
 
+    /// <summary>The boss's meter (the Foreman's dam), where it stands, and the helpers carrying to it.</summary>
+    private readonly WorldMeter? meter;
+    private readonly Point meterTile;
+    private readonly List<GreenSlime> carriers = new();
+    private int nextCarrierAt = -1, nextWaterCheck;
+    private bool carriersAnnounced;
+
     public GreenSlime Monster { get; }
     public BossDef Def { get; }
     public BossBrain Brain { get; }
@@ -90,6 +97,11 @@ internal sealed class BossController
         {
             tide = new TideClock(def.Tide);
             Brain.Conditions.Add("high-tide");
+        }
+        if (def.Meter is { } meterDef)
+        {
+            meter = new WorldMeter(meterDef);
+            meterTile = new Point((int)tile.X + meterDef.OffsetX, (int)tile.Y + meterDef.OffsetY);
         }
 
         int players = Math.Max(1, location.farmers.Count);
@@ -226,6 +238,7 @@ internal sealed class BossController
             if (grabbed != null)
                 ReleaseGrab(null);
             RemoveDecoys();
+            RemoveCarriers();
             Brain.Kill();
             if (Art is { } art && art.States.TryGetValue("Dead", out string? death))
             {
@@ -247,6 +260,7 @@ internal sealed class BossController
         UpdateTide(elapsedMs);
         UpdateMarks();
         UpdateLure(elapsedMs);
+        UpdateMeter(elapsedMs);
         CheckSnare();
         UpdateGrab();
 
@@ -306,6 +320,10 @@ internal sealed class BossController
                     RaiseRocks(ev.Attack);
                 if (ev.Attack.SafeSpots > 0)
                     PlaceSafeSpots(ev.Attack);
+                if (ev.Attack.Zone.Shape == Core.Zones.ZoneShape.Lanes)
+                    ShieldLanes(ev.Attack);
+                if (meter != null && ev.Attack.Id == Def.Meter!.FullAttack)
+                    Game1.addHUDMessage(new HUDMessage($"{ShortName} blows his whistle. The dam glows... get to high ground!") { noIcon = true });
                 if (ev.Attack.Gaze)
                 {
                     Location.playSound("crystal", null, ev.Attack.GazeFromBehind ? 1800 : 1200);
@@ -458,7 +476,7 @@ internal sealed class BossController
         }
         var tiles = ZoneTiles(attack).ToList();
         // A charge stops at the first tree in its lane: hiding behind the tree is safe.
-        stuckAt = attack.Dash && Def.World != null && zoneCenters.Count > 0 && !Parts.GroupBroken("antlers") ? FirstObstacle(attack) : null;
+        stuckAt = attack.Dash && attack.StopsAtTrees && zoneCenters.Count > 0 && !Parts.GroupBroken("antlers") ? FirstObstacle(attack) : null;
         if (stuckAt is { } blocker)
         {
             int stop = Along(blocker);
@@ -556,6 +574,32 @@ internal sealed class BossController
 
         if (attack.Decoys > 0)
             SpawnDecoys(attack);
+
+        if (attack.WallMs > 0)
+        {
+            foreach (var t in tiles)
+                marks.Add(("wall", t, clockMs + attack.WallMs));
+            marksDirty = true;
+            Location.playSound("woodyStep");
+        }
+
+        if (meter != null && attack.Id == Def.Meter!.FullAttack)
+        {
+            meter.Reset();
+            Game1.addHUDMessage(new HUDMessage($"The dam bursts! {ShortName} will have to start again.") { noIcon = true });
+        }
+
+        if (attack.Fells && meter != null && ZoneTilesAll(attack).Any(OnMeter))
+        {
+            // His own tree lands on his dam.
+            var md = Def.Meter!;
+            meter.Add(-md.SmashLoss);
+            Location.playSound("treethud");
+            if (Art is { MeterSmash: { } smash } smashArt)
+                arts.Broadcast(Location, smashArt, smash, MeterCenter + new Vector2(0, 16));
+            Game1.addHUDMessage(new HUDMessage($"The tree smashed the dam! {ShortName} sulks.") { noIcon = true });
+            Brain.Hold(Holds.Sulk, md.SulkMs, md.SulkDamageTaken);
+        }
 
         if (attack.SummonAdds > 0 && (attack.SummonNeedsPart == null || !Parts.IsBroken(attack.SummonNeedsPart)) && adds.Count < 3)
             SpawnAdds(attack.SummonAdds);
@@ -778,7 +822,7 @@ internal sealed class BossController
             return;
         lurePhase = Brain.Phase;
         lureAt = at;
-        eatLure = consume;
+        eatLure = meter != null && lure.MeterGain > 0 ? () => { consume(); AddMeter(lure.MeterGain); } : consume;
         Vector2 toward = at - BossRenderer.Ground(Monster);
         Monster.FacingDirection = zoneDir = Math.Abs(toward.X) > Math.Abs(toward.Y) ? (toward.X > 0 ? 1 : 3) : (toward.Y > 0 ? 2 : 0);
         Location.playSound("cow");
@@ -789,7 +833,7 @@ internal sealed class BossController
     {
         Vector2 me = BossRenderer.Ground(Monster);
         float range = (float)(lure.RangeTiles * Tile);
-        foreach (var (kind, tile, until) in marks)
+        foreach (var (kind, tile, until) in lure.KitLure ? marks : Enumerable.Empty<(string, Point, int)>())
         {
             Vector2 p = new(tile.X * Tile + 32, tile.Y * Tile + 48);
             if (kind == "lure" && Vector2.Distance(p, me) <= range)
@@ -1073,6 +1117,154 @@ internal sealed class BossController
         }
     }
 
+    /// <summary>The meter's middle, in world pixels.</summary>
+    private Vector2 MeterCenter => new(meterTile.X * Tile + 32, meterTile.Y * Tile + 32);
+
+    /// <summary>True when the tile is part of the meter's footprint (the dam).</summary>
+    private bool OnMeter(Point t)
+    {
+        if (Def.Meter is not { } md)
+            return false;
+        int hw = Math.Max(0, md.Width / 2), hh = Math.Max(0, md.Height / 2);
+        return Math.Abs(t.X - meterTile.X) <= hw && t.Y - meterTile.Y >= -hh && t.Y - meterTile.Y <= Math.Max(0, md.Height - 1 - hh);
+    }
+
+    /// <summary>Adds to the meter; when that fills it, the boss's full attack comes next.</summary>
+    private void AddMeter(double amount)
+    {
+        if (meter == null)
+            return;
+        if (meter.Add(amount) && Def.Meter!.FullAttack is { } full)
+        {
+            Brain.Queue(full);
+            Location.playSound("waterSlosh");
+            Game1.addHUDMessage(new HUDMessage($"The dam is finished! {ShortName} is about to flood the lake...") { noIcon = true });
+        }
+        Write(force: true);
+    }
+
+    /// <summary>The dam: apprentices set off for it, carry their sticks there, and Act 2's shallow water slows you near it.</summary>
+    private void UpdateMeter(int elapsedMs)
+    {
+        if (meter == null || Brain.State is BossState.Asleep or BossState.Waking or BossState.Dead)
+            return;
+        var md = Def.Meter!;
+        int every = TideClock.ForPhase(md.CarrierEveryMs, Brain.Phase, 0);
+        if (nextCarrierAt < 0)
+            nextCarrierAt = clockMs + 4000;
+        if (every <= 0)
+            nextCarrierAt = Math.Max(nextCarrierAt, clockMs + 1000);
+        else if (clockMs >= nextCarrierAt && carriers.Count < 6)
+        {
+            SpawnCarriers(md);
+            nextCarrierAt = clockMs + every;
+        }
+        MoveCarriers(md, elapsedMs);
+
+        if (md.SlowFromPhase >= 0 && Brain.Phase >= md.SlowFromPhase && clockMs >= nextWaterCheck)
+        {
+            nextWaterCheck = clockMs + 500;
+            foreach (Farmer f in Location.farmers)
+                if (Vector2.Distance(f.getStandingPosition(), MeterCenter) <= md.SlowRadius * Tile)
+                    PlayerEffects.Slow(f, 800);
+        }
+    }
+
+    private void SpawnCarriers(MeterDef md)
+    {
+        double start = random.NextDouble() * Math.PI * 2;
+        for (int i = 0; i < md.CarrierCount; i++)
+        {
+            double a = start + (i - (md.CarrierCount - 1) / 2.0) * 0.5;
+            Vector2 at = MeterCenter + new Vector2((float)Math.Cos(a), (float)Math.Sin(a)) * md.CarrierFromTiles * Tile;
+            if (!Location.isTileOnMap(new Vector2((int)(at.X / Tile), (int)(at.Y / Tile))))
+                continue;
+            var c = new GreenSlime(at - new Vector2(32, 32), ParseTint(Def.Tint))
+            {
+                Health = 1,
+                MaxHealth = 1,
+                DamageToFarmer = 0,
+                ExperienceGained = 0,
+                Scale = 0.6f,
+            };
+            c.objectsToDrop.Clear();
+            c.modData[Ids.KeyCarrierOf] = Def.Id;
+            Location.characters.Add(c);
+            carriers.Add(c);
+            if (Art is { } art && art.Strips.ContainsKey("wood-chips"))
+                arts.Broadcast(Location, art, "wood-chips", BossRenderer.Ground(c));
+        }
+        if (!carriersAnnounced)
+        {
+            carriersAnnounced = true;
+            Game1.addHUDMessage(new HUDMessage("Apprentices are carrying sticks to the dam! Bonk them.") { noIcon = true });
+        }
+    }
+
+    private void MoveCarriers(MeterDef md, int elapsedMs)
+    {
+        for (int i = carriers.Count - 1; i >= 0; i--)
+        {
+            var c = carriers[i];
+            if (c.Health <= 0 || !Location.characters.Contains(c))
+            {
+                // Bonked: drops its stick and runs off.
+                carriers.RemoveAt(i);
+                Location.characters.Remove(c);
+                if (Art is { CarrierDrop: { } drop } art)
+                    arts.Broadcast(Location, art, drop, BossRenderer.Ground(c));
+                Location.playSound("woodyHit");
+                continue;
+            }
+            Vector2 d = MeterCenter - c.getStandingPosition();
+            if (d.Length() <= Tile)
+            {
+                carriers.RemoveAt(i);
+                Location.characters.Remove(c);
+                if (Art is { Carriers.Vanish: { } poof } art)
+                    arts.Broadcast(Location, art, poof, BossRenderer.Ground(c));
+                Location.playSound("woodyStep");
+                AddMeter(md.CarryGain);
+                continue;
+            }
+            d.Normalize();
+            c.Position += d * (float)(md.CarrierSpeed * elapsedMs / 16.0);
+            c.FacingDirection = Math.Abs(d.X) > Math.Abs(d.Y) ? (d.X > 0 ? 1 : 3) : (d.Y > 0 ? 2 : 0);
+        }
+    }
+
+    private void RemoveCarriers()
+    {
+        foreach (var c in carriers)
+            Location.characters.Remove(c);
+        carriers.Clear();
+    }
+
+    /// <summary>A log wall shields the tiles behind it (away from the boss) from a log roll.</summary>
+    private void ShieldLanes(AttackDef attack)
+    {
+        var walls = marks.Where(m => m.Kind == "wall").Select(m => m.Tile).ToList();
+        if (walls.Count == 0)
+            return;
+        var all = ZoneTilesAll(attack).ToList();
+        foreach (var w in walls)
+        {
+            int wa = Along(w), wx = Across(w);
+            foreach (var t in all)
+                if (Across(t) == wx && (wa >= 0 ? Along(t) >= wa : Along(t) <= wa))
+                    zoneSkip.Add(t);
+        }
+    }
+
+    /// <summary>Zone tiles without any safe-tile cut-outs.</summary>
+    private IEnumerable<Point> ZoneTilesAll(AttackDef attack)
+    {
+        var offsets = attack.Zone.Tiles(zoneDir, Fewer(attack));
+        foreach (var c in zoneCenters)
+            foreach (var (x, y) in offsets)
+                yield return new Point(c.X + x, c.Y + y);
+    }
+
     /// <summary>Keeps a boss with an arena within reach of where it spawned.</summary>
     private Vector2 Clamp(Vector2 position)
     {
@@ -1249,6 +1441,8 @@ internal sealed class BossController
         data[Ids.KeyGrab] = grabbed?.UniqueMultiplayerID.ToString() ?? "";
         data[Ids.KeyRider] = riderId != 0 ? riderId.ToString() : "";
         data[Ids.KeyFlinchPart] = flinchPart;
+        if (meter != null)
+            data[Ids.KeyMeter] = $"{(int)Math.Round(meter.Fraction * 100)},{meter.SectionsBuilt},{meterTile.X},{meterTile.Y}";
         if (marksDirty || force)
         {
             marksDirty = false;

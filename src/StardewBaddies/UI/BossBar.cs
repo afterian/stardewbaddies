@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewBaddies.Bosses;
+using StardewBaddies.Core.Art;
 using StardewBaddies.Core.Bosses;
 using StardewBaddies.Core.Combat;
 using StardewBaddies.Rendering;
@@ -82,6 +83,9 @@ internal sealed class BossBar
                 v.TideLow ? new Color(240, 210, 120) : new Color(150, 220, 230));
         }
 
+        if (v.HasMeter && v.Def.Meter is { } md)
+            DrawMeter(b, v, md, centerX, y + 16 * BarScale + 9 * BarScale + 6);
+
         double hp = Math.Clamp(m.Health / (double)Math.Max(1, v.MaxHealth), 0, 1);
         double poise = Math.Clamp(v.Poise, 0, 1);
         bool opening = v.Beat == Beat.Recovery || v.State is BossState.Staggered or BossState.Held;
@@ -104,6 +108,33 @@ internal sealed class BossBar
         var staggerBox = new Rectangle(centerX - sw / 2, healthBox.Bottom + 2, sw, StaggerFrame.Height * BarScale);
         var sInner = NineSlice(b, stagger, StaggerFrame, 4, 3, 4, 3, staggerBox, BarScale);
         Bar(b, stagger, StaggerTrack, StaggerFill, sInner, poise, BarScale);
+    }
+
+    /// <summary>The boss's meter under the bars: its icon, name and a small fill bar, flashing when it's full.</summary>
+    private void DrawMeter(SpriteBatch b, BossView v, MeterDef md, int centerX, int y)
+    {
+        string label = md.Name;
+        Vector2 ls = Game1.smallFont.MeasureString(label);
+        const int barW = 160, barH = 12;
+        int icon = 0;
+        var art = arts.For(v.Def.Id);
+        StripDef? iconStrip = art?.MeterIcon != null && art.Strips.TryGetValue(art.MeterIcon, out var st) ? st : null;
+        if (iconStrip != null)
+            icon = iconStrip.FrameWidth * BarScale + 6;
+        int total = icon + (int)ls.X + 8 + barW;
+        int x = centerX - total / 2;
+        if (iconStrip != null)
+            arts.DrawFrame(b, iconStrip, 0, new Vector2(x + iconStrip.AnchorX * BarScale, y + 2 + iconStrip.AnchorY * BarScale), BarScale, Color.White, false, 1f);
+        x += icon;
+        Utility.drawTextWithShadow(b, label, Game1.smallFont, new Vector2(x, y), Game1.textColor);
+        x += (int)ls.X + 8;
+        int by = y + (int)ls.Y / 2 - barH / 2;
+        b.Draw(Game1.staminaRect, new Rectangle(x - 2, by - 2, barW + 4, barH + 4), new Color(60, 40, 30));
+        bool full = v.MeterFill >= 0.999;
+        Color fill = full && (int)(Now / 250) % 2 == 0 ? new Color(150, 220, 240) : new Color(190, 130, 70);
+        b.Draw(Game1.staminaRect, new Rectangle(x, by, (int)(barW * Math.Clamp(v.MeterFill, 0, 1)), barH), fill);
+        for (int i = 1; i < md.Sections; i++)
+            b.Draw(Game1.staminaRect, new Rectangle(x + barW * i / md.Sections - 1, by, 2, barH), new Color(60, 40, 30));
     }
 
     private void DrawBanner(SpriteBatch b, BossView v, double shownMs)

@@ -281,5 +281,7 @@ The engine already handles windup, hold and strike beats, line, ring, circle and
 
 Bartholomew's whole fight is built (2026-11-28): all three acts, the tree trick, the fruit lure, Gerald's warnings, and the Snare and Smelly Lure. The one piece still missing is relocation: in Act 2 he stays where he is instead of moving to the river bank, and the belly-flop splashes in Act 2 wherever he is.
 
+The Dam Foreman is built (2026-11-28): the dam meter and apprentices, the tree trick, log walls that block walking and log rolls, the flood, the wood lure and the coffee breaks. He stays on the shore instead of moving onto the dam, the dam stands a few tiles down and left of where he appears, and hitting the coffee mug does nothing special yet.
+
 The Thing Beneath the Tide and the Many-Eyed Guest are built too (2026-11-28), with the same gap: no relocation (the Thing stays by the pier and the Guest by the bus stop for the whole fight). Simplified for now: the tide line is drawn across the arena round where the Thing appeared rather than on the real shoreline, the sea star doesn't point at the next burst, and the eye orbit turns in three marked steps rather than smoothly.
 

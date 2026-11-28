@@ -70,6 +70,9 @@ public sealed class BossDef
     /// <summary>A tide that comes and goes (the Thing Beneath the Tide). Null = no tide.</summary>
     public TideDef? Tide { get; set; }
 
+    /// <summary>A world meter that fills over the fight (the Foreman's dam). Null = none.</summary>
+    public MeterDef? Meter { get; set; }
+
     public List<PhaseDef> Phases { get; set; } = new();
     public List<AttackDef> Attacks { get; set; } = new();
     public List<DropEntry> Drops { get; set; } = new();
@@ -127,6 +130,12 @@ public sealed class LureDef
 
     /// <summary>Walks over to it (false: a tentacle reaches out and grabs it where it lies).</summary>
     public bool Walk { get; set; } = true;
+
+    /// <summary>Added to the boss's meter once it's done with the lure (the Foreman drags the wood to his dam).</summary>
+    public double MeterGain { get; set; }
+
+    /// <summary>A placed Smelly Lure works too (false: only the items and categories above).</summary>
+    public bool KitLure { get; set; } = true;
 
     /// <summary>Shown when it notices the lure ("{0} smells something tasty..."; {0} is the short name).</summary>
     public string Message { get; set; } = "{0} smells something tasty...";
@@ -196,4 +205,77 @@ public sealed class WorldBossDef
 
     /// <summary>The sighting letter (vanilla mail markup).</summary>
     public string Letter { get; set; } = "";
+}
+
+/// <summary>
+/// A meter in the world that fills over the fight and shows on the name bar and on the ground (the Foreman's dam,
+/// built in sections). Helpers carry to it, players knock it back, and when it's full the boss does FullAttack.
+/// </summary>
+public sealed class MeterDef
+{
+    public string Name { get; set; } = "Dam";
+    public double Max { get; set; } = 100;
+    public double Start { get; set; }
+
+    /// <summary>It's drawn in this many sections (the dam's log rows).</summary>
+    public int Sections { get; set; } = 3;
+
+    /// <summary>The attack it does when the meter fills, and where the meter drops back to afterwards.</summary>
+    public string? FullAttack { get; set; }
+    public double ResetTo { get; set; }
+
+    /// <summary>Where the meter stands, in tiles from the boss's spawn, and its footprint (tiles, centred).</summary>
+    public int OffsetX { get; set; }
+    public int OffsetY { get; set; }
+    public int Width { get; set; } = 3;
+    public int Height { get; set; } = 2;
+
+    /// <summary>Added by each helper that gets its stick there.</summary>
+    public double CarryGain { get; set; } = 10;
+
+    /// <summary>Knocked off when a felled tree lands on it; the boss then sulks, open.</summary>
+    public double SmashLoss { get; set; } = 34;
+    public int SulkMs { get; set; } = 3000;
+    public double SulkDamageTaken { get; set; } = 1.5;
+
+    /// <summary>Helpers (beaver apprentices) arrive this often per phase (0 = none; the last entry repeats), this many at a time.</summary>
+    public List<int> CarrierEveryMs { get; set; } = new();
+    public int CarrierCount { get; set; } = 2;
+    public double CarrierSpeed { get; set; } = 1.4;
+
+    /// <summary>Helpers set off from this many tiles away.</summary>
+    public int CarrierFromTiles { get; set; } = 9;
+
+    /// <summary>From this phase on the water round it slows players within SlowRadius tiles (-1 = never).</summary>
+    public int SlowFromPhase { get; set; } = -1;
+    public int SlowRadius { get; set; } = 4;
+}
+
+/// <summary>A MeterDef's live value.</summary>
+public sealed class WorldMeter
+{
+    private readonly MeterDef def;
+
+    public WorldMeter(MeterDef def)
+    {
+        this.def = def;
+        Value = Math.Clamp(def.Start, 0, def.Max);
+    }
+
+    public double Value { get; private set; }
+    public double Fraction => def.Max <= 0 ? 0 : Value / def.Max;
+    public bool Full => Value >= def.Max - 1e-9;
+
+    /// <summary>Sections built (0 to Sections), to the nearest: a smash takes about one off.</summary>
+    public int SectionsBuilt => Math.Clamp((int)Math.Round(Fraction * def.Sections, MidpointRounding.AwayFromZero), 0, def.Sections);
+
+    /// <summary>Adds (or with a negative amount, knocks off). True when this filled it.</summary>
+    public bool Add(double amount)
+    {
+        bool was = Full;
+        Value = Math.Clamp(Value + amount, 0, def.Max);
+        return !was && Full;
+    }
+
+    public void Reset() => Value = Math.Clamp(def.ResetTo, 0, def.Max);
 }

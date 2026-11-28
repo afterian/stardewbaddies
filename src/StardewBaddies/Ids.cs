@@ -57,6 +57,12 @@ internal static class Ids
     /// <summary>On a boss's add: the boss id it belongs to (its art draws the add).</summary>
     public const string KeyAddOf = Prefix + "/AddOf";
 
+    /// <summary>On a helper carrying to a boss's meter (a beaver apprentice): the boss id.</summary>
+    public const string KeyCarrierOf = Prefix + "/CarrierOf";
+
+    /// <summary>A boss's meter: "percent,sections,tileX,tileY" (the Foreman's dam).</summary>
+    public const string KeyMeter = Prefix + "/Meter";
+
     /// <summary>Hunter's kit items.</summary>
     public const string SnareItem = "(O)" + Prefix + "_Snare";
     public const string LureItem = "(O)" + Prefix + "_SmellyLure";

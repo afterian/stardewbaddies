@@ -36,6 +36,11 @@ internal static class PlayerEffects
     private static float pullSpeed;
     private static HashSet<Point> pullSafe = new();
 
+    // Log walls: where this player last stood clear of them, and the walls last read from the boss.
+    private static Vector2? clearOfWalls;
+    private static string wallsRaw = "";
+    private static readonly HashSet<Point> walls = new();
+
     /// <summary>Host: players who wriggled free since the boss last looked.</summary>
     private static readonly HashSet<long> wriggledFree = new();
 
@@ -175,6 +180,7 @@ internal static class PlayerEffects
             else
                 player.freezePause = Math.Max(player.freezePause, 120);
         }
+        BlockWalls(player);
         if (pullLeftMs > 0)
         {
             pullLeftMs -= ms;
@@ -185,6 +191,45 @@ internal static class PlayerEffects
                 player.Position += d * pullSpeed * ms / 16f;
             }
         }
+    }
+
+    /// <summary>Log walls (boss marks of kind "wall") can't be walked into: step back to where you were clear of them.</summary>
+    private static void BlockWalls(Farmer player)
+    {
+        string raw = "";
+        foreach (var npc in player.currentLocation?.characters ?? new Netcode.NetCollection<NPC>())
+            if (npc is StardewValley.Monsters.Monster m && m.modData.TryGetValue(Ids.KeyMarks, out string marks) && marks.Contains("wall,"))
+            {
+                raw = marks;
+                break;
+            }
+        if (raw != wallsRaw)
+        {
+            wallsRaw = raw;
+            walls.Clear();
+            foreach (string mark in raw.Split(';', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var p = mark.Split(',');
+                if (p.Length == 3 && p[0] == "wall" && int.TryParse(p[1], out int x) && int.TryParse(p[2], out int y))
+                    walls.Add(new Point(x, y));
+            }
+        }
+        if (walls.Count == 0)
+        {
+            clearOfWalls = null;
+            return;
+        }
+        bool Inside(Rectangle box)
+        {
+            foreach (var w in walls)
+                if (box.Intersects(new Rectangle(w.X * Game1.tileSize + 4, w.Y * Game1.tileSize + 4, Game1.tileSize - 8, Game1.tileSize - 8)))
+                    return true;
+            return false;
+        }
+        if (!Inside(player.GetBoundingBox()))
+            clearOfWalls = player.Position;
+        else if (clearOfWalls is { } back && Vector2.Distance(back, player.Position) < Game1.tileSize)
+            player.Position = back; // walked into it: back out (a wall that rose on top of you lets you leave)
     }
 
     private static void OnButtonPressed(object? sender, ButtonPressedEventArgs e)

@@ -1,0 +1,49 @@
+{
+  // The Dam Foreman's rewards. World boss weapons need a mine trophy too.
+  "Boss": "Foreman",
+  "Letter": "@,^Robin says the beaver's dam is firewood now and the lake's back to normal. He left his hard hat behind, teeth marks and all.^^Here's what I've worked out you can make with it:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]The Foreman's hard hat",
+  "Items": [
+    {
+      "Key": "ForemanHardHatTrophy", "Kind": "Object", "Name": "Dented Hard Hat", "Price": 1500,
+      "Description": "His dented yellow hard hat, covered in teeth marks. Safety first.",
+      "Sprite": "trophy-foreman"
+    },
+    {
+      "Key": "ForemanLamp", "Kind": "Object", "Name": "Hard Hat Lamp", "Price": 400,
+      "Description": "The little lamp off the Foreman's hard hat. It still flickers. Breaking his hard hat in the fight drops one.",
+      "Sprite": "part-foreman-lamp"
+    },
+    {
+      "Key": "TailScale", "Kind": "Object", "Name": "Paddle Scale", "Price": 400,
+      "Description": "A flat scale off the Foreman's paddle tail. Breaking his tail in the fight drops one.",
+      "Sprite": "part-foreman-tail-scale"
+    },
+    {
+      "Key": "DambreakerAxe", "Kind": "Weapon", "Name": "Dambreaker Axe", "Price": 4000,
+      "Description": "A big wooden club-axe with beaver tooth marks. Every eighth hit, a phantom tree falls on the line ahead of you.",
+      "Sprite": "weapon-dambreaker-axe",
+      "WeaponType": 2, "MinDamage": 80, "MaxDamage": 100, "Speed": -2, "Knockback": 1.2, "CritChance": 0.02, "CritMultiplier": 3, "Precision": 0,
+      "Effect": "phantom-tree",
+      "Recipe": { "ForemanHardHatTrophy": 1, "ForemanLamp": 1, "MudmawCore": 1, "709": 20, "EliteEssence": 6 }
+    },
+    {
+      "Key": "WaderBoots", "Kind": "Boots", "Name": "Wader Boots", "Price": 1800,
+      "Description": "Tall rubber waders with a safety stripe. Good for wading about at dam sites.",
+      "Sprite": "boots-wader-boots",
+      "Defense": 5, "Immunity": 5, "BootsColor": 3,
+      "Recipe": { "ForemanHardHatTrophy": 1, "TailScale": 1, "771": 10 }
+    },
+    {
+      "Key": "ForemansHardHat", "Kind": "Hat", "Name": "Foreman's Hard Hat", "Price": 1000,
+      "Description": "A yellow hard hat with a working lamp. You feel like supervising something.",
+      "Sprite": "hat-foremans-hard-hat",
+      "Recipe": { "ForemanHardHatTrophy": 1, "ForemanLamp": 1 }
+    },
+    {
+      "Key": "MountedForeman", "Kind": "Furniture", "Name": "Mounted Dam Foreman", "Price": 2500,
+      "Description": "His head on a plaque, hard hat on, one eye twitching. A little sign says 'Under construction'. Hang it on a wall.",
+      "Sprite": "wall-trophy-foreman", "Width": 3, "Height": 2,
+      "Recipe": { "ForemanHardHatTrophy": 1, "709": 10, "388": 30 }
+    }
+  ]
+}

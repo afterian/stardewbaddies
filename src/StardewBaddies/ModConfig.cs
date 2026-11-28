@@ -1,5 +1,3 @@
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using StardewBaddies.Core.Scaling;
 
 namespace StardewBaddies;
@@ -11,7 +9,6 @@ public sealed class ModConfig
     public bool Enabled { get; set; } = true;
 
     /// <summary>Relaxed (default): long warnings, lighter hits. Normal. Souls: shorter warnings (never below the fairness rule), harder hits.</summary>
-    [JsonConverter(typeof(StringEnumConverter))]
     public DifficultyLevel Difficulty { get; set; } = DifficultyLevel.Relaxed;
 
     /// <summary>A boss guards mine floor 10 (later 20 ... 120) and seals its treasure chest.</summary>

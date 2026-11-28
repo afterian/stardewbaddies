@@ -92,17 +92,28 @@ public sealed class ArtDef
     public string? MeterSmash { get; set; }
     public string? MeterIcon { get; set; }
 
+    /// <summary>Drawn over the screen in phases with Fog (tiled).</summary>
+    public string? Fog { get; set; }
+
+    /// <summary>Played where a wrong hiding spot gets hit (a squirrel pops out).</summary>
+    public string? WrongBush { get; set; }
+
+    /// <summary>Looping over a napping boss (Zzz).</summary>
+    public string? NapEffect { get; set; }
+
     /// <summary>Every strip name this file refers to, for validation.</summary>
     public IEnumerable<string> ReferencedStrips()
     {
         foreach (var s in Clues) yield return s;
         foreach (var s in Mood.Values) yield return s;
-        foreach (var s in new[] { TideLine, TideShimmer, Grab, GrabFree, Stared, DecoyPop, Rider, CarrierDrop, Meter, MeterSmash, MeterIcon })
+        foreach (var s in new[] { TideLine, TideShimmer, Grab, GrabFree, Stared, DecoyPop, Rider, CarrierDrop, Meter, MeterSmash, MeterIcon, Fog, WrongBush, NapEffect })
             if (s != null) yield return s;
         foreach (var p in Parts)
         {
             foreach (var s in p.States.Values) yield return s;
             if (p.Flinch != null) yield return p.Flinch;
+            if (p.Side != null) yield return p.Side;
+            if (p.SideBroken != null) yield return p.SideBroken;
         }
         foreach (var a in Attacks.Values)
             foreach (var s in new[] { a.TileFx, a.Aura, a.ZoneFx, a.Ghost, a.Ray })
@@ -312,6 +323,15 @@ public sealed class PartArt
 
     /// <summary>Body strip for the flinch when this part breaks (confused once the sea star is gone).</summary>
     public string? Flinch { get; set; }
+
+    /// <summary>Strip and root to use on side body strips (files ending "-side"), when the part has its own side art.</summary>
+    public string? Side { get; set; }
+    public string? SideBroken { get; set; }
+    public int SideRootX { get; set; }
+    public int SideRootY { get; set; }
+
+    /// <summary>A prop carried on a socket (a log), not a breakable part of the boss.</summary>
+    public bool Prop { get; set; }
 }
 
 /// <summary>Strips for small adds.</summary>

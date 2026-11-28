@@ -283,5 +283,7 @@ Bartholomew's whole fight is built (2026-11-28): all three acts, the tree trick,
 
 The Dam Foreman is built (2026-11-28): the dam meter and apprentices, the tree trick, log walls that block walking and log rolls, the flood, the wood lure and the coffee breaks. He stays on the shore instead of moving onto the dam, the dam stands a few tiles down and left of where he appears, and hitting the coffee mug does nothing special yet.
 
+Old Mossfoot is built (2026-11-28): hide and seek with footprints and squirrels, the berry lure, the bush shuffle, rock slides with one gap, log hurls, fog, naps and the grumpy yawn, the big boulder as cover, and the boulder he digs back up. He stays in the Secret Woods rather than moving to the Backwoods, the shuffled bushes swap places rather than sliding, and the log bounces are marked all at once.
+
 The Thing Beneath the Tide and the Many-Eyed Guest are built too (2026-11-28), with the same gap: no relocation (the Thing stays by the pier and the Guest by the bus stop for the whole fight). Simplified for now: the tide line is drawn across the arena round where the Thing appeared rather than on the real shoreline, the sea star doesn't point at the next burst, and the eye orbit turns in three marked steps rather than smoothly.
 

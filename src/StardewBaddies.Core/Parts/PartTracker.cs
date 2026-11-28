@@ -44,6 +44,13 @@ public sealed class PartTracker
         return hitsLeft[part.Id] <= 0 ? part : null;
     }
 
+    /// <summary>Makes a broken part whole again (a boulder dug back up).</summary>
+    public void Restore(string partId)
+    {
+        if (parts.FirstOrDefault(p => string.Equals(p.Id, partId, StringComparison.OrdinalIgnoreCase)) is { } p)
+            hitsLeft[p.Id] = Math.Max(1, p.Hits);
+    }
+
     /// <summary>"antler-left,nest": the broken parts, for syncing to farmhands.</summary>
     public string BrokenList => string.Join(",", parts.Where(p => IsBroken(p.Id)).Select(p => p.Id));
 }

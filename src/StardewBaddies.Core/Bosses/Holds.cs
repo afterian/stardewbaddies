@@ -26,6 +26,11 @@ public static class Holds
     /// <summary>Sulking after his own tree smashed his dam.</summary>
     public const string Sulk = "sulk";
 
+    /// <summary>Hiding in a bush (not drawn), flushed out of it (tumbling, open), digging up a new boulder.</summary>
+    public const string Hiding = "hiding";
+    public const string Flushed = "flushed";
+    public const string Dig = "dig";
+
     public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        { StuckTree, Rest, Snare, Sniff, LureWalk, Eat, Stranded, Dizzy, Sulk };
+        { StuckTree, Rest, Snare, Sniff, LureWalk, Eat, Stranded, Dizzy, Sulk, Hiding, Flushed, Dig };
 }

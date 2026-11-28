@@ -133,6 +133,9 @@ internal sealed class BossRenderer
 
     private void DrawArt(GreenSlime slime, BossView v, ArtDef art, SpriteBatch b, bool decoy = false)
     {
+        // Hiding in a bush: only the bush shows.
+        if (v.State == BossState.Held && v.Held == Holds.Hiding)
+            return;
         string? stripName = null;
         double t = Now;
         double? span = null;
@@ -391,8 +394,12 @@ internal sealed class BossRenderer
             bool broken = v.Broken.Contains(part.Id);
             if (!cel.Visible || broken && part.BrokenHidden)
                 continue;
+            bool sideBody = part.Side != null && body.File.EndsWith("-side", StringComparison.OrdinalIgnoreCase);
             string name = broken && part.Broken != null ? part.Broken
                 : part.States.TryGetValue(cel.State, out string? byState) ? byState : part.Strip;
+            if (sideBody)
+                name = broken ? part.SideBroken ?? part.Side! : part.Side!;
+            int rootX = sideBody ? part.SideRootX : part.RootX, rootY = sideBody ? part.SideRootY : part.RootY;
             if (!art.Strips.TryGetValue(name, out var ps))
                 continue;
             int pf = part.Animate || ps.Frames != 4 ? ArtTiming.FrameAt(ps, Now + i * 211) : Math.Clamp(cel.Pose, 0, ps.Frames - 1);
@@ -401,7 +408,7 @@ internal sealed class BossRenderer
             Vector2 pivot = local + new Vector2(px - anchorX, cel.Y - body.AnchorY) * art.Scale;
             bool mirror = part.Mirror ^ flip;
             float rotation = part.Rotation * MathF.PI / 180 * (flip ? -1 : 1);
-            var origin = new Vector2(mirror ? ps.FrameWidth - part.RootX : part.RootX, part.RootY);
+            var origin = new Vector2(mirror ? ps.FrameWidth - rootX : rootX, rootY);
             var src = new Rectangle(pf * ps.FrameWidth, 0, ps.FrameWidth, ps.FrameHeight);
             b.Draw(arts.Texture(ps), pivot, src, tint, rotation, origin, art.Scale * cel.Scale,
                 mirror ? SpriteEffects.FlipHorizontally : SpriteEffects.None, depth + (behind ? -0.00002f : 0.00002f) + i * 0.000001f);
@@ -551,6 +558,7 @@ internal sealed class BossRenderer
         var location = Game1.currentLocation;
         if (location == null)
             return;
+        DrawFog(b, location);
         BossView? dark = null;
         foreach (var npc in location.characters)
             if (npc is Monster m && BossRegistry.IsBoss(m) && m.Health > 0 && BossView.Read(m, registry) is { } v
@@ -569,6 +577,32 @@ internal sealed class BossRenderer
         b.Draw(Game1.staminaRect, new Rectangle(0, hole.Top, Math.Max(0, hole.Left), hole.Height), shade);
         b.Draw(Game1.staminaRect, new Rectangle(hole.Right, hole.Top, Math.Max(0, screen.Width - hole.Right), hole.Height), shade);
         b.Draw(lightHole, hole, Color.White * 0.82f);
+    }
+
+    /// <summary>A light fog drifting over the screen in phases with Fog (Mossfoot's Act 2 on).</summary>
+    private void DrawFog(SpriteBatch b, GameLocation location)
+    {
+        foreach (var npc in location.characters)
+        {
+            if (npc is not Monster m || !BossRegistry.IsBoss(m) || m.Health <= 0 || BossView.Read(m, registry) is not { } v)
+                continue;
+            if (v.Phase <= 0 || v.Phase > v.Def.Phases.Count || !v.Def.Phases[v.Phase - 1].Fog || v.State == BossState.Dead)
+                continue;
+            if (arts.For(v.Def.Id) is not { Fog: { } fogName } art || !art.Strips.TryGetValue(fogName, out var fog))
+                continue;
+            float scale = art.Scale;
+            int size = (int)(fog.FrameWidth * scale);
+            // Drifts slowly, anchored to the world so it doesn't follow the camera.
+            int ox = (int)((Now / 40) % size), oy = (int)((Now / 90) % size);
+            int startX = -((Game1.viewport.X + ox) % size) - size, startY = -((Game1.viewport.Y + oy) % size) - size;
+            for (int y = startY; y < Game1.viewport.Height + size; y += size)
+                for (int x = startX; x < Game1.viewport.Width + size; x += size)
+                {
+                    var src = new Rectangle(ArtTiming.FrameAt(fog, Now + x * 7 + y * 13) * fog.FrameWidth, 0, fog.FrameWidth, fog.FrameHeight);
+                    b.Draw(arts.Texture(fog), new Rectangle(x, y, size, size), src, Color.White * 0.35f);
+                }
+            return;
+        }
     }
 
     /// <summary>A black square with a soft round hole in the middle.</summary>
@@ -635,7 +669,8 @@ internal sealed class BossRenderer
             };
             Vector2 local = Game1.GlobalToLocal(Game1.viewport, at);
             bool standing = kind is "rock" or "rock-v" or "wall";
-            float markDepth = standing ? Math.Max(0f, at.Y / 10000f) : 0.0002f;
+            bool upright = standing || kind is "bush" or "bush-s" or "cover";
+            float markDepth = upright ? Math.Max(0f, at.Y / 10000f) : 0.0002f;
             arts.DrawFrame(b, strip, ArtTiming.FrameAt(strip, standing ? v.Elapsed : Now + tile.X * 97 + tile.Y * 31, standing ? 400 : null), local, owner.Scale, Color.White, false, markDepth);
         }
     }

@@ -1,0 +1,218 @@
+{
+  // Old Mossfoot, the Sasquatch: a world boss in the Secret Woods (unlocks at mine floor 80).
+  // Values are for Normal; Relaxed (default) and Souls scale them. Times in ms, distances in tiles.
+  // Three acts (docs/world-boss-fights.md). Signature: hide and seek. He hides in one of several shaking bushes;
+  // only his has footprints leading to it. Hit his bush and he tumbles out, open for 2.5 s; a wrong bush pops out a
+  // squirrel. If nobody finds him in 6 s he leaps out at the nearest player (marked like any other attack).
+  "Id": "Mossfoot",
+  "Name": "Old Mossfoot",
+  "Health": 9000,
+  "ContactDamage": 12,
+  "MoveSpeed": 1.5,
+  "WakeRangeTiles": 7,
+  "WakeMs": 1500,
+  "GapMs": 1100,
+  "Poise": 20,
+  "StaggerMs": 2500,
+  "StaggerDamageTaken": 1.5,
+  "Scale": 1.75,
+  "Tint": "120,90,60",
+  "HitWidth": 2.5,
+  "HitHeight": 2.5,
+  "ArenaRadius": 10,
+  "RestDamageTaken": 1.5,
+  // Act 3 rests are naps: free hits, but a hit after 3 s wakes him up grumpy (a yawn that pushes you back).
+  "NapWakeAttack": "yawn",
+  "NapWakeMs": 3000,
+  "World": {
+    "Location": "Woods",
+    "TileX": 26,
+    "TileY": 14,
+    "UnlockMineLevel": 80,
+    "Letter": "@,^Something big and hairy is living in the Secret Woods. I've seen the footprints. They're THIS big.^^He's shy. If he ducks into the bushes, follow his footprints and give his bush a whack. The other bushes are just squirrels.^^He loves berries. A handful of salmonberries or blackberries brings him right out.^^   -Linus[#]Footprints in the woods"
+  },
+  // Berries (or a Smelly Lure) bring him out of hiding, sheepish, for 4 s.
+  "Lure": { "Categories": [], "Items": ["(O)296", "(O)410"], "RangeTiles": 9, "SniffMs": 700, "EatMs": 4000, "DamageTaken": 1.4, "Message": "{0} smells berries..." },
+  "Attacks": [
+    {
+      // He lifts the boulder, then a landing circle is drawn near you. Leave it. No throws while he digs up a new
+      // boulder after you break his.
+      "Id": "boulder-throw",
+      "WindupMs": 800,
+      "HoldMs": 1100,
+      "StrikeMs": 300,
+      "RecoveryMs": 1300,
+      "Zone": { "Shape": "Circle", "Radius": 2 },
+      "NeedsPart": "boulder",
+      "Damage": 24,
+      "MinRange": 3,
+      "Weight": 3,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // He squats, then a ring of leaves. Leave the ring (next to him is safe).
+      "Id": "ground-pound",
+      "UntilPhase": 0,
+      "WindupMs": 700,
+      "HoldMs": 1000,
+      "StrikeMs": 250,
+      "RecoveryMs": 1300,
+      "Zone": { "Shape": "Ring", "Radius": 3, "InnerRadius": 1, "OnSelf": true },
+      "Damage": 20,
+      "MaxRange": 5,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // From Act 2 the ring is bigger.
+      "Id": "big-pound",
+      "FromPhase": 1,
+      "WindupMs": 700,
+      "HoldMs": 1200,
+      "StrikeMs": 250,
+      "RecoveryMs": 1300,
+      "Zone": { "Shape": "Ring", "Radius": 5, "InnerRadius": 1, "OnSelf": true },
+      "Damage": 22,
+      "MaxRange": 6,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // He crouches toward a bush, then every bush shakes. Follow the footprints and hit his bush. Gone once the
+      // moss cloak breaks: he's too bald to hide.
+      "Id": "hide",
+      "UntilPhase": 1,
+      "WindupMs": 800,
+      "HoldMs": 500,
+      "StrikeMs": 200,
+      "RecoveryMs": 0,
+      "Zone": { "Shape": "Circle", "Radius": 0, "OnSelf": true },
+      "HideBushes": 4,
+      "HideMs": 6000,
+      "LeapAttack": "leap",
+      "NeedsPart": "moss-cloak",
+      "Damage": 0,
+      "Weight": 2
+    },
+    {
+      // Act 2: he hides, and three bushes swap places like a shell game. Watch the one with footprints. After 4 s
+      // he leaps out of the real one.
+      "Id": "bush-shuffle",
+      "FromPhase": 1,
+      "UntilPhase": 1,
+      "WindupMs": 800,
+      "HoldMs": 500,
+      "StrikeMs": 200,
+      "RecoveryMs": 0,
+      "Zone": { "Shape": "Circle", "Radius": 0, "OnSelf": true },
+      "HideBushes": 3,
+      "HideMs": 4000,
+      "Shuffle": true,
+      "LeapAttack": "leap",
+      "NeedsPart": "moss-cloak",
+      "Damage": 0,
+      "Weight": 2
+    },
+    {
+      // Out of his bush at the nearest player: the circle follows you, then locks. Move off it.
+      "Id": "leap",
+      "FollowUpOnly": true,
+      "WindupMs": 300,
+      "TrackMs": 700,
+      "HoldMs": 1200,
+      "StrikeMs": 250,
+      "RecoveryMs": 1600,
+      "Zone": { "Shape": "Circle", "Radius": 2, "Tracks": true },
+      "Damage": 22,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Act 2: he kicks rocks downhill, then lanes light up with one gap. Stand in the gap or get out to the side.
+      "Id": "rock-slide",
+      "FromPhase": 1,
+      "WindupMs": 900,
+      "HoldMs": 1700,
+      "StrikeMs": 300,
+      "RecoveryMs": 1200,
+      "Zone": { "Shape": "Lanes", "Radius": 2, "Spacing": 2, "Width": 2, "Length": 7, "OnSelf": true },
+      "OneGap": true,
+      "Damage": 18,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Act 2: he picks up a log, then its bounces are marked round you. Stand between the spots.
+      "Id": "log-hurl",
+      "FromPhase": 1,
+      "WindupMs": 800,
+      "HoldMs": 1100,
+      "StrikeMs": 300,
+      "RecoveryMs": 1200,
+      "Zone": { "Shape": "Circle", "Radius": 1, "Count": 3, "Spread": 3 },
+      "Damage": 18,
+      "MinRange": 2,
+      "Weight": 2,
+      "RecoveryDamageTaken": 1.25
+    },
+    {
+      // Woken from a nap too soon: a big grumpy yawn. A soft cone that pushes you back.
+      "Id": "yawn",
+      "FollowUpOnly": true,
+      "WindupMs": 400,
+      "HoldMs": 700,
+      "StrikeMs": 300,
+      "RecoveryMs": 800,
+      "Zone": { "Shape": "Cone", "Length": 4, "Width": 5, "Offset": 1, "OnSelf": true },
+      "Damage": 0,
+      "Knockback": 16
+    },
+    {
+      // Act 3, once: he uproots a boulder twice his size, then a path is drawn across the arena. Stay off it. It
+      // stops in the middle and stays as cover, unless you ever broke his boulder: then it cracks in half.
+      "Id": "big-boulder",
+      "FromPhase": 2,
+      "ForceAtHealth": 0.15,
+      "WindupMs": 1200,
+      "HoldMs": 1800,
+      "StrikeMs": 400,
+      "RecoveryMs": 2000,
+      "Zone": { "Shape": "Line", "Length": 12, "Width": 3, "Offset": 1, "OnSelf": true },
+      "Cover": true,
+      "Damage": 30,
+      "RecoveryDamageTaken": 1.5
+    }
+  ],
+  "Parts": [
+    // Exposed when he leaps out (or tumbles out, or eats). Breaking it ends hiding and the shuffle.
+    { "Id": "moss-cloak", "Group": "moss-cloak", "Hits": 7, "ExposedDuring": ["leap", "flushed", "eat"], "Drop": "(O)afterian.StardewBaddies_MossClump" },
+    // Exposed during throws. Breaking it pauses the throws while he digs up a new one (8 s, open), and makes the
+    // big boulder crack.
+    { "Id": "boulder", "Group": "boulder", "Hits": 5, "ExposedDuring": ["boulder-throw", "big-boulder"], "RegrowMs": 8000, "Drop": "(O)afterian.StardewBaddies_BoulderChip" }
+  ],
+  "Phases": [
+    {
+      // Act 2, Spooked: enraged, and a light fog rolls in. Rock slides, log hurls and the bush shuffle join in.
+      "AtHealth": 0.65,
+      "PaceScale": 0.9,
+      "Fog": true,
+      "Message": "{0} is spooked! A fog rolls in...",
+      "Roar": { "Id": "spooked-roar", "WindupMs": 300, "HoldMs": 1400, "StrikeMs": 0, "RecoveryMs": 500, "Zone": { "Shape": "Circle", "Radius": 2, "OnSelf": true }, "Damage": 0 }
+    },
+    {
+      // Act 3, Grumpy and Sleepy: exhausted. He naps for 6 s after every third attack, and does the big boulder once.
+      "AtHealth": 0.3,
+      "PaceScale": 1.1,
+      "Fog": true,
+      "RestEvery": 3,
+      "RestMs": 6000,
+      "Message": "{0} yawns. He's getting sleepy...",
+      "Roar": { "Id": "sleepy-roar", "WindupMs": 300, "HoldMs": 1200, "StrikeMs": 0, "RecoveryMs": 600, "Zone": { "Shape": "Circle", "Radius": 1, "OnSelf": true }, "Damage": 0 }
+    }
+  ],
+  "Drops": [
+    { "ItemId": "(O)afterian.StardewBaddies_MossfootTuft", "Min": 1, "Max": 1, "Chance": 1 },
+    { "ItemId": "(O)afterian.StardewBaddies_EliteEssence", "Min": 4, "Max": 6, "Chance": 1 },
+    { "ItemId": "(O)410", "Min": 5, "Max": 10, "Chance": 0.6 },
+    { "ItemId": "(O)709", "Min": 5, "Max": 10, "Chance": 0.5 }
+  ]
+}

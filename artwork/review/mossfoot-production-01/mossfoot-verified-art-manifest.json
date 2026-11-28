@@ -1,0 +1,1148 @@
+{
+  "boss": "mossfoot",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "mossfoot-graze.png": {
+      "row": "16.1",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-graze.png",
+      "sha256": "b653e1ce312e0a979044178226bc18d4496271c60340b580aabb784cd0d6fbdc"
+    },
+    "mossfoot-graze-side.png": {
+      "row": "16.1",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-graze-side.png",
+      "sha256": "f7b5ad47c6c1b6b77d10f2695674bcecbd02278867a250486cc2d383fdf6f7f3"
+    },
+    "mossfoot-startled.png": {
+      "row": "16.2",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "body/mossfoot-startled.png",
+      "sha256": "b4de0c54ae1f9ff8591d18fa16ebd01a9f6cc2edcd92261219da9c7e61c9172a"
+    },
+    "mossfoot-idle.png": {
+      "row": "16.3",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-idle.png",
+      "sha256": "6876191bd907484e4ef39c301f20e5522839fc55708ddbb8d7f4dcfa8157d2ee"
+    },
+    "mossfoot-idle-side.png": {
+      "row": "16.3",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-idle-side.png",
+      "sha256": "2a9cf960e684d204e7ea61c1d97b03ac677f33ad0bba902d5d9e55710a705e2c"
+    },
+    "mossfoot-walk.png": {
+      "row": "16.4",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/mossfoot-walk.png",
+      "sha256": "a2ca7cb74c0d2a524fb57a880de3d1f1b372d2256d2fa746e520274bd6a2df14"
+    },
+    "mossfoot-walk-side.png": {
+      "row": "16.4",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/mossfoot-walk-side.png",
+      "sha256": "9b74231ac6a19db0838561ebc4d95ecb1697b9bbbc7b2a2a32f11b1dff6faddd"
+    },
+    "mossfoot-hurt.png": {
+      "row": "16.5",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-hurt.png",
+      "sha256": "599f676644fe1e74bf7d7216ecfb1dc2061204d198db6845b60a9fa3261acb44"
+    },
+    "mossfoot-flinch.png": {
+      "row": "16.6",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-flinch.png",
+      "sha256": "fe9799a3485a0c45bfe525cad535aa522615217e5c2ad6105bc059816b6149ab"
+    },
+    "mossfoot-stagger.png": {
+      "row": "16.7",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-stagger.png",
+      "sha256": "79da1988fc7ff4d75e160803e3ce71fae3e82e6948cda22720d26b0ea564debb"
+    },
+    "mossfoot-phase-roar.png": {
+      "row": "16.8",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/mossfoot-phase-roar.png",
+      "sha256": "c0e2eb5ed912e600000d2682b767c1806f5affa57758a244e528515510239352"
+    },
+    "mossfoot-relocate.png": {
+      "row": "16.9",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/mossfoot-relocate.png",
+      "sha256": "fc6083e6df51451745172008c8c4f4e163ba0d8b78851da887327f1fe6281304"
+    },
+    "mossfoot-death.png": {
+      "row": "16.10",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "layout": "horizontal",
+      "file": "body/mossfoot-death.png",
+      "sha256": "b2648a74061770b60a4452ea46dc5377ba661f567ee793e3a165f35d36a41b3e"
+    },
+    "mossfoot-enraged-idle.png": {
+      "row": "16.11",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-enraged-idle.png",
+      "sha256": "d9057e0b020bbf6976b39f6392b6b8d7d557e2e9c78e9e63305df4e387dd04dc"
+    },
+    "mossfoot-enraged-idle-side.png": {
+      "row": "16.11",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-enraged-idle-side.png",
+      "sha256": "1352e21e49dacb3039cd23d950c45247fb1a04cdc8521d9caba2079480fe7f86"
+    },
+    "mossfoot-enraged-walk.png": {
+      "row": "16.12",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/mossfoot-enraged-walk.png",
+      "sha256": "83e9ffab375aabd73f1a8e552464ec33f130cb6d5592fac00976defff35a6e33"
+    },
+    "mossfoot-enraged-walk-side.png": {
+      "row": "16.12",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/mossfoot-enraged-walk-side.png",
+      "sha256": "2a117c8d3f194b9ce13caa57b7f3f801b3043f455da96243f0b14c9eea8177e7"
+    },
+    "mossfoot-exhausted-idle.png": {
+      "row": "16.13",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-exhausted-idle.png",
+      "sha256": "7b7291c2fca1a052edf87b884b7ec448b42d6c74359c43066fa7aa7b6dd70d05"
+    },
+    "mossfoot-exhausted-idle-side.png": {
+      "row": "16.13",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-exhausted-idle-side.png",
+      "sha256": "baace4e6957f4cbb1c44189de1ebec22f12c1b9bdcf0237d15e06fadacdff256"
+    },
+    "mossfoot-exhausted-walk.png": {
+      "row": "16.14",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/mossfoot-exhausted-walk.png",
+      "sha256": "728f147afba9a123429cb34a312869d35c771ba987e7412760896ce48fd585a0"
+    },
+    "mossfoot-exhausted-walk-side.png": {
+      "row": "16.14",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/mossfoot-exhausted-walk-side.png",
+      "sha256": "087b6f0bf2ea01858b78be280f5c8c161c8d90e891bedd89101ca2fc7600b802"
+    },
+    "mossfoot-boulder-throw-windup.png": {
+      "row": "16.15",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-boulder-throw-windup.png",
+      "sha256": "b95e46fcdb36c4d0ad239e5b53d4ba613433068ef8aa26ee5755479d1604bdb2"
+    },
+    "mossfoot-boulder-throw-windup-side.png": {
+      "row": "16.15",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-boulder-throw-windup-side.png",
+      "sha256": "a0fa5cfa7c06716fdb8e61323d143354245546e36075af2a6e33429354b68ce7"
+    },
+    "mossfoot-boulder-throw-hold.png": {
+      "row": "16.16",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-boulder-throw-hold.png",
+      "sha256": "3aff678be1841f90ef7eb8c92abb531549d909f6ceb9a1027f6e6376b4623402"
+    },
+    "mossfoot-boulder-throw-hold-side.png": {
+      "row": "16.16",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-boulder-throw-hold-side.png",
+      "sha256": "6b6710816c7db8617be410fde7d807c287f8842437f784d550dd741741be0adb"
+    },
+    "mossfoot-boulder-throw-strike.png": {
+      "row": "16.17",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-boulder-throw-strike.png",
+      "sha256": "19cc4ee70eba605181526ec7e6cf0507b26fa2bd242358de5836b6b821ace3e8"
+    },
+    "mossfoot-boulder-throw-strike-side.png": {
+      "row": "16.17",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-boulder-throw-strike-side.png",
+      "sha256": "2dcc6fbe972b0224a5fe472962f0a763a79711c8876ccb47e659c2250e2ee3d7"
+    },
+    "mossfoot-boulder.png": {
+      "row": "16.58",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/mossfoot-boulder.png",
+      "sha256": "1c8cfd12a77b02fa667081d362a6b6de8c2a99d1f0f2d42ee8e379da119d517e"
+    },
+    "mossfoot-boulder-land.png": {
+      "row": "16.19",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-boulder-land.png",
+      "sha256": "00c77d3d497b1e638b9bc54f6c33018bafc35505c464452756b1e5b82a7fda8a"
+    },
+    "mossfoot-hide-windup.png": {
+      "row": "16.20",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-hide-windup.png",
+      "sha256": "f2fbe582bb50570e0c652be07ddaff4d154b893bd6a161b447191ab9f4dbe9f0"
+    },
+    "mossfoot-hide-windup-side.png": {
+      "row": "16.20",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-hide-windup-side.png",
+      "sha256": "ec6fe3dc2e748a2d2824b85e5b7d6d660d2c558c317c9c2780bf690b2d6dc53a"
+    },
+    "mossfoot-hide-hold.png": {
+      "row": "16.21",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-hide-hold.png",
+      "sha256": "536e79a8e7bfe8e7c412234916ca63848e2a917dfbcd07a3819e6becd9438201",
+      "intentional_submerged_cels": [
+        0,
+        1
+      ]
+    },
+    "mossfoot-hide-hold-side.png": {
+      "row": "16.21",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-hide-hold-side.png",
+      "sha256": "536e79a8e7bfe8e7c412234916ca63848e2a917dfbcd07a3819e6becd9438201",
+      "intentional_submerged_cels": [
+        0,
+        1
+      ]
+    },
+    "mossfoot-hide-strike.png": {
+      "row": "16.22",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-hide-strike.png",
+      "sha256": "5ee70dfcacfb9923bfee5938456634f787e9fe97cd5174dd40851f4594a4143f"
+    },
+    "mossfoot-hide-strike-side.png": {
+      "row": "16.22",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-hide-strike-side.png",
+      "sha256": "c0c93f6f21d546f7b9ea9ecf82da4af7df7feef7f2d84c2001417838cca574d4"
+    },
+    "mossfoot-bush-hide.png": {
+      "row": "16.23",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-bush-hide.png",
+      "sha256": "f504e6f02c002c78805883b830fff0f0f071441b055f74c9fb2991f2733cdf33"
+    },
+    "mossfoot-footprint.png": {
+      "row": "16.24",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-footprint.png",
+      "sha256": "cc1fe80cdf26ff4c4bee049fc548edd93bd22fe3677ac65f657b3898e8833b57"
+    },
+    "mossfoot-ground-pound-windup.png": {
+      "row": "16.25",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-ground-pound-windup.png",
+      "sha256": "afa74f7f32c3084a03f595597a29e6581c34830324348c437a34edfe3da1adf4"
+    },
+    "mossfoot-ground-pound-windup-side.png": {
+      "row": "16.25",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-ground-pound-windup-side.png",
+      "sha256": "c3239197aae09179661792f15f6554b39118cf93bfde982da311d705d3600780"
+    },
+    "mossfoot-ground-pound-hold.png": {
+      "row": "16.26",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-ground-pound-hold.png",
+      "sha256": "7e0a29b19b3fd875a695ecdd9ce4e07a5a1c5f61f1e17cc2dd9dad49229fd4f0"
+    },
+    "mossfoot-ground-pound-hold-side.png": {
+      "row": "16.26",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-ground-pound-hold-side.png",
+      "sha256": "824487c732fea0305611c7b277e42f328028d3503680c003d51cffabe0cae123"
+    },
+    "mossfoot-ground-pound-strike.png": {
+      "row": "16.27",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-ground-pound-strike.png",
+      "sha256": "7c17835b4a6f7587ffbcb46a3126bd7ad6dc79b6140926b3faa103366418ba8e"
+    },
+    "mossfoot-ground-pound-strike-side.png": {
+      "row": "16.27",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-ground-pound-strike-side.png",
+      "sha256": "d3b5a9cd7d53d4c9223aa19c2c7deb41373161994c16ad4fc9df69cc26b20a0c"
+    },
+    "mossfoot-leaf-ring.png": {
+      "row": "16.28",
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-leaf-ring.png",
+      "sha256": "453e057bb854992f06cae653af1592f13fc63fd3d92de11fbf85bb34066bc58f"
+    },
+    "mossfoot-rock-slide-windup.png": {
+      "row": "16.29",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-rock-slide-windup.png",
+      "sha256": "7146c857893b5ee3ffb8857e6797534555f583d25ace784eca8667547b45ad2b"
+    },
+    "mossfoot-rock-slide-windup-side.png": {
+      "row": "16.29",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-rock-slide-windup-side.png",
+      "sha256": "e76a95b0d4b88a2b6fc7de2a20c546852390e79cb75deca438ea3b2266a2c367"
+    },
+    "mossfoot-rock-slide-hold.png": {
+      "row": "16.30",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-rock-slide-hold.png",
+      "sha256": "70ec61e6ae55a9fce2f3463b0660dd00687b15bdf4e9f7bcd2f1af889e1362d7"
+    },
+    "mossfoot-rock-slide-hold-side.png": {
+      "row": "16.30",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-rock-slide-hold-side.png",
+      "sha256": "ab74eed1bd75e22ec82f02be0d110e81e6ff0be6b798613b86b53a4f3aa72f0c"
+    },
+    "mossfoot-rock-slide-strike.png": {
+      "row": "16.31",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-rock-slide-strike.png",
+      "sha256": "be6adbb3d650da1a0d250c2769271e503e1f5d9c75e10b245fefbc9a4483a1cd"
+    },
+    "mossfoot-rock-slide-strike-side.png": {
+      "row": "16.31",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-rock-slide-strike-side.png",
+      "sha256": "ee64c0e9731f082cac1081071727871e53f1f34c96bdc853805f29b51781b605"
+    },
+    "mossfoot-rolling-rock.png": {
+      "row": "16.32",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-rolling-rock.png",
+      "sha256": "1a7434b42fbe5ec5db9fa1d4f26757818f601f0584b9713fe779d49bd2b86c26"
+    },
+    "mossfoot-log-hurl-windup.png": {
+      "row": "16.33",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-log-hurl-windup.png",
+      "sha256": "425c4ac3504b82e6f8a89ede20e6d42b3e4e58d045dc6899cde23c256056a178"
+    },
+    "mossfoot-log-hurl-windup-side.png": {
+      "row": "16.33",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-log-hurl-windup-side.png",
+      "sha256": "c91636162aad9d4b780fee1e50d4ea1481373f16c92c7ce76193cff30ba1e233"
+    },
+    "mossfoot-log-hurl-hold.png": {
+      "row": "16.34",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-log-hurl-hold.png",
+      "sha256": "f72915e0b2e07fdc6bdc5608723b031687bfa16a84140b81f705dbb2db73f504"
+    },
+    "mossfoot-log-hurl-hold-side.png": {
+      "row": "16.34",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-log-hurl-hold-side.png",
+      "sha256": "5a1771a7ce32bb6f9c711c61534425e120d1f0fd4a5b6b74b207114364c5cc04"
+    },
+    "mossfoot-log-hurl-strike.png": {
+      "row": "16.35",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-log-hurl-strike.png",
+      "sha256": "99262884fbf0d813ea91e3e6637f99c5b01ca9c88141d68d701c859c831135d3"
+    },
+    "mossfoot-log-hurl-strike-side.png": {
+      "row": "16.35",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-log-hurl-strike-side.png",
+      "sha256": "ad0eb24fd358dd659dc6f056f631a3927c8b328c8960ebf8d87f6e02ba365e9e"
+    },
+    "mossfoot-log-spin.png": {
+      "row": "16.36",
+      "cell": [
+        48,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-log-spin.png",
+      "sha256": "ff56485f1eb405e51b43c4f5d202a5114d8e299ae5e3b9bd8f7316ad58c928d9"
+    },
+    "mossfoot-log-bounce.png": {
+      "row": "16.37",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-log-bounce.png",
+      "sha256": "b47cf41e61903258825ea6aa29be2750bedbf4fad3efdef650397c5bae09b3aa"
+    },
+    "mossfoot-big-boulder-windup.png": {
+      "row": "16.38",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-big-boulder-windup.png",
+      "sha256": "0f66c62d50f2fce045d9fc36e4d8aec037a361d22ccefa7d80b5dd3af3c48041"
+    },
+    "mossfoot-big-boulder-windup-side.png": {
+      "row": "16.38",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-big-boulder-windup-side.png",
+      "sha256": "6e584c9c2dfad523b573993db628d5457929a55c0e446efcdc8b2a81b8352b74"
+    },
+    "mossfoot-big-boulder-hold.png": {
+      "row": "16.39",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-big-boulder-hold.png",
+      "sha256": "b37b8fccba5822468e6ac809e793ec9e21e52baa2920d4a741d6cd18a3ed86e6"
+    },
+    "mossfoot-big-boulder-hold-side.png": {
+      "row": "16.39",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-big-boulder-hold-side.png",
+      "sha256": "a79cf00554b586076b4c7dee0d53c326ca7aef1f527530e6a2177f790e5a5684"
+    },
+    "mossfoot-big-boulder-strike.png": {
+      "row": "16.40",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-big-boulder-strike.png",
+      "sha256": "6b7287baa6138ea15f8fbea9dc2c4dd21eb323ee7dad74bdce13a3504aead518"
+    },
+    "mossfoot-big-boulder-strike-side.png": {
+      "row": "16.40",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-big-boulder-strike-side.png",
+      "sha256": "2f7ecc50bf9e5a2bfc4fe6ea7bf74ac03ee5dc54e4b32a446385b00b391e14f8"
+    },
+    "mossfoot-big-boulder.png": {
+      "row": "16.41",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-big-boulder.png",
+      "sha256": "8aa52bf6614cddc704ca1f52cfe64becd1561dbb9216ca1876ea07b8b45b740c"
+    },
+    "mossfoot-big-boulder-crack.png": {
+      "row": "16.42",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-big-boulder-crack.png",
+      "sha256": "cc14cc17f2a794b629935c8570db89afd427facc5751230eb333e79e8134e3c2"
+    },
+    "mossfoot-yawn-windup.png": {
+      "row": "16.43",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-yawn-windup.png",
+      "sha256": "6ebdde6862f55691f2294abb23014d8fa0e63a3caaa884674389c7dd8b65220b"
+    },
+    "mossfoot-yawn-windup-side.png": {
+      "row": "16.43",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-yawn-windup-side.png",
+      "sha256": "48595eebaa4aabe7e83fa586f861b210bfc78561e44d8dcfceb0737389c7a996"
+    },
+    "mossfoot-yawn-hold.png": {
+      "row": "16.44",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-yawn-hold.png",
+      "sha256": "40435eca7cdd5c21f7b8cd917d0113fdb6ac81d41d90dbde5f260f79da9810db"
+    },
+    "mossfoot-yawn-hold-side.png": {
+      "row": "16.44",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/mossfoot-yawn-hold-side.png",
+      "sha256": "8b0d88143304cffcff5f9a8a758e295c0c8ae383c2453bc8905e5754991d3075"
+    },
+    "mossfoot-yawn-strike.png": {
+      "row": "16.45",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-yawn-strike.png",
+      "sha256": "44e88f669437dde5fe5edbe3c6908c8bc99704a7fa8705a17c6907b9b08496d8"
+    },
+    "mossfoot-yawn-strike-side.png": {
+      "row": "16.45",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/mossfoot-yawn-strike-side.png",
+      "sha256": "089066b82df1089aa80eec135a61fe68ccf2dbdd5e8f055bb6c4dc701953f341"
+    },
+    "mossfoot-yawn-cone.png": {
+      "row": "16.46",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-yawn-cone.png",
+      "sha256": "e183d8d678b24b5b4f37c33089b8334af63219db56538543bef0c24150a64130"
+    },
+    "mossfoot-leap-out.png": {
+      "row": "16.47",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "body/mossfoot-leap-out.png",
+      "sha256": "3bcbf0fe1d29527dd3376b4afcdd22aebd5f8862f94ba2664c1282f37e7f6d41"
+    },
+    "mossfoot-leap-out-side.png": {
+      "row": "16.47",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "body/mossfoot-leap-out-side.png",
+      "sha256": "bc52c3e9e761ba8ea48a7a870fad23f305ab686d999830b6ad6758483cb221b0"
+    },
+    "mossfoot-flushed.png": {
+      "row": "16.48",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "body/mossfoot-flushed.png",
+      "sha256": "d64677e68d966428ddda5d726154dbfa2f380802562e14df33fbc35faa0d9cfe"
+    },
+    "mossfoot-eat-berries.png": {
+      "row": "16.49",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/mossfoot-eat-berries.png",
+      "sha256": "27c97c44d498ba1af1a2fcc0c7fb3a58138f14d9e084071821c16f5e1b9ff4d6"
+    },
+    "mossfoot-nap.png": {
+      "row": "16.50",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-nap.png",
+      "sha256": "d3113d4c3c8535b46ad216fa490b9d23108cf4431f0644be3a8fe171579b75c5"
+    },
+    "mossfoot-dig.png": {
+      "row": "16.51",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/mossfoot-dig.png",
+      "sha256": "aaf5b3a648361168fac24c9228bc34921ea4a0d44d83a531e3e5d5a9c60f8e22"
+    },
+    "mossfoot-bush-shuffle.png": {
+      "row": "16.52",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-bush-shuffle.png",
+      "sha256": "45d3312fe6687ba4771eb06062070fa84e18d53c86ccba5930b5fd9674e82c38"
+    },
+    "squirrel-pop.png": {
+      "row": "16.53",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "fx/squirrel-pop.png",
+      "sha256": "2dd994a23a613760364a5da02b23876ddcd76cf189672e9fe8e32f4bbdb9b03d"
+    },
+    "mossfoot-zzz.png": {
+      "row": "16.54",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-zzz.png",
+      "sha256": "655d52d87a588a3f8662bf1d351b958974cbe6b13ae7e0b9956f7a54c0d0d94c"
+    },
+    "mossfoot-fog.png": {
+      "row": "16.55",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-fog.png",
+      "sha256": "65d58d21a372511ece6eb360d1075ec306dd6c468095e4ad2dbe38f9463ae2c0"
+    },
+    "mossfoot-moss-cloak.png": {
+      "row": "16.56",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/mossfoot-moss-cloak.png",
+      "sha256": "072555b87bb69904bc80cd191175372572f5e14eaae677c1cf80089622b9e8ff"
+    },
+    "mossfoot-moss-cloak-broken.png": {
+      "row": "16.57",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/mossfoot-moss-cloak-broken.png",
+      "sha256": "8e94ab9831347f2648538f39419111c7f6c2d9a4fa04c68d19b36259a28e11d4"
+    },
+    "mossfoot-boulder-broken.png": {
+      "row": "16.59",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/mossfoot-boulder-broken.png",
+      "sha256": "15d4670162fb0ebd9a3539be12a014138f8d5c498dfb1667c3a274db991dc12e"
+    },
+    "mossfoot-part-break.png": {
+      "row": "16.60",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-part-break.png",
+      "sha256": "617036944c2f08e13dafe6cffd7ea234b5d16d1050885c42e4dd0aa4b83deefd"
+    },
+    "clue-giant-footprint.png": {
+      "row": "16.61",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "clues/clue-giant-footprint.png",
+      "sha256": "cc1fe80cdf26ff4c4bee049fc548edd93bd22fe3677ac65f657b3898e8833b57"
+    },
+    "clue-berry-trail.png": {
+      "row": "16.62",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "clues/clue-berry-trail.png",
+      "sha256": "7a6affd030edfa2cbc440bb00399c6ee410148f93b7c5daeb10f50fede971d2b"
+    },
+    "clue-moss-tuft.png": {
+      "row": "16.63",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "clues/clue-moss-tuft.png",
+      "sha256": "4a0ba07d557edd809451016cfc80a3a9d927447294987146d7e693f345bd5ab2"
+    },
+    "mossfoot-mood-fx-enraged.png": {
+      "row": "16.64",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-mood-fx-enraged.png",
+      "sha256": "47ba952dec5379f88952492cbb6ea6c50113d0c899a3b8409ec99bced6b4cf37"
+    },
+    "mossfoot-mood-fx-exhausted.png": {
+      "row": "16.64",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/mossfoot-mood-fx-exhausted.png",
+      "sha256": "0759e9eace0504d39ee7c2d4e6017776d658b129419c6bc78f157b15903f7e1a"
+    },
+    "wanted-mossfoot.png": {
+      "row": "16.65",
+      "cell": [
+        64,
+        48
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "clues/wanted-mossfoot.png",
+      "sha256": "636c3a078440551cefd18517b4b4e908da59c0b20f544f47cd40986bf4cdcb9c"
+    },
+    "trophy-mossfoot.png": {
+      "row": "16.66",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/trophy-mossfoot.png",
+      "sha256": "c81b6935849f032552eaac674db8b92efa89481f0ab2db154ca4d2292f326b33"
+    },
+    "part-mossfoot-moss.png": {
+      "row": "16.67",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/part-mossfoot-moss.png",
+      "sha256": "4db830b90e8e30cf8a2bb6129d33215a95af77ede649b4bf1ef92856a8b66bd6"
+    },
+    "part-mossfoot-boulder-chip.png": {
+      "row": "16.68",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/part-mossfoot-boulder-chip.png",
+      "sha256": "9e014c39ee2e692fade88622c668343f3e6d769fab840e0a620d060018c1ef13"
+    },
+    "weapon-bigfoot-club.png": {
+      "row": "16.69",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/weapon-bigfoot-club.png",
+      "sha256": "1ba8fcb35760faceec9fae80896a13ef65b0b69b618a50206a746ddd0f2f0794"
+    },
+    "boots-mossfoot-boots.png": {
+      "row": "16.70",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/boots-mossfoot-boots.png",
+      "sha256": "c33bf2965e9ac08735b075e434481e147e235a9f3e5ab3ebedf9ae44df949bca"
+    },
+    "hat-moss-wig.png": {
+      "row": "16.71",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "items/hat-moss-wig.png",
+      "sha256": "e57d27d296add4c17f5ed65ff6785d3bd873b316d444e4e4318b1294e8e518ae"
+    },
+    "wall-trophy-mossfoot.png": {
+      "row": "16.72",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "items/wall-trophy-mossfoot.png",
+      "sha256": "c19cd61e9333d7e90afe207be5f5c9ac785ebac65c0ea615dc28777522a3f4cf"
+    },
+    "mossfoot-moss-cloak-side.png": {
+      "row": "optional right-facing cloak",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/mossfoot-moss-cloak-side.png",
+      "sha256": "6f3b8c679c6e3825ff811c36e6a3988a3397a752beaae1dd0a395cd95f35104a"
+    },
+    "mossfoot-moss-cloak-broken-side.png": {
+      "row": "optional right-facing cloak",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/mossfoot-moss-cloak-broken-side.png",
+      "sha256": "5fba88a551723bd537d647eb6dabeaa940691128e164bbaeb98a07073caf72a6"
+    }
+  }
+}

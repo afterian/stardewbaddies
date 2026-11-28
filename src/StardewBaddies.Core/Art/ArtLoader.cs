@@ -78,7 +78,7 @@ public static class ArtLoader
             foreach (var p in art.Parts.Where(p => p.Socket != null))
                 foreach (var (name, strip) in art.Strips.Where(st => st.Value.Head != null && st.Value.Sockets == null))
                     problems.Add($"strip {name}: has a head point but no sockets, and part {p.Id} needs socket {p.Socket}.");
-            foreach (var p in art.Parts)
+            foreach (var p in art.Parts.Where(p => !p.Prop))
                 if (!boss.Parts.Any(bp => bp.Id == p.Id))
                     problems.Add($"art for part '{p.Id}', which {boss.Id} doesn't have.");
             foreach (var bp in boss.Parts)

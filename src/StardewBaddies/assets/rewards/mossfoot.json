@@ -1,0 +1,49 @@
+{
+  // Old Mossfoot's rewards. World boss weapons need a mine trophy too.
+  "Boss": "Mossfoot",
+  "Letter": "@,^Linus says Old Mossfoot has gone back to sleep, deep in the woods. He left a tuft of moss behind. It smells of berries.^^Here's what I've worked out you can make with it:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]Mossfoot's tuft",
+  "Items": [
+    {
+      "Key": "MossfootTuft", "Kind": "Object", "Name": "Mossfoot Tuft", "Price": 2000,
+      "Description": "A big tuft of fur and moss. It smells of berries and wet leaves.",
+      "Sprite": "trophy-mossfoot"
+    },
+    {
+      "Key": "MossClump", "Kind": "Object", "Name": "Moss Clump", "Price": 500,
+      "Description": "A soft clump off Mossfoot's cloak. Breaking his moss cloak in the fight drops one.",
+      "Sprite": "part-mossfoot-moss"
+    },
+    {
+      "Key": "BoulderChip", "Kind": "Object", "Name": "Boulder Chip", "Price": 500,
+      "Description": "A mossy chip off the boulder he likes to throw. Breaking his boulder in the fight drops one.",
+      "Sprite": "part-mossfoot-boulder-chip"
+    },
+    {
+      "Key": "BigfootClub", "Kind": "Weapon", "Name": "Bigfoot Club", "Price": 5000,
+      "Description": "A tree-trunk club wrapped in moss. Its special move ends in a ground pound ring that knocks monsters back.",
+      "Sprite": "weapon-bigfoot-club",
+      "WeaponType": 2, "MinDamage": 88, "MaxDamage": 108, "Speed": -2, "Knockback": 1.4, "CritChance": 0.02, "CritMultiplier": 3, "Precision": 0,
+      "Effect": "special-pound",
+      "Recipe": { "MossfootTuft": 1, "BoulderChip": 1, "MudmawCore": 1, "709": 10, "EliteEssence": 7 }
+    },
+    {
+      "Key": "MossfootBoots", "Kind": "Boots", "Name": "Mossfoot Boots", "Price": 2000,
+      "Description": "Furry boots with giant toes. Your footprints are enormous.",
+      "Sprite": "boots-mossfoot-boots",
+      "Defense": 6, "Immunity": 4, "BootsColor": 5,
+      "Recipe": { "MossfootTuft": 1, "MossClump": 1, "771": 10 }
+    },
+    {
+      "Key": "MossWig", "Kind": "Hat", "Name": "Moss Wig", "Price": 1000,
+      "Description": "A shaggy wig of moss with a few berries in it. Squirrels keep looking at you.",
+      "Sprite": "hat-moss-wig",
+      "Recipe": { "MossfootTuft": 1, "MossClump": 1 }
+    },
+    {
+      "Key": "MountedMossfoot", "Kind": "Furniture", "Name": "Mounted Mossfoot", "Price": 3000,
+      "Description": "His sleepy head on a plaque, a berry stuck in his fur. Hang it on a wall.",
+      "Sprite": "wall-trophy-mossfoot", "Width": 3, "Height": 2,
+      "Recipe": { "MossfootTuft": 1, "709": 10, "410": 10 }
+    }
+  ]
+}

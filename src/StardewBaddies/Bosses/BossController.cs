@@ -70,6 +70,17 @@ internal sealed class BossController
     private int nextCarrierAt = -1, nextWaterCheck;
     private bool carriersAnnounced;
 
+    /// <summary>Hide and seek: the real bush, the decoy bushes, the leap to come out with, and the shuffle clock.</summary>
+    private Point? realBush;
+    private readonly List<Point> fakeBushes = new();
+    private string? leapAttack;
+    private bool shuffling, squirrelSeen;
+    private int nextShuffle, nextZzz;
+
+    /// <summary>A part being dug back up (the held boulder), and parts that have ever broken.</summary>
+    private string? digPart;
+    private readonly HashSet<string> everBroken = new(StringComparer.OrdinalIgnoreCase);
+
     public GreenSlime Monster { get; }
     public BossDef Def { get; }
     public BossBrain Brain { get; }
@@ -182,6 +193,22 @@ internal sealed class BossController
     {
         if (grabbed != null && who != null && who != grabbed && ++grabHits >= FreeHits)
             ReleaseGrab(freedBy: who);
+        if (Brain.State == BossState.Held && Brain.HeldKind == Holds.Hiding)
+        {
+            // Found him: he tumbles out of his bush, open.
+            EndHiding(leap: false);
+            Brain.Hold(Holds.Flushed, Def.StaggerMs, Def.StaggerDamageTaken);
+            Location.playSound("leafrustle");
+            Game1.addHUDMessage(new HUDMessage($"Found him! {ShortName} tumbles out of the bush.") { noIcon = true });
+            Write(force: true);
+            return;
+        }
+        if (Def.NapWakeAttack != null && Brain.State == BossState.Held && Brain.HeldKind == Holds.Rest && Brain.Elapsed >= Def.NapWakeMs)
+        {
+            Brain.Release();
+            Brain.Queue(Def.NapWakeAttack);
+            Game1.addHUDMessage(new HUDMessage($"You woke {ShortName} up. He's grumpy...") { noIcon = true });
+        }
         bool held = Brain.State == BossState.Held;
         var broke = Parts.Hit(held ? Brain.HeldKind : Brain.Current?.Id, held || Brain.Beat == Beat.Recovery);
         Brain.OnHit(1);
@@ -209,6 +236,9 @@ internal sealed class BossController
         if (!string.IsNullOrWhiteSpace(part.Drop))
             Game1.createItemDebris(ItemRegistry.Create(part.Drop), Monster.getStandingPosition(), random.Next(4), Location);
         ClearZones();
+        everBroken.Add(part.Id);
+        if (part.RegrowMs > 0)
+            digPart = part.Id;
         Brain.Flinch(part.FlinchMs);
         flinchPart = part.Id;
         Monster.modData[Ids.KeyFlinchMs] = part.FlinchMs.ToString();
@@ -261,6 +291,7 @@ internal sealed class BossController
         UpdateMarks();
         UpdateLure(elapsedMs);
         UpdateMeter(elapsedMs);
+        UpdateHiding();
         CheckSnare();
         UpdateGrab();
 
@@ -321,7 +352,11 @@ internal sealed class BossController
                 if (ev.Attack.SafeSpots > 0)
                     PlaceSafeSpots(ev.Attack);
                 if (ev.Attack.Zone.Shape == Core.Zones.ZoneShape.Lanes)
+                {
                     ShieldLanes(ev.Attack);
+                    if (ev.Attack.OneGap)
+                        LeaveOneGap(ev.Attack);
+                }
                 if (meter != null && ev.Attack.Id == Def.Meter!.FullAttack)
                     Game1.addHUDMessage(new HUDMessage($"{ShortName} blows his whistle. The dam glows... get to high ground!") { noIcon = true });
                 if (ev.Attack.Gaze)
@@ -372,6 +407,21 @@ internal sealed class BossController
                 Brain.Hold(Holds.Eat, reach.EatMs, reach.DamageTaken);
                 Location.playSound("slosh");
                 nextCrunch = clockMs;
+                break;
+
+            case BrainEventKind.HoldEnded when ev.HoldKind == Holds.Hiding:
+                EndHiding(leap: true);
+                break;
+
+            case BrainEventKind.HoldEnded when ev.HoldKind == Holds.Dig && digPart != null:
+                Parts.Restore(digPart);
+                digPart = null;
+                Location.playSound("hammer");
+                break;
+
+            case BrainEventKind.FlinchEnded when digPart != null && Def.Parts.FirstOrDefault(p => p.Id == digPart) is { } regrow:
+                Brain.Hold(Holds.Dig, regrow.RegrowMs, 1.25);
+                Game1.addHUDMessage(new HUDMessage($"{ShortName} digs for a new {regrow.Id.Replace('-', ' ')}. Free hits!") { noIcon = true });
                 break;
 
             case BrainEventKind.HoldEnded:
@@ -574,6 +624,12 @@ internal sealed class BossController
 
         if (attack.Decoys > 0)
             SpawnDecoys(attack);
+
+        if (attack.HideBushes > 0)
+            Hide(attack);
+
+        if (attack.Cover && zoneCenters.Count > 0)
+            LeaveCover(attack);
 
         if (attack.WallMs > 0)
         {
@@ -813,13 +869,16 @@ internal sealed class BossController
             }
             return;
         }
-        if (Brain.State != BossState.Idle || lurePhase == Brain.Phase || clockMs < nextLureCheck)
+        bool hiding = Brain.State == BossState.Held && Brain.HeldKind == Holds.Hiding;
+        if (Brain.State != BossState.Idle && !hiding || lurePhase == Brain.Phase || clockMs < nextLureCheck)
             return;
         nextLureCheck = clockMs + 500;
         if (!FindLure(lure, out Vector2 at, out Action consume))
             return;
         if (!Brain.Hold(Holds.Sniff, lure.SniffMs, lure.DamageTaken))
             return;
+        if (hiding)
+            EndHiding(leap: false); // out he comes, sheepish
         lurePhase = Brain.Phase;
         lureAt = at;
         eatLure = meter != null && lure.MeterGain > 0 ? () => { consume(); AddMeter(lure.MeterGain); } : consume;
@@ -1115,6 +1174,165 @@ internal sealed class BossController
                 Game1.addHUDMessage(new HUDMessage($"High tide! Only {ShortName}'s tentacles reach the shore.") { noIcon = true });
                 break;
         }
+    }
+
+    /// <summary>Hide and seek: bushes round him shake, footprints lead to his, and he's in it (hit it to flush him out).</summary>
+    private void Hide(AttackDef attack)
+    {
+        Point c = Monster.TilePoint;
+        fakeBushes.Clear();
+        double start = random.NextDouble() * Math.PI * 2;
+        var spots = new List<Point>();
+        for (int i = 0; i < attack.HideBushes; i++)
+        {
+            double a = start + i * Math.PI * 2 / attack.HideBushes;
+            int r = 4 + random.Next(2);
+            Vector2 at = Clamp(new Vector2(c.X + (float)Math.Round(Math.Cos(a) * r), c.Y + (float)Math.Round(Math.Sin(a) * r)) * Tile);
+            spots.Add(new Point((int)(at.X / Tile), (int)(at.Y / Tile)));
+        }
+        int real = random.Next(spots.Count);
+        realBush = spots[real];
+        fakeBushes.AddRange(spots.Where((_, i) => i != real));
+        leapAttack = attack.LeapAttack;
+        shuffling = attack.Shuffle;
+        nextShuffle = clockMs + 1000;
+        // Footprints from where he stood to his bush.
+        Point to = realBush.Value;
+        int steps = Math.Max(Math.Abs(to.X - c.X), Math.Abs(to.Y - c.Y));
+        for (int i = 1; i < steps; i++)
+            marks.Add(("print", new Point(c.X + (to.X - c.X) * i / steps, c.Y + (to.Y - c.Y) * i / steps), 0));
+        WriteBushes();
+        ClearZones();
+        Monster.Position = new Vector2(to.X, to.Y) * Tile;
+        Brain.Hold(Holds.Hiding, attack.HideMs, 0.25);
+        Location.playSound("leafrustle");
+        Game1.addHUDMessage(new HUDMessage(shuffling ? $"{ShortName} hid, and the bushes are moving! Watch the footprints." : $"{ShortName} hid in a bush! Follow the footprints.") { noIcon = true });
+    }
+
+    private void WriteBushes()
+    {
+        marks.RemoveAll(m => m.Kind is "bush" or "bush-s");
+        string kind = shuffling ? "bush-s" : "bush";
+        foreach (var b in fakeBushes)
+            marks.Add((kind, b, 0));
+        if (realBush is { } r)
+            marks.Add((kind, r, 0));
+        marksDirty = true;
+    }
+
+    /// <summary>Out of hiding: the bushes go still. A leap comes next unless he was found or lured out.</summary>
+    private void EndHiding(bool leap)
+    {
+        if (realBush == null)
+            return;
+        realBush = null;
+        fakeBushes.Clear();
+        marks.RemoveAll(m => m.Kind is "bush" or "bush-s" or "print");
+        marksDirty = true;
+        if (leap && leapAttack != null)
+            Brain.Queue(leapAttack);
+        leapAttack = null;
+    }
+
+    /// <summary>Wrong bushes pop out a squirrel when someone swings at them; shuffled bushes swap places; naps snore.</summary>
+    private void UpdateHiding()
+    {
+        if (Brain.State == BossState.Held && Brain.HeldKind == Holds.Rest && Def.NapWakeAttack != null && clockMs >= nextZzz && Art is { NapEffect: { } zzz } napArt)
+        {
+            nextZzz = clockMs + 1100;
+            arts.Broadcast(Location, napArt, zzz, BossRenderer.Ground(Monster) + new Vector2(24, -40 * napArt.Scale));
+        }
+        if (realBush is not { } real)
+            return;
+        if (Brain.State != BossState.Held || Brain.HeldKind != Holds.Hiding)
+        {
+            EndHiding(leap: false);
+            return;
+        }
+        foreach (Farmer f in Location.farmers)
+        {
+            if (!f.UsingTool || f.CurrentTool == null)
+                continue;
+            Vector2 tl = f.GetToolLocation();
+            Point tt = new((int)(tl.X / Tile), (int)(tl.Y / Tile));
+            int i = fakeBushes.FindIndex(b => Math.Abs(b.X - tt.X) <= 1 && Math.Abs(b.Y - tt.Y) <= 1);
+            if (i < 0)
+                continue;
+            Point bush = fakeBushes[i];
+            fakeBushes.RemoveAt(i);
+            WriteBushes();
+            Location.playSound("leafrustle");
+            Vector2 at = new(bush.X * Tile + 32, bush.Y * Tile + 48);
+            if (Art is { WrongBush: { } pop } art)
+                arts.Broadcast(Location, art, pop, at);
+            if (random.NextDouble() < 0.3)
+                Game1.createItemDebris(ItemRegistry.Create("(O)408"), at, random.Next(4), Location);
+            if (!squirrelSeen)
+            {
+                squirrelSeen = true;
+                Game1.addHUDMessage(new HUDMessage("Just a squirrel. It chatters at you.") { noIcon = true });
+            }
+        }
+        if (shuffling && clockMs >= nextShuffle && fakeBushes.Count > 0)
+        {
+            nextShuffle = clockMs + 1000;
+            int i = random.Next(fakeBushes.Count);
+            if (random.Next(3) > 0)
+            {
+                // The real bush trades places with a decoy; he moves with it, and so do the footprints.
+                (realBush, fakeBushes[i]) = (fakeBushes[i], real);
+                Monster.Position = new Vector2(realBush.Value.X, realBush.Value.Y) * Tile;
+                marks.RemoveAll(m => m.Kind == "print");
+                marks.Add(("print", new Point(realBush.Value.X, realBush.Value.Y + 1), 0));
+                marks.Add(("print", new Point(realBush.Value.X - 1, realBush.Value.Y + 1), 0));
+            }
+            else if (fakeBushes.Count > 1)
+            {
+                int j = (i + 1) % fakeBushes.Count;
+                (fakeBushes[i], fakeBushes[j]) = (fakeBushes[j], fakeBushes[i]);
+            }
+            WriteBushes();
+            Location.playSound("leafrustle");
+        }
+    }
+
+    /// <summary>A rock slide's gap: one lane at random is left out.</summary>
+    private void LeaveOneGap(AttackDef attack)
+    {
+        var z = attack.Zone;
+        int k = random.Next(-z.Radius, z.Radius + 1);
+        int from = k * z.Spacing - z.Width / 2 + z.Shift;
+        foreach (var t in ZoneTilesAll(attack))
+        {
+            int across = Across(t);
+            if (across >= from && across < from + Math.Max(1, z.Width))
+                zoneSkip.Add(t);
+        }
+    }
+
+    /// <summary>The big boulder stops in the middle of its path and stays as cover, unless it cracks in half.</summary>
+    private void LeaveCover(AttackDef attack)
+    {
+        var (dx, dy) = Dir(zoneDir);
+        int mid = attack.Zone.Offset + attack.Zone.Length / 2;
+        Vector2 stopAt = Clamp(new Vector2(zoneCenters[0].X + dx * mid, zoneCenters[0].Y + dy * mid) * Tile);
+        Point stop = new((int)(stopAt.X / Tile), (int)(stopAt.Y / Tile));
+        Vector2 world = new(stop.X * Tile + 32, stop.Y * Tile + 48);
+        bool cracked = Def.Parts.Any(p => p.RegrowMs > 0 && everBroken.Contains(p.Id));
+        if (cracked)
+        {
+            if (Art is { } art && art.Strips.ContainsKey("big-boulder-crack"))
+                arts.Broadcast(Location, art, "big-boulder-crack", world);
+            Location.playSound("boulderBreak");
+            Game1.addHUDMessage(new HUDMessage("The big boulder cracks in half!") { noIcon = true });
+            return;
+        }
+        marks.Add(("cover", stop, 0));
+        for (int x = -1; x <= 1; x++)
+            for (int y = -1; y <= 0; y++)
+                marks.Add(("block", new Point(stop.X + x, stop.Y + y), 0));
+        marksDirty = true;
+        Location.playSound("boulderCrack");
     }
 
     /// <summary>The meter's middle, in world pixels.</summary>

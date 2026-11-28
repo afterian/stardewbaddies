@@ -198,7 +198,7 @@ internal static class PlayerEffects
     {
         string raw = "";
         foreach (var npc in player.currentLocation?.characters ?? new Netcode.NetCollection<NPC>())
-            if (npc is StardewValley.Monsters.Monster m && m.modData.TryGetValue(Ids.KeyMarks, out string marks) && marks.Contains("wall,"))
+            if (npc is StardewValley.Monsters.Monster m && m.modData.TryGetValue(Ids.KeyMarks, out string marks) && (marks.Contains("wall,") || marks.Contains("block,")))
             {
                 raw = marks;
                 break;
@@ -210,7 +210,7 @@ internal static class PlayerEffects
             foreach (string mark in raw.Split(';', StringSplitOptions.RemoveEmptyEntries))
             {
                 var p = mark.Split(',');
-                if (p.Length == 3 && p[0] == "wall" && int.TryParse(p[1], out int x) && int.TryParse(p[2], out int y))
+                if (p.Length == 3 && p[0] is "wall" or "block" && int.TryParse(p[1], out int x) && int.TryParse(p[2], out int y))
                     walls.Add(new Point(x, y));
             }
         }

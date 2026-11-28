@@ -155,6 +155,25 @@ public sealed class AttackDef
     /// <summary>The zone's tiles become walls for this long: nobody walks through, and they shield the tiles behind them from lanes.</summary>
     public int WallMs { get; set; }
 
+    /// <summary>
+    /// At the strike the boss hides in one of this many bushes round it (only its bush has footprints by it). Hitting
+    /// its bush flushes it out; a wrong one pops out a squirrel. After HideMs it does LeapAttack from its bush.
+    /// </summary>
+    public int HideBushes { get; set; }
+    public int HideMs { get; set; } = 6000;
+
+    /// <summary>While hidden, the bushes swap places every second (a shell game).</summary>
+    public bool Shuffle { get; set; }
+
+    /// <summary>The attack it comes out of hiding with (a leap at the nearest player).</summary>
+    public string? LeapAttack { get; set; }
+
+    /// <summary>Lanes: one lane at random is left safe (the gap in a rock slide).</summary>
+    public bool OneGap { get; set; }
+
+    /// <summary>The thrown thing stops in the middle of the zone and stays as cover nobody can walk through.</summary>
+    public bool Cover { get; set; }
+
     /// <summary>Use only when the target is at least this far away (tiles).</summary>
     public double MinRange { get; set; }
 

@@ -1,0 +1,5701 @@
+{
+  "name": "Old Mossfoot",
+  "revision": 1,
+  "source_of_truth": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "cell": [
+    64,
+    64
+  ],
+  "origin": [
+    32,
+    63
+  ],
+  "layout": "horizontal strips; hat down/right/left/up vertical",
+  "compositing": {
+    "head_pose_indices": [
+      "level",
+      "lowered",
+      "raised",
+      "tilted back"
+    ],
+    "cloak_files": {
+      "down": [
+        "mossfoot-moss-cloak.png",
+        "mossfoot-moss-cloak-broken.png"
+      ],
+      "right": [
+        "mossfoot-moss-cloak-side.png",
+        "mossfoot-moss-cloak-broken-side.png"
+      ]
+    },
+    "cloak_origin_down": [
+      32,
+      10
+    ],
+    "cloak_origin_right": [
+      36,
+      10
+    ],
+    "boulder_origin": [
+      16,
+      16
+    ],
+    "body_order": "body then cloak then boulder while hand occupied; no parts on hide-hold; side mirrors left; right used for up",
+    "boulder_reuse": "rows 18 and 58 share intact four-cel stone; projectile advances in time and held uses socket pose",
+    "big_boulder_hold": "use distinct 64px stone via same boulder socket",
+    "log_hold": "use mossfoot-log-spin cel 0 regarding log socket; no baked log projectile"
+  },
+  "body": {
+    "mossfoot-graze.png": {
+      "row": 1,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        185,
+        185,
+        185,
+        185
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            25,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            24,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            24,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          25,
+          1
+        ],
+        [
+          32,
+          24,
+          1
+        ],
+        [
+          32,
+          23,
+          1
+        ],
+        [
+          32,
+          24,
+          1
+        ]
+      ]
+    },
+    "mossfoot-graze-side.png": {
+      "row": 1,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        185,
+        185,
+        185,
+        185
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            25,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            24,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            24,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          25,
+          1
+        ],
+        [
+          39,
+          24,
+          1
+        ],
+        [
+          39,
+          23,
+          1
+        ],
+        [
+          39,
+          24,
+          1
+        ]
+      ]
+    },
+    "mossfoot-startled.png": {
+      "row": 2,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 5,
+      "loop": false,
+      "times_ms": [
+        220,
+        175,
+        255,
+        285,
+        565
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            17,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            15,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          23,
+          1
+        ],
+        [
+          32,
+          17,
+          0
+        ],
+        [
+          32,
+          15,
+          2
+        ],
+        [
+          32,
+          18,
+          0
+        ],
+        [
+          32,
+          20,
+          0
+        ]
+      ]
+    },
+    "mossfoot-idle.png": {
+      "row": 3,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            17,
+            0
+          ],
+          "boulder": [
+            32,
+            36,
+            0
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          19,
+          0
+        ],
+        [
+          32,
+          18,
+          0
+        ],
+        [
+          32,
+          17,
+          0
+        ],
+        [
+          32,
+          18,
+          0
+        ]
+      ]
+    },
+    "mossfoot-idle-side.png": {
+      "row": 3,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            17,
+            0
+          ],
+          "boulder": [
+            32,
+            36,
+            0
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          19,
+          0
+        ],
+        [
+          39,
+          18,
+          0
+        ],
+        [
+          39,
+          17,
+          0
+        ],
+        [
+          39,
+          18,
+          0
+        ]
+      ]
+    },
+    "mossfoot-walk.png": {
+      "row": 4,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 6,
+      "loop": true,
+      "times_ms": [
+        115,
+        115,
+        115,
+        115,
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            17,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            17,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          19,
+          0
+        ],
+        [
+          32,
+          17,
+          0
+        ],
+        [
+          32,
+          18,
+          0
+        ],
+        [
+          32,
+          19,
+          0
+        ],
+        [
+          32,
+          17,
+          0
+        ],
+        [
+          32,
+          18,
+          0
+        ]
+      ]
+    },
+    "mossfoot-walk-side.png": {
+      "row": 4,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 6,
+      "loop": true,
+      "times_ms": [
+        115,
+        115,
+        115,
+        115,
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            17,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            17,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          19,
+          0
+        ],
+        [
+          39,
+          17,
+          0
+        ],
+        [
+          39,
+          18,
+          0
+        ],
+        [
+          39,
+          19,
+          0
+        ],
+        [
+          39,
+          17,
+          0
+        ],
+        [
+          39,
+          18,
+          0
+        ]
+      ]
+    },
+    "mossfoot-hurt.png": {
+      "row": 5,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 2,
+      "loop": false,
+      "times_ms": [
+        115,
+        115
+      ],
+      "sockets": [
+        {
+          "head": [
+            33,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            33,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          33,
+          18,
+          0
+        ],
+        [
+          33,
+          21,
+          0
+        ]
+      ]
+    },
+    "mossfoot-flinch.png": {
+      "row": 6,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        170,
+        370,
+        440,
+        520
+      ],
+      "sockets": [
+        {
+          "head": [
+            35,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            29,
+            16,
+            3
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            30,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          35,
+          20,
+          0
+        ],
+        [
+          29,
+          16,
+          3
+        ],
+        [
+          30,
+          20,
+          0
+        ],
+        [
+          32,
+          26,
+          1
+        ]
+      ]
+    },
+    "mossfoot-stagger.png": {
+      "row": 7,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "sockets": [
+        {
+          "head": [
+            34,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            30,
+            21,
+            3
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            30,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            33,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          34,
+          20,
+          0
+        ],
+        [
+          30,
+          21,
+          3
+        ],
+        [
+          30,
+          20,
+          0
+        ],
+        [
+          33,
+          26,
+          1
+        ]
+      ]
+    },
+    "mossfoot-phase-roar.png": {
+      "row": 8,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 6,
+      "loop": false,
+      "times_ms": [
+        250,
+        285,
+        325,
+        400,
+        350,
+        390
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            18,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            15,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            17,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          28,
+          1
+        ],
+        [
+          32,
+          21,
+          0
+        ],
+        [
+          32,
+          18,
+          2
+        ],
+        [
+          32,
+          15,
+          2
+        ],
+        [
+          32,
+          17,
+          2
+        ],
+        [
+          32,
+          20,
+          0
+        ]
+      ]
+    },
+    "mossfoot-relocate-side.png": {
+      "row": 9,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 6,
+      "loop": true,
+      "times_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            21,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            21,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          21,
+          1
+        ],
+        [
+          39,
+          19,
+          0
+        ],
+        [
+          39,
+          20,
+          0
+        ],
+        [
+          39,
+          21,
+          1
+        ],
+        [
+          39,
+          19,
+          0
+        ],
+        [
+          39,
+          20,
+          0
+        ]
+      ]
+    },
+    "mossfoot-death.png": {
+      "row": 10,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 8,
+      "loop": false,
+      "times_ms": [
+        120,
+        120,
+        130,
+        150,
+        180,
+        210,
+        230,
+        380
+      ],
+      "sockets": [
+        {
+          "head": [
+            34,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            22,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            33,
+            29,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            31,
+            27,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            34,
+            33,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            35,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            31,
+            36,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            31,
+            37,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          34,
+          19,
+          0
+        ],
+        [
+          32,
+          22,
+          0
+        ],
+        [
+          33,
+          29,
+          1
+        ],
+        [
+          31,
+          27,
+          1
+        ],
+        [
+          34,
+          33,
+          1
+        ],
+        [
+          32,
+          35,
+          1
+        ],
+        [
+          31,
+          36,
+          1
+        ],
+        [
+          31,
+          37,
+          1
+        ]
+      ]
+    },
+    "mossfoot-enraged-idle.png": {
+      "row": 11,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            17,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            19,
+            0
+          ],
+          "boulder": [
+            32,
+            38,
+            0
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          20,
+          0
+        ],
+        [
+          32,
+          18,
+          0
+        ],
+        [
+          32,
+          17,
+          2
+        ],
+        [
+          32,
+          19,
+          0
+        ]
+      ]
+    },
+    "mossfoot-enraged-idle-side.png": {
+      "row": 11,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            17,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            19,
+            0
+          ],
+          "boulder": [
+            32,
+            38,
+            0
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          20,
+          0
+        ],
+        [
+          39,
+          18,
+          0
+        ],
+        [
+          39,
+          17,
+          2
+        ],
+        [
+          39,
+          19,
+          0
+        ]
+      ]
+    },
+    "mossfoot-enraged-walk.png": {
+      "row": 12,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 6,
+      "loop": true,
+      "times_ms": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            21,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            16,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            21,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            16,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          21,
+          1
+        ],
+        [
+          32,
+          16,
+          0
+        ],
+        [
+          32,
+          18,
+          0
+        ],
+        [
+          32,
+          21,
+          1
+        ],
+        [
+          32,
+          16,
+          0
+        ],
+        [
+          32,
+          18,
+          0
+        ]
+      ]
+    },
+    "mossfoot-enraged-walk-side.png": {
+      "row": 12,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 6,
+      "loop": true,
+      "times_ms": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            21,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            16,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            21,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            16,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          21,
+          1
+        ],
+        [
+          39,
+          16,
+          0
+        ],
+        [
+          39,
+          18,
+          0
+        ],
+        [
+          39,
+          21,
+          1
+        ],
+        [
+          39,
+          16,
+          0
+        ],
+        [
+          39,
+          18,
+          0
+        ]
+      ]
+    },
+    "mossfoot-exhausted-idle.png": {
+      "row": 13,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        230,
+        230,
+        230,
+        230
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            22,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            27,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          28,
+          1
+        ],
+        [
+          32,
+          23,
+          1
+        ],
+        [
+          32,
+          22,
+          1
+        ],
+        [
+          32,
+          27,
+          1
+        ]
+      ]
+    },
+    "mossfoot-exhausted-idle-side.png": {
+      "row": 13,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        230,
+        230,
+        230,
+        230
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            22,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            27,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          28,
+          1
+        ],
+        [
+          39,
+          23,
+          1
+        ],
+        [
+          39,
+          22,
+          1
+        ],
+        [
+          39,
+          27,
+          1
+        ]
+      ]
+    },
+    "mossfoot-exhausted-walk.png": {
+      "row": 14,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 6,
+      "loop": true,
+      "times_ms": [
+        175,
+        175,
+        175,
+        175,
+        175,
+        175
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            24,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            24,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          24,
+          1
+        ],
+        [
+          32,
+          23,
+          1
+        ],
+        [
+          32,
+          23,
+          1
+        ],
+        [
+          32,
+          24,
+          1
+        ],
+        [
+          32,
+          23,
+          1
+        ],
+        [
+          32,
+          23,
+          1
+        ]
+      ]
+    },
+    "mossfoot-exhausted-walk-side.png": {
+      "row": 14,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 6,
+      "loop": true,
+      "times_ms": [
+        175,
+        175,
+        175,
+        175,
+        175,
+        175
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            24,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            24,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          24,
+          1
+        ],
+        [
+          39,
+          23,
+          1
+        ],
+        [
+          39,
+          23,
+          1
+        ],
+        [
+          39,
+          24,
+          1
+        ],
+        [
+          39,
+          23,
+          1
+        ],
+        [
+          39,
+          23,
+          1
+        ]
+      ]
+    },
+    "mossfoot-boulder-throw-windup.png": {
+      "row": 15,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            23,
+            1
+          ],
+          "boulder": [
+            43,
+            44,
+            1
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            20,
+            0
+          ],
+          "boulder": [
+            32,
+            39,
+            0
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            17,
+            2
+          ],
+          "boulder": [
+            32,
+            3,
+            2
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          23,
+          1
+        ],
+        [
+          32,
+          20,
+          0
+        ],
+        [
+          32,
+          17,
+          2
+        ]
+      ]
+    },
+    "mossfoot-boulder-throw-windup-side.png": {
+      "row": 15,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            23,
+            1
+          ],
+          "boulder": [
+            43,
+            44,
+            1
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            20,
+            0
+          ],
+          "boulder": [
+            32,
+            39,
+            0
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            17,
+            2
+          ],
+          "boulder": [
+            32,
+            3,
+            2
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          23,
+          1
+        ],
+        [
+          39,
+          20,
+          0
+        ],
+        [
+          39,
+          17,
+          2
+        ]
+      ]
+    },
+    "mossfoot-boulder-throw-hold.png": {
+      "row": 16,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            16,
+            2
+          ],
+          "boulder": [
+            32,
+            3,
+            2
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            31,
+            17,
+            2
+          ],
+          "boulder": [
+            31,
+            3,
+            2
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          16,
+          2
+        ],
+        [
+          31,
+          17,
+          2
+        ]
+      ]
+    },
+    "mossfoot-boulder-throw-hold-side.png": {
+      "row": 16,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            16,
+            2
+          ],
+          "boulder": [
+            32,
+            3,
+            2
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            38,
+            17,
+            2
+          ],
+          "boulder": [
+            31,
+            3,
+            2
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          16,
+          2
+        ],
+        [
+          38,
+          17,
+          2
+        ]
+      ]
+    },
+    "mossfoot-boulder-throw-strike.png": {
+      "row": 17,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            34,
+            17,
+            3
+          ],
+          "boulder": [
+            55,
+            12,
+            3
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            36,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            34,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          34,
+          17,
+          3
+        ],
+        [
+          36,
+          19,
+          0
+        ],
+        [
+          34,
+          26,
+          1
+        ]
+      ]
+    },
+    "mossfoot-boulder-throw-strike-side.png": {
+      "row": 17,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            41,
+            17,
+            3
+          ],
+          "boulder": [
+            55,
+            12,
+            3
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            43,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            41,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          41,
+          17,
+          3
+        ],
+        [
+          43,
+          19,
+          0
+        ],
+        [
+          41,
+          26,
+          1
+        ]
+      ]
+    },
+    "mossfoot-hide-windup.png": {
+      "row": 20,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            30,
+            31,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          21,
+          0
+        ],
+        [
+          32,
+          28,
+          1
+        ],
+        [
+          30,
+          31,
+          1
+        ]
+      ]
+    },
+    "mossfoot-hide-windup-side.png": {
+      "row": 20,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            37,
+            31,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          21,
+          0
+        ],
+        [
+          39,
+          28,
+          1
+        ],
+        [
+          37,
+          31,
+          1
+        ]
+      ]
+    },
+    "mossfoot-hide-hold.png": {
+      "row": 21,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            37,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            33,
+            36,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          37,
+          1
+        ],
+        [
+          33,
+          36,
+          1
+        ]
+      ]
+    },
+    "mossfoot-hide-hold-side.png": {
+      "row": 21,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            37,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            40,
+            36,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          37,
+          1
+        ],
+        [
+          40,
+          36,
+          1
+        ]
+      ]
+    },
+    "mossfoot-hide-strike.png": {
+      "row": 22,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            14,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            34,
+            16,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            27,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          14,
+          2
+        ],
+        [
+          34,
+          16,
+          2
+        ],
+        [
+          32,
+          27,
+          1
+        ]
+      ]
+    },
+    "mossfoot-hide-strike-side.png": {
+      "row": 22,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            14,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            41,
+            16,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            27,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          14,
+          2
+        ],
+        [
+          41,
+          16,
+          2
+        ],
+        [
+          39,
+          27,
+          1
+        ]
+      ]
+    },
+    "mossfoot-ground-pound-windup.png": {
+      "row": 25,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            31,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          21,
+          0
+        ],
+        [
+          32,
+          28,
+          1
+        ],
+        [
+          32,
+          31,
+          1
+        ]
+      ]
+    },
+    "mossfoot-ground-pound-windup-side.png": {
+      "row": 25,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            31,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          21,
+          0
+        ],
+        [
+          39,
+          28,
+          1
+        ],
+        [
+          39,
+          31,
+          1
+        ]
+      ]
+    },
+    "mossfoot-ground-pound-hold.png": {
+      "row": 26,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            14,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            15,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          14,
+          2
+        ],
+        [
+          32,
+          15,
+          2
+        ]
+      ]
+    },
+    "mossfoot-ground-pound-hold-side.png": {
+      "row": 26,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            14,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            15,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          14,
+          2
+        ],
+        [
+          39,
+          15,
+          2
+        ]
+      ]
+    },
+    "mossfoot-ground-pound-strike.png": {
+      "row": 27,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            30,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            25,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          18,
+          0
+        ],
+        [
+          32,
+          30,
+          1
+        ],
+        [
+          32,
+          25,
+          0
+        ]
+      ]
+    },
+    "mossfoot-ground-pound-strike-side.png": {
+      "row": 27,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            30,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            25,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          18,
+          0
+        ],
+        [
+          39,
+          30,
+          1
+        ],
+        [
+          39,
+          25,
+          0
+        ]
+      ]
+    },
+    "mossfoot-rock-slide-windup.png": {
+      "row": 29,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            30,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            29,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          20,
+          0
+        ],
+        [
+          30,
+          21,
+          0
+        ],
+        [
+          29,
+          20,
+          0
+        ]
+      ]
+    },
+    "mossfoot-rock-slide-windup-side.png": {
+      "row": 29,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            37,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            36,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          20,
+          0
+        ],
+        [
+          37,
+          21,
+          0
+        ],
+        [
+          36,
+          20,
+          0
+        ]
+      ]
+    },
+    "mossfoot-rock-slide-hold.png": {
+      "row": 30,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            29,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            28,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          29,
+          19,
+          0
+        ],
+        [
+          28,
+          20,
+          0
+        ]
+      ]
+    },
+    "mossfoot-rock-slide-hold-side.png": {
+      "row": 30,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            36,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            35,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          36,
+          19,
+          0
+        ],
+        [
+          35,
+          20,
+          0
+        ]
+      ]
+    },
+    "mossfoot-rock-slide-strike.png": {
+      "row": 31,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            31,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            33,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          31,
+          18,
+          0
+        ],
+        [
+          33,
+          20,
+          0
+        ],
+        [
+          32,
+          26,
+          1
+        ]
+      ]
+    },
+    "mossfoot-rock-slide-strike-side.png": {
+      "row": 31,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            38,
+            16,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            40,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          38,
+          16,
+          0
+        ],
+        [
+          40,
+          19,
+          0
+        ],
+        [
+          39,
+          26,
+          1
+        ]
+      ]
+    },
+    "mossfoot-log-hurl-windup.png": {
+      "row": 33,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": [
+            43,
+            19,
+            1
+          ]
+        },
+        {
+          "head": [
+            32,
+            22,
+            0
+          ],
+          "boulder": [
+            43,
+            43,
+            0
+          ],
+          "log": [
+            43,
+            18,
+            0
+          ]
+        },
+        {
+          "head": [
+            30,
+            20,
+            0
+          ],
+          "boulder": [
+            30,
+            39,
+            0
+          ],
+          "log": [
+            41,
+            16,
+            0
+          ]
+        }
+      ],
+      "head": [
+        [
+          32,
+          23,
+          1
+        ],
+        [
+          32,
+          22,
+          0
+        ],
+        [
+          30,
+          20,
+          0
+        ]
+      ]
+    },
+    "mossfoot-log-hurl-windup-side.png": {
+      "row": 33,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            23,
+            1
+          ],
+          "boulder": null,
+          "log": [
+            50,
+            19,
+            1
+          ]
+        },
+        {
+          "head": [
+            39,
+            22,
+            0
+          ],
+          "boulder": [
+            43,
+            43,
+            0
+          ],
+          "log": [
+            50,
+            18,
+            0
+          ]
+        },
+        {
+          "head": [
+            37,
+            20,
+            0
+          ],
+          "boulder": [
+            30,
+            39,
+            0
+          ],
+          "log": [
+            48,
+            16,
+            0
+          ]
+        }
+      ],
+      "head": [
+        [
+          39,
+          23,
+          1
+        ],
+        [
+          39,
+          22,
+          0
+        ],
+        [
+          37,
+          20,
+          0
+        ]
+      ]
+    },
+    "mossfoot-log-hurl-hold.png": {
+      "row": 34,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            29,
+            17,
+            2
+          ],
+          "boulder": null,
+          "log": [
+            40,
+            13,
+            2
+          ]
+        },
+        {
+          "head": [
+            28,
+            18,
+            2
+          ],
+          "boulder": null,
+          "log": [
+            39,
+            14,
+            2
+          ]
+        }
+      ],
+      "head": [
+        [
+          29,
+          17,
+          2
+        ],
+        [
+          28,
+          18,
+          2
+        ]
+      ]
+    },
+    "mossfoot-log-hurl-hold-side.png": {
+      "row": 34,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            36,
+            17,
+            2
+          ],
+          "boulder": null,
+          "log": [
+            47,
+            13,
+            2
+          ]
+        },
+        {
+          "head": [
+            35,
+            18,
+            2
+          ],
+          "boulder": null,
+          "log": [
+            46,
+            14,
+            2
+          ]
+        }
+      ],
+      "head": [
+        [
+          36,
+          17,
+          2
+        ],
+        [
+          35,
+          18,
+          2
+        ]
+      ]
+    },
+    "mossfoot-log-hurl-strike.png": {
+      "row": 35,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            30,
+            17,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            33,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          30,
+          17,
+          0
+        ],
+        [
+          32,
+          20,
+          0
+        ],
+        [
+          33,
+          26,
+          1
+        ]
+      ]
+    },
+    "mossfoot-log-hurl-strike-side.png": {
+      "row": 35,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            37,
+            16,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            40,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          37,
+          16,
+          0
+        ],
+        [
+          39,
+          19,
+          0
+        ],
+        [
+          40,
+          26,
+          1
+        ]
+      ]
+    },
+    "mossfoot-big-boulder-windup.png": {
+      "row": 38,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            24,
+            1
+          ],
+          "boulder": [
+            43,
+            45,
+            1
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            21,
+            0
+          ],
+          "boulder": [
+            32,
+            40,
+            0
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          26,
+          1
+        ],
+        [
+          32,
+          24,
+          1
+        ],
+        [
+          32,
+          21,
+          0
+        ]
+      ]
+    },
+    "mossfoot-big-boulder-windup-side.png": {
+      "row": 38,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            24,
+            1
+          ],
+          "boulder": [
+            43,
+            45,
+            1
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            21,
+            0
+          ],
+          "boulder": [
+            32,
+            40,
+            0
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          26,
+          1
+        ],
+        [
+          39,
+          24,
+          1
+        ],
+        [
+          39,
+          21,
+          0
+        ]
+      ]
+    },
+    "mossfoot-big-boulder-hold.png": {
+      "row": 39,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            31,
+            15,
+            2
+          ],
+          "boulder": [
+            31,
+            3,
+            2
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            33,
+            16,
+            2
+          ],
+          "boulder": [
+            33,
+            3,
+            2
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          31,
+          15,
+          2
+        ],
+        [
+          33,
+          16,
+          2
+        ]
+      ]
+    },
+    "mossfoot-big-boulder-hold-side.png": {
+      "row": 39,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            38,
+            15,
+            2
+          ],
+          "boulder": [
+            31,
+            3,
+            2
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            40,
+            16,
+            2
+          ],
+          "boulder": [
+            33,
+            3,
+            2
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          38,
+          15,
+          2
+        ],
+        [
+          40,
+          16,
+          2
+        ]
+      ]
+    },
+    "mossfoot-big-boulder-strike.png": {
+      "row": 40,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            16,
+            3
+          ],
+          "boulder": [
+            52,
+            8,
+            3
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            31,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            25,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          16,
+          3
+        ],
+        [
+          31,
+          19,
+          0
+        ],
+        [
+          32,
+          25,
+          1
+        ]
+      ]
+    },
+    "mossfoot-big-boulder-strike-side.png": {
+      "row": 40,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            15,
+            3
+          ],
+          "boulder": [
+            52,
+            8,
+            3
+          ],
+          "log": null
+        },
+        {
+          "head": [
+            38,
+            18,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            25,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          15,
+          3
+        ],
+        [
+          38,
+          18,
+          0
+        ],
+        [
+          39,
+          25,
+          1
+        ]
+      ]
+    },
+    "mossfoot-yawn-windup.png": {
+      "row": 43,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            34,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            30,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          34,
+          1
+        ],
+        [
+          32,
+          30,
+          1
+        ],
+        [
+          32,
+          21,
+          0
+        ]
+      ]
+    },
+    "mossfoot-yawn-windup-side.png": {
+      "row": 43,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        140,
+        140,
+        140
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            34,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            30,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          34,
+          1
+        ],
+        [
+          39,
+          30,
+          1
+        ],
+        [
+          39,
+          21,
+          0
+        ]
+      ]
+    },
+    "mossfoot-yawn-hold.png": {
+      "row": 44,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            16,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            15,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          16,
+          2
+        ],
+        [
+          32,
+          15,
+          2
+        ]
+      ]
+    },
+    "mossfoot-yawn-hold-side.png": {
+      "row": 44,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 2,
+      "loop": true,
+      "times_ms": [
+        170,
+        170
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            16,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            15,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          16,
+          2
+        ],
+        [
+          39,
+          15,
+          2
+        ]
+      ]
+    },
+    "mossfoot-yawn-strike.png": {
+      "row": 45,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            17,
+            3
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            27,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          17,
+          3
+        ],
+        [
+          32,
+          20,
+          0
+        ],
+        [
+          32,
+          27,
+          1
+        ]
+      ]
+    },
+    "mossfoot-yawn-strike-side.png": {
+      "row": 45,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        95,
+        135,
+        210
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            17,
+            3
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            20,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            27,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          17,
+          3
+        ],
+        [
+          39,
+          20,
+          0
+        ],
+        [
+          39,
+          27,
+          1
+        ]
+      ]
+    },
+    "mossfoot-leap-out.png": {
+      "row": 47,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 5,
+      "loop": false,
+      "times_ms": [
+        130,
+        100,
+        125,
+        160,
+        215
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            29,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            14,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            34,
+            15,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            33,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          29,
+          1
+        ],
+        [
+          32,
+          14,
+          2
+        ],
+        [
+          34,
+          15,
+          2
+        ],
+        [
+          33,
+          28,
+          1
+        ],
+        [
+          32,
+          21,
+          0
+        ]
+      ]
+    },
+    "mossfoot-leap-out-side.png": {
+      "row": 47,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "right",
+      "frames": 5,
+      "loop": false,
+      "times_ms": [
+        130,
+        100,
+        125,
+        160,
+        215
+      ],
+      "sockets": [
+        {
+          "head": [
+            39,
+            29,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            14,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            41,
+            15,
+            2
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            40,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            39,
+            21,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          39,
+          29,
+          1
+        ],
+        [
+          39,
+          14,
+          2
+        ],
+        [
+          41,
+          15,
+          2
+        ],
+        [
+          40,
+          28,
+          1
+        ],
+        [
+          39,
+          21,
+          0
+        ]
+      ]
+    },
+    "mossfoot-flushed.png": {
+      "row": 48,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 5,
+      "loop": false,
+      "times_ms": [
+        125,
+        140,
+        195,
+        390,
+        1650
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            28,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            36,
+            19,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            29,
+            24,
+            0
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            31,
+            31,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            30,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          28,
+          1
+        ],
+        [
+          36,
+          19,
+          0
+        ],
+        [
+          29,
+          24,
+          0
+        ],
+        [
+          31,
+          31,
+          1
+        ],
+        [
+          32,
+          30,
+          1
+        ]
+      ]
+    },
+    "mossfoot-eat-berries.png": {
+      "row": 49,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 6,
+      "loop": true,
+      "times_ms": [
+        155,
+        155,
+        155,
+        155,
+        155,
+        155
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            30,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            25,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            24,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            25,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            30,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          30,
+          1
+        ],
+        [
+          32,
+          26,
+          1
+        ],
+        [
+          32,
+          25,
+          1
+        ],
+        [
+          32,
+          24,
+          1
+        ],
+        [
+          32,
+          25,
+          1
+        ],
+        [
+          32,
+          30,
+          1
+        ]
+      ]
+    },
+    "mossfoot-nap.png": {
+      "row": 50,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            37,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            36,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            35,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            32,
+            36,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          37,
+          1
+        ],
+        [
+          32,
+          36,
+          1
+        ],
+        [
+          32,
+          35,
+          1
+        ],
+        [
+          32,
+          36,
+          1
+        ]
+      ]
+    },
+    "mossfoot-dig.png": {
+      "row": 51,
+      "cell": [
+        64,
+        64
+      ],
+      "facing": "down",
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        155,
+        155,
+        155,
+        155
+      ],
+      "sockets": [
+        {
+          "head": [
+            32,
+            25,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            34,
+            22,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            33,
+            26,
+            1
+          ],
+          "boulder": null,
+          "log": null
+        },
+        {
+          "head": [
+            31,
+            24,
+            1
+          ],
+          "boulder": [
+            42,
+            45,
+            1
+          ],
+          "log": null
+        }
+      ],
+      "head": [
+        [
+          32,
+          25,
+          1
+        ],
+        [
+          34,
+          22,
+          1
+        ],
+        [
+          33,
+          26,
+          1
+        ],
+        [
+          31,
+          24,
+          1
+        ]
+      ]
+    }
+  },
+  "other": {
+    "mossfoot-moss-cloak.png": {
+      "row": [
+        56
+      ],
+      "folder": "parts",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        32,
+        10
+      ]
+    },
+    "mossfoot-moss-cloak-broken.png": {
+      "row": [
+        57
+      ],
+      "folder": "parts",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        32,
+        10
+      ]
+    },
+    "mossfoot-moss-cloak-side.png": {
+      "row": [
+        56
+      ],
+      "folder": "parts",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        36,
+        10
+      ]
+    },
+    "mossfoot-moss-cloak-broken-side.png": {
+      "row": [
+        57
+      ],
+      "folder": "parts",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        36,
+        10
+      ]
+    },
+    "mossfoot-boulder.png": {
+      "row": [
+        18,
+        58
+      ],
+      "folder": "parts",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        16,
+        16
+      ]
+    },
+    "mossfoot-boulder-broken.png": {
+      "row": [
+        59
+      ],
+      "folder": "parts",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        16,
+        16
+      ]
+    },
+    "mossfoot-boulder-land.png": {
+      "row": [
+        19
+      ],
+      "folder": "fx",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        24,
+        47
+      ]
+    },
+    "mossfoot-bush-hide.png": {
+      "row": [
+        23
+      ],
+      "folder": "fx",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110
+      ],
+      "root": [
+        16,
+        31
+      ]
+    },
+    "mossfoot-footprint.png": {
+      "row": [
+        24
+      ],
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "loop": false,
+      "times_ms": [
+        110,
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "mossfoot-leaf-ring.png": {
+      "row": [
+        28
+      ],
+      "folder": "fx",
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        48,
+        52
+      ]
+    },
+    "mossfoot-rolling-rock.png": {
+      "row": [
+        32
+      ],
+      "folder": "fx",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        16,
+        16
+      ]
+    },
+    "mossfoot-log-spin.png": {
+      "row": [
+        36
+      ],
+      "folder": "fx",
+      "cell": [
+        48,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        24,
+        8
+      ]
+    },
+    "mossfoot-log-bounce.png": {
+      "row": [
+        37
+      ],
+      "folder": "fx",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 3,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110
+      ],
+      "root": [
+        24,
+        31
+      ]
+    },
+    "mossfoot-big-boulder.png": {
+      "row": [
+        41
+      ],
+      "folder": "fx",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        32,
+        32
+      ]
+    },
+    "mossfoot-big-boulder-crack.png": {
+      "row": [
+        42
+      ],
+      "folder": "fx",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        32,
+        32
+      ]
+    },
+    "mossfoot-yawn-cone.png": {
+      "row": [
+        46
+      ],
+      "folder": "fx",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        7,
+        28
+      ]
+    },
+    "mossfoot-bush-shuffle.png": {
+      "row": [
+        52
+      ],
+      "folder": "fx",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        16,
+        31
+      ]
+    },
+    "squirrel-pop.png": {
+      "row": [
+        53
+      ],
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 6,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "mossfoot-zzz.png": {
+      "row": [
+        54
+      ],
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "mossfoot-fog.png": {
+      "row": [
+        55
+      ],
+      "folder": "fx",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        0,
+        0
+      ]
+    },
+    "mossfoot-part-break.png": {
+      "row": [
+        60
+      ],
+      "folder": "fx",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "loop": false,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        16,
+        31
+      ]
+    },
+    "clue-giant-footprint.png": {
+      "row": [
+        61
+      ],
+      "folder": "clues",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "loop": false,
+      "times_ms": [
+        110,
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "clue-berry-trail.png": {
+      "row": [
+        62
+      ],
+      "folder": "clues",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "loop": false,
+      "times_ms": [
+        110,
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "clue-moss-tuft.png": {
+      "row": [
+        63
+      ],
+      "folder": "clues",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "times_ms": [
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "mossfoot-mood-fx-enraged.png": {
+      "row": [
+        64
+      ],
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "mossfoot-mood-fx-exhausted.png": {
+      "row": [
+        64
+      ],
+      "folder": "fx",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "loop": true,
+      "times_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "wanted-mossfoot.png": {
+      "row": [
+        65
+      ],
+      "folder": "clues",
+      "cell": [
+        64,
+        48
+      ],
+      "frames": 1,
+      "loop": false,
+      "times_ms": [
+        110
+      ],
+      "root": [
+        32,
+        47
+      ]
+    },
+    "trophy-mossfoot.png": {
+      "row": [
+        66
+      ],
+      "folder": "items",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "times_ms": [
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "part-mossfoot-moss.png": {
+      "row": [
+        67
+      ],
+      "folder": "items",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "times_ms": [
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "part-mossfoot-boulder-chip.png": {
+      "row": [
+        68
+      ],
+      "folder": "items",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "times_ms": [
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "weapon-bigfoot-club.png": {
+      "row": [
+        69
+      ],
+      "folder": "items",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "times_ms": [
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "boots-mossfoot-boots.png": {
+      "row": [
+        70
+      ],
+      "folder": "items",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "loop": false,
+      "times_ms": [
+        110
+      ],
+      "root": [
+        8,
+        15
+      ]
+    },
+    "hat-moss-wig.png": {
+      "row": [
+        71
+      ],
+      "folder": "items",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "loop": false,
+      "times_ms": [],
+      "root": [
+        10,
+        79
+      ],
+      "layout": "4 facings stacked",
+      "facings": [
+        "down",
+        "right",
+        "left",
+        "up"
+      ]
+    },
+    "wall-trophy-mossfoot.png": {
+      "row": [
+        72
+      ],
+      "folder": "items",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "loop": false,
+      "times_ms": [
+        110
+      ],
+      "root": [
+        24,
+        31
+      ]
+    }
+  }
+}

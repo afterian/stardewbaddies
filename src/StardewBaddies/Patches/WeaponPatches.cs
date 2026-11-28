@@ -27,6 +27,8 @@ namespace StardewBaddies.Patches;
 /// <item>twin-burst (Twinflame Daggers): every second hit adds a little burst of flame around the target.</item>
 /// <item>special-breath (Wyrmfang Glaive): the special move breathes a short cone of fire.</item>
 /// <item>violet-mark (Obsidian Watchblade): hits mark the monster; marked monsters take +20% damage for 3 s.</item>
+/// <item>phantom-tree (Dambreaker Axe): every eighth hit fells a phantom tree on the line ahead, hitting everything on it.</item>
+/// <item>special-pound (Bigfoot Club): the special move ends in a ground pound ring that hurts and pushes back monsters round you.</item>
 /// <item>heart-echo (Heartroot Blade): each hit borrows one of the tricks above at random.</item>
 /// </list>
 /// </summary>
@@ -436,6 +438,8 @@ internal static class WeaponPatches
 
         if (effect == "special-breath" && started)
             Breath(who.currentLocation, who, weapon);
+        if (effect == "special-pound" && started)
+            Pound(who.currentLocation, who, weapon);
         if (effect == "block-reflect")
             Reflect(who.currentLocation, who);
     }
@@ -453,6 +457,32 @@ internal static class WeaponPatches
         {
             float rotation = who.FacingDirection switch { 0 => -MathF.PI / 2, 2 => MathF.PI / 2, _ => 0 };
             arts.Broadcast(location, art, "breath-cone", me + dir * 24 + new Vector2(0, -32), flip: who.FacingDirection == 3, rotation: rotation);
+        }
+    }
+
+    /// <summary>The Bigfoot Club's special move: a ring of leaves round you that hurts and pushes monsters back.</summary>
+    private static void Pound(GameLocation location, Farmer who, MeleeWeapon weapon)
+    {
+        Vector2 me = who.getStandingPosition();
+        var area = new Rectangle((int)me.X - 160, (int)me.Y - 160, 320, 320);
+        Hurt(location, area, Math.Max(1, (weapon.minDamage.Value + weapon.maxDamage.Value) / 2), who);
+        SoundRingPush(location, me);
+        location.playSound("hammer");
+        if (arts.For("Mossfoot") is { } art && art.Strips.ContainsKey("leaf-ring"))
+            arts.Broadcast(location, art, "leaf-ring", me + new Vector2(0, 16), scale: 0.6f);
+    }
+
+    private static void SoundRingPush(GameLocation location, Vector2 me)
+    {
+        foreach (var c in location.characters)
+        {
+            if (c is not Monster { Health: > 0 } m || BossRegistry.IsBoss(m))
+                continue;
+            Vector2 d = m.getStandingPosition() - me;
+            if (d.Length() > 3 * Game1.tileSize || d == Vector2.Zero)
+                continue;
+            d.Normalize();
+            m.setTrajectory((int)(d.X * 14), (int)(-d.Y * 14));
         }
     }
 

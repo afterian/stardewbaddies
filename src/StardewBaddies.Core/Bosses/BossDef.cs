@@ -70,6 +70,10 @@ public sealed class BossDef
     /// <summary>A tide that comes and goes (the Thing Beneath the Tide). Null = no tide.</summary>
     public TideDef? Tide { get; set; }
 
+    /// <summary>Its rests are naps: a hit after NapWakeMs wakes it, and it does NapWakeAttack (a grumpy yawn). Null = rests are rests.</summary>
+    public string? NapWakeAttack { get; set; }
+    public int NapWakeMs { get; set; } = 3000;
+
     /// <summary>A world meter that fills over the fight (the Foreman's dam). Null = none.</summary>
     public MeterDef? Meter { get; set; }
 
@@ -102,6 +106,9 @@ public sealed class PhaseDef
     public int RestEvery { get; set; }
 
     public int RestMs { get; set; } = 3000;
+
+    /// <summary>A light fog over the screen from this phase on.</summary>
+    public bool Fog { get; set; }
 
     /// <summary>The screen goes dark around each player from this phase on (Deep Dark).</summary>
     public bool Dark { get; set; }
@@ -185,6 +192,9 @@ public sealed class PartDef
     public string? Drop { get; set; }
 
     public int FlinchMs { get; set; } = 1500;
+
+    /// <summary>Grows back: after breaking, the boss digs (a "dig" hold, open) this long and the part is whole again (0 = never).</summary>
+    public int RegrowMs { get; set; }
 }
 
 /// <summary>A world boss: one day, somewhere in the valley, announced by a letter the morning it shows up.</summary>

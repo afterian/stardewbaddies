@@ -15,7 +15,8 @@ namespace StardewBaddies.Patches;
 /// Unique weapon effects, keyed by the reward item's Effect. Bosses take the damage bonuses and bursts but ignore
 /// slows, stuns and pushes (their movement is our own code).
 /// <list type="bullet">
-/// <item>mud-puddle (Bogslosh Mace): a mud splat; the monster moves at half speed for a few seconds.</item>
+/// <item>mud-puddle (Bogslosh Mace) and ink-ring (Abyssal Trident): a splat; the monster moves at half speed for a few seconds.</item>
+/// <item>mark (Oculus Blade): every fifth hit on a monster opens an eye on it; it takes 25% more damage for 10 s.</item>
 /// <item>root-snare (Rootsnare Whip-Sword): 20% chance to root the monster in place for 1 s.</item>
 /// <item>third-hit (Oathkeeper Blade): every third hit in a row does double damage.</item>
 /// <item>fifth-freeze (Rimefang Dagger): every fifth hit freezes the monster for 1 s.</item>
@@ -41,6 +42,9 @@ internal static class WeaponPatches
     private static Dictionary<string, string> effects = new();
     private static readonly Dictionary<Monster, (int UntilMs, float Restore)> slowed = new();
     private static readonly Dictionary<Monster, int> marked = new();
+    private const int EyeEvery = 5, EyeMs = 10000;
+    private static readonly Dictionary<Monster, int> eyes = new();
+    private static readonly Dictionary<Monster, int> eyeHits = new();
     private static readonly Dictionary<long, (int Count, int LastMs)> streaks = new();
     private static int clockMs;
     private static bool inner;
@@ -91,6 +95,12 @@ internal static class WeaponPatches
         foreach (var (m, until) in marked.ToList())
             if (clockMs >= until || m.Health <= 0)
                 marked.Remove(m);
+        foreach (var (m, until) in eyes.ToList())
+            if (clockMs >= until || m.Health <= 0)
+                eyes.Remove(m);
+        if (eyeHits.Count > 50)
+            foreach (var m in eyeHits.Keys.Where(m => m.Health <= 0).ToList())
+                eyeHits.Remove(m);
 
         try
         {
@@ -107,6 +117,8 @@ internal static class WeaponPatches
         slowed.Clear();
         marked.Clear();
         streaks.Clear();
+        eyes.Clear();
+        eyeHits.Clear();
     }
 
     private static string? EffectOf(Farmer? who)
@@ -118,7 +130,7 @@ internal static class WeaponPatches
         if (inner || isBomb || who == null)
             return;
         string? effect = EffectOf(who);
-        if (effect == null && marked.Count == 0)
+        if (effect == null && marked.Count == 0 && eyes.Count == 0)
             return;
         var state = new HitState { Effect = effect ?? "", Weapon = who.CurrentTool as MeleeWeapon, MaxDamage = maxDamage };
         foreach (var c in __instance.characters)
@@ -136,6 +148,8 @@ internal static class WeaponPatches
             mult *= 1.5;
         if (state.Targets.Any(t => marked.ContainsKey(t.M)))
             mult *= 1.2;
+        if (state.Targets.Any(t => eyes.ContainsKey(t.M)))
+            mult *= 1.25;
         if (mult > 1 && maxDamage >= 0)
         {
             minDamage = (int)Math.Round(minDamage * mult);
@@ -178,7 +192,8 @@ internal static class WeaponPatches
         switch (effect)
         {
             case "mud-puddle":
-                Splat(location, m);
+            case "ink-ring":
+                Splat(location, m, effect);
                 if (alive && !boss)
                     Slow(m, SlowMs);
                 break;
@@ -224,6 +239,22 @@ internal static class WeaponPatches
             case "twin-burst-now":
                 if (effect == "twin-burst-now" || count % 2 == 0)
                     Burst(location, who, m, Math.Max(1, dealt * 3 / 10));
+                break;
+
+            case "mark":
+                if (!alive)
+                    break;
+                int hits = eyeHits.GetValueOrDefault(m) + 1;
+                if (hits < EyeEvery)
+                {
+                    eyeHits[m] = hits;
+                    break;
+                }
+                eyeHits.Remove(m);
+                eyes[m] = clockMs + EyeMs;
+                location.playSound("crystal");
+                if (arts.For("Guest") is { } guest && guest.Strips.ContainsKey("sand-eye"))
+                    arts.Broadcast(location, guest, "sand-eye", m.getStandingPosition() + new Vector2(0, -48));
                 break;
 
             case "violet-mark":
@@ -326,10 +357,12 @@ internal static class WeaponPatches
         Effect(location, "EmberTwins", "ember-twins-fire-tile", target, Color.White);
     }
 
-    private static void Splat(GameLocation location, Monster m)
+    private static void Splat(GameLocation location, Monster m, string effect = "mud-puddle")
     {
         Vector2 feet = m.getStandingPosition() + new Vector2(0, 8);
-        if (arts.For("Mudmaw") is { } art && art.Strips.ContainsKey("mud-splat"))
+        if (effect == "ink-ring" && arts.For("Tidebeast") is { } ink && ink.Strips.ContainsKey("ink-ring"))
+            arts.Broadcast(location, ink, "ink-ring", feet, scale: 0.2f);
+        else if (arts.For("Mudmaw") is { } art && art.Strips.ContainsKey("mud-splat"))
             arts.Broadcast(location, art, "mud-splat", feet);
         else
             Game1.Multiplayer.broadcastSprites(location, new TemporaryAnimatedSprite(44, feet - new Vector2(32, 48), Color.SaddleBrown, 8) { interval = 60f });

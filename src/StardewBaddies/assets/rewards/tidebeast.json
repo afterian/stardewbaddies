@@ -1,0 +1,49 @@
+{
+  // The Thing Beneath the Tide's rewards. World boss weapons sit between the Galaxy and Infinity tiers and need a mine trophy too.
+  "Boss": "Tidebeast",
+  "Letter": "@,^Willy says you sent the Thing Beneath the Tide back to the deep. The eye it left on the sand is still watching me.^^Here's what I've worked out you can make with it:^{{recipes}}^Craft them at any crafting menu.^^   -Marlon[#]The Tidebeast's eye",
+  "Items": [
+    {
+      "Key": "TidebeastEye", "Kind": "Object", "Name": "Tidebeast Eye", "Price": 2500,
+      "Description": "A glowing eye in a shell. It follows you round the room.",
+      "Sprite": "trophy-tidebeast"
+    },
+    {
+      "Key": "TentacleTip", "Kind": "Object", "Name": "Tentacle Tip", "Price": 500,
+      "Description": "A curly tentacle tip. Still a bit sticky. Breaking a tentacle in the fight drops one.",
+      "Sprite": "part-tidebeast-tentacle"
+    },
+    {
+      "Key": "BigEyeLens", "Kind": "Object", "Name": "Big Eye Lens", "Price": 800,
+      "Description": "A clear teal lens from the Thing's big eye. Everything looks a little wetter through it.",
+      "Sprite": "part-tidebeast-lens"
+    },
+    {
+      "Key": "AbyssalTrident", "Kind": "Weapon", "Name": "Abyssal Trident", "Price": 6000,
+      "Description": "A trident with a sea star on the shaft. Every hit leaves a little ring of ink that slows monsters.",
+      "Sprite": "weapon-abyssal-trident",
+      "WeaponType": 0, "MinDamage": 92, "MaxDamage": 112, "Speed": 0, "Knockback": 1, "CritChance": 0.04, "CritMultiplier": 3, "Precision": 1,
+      "Effect": "ink-ring",
+      "Recipe": { "TidebeastEye": 1, "TentacleTip": 2, "MudmawCore": 1, "337": 5, "EliteEssence": 8 }
+    },
+    {
+      "Key": "TidewalkerBoots", "Kind": "Boots", "Name": "Tidewalker Boots", "Price": 2500,
+      "Description": "Purple boots with suction cups. They squelch.",
+      "Sprite": "boots-tidewalker-boots",
+      "Defense": 7, "Immunity": 5, "BootsColor": 6,
+      "Recipe": { "TidebeastEye": 1, "TentacleTip": 2, "337": 2 }
+    },
+    {
+      "Key": "SeaStarHat", "Kind": "Hat", "Name": "Sea Star Hat", "Price": 1200,
+      "Description": "A smiling sea star that sits on your head and blinks. It seems happy to be out of the water.",
+      "Sprite": "hat-sea-star-hat",
+      "Recipe": { "TidebeastEye": 1, "393": 2 }
+    },
+    {
+      "Key": "MountedTidebeast", "Kind": "Furniture", "Name": "Mounted Tidebeast", "Price": 3500,
+      "Description": "A ring of its eyes on a driftwood plaque, the sea star in the middle. Hang it on a wall.",
+      "Sprite": "wall-trophy-tidebeast", "Width": 3, "Height": 2,
+      "Recipe": { "TidebeastEye": 1, "BigEyeLens": 1, "169": 3 }
+    }
+  ]
+}

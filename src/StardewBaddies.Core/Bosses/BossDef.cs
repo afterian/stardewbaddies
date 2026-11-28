@@ -57,6 +57,19 @@ public sealed class BossDef
     /// <summary>What distracts it (fruit for Bartholomew). Null = it can't be lured.</summary>
     public LureDef? Lure { get; set; }
 
+    /// <summary>Act 1 rests (a blink): after every this many attacks it stops for RestMs (0 = never). Phases set their own.</summary>
+    public int RestEvery { get; set; }
+    public int RestMs { get; set; } = 3000;
+
+    /// <summary>Damage taken while resting.</summary>
+    public double RestDamageTaken { get; set; } = 1.25;
+
+    /// <summary>Health of each add (the eyeball adds are tougher than slimelets).</summary>
+    public int AddHealth { get; set; } = 24;
+
+    /// <summary>A tide that comes and goes (the Thing Beneath the Tide). Null = no tide.</summary>
+    public TideDef? Tide { get; set; }
+
     public List<PhaseDef> Phases { get; set; } = new();
     public List<AttackDef> Attacks { get; set; } = new();
     public List<DropEntry> Drops { get; set; } = new();
@@ -87,6 +100,9 @@ public sealed class PhaseDef
 
     public int RestMs { get; set; } = 3000;
 
+    /// <summary>The screen goes dark around each player from this phase on (Deep Dark).</summary>
+    public bool Dark { get; set; }
+
     /// <summary>Shown when the phase starts ("{0} is in a mood!"; {0} is the boss's name). Empty = the default.</summary>
     public string Message { get; set; } = "";
 }
@@ -108,6 +124,35 @@ public sealed class LureDef
 
     /// <summary>Damage taken while distracted.</summary>
     public double DamageTaken { get; set; } = 1.25;
+
+    /// <summary>Walks over to it (false: a tentacle reaches out and grabs it where it lies).</summary>
+    public bool Walk { get; set; } = true;
+
+    /// <summary>Shown when it notices the lure ("{0} smells something tasty..."; {0} is the short name).</summary>
+    public string Message { get; set; } = "{0} smells something tasty...";
+}
+
+/// <summary>
+/// A tide on a cycle: high tide first, then low. Each change is announced WarnMs ahead. At low tide the boss is
+/// stranded for a moment (open), at high tide its body is out of reach and only takes full damage while it's open.
+/// </summary>
+public sealed class TideDef
+{
+    /// <summary>Length of a whole cycle per phase (the last one repeats). Faster tides later in the fight.</summary>
+    public List<int> CycleMs { get; set; } = new() { 40000 };
+
+    /// <summary>Share of each cycle that's low tide.</summary>
+    public double LowShare { get; set; } = 0.4;
+
+    public int WarnMs { get; set; } = 3000;
+
+    /// <summary>How long it's stranded at the start of each low tide, per phase (the last one repeats).</summary>
+    public List<int> StrandMs { get; set; } = new() { 2500 };
+
+    public double StrandDamageTaken { get; set; } = 1.5;
+
+    /// <summary>Damage the body takes at high tide outside its openings.</summary>
+    public double HighDamageTaken { get; set; } = 0.5;
 }
 
 /// <summary>
@@ -145,6 +190,9 @@ public sealed class WorldBossDef
 
     /// <summary>Appears only after the main player has reached this mine floor.</summary>
     public int UnlockMineLevel { get; set; } = 40;
+
+    /// <summary>Only comes out from this time of day (1800 = 6 PM; 0 = all day).</summary>
+    public int FromTime { get; set; }
 
     /// <summary>The sighting letter (vanilla mail markup).</summary>
     public string Letter { get; set; } = "";

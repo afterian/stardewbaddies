@@ -1,0 +1,107 @@
+{
+  "assets": {
+    "tidebeast-tentacle.png": {
+      "cell": [
+        16,
+        48
+      ],
+      "size": [
+        64,
+        48
+      ],
+      "frames": 4,
+      "sha256": "82fbbbd5fb0b0db5eb74950a0d1efa101cdc30aa64e9f0d5f45bc9f8af247216"
+    },
+    "tidebeast-tentacle-broken.png": {
+      "cell": [
+        16,
+        48
+      ],
+      "size": [
+        64,
+        48
+      ],
+      "frames": 4,
+      "sha256": "b23bc97f6bfaab6233f6abd6ab38fe5003e5a4e8bacda068ac9a0fd622d1f954"
+    },
+    "tidebeast-big-eye.png": {
+      "cell": [
+        32,
+        32
+      ],
+      "size": [
+        128,
+        32
+      ],
+      "frames": 4,
+      "sha256": "8ec6777ff737254ea951b10482ed0e047dabc782715dbc3af88b548ea8146c5e"
+    },
+    "tidebeast-big-eye-broken.png": {
+      "cell": [
+        32,
+        32
+      ],
+      "size": [
+        128,
+        32
+      ],
+      "frames": 4,
+      "sha256": "35514ef1ff9338353a5cbea01951b9f87fa8cc8043a1502993cc226cd0516d17"
+    },
+    "sea-star-point.png": {
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "sha256": "5fd74b2dd743abf3419b49a400091daa0397cef0738bec86eaffbd2fd42738ae"
+    },
+    "sea-star-free.png": {
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "sha256": "03f5571e94fa94c4627fade50982485766463a11b69e6acda1bfa00f9798942a"
+    },
+    "sea-star-head.png": {
+      "cell": [
+        16,
+        16
+      ],
+      "size": [
+        64,
+        16
+      ],
+      "frames": 4,
+      "sha256": "b2a3b4d1eb48d1f4a976d2d450c33fb405e3327cbfbed746bd02108f12550802"
+    }
+  },
+  "compositing": {
+    "origins": {
+      "eye": [
+        16,
+        16
+      ],
+      "star": [
+        8,
+        8
+      ],
+      "tentacle": [
+        8,
+        43
+      ]
+    },
+    "lower_tentacles": "Rotate the upright part 90 degrees outwards around its basal socket then mirror for the other side. Preview demonstrates intentional custom art placement only.",
+    "eye": "Intact cream lens with teal iris. Broken is dark smiling closed lid, never harm or gore.",
+    "star": "First point cel doubles as attached neutral."
+  }
+}

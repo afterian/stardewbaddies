@@ -59,9 +59,45 @@ public sealed class ArtDef
     public string Resolve(string name, string? member)
         => member != null && Strips.ContainsKey(name + "-" + member) ? name + "-" + member : name;
 
+    /// <summary>Per phase ("1", "2"): a small looping effect over the head (steam, sparks) showing the mood.</summary>
+    public Dictionary<string, string> Mood { get; set; } = new();
+
+    /// <summary>The tide: a water line tile (repeated across the arena) and the shimmer that warns it's about to turn.</summary>
+    public string? TideLine { get; set; }
+    public string? TideShimmer { get; set; }
+
+    /// <summary>Drawn over a grabbed player, and played when they get free.</summary>
+    public string? Grab { get; set; }
+    public string? GrabFree { get; set; }
+
+    /// <summary>Over a player who got stared at.</summary>
+    public string? Stared { get; set; }
+
+    /// <summary>Played where a copy (reflection) pops.</summary>
+    public string? DecoyPop { get; set; }
+
+    /// <summary>Drawn on the head of the player who broke RiderPart (the freed sea star).</summary>
+    public string? Rider { get; set; }
+    public string? RiderPart { get; set; }
+
+    /// <summary>Clue strips for the trail leading to a world boss (empty = Bartholomew's hoofprints, twigs and bush).</summary>
+    public List<string> Clues { get; set; } = new();
+
     /// <summary>Every strip name this file refers to, for validation.</summary>
     public IEnumerable<string> ReferencedStrips()
     {
+        foreach (var s in Clues) yield return s;
+        foreach (var s in Mood.Values) yield return s;
+        foreach (var s in new[] { TideLine, TideShimmer, Grab, GrabFree, Stared, DecoyPop, Rider })
+            if (s != null) yield return s;
+        foreach (var p in Parts)
+        {
+            foreach (var s in p.States.Values) yield return s;
+            if (p.Flinch != null) yield return p.Flinch;
+        }
+        foreach (var a in Attacks.Values)
+            foreach (var s in new[] { a.TileFx, a.Aura, a.ZoneFx, a.Ghost, a.Ray })
+                if (s != null) yield return s;
         foreach (var s in States.Values) yield return s;
         foreach (var a in Attacks.Values)
         {
@@ -118,6 +154,9 @@ public sealed class StripDef
     public int[] FrameMs { get; set; } = Array.Empty<int>();
     public bool Loop { get; set; }
 
+    /// <summary>Extra size for one-shot effects played in the world (a ring sized to its zone).</summary>
+    public float Scale { get; set; } = 1;
+
     /// <summary>Strip to use when the boss faces right (mirrored for left; also used facing up).</summary>
     public string? Side { get; set; }
 
@@ -130,8 +169,27 @@ public sealed class StripDef
     /// <summary>Per frame: [x, y, pose] of the head point in the frame, where part layers attach (pose 0-3).</summary>
     public int[][]? Head { get; set; }
 
+    /// <summary>Named attachment points (tentacles, eyes), one entry per frame, for parts with a Socket.</summary>
+    public Dictionary<string, SocketCel[]>? Sockets { get; set; }
+
     public int Frames => FrameMs.Length;
     public int DurationMs => FrameMs.Sum();
+}
+
+/// <summary>Where a part sits in one body frame.</summary>
+public sealed class SocketCel
+{
+    public int X { get; set; }
+    public int Y { get; set; }
+
+    /// <summary>Frame of the part strip to show (0-3), unless the part animates by itself.</summary>
+    public int Pose { get; set; }
+
+    public float Scale { get; set; } = 1;
+    public bool Visible { get; set; } = true;
+
+    /// <summary>Expression for parts with States (an eye: open, blink, stare, heart ...). Empty = the part's Strip.</summary>
+    public string State { get; set; } = "";
 }
 
 /// <summary>Art for one attack.</summary>
@@ -177,6 +235,24 @@ public sealed class AttackArt
 
     /// <summary>Played on every zone tile at the strike (acid splashes, flames).</summary>
     public string? StrikeTiles { get; set; }
+
+    /// <summary>Looping effect drawn on every zone tile during the strike (a beam, ink, eye lines).</summary>
+    public string? TileFx { get; set; }
+
+    /// <summary>Looping effect drawn under the boss during the hold (the pull's sand swirl, the stare's glow).</summary>
+    public string? Aura { get; set; }
+
+    /// <summary>Looping effect drawn on each zone centre during the hold (bubbles where it will surface).</summary>
+    public string? ZoneFx { get; set; }
+
+    /// <summary>The Impact is authored with its opening facing right and is turned to the zone's way (the ink ring).</summary>
+    public bool ImpactTurns { get; set; }
+
+    /// <summary>For a stare from behind: drawn faintly behind each player during the hold (the floating copy).</summary>
+    public string? Ghost { get; set; }
+
+    /// <summary>For Rays zones: drawn at the far end of each ray during the hold (the orbiting eyes).</summary>
+    public string? Ray { get; set; }
 }
 
 /// <summary>A part layer (antler, nest) drawn at the body's head point, with a strip of 4 poses.</summary>
@@ -203,6 +279,27 @@ public sealed class PartArt
 
     /// <summary>Also played when it breaks: whoever lived there leaving (Gerald flies off in a huff).</summary>
     public string? Leaving { get; set; }
+
+    /// <summary>Attaches to this named socket of the body strip (see StripDef.Sockets) instead of the head point.</summary>
+    public string? Socket { get; set; }
+
+    /// <summary>Turned this many degrees around its root (the lower tentacles lie sideways).</summary>
+    public float Rotation { get; set; }
+
+    /// <summary>Drawn mirrored (the right-hand tentacle is the left one flipped).</summary>
+    public bool Mirror { get; set; }
+
+    /// <summary>Plays its strip over time instead of showing the socket's pose (a looking-around eye).</summary>
+    public bool Animate { get; set; }
+
+    /// <summary>Strip per socket state (open, blink, stare, heart ...). A state not listed uses Strip.</summary>
+    public Dictionary<string, string> States { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Not drawn at all once broken (the sea star hops off).</summary>
+    public bool BrokenHidden { get; set; }
+
+    /// <summary>Body strip for the flinch when this part breaks (confused once the sea star is gone).</summary>
+    public string? Flinch { get; set; }
 }
 
 /// <summary>Strips for small adds.</summary>

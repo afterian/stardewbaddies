@@ -57,6 +57,13 @@ public static class BossLoader
                 problems.Add($"{boss.Id}/{a.Id}: FollowUp names unknown attack '{a.FollowUp}'.");
             if (a.NeedsPart != null && !boss.Parts.Any(p => string.Equals(p.Group, a.NeedsPart, StringComparison.OrdinalIgnoreCase)))
                 problems.Add($"{boss.Id}/{a.Id}: NeedsPart names unknown part group '{a.NeedsPart}'.");
+            foreach (var (what, group) in new[] { ("NeedsBroken", a.NeedsBroken), ("FewerWith", a.FewerWith) })
+                if (group != null && !boss.Parts.Any(p => string.Equals(p.Group, group, StringComparison.OrdinalIgnoreCase)))
+                    problems.Add($"{boss.Id}/{a.Id}: {what} names unknown part group '{group}'.");
+            if (a.When != null && a.When is not ("low-tide" or "high-tide"))
+                problems.Add($"{boss.Id}/{a.Id}: unknown When '{a.When}' (low-tide or high-tide).");
+            if (a.When != null && boss.Tide == null)
+                problems.Add($"{boss.Id}/{a.Id}: When needs a Tide.");
             if (a.FromPhase > a.UntilPhase)
                 problems.Add($"{boss.Id}/{a.Id}: FromPhase is after UntilPhase.");
             if (a.Lead != null && !string.Equals(a.Lead, "random", StringComparison.OrdinalIgnoreCase) && !boss.Members.Any(m => string.Equals(m.Id, a.Lead, StringComparison.OrdinalIgnoreCase)))

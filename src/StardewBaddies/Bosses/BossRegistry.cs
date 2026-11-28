@@ -43,5 +43,8 @@ internal sealed class BossRegistry
 
     public static bool IsBoss(Monster m) => m.modData.ContainsKey(Ids.KeyBoss);
 
+    /// <summary>A boss's reflection: looks like the boss, does nothing, pops when hit.</summary>
+    public static bool IsDecoy(Monster m) => m.modData.ContainsKey(Ids.KeyDecoyOf);
+
     public BossDef? DefOf(Monster m) => m.modData.TryGetValue(Ids.KeyBoss, out string id) ? Get(id) : null;
 }

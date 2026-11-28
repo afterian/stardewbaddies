@@ -56,7 +56,7 @@ internal static class SlimePatches
         }
     }
 
-    private static bool SkipForBoss(Monster __instance) => !BossRegistry.IsBoss(__instance);
+    private static bool SkipForBoss(Monster __instance) => !BossRegistry.IsBoss(__instance) && !BossRegistry.IsDecoy(__instance);
 
     private static bool TakeDamagePrefix(GreenSlime __instance, ref int damage, ref int __result, out double __state, Farmer who)
     {
@@ -88,7 +88,7 @@ internal static class SlimePatches
         var c = manager.ControllerFor(__instance);
         if (c == null)
             return;
-        c.OnHit();
+        c.OnHit(who);
         // Spark where the hit landed: on the body, on the side facing the player. Gold when the hit got a bonus
         // (recovery or stagger), so players learn when to swing.
         c.HitSpark(who, bonus: __state > 1.01);
@@ -103,6 +103,8 @@ internal static class SlimePatches
                 renderer.Draw(__instance, b);
                 return false;
             }
+            if (BossRegistry.IsDecoy(__instance))
+                return !renderer.DrawDecoy(__instance, b);
             return !renderer.DrawAdd(__instance, b);
         }
         catch (Exception ex)
@@ -119,6 +121,7 @@ internal static class SlimePatches
         try
         {
             renderer.DrawClues(__instance, b);
+            renderer.DrawTide(__instance, b);
             telegraphs.Draw(__instance, b);
         }
         catch (Exception ex)

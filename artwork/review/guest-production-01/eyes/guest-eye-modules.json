@@ -1,0 +1,217 @@
+{
+  "notes": "Use each asset as a separate transparent sprite at the five body attachment sockets. Keep permanently closed eyes closed through subsequent moods.",
+  "production_assets": [
+    "guest-eye",
+    "guest-eye-broken",
+    "guest-eye-closed",
+    "guest-mood-fx-enraged",
+    "guest-mood-fx-exhausted",
+    "guest-orbit-eye",
+    "guest-sand-eye"
+  ],
+  "optional_expression_layers": [
+    "guest-eye-heart-layer",
+    "guest-eye-stare-layer",
+    "guest-eye-blink-layer"
+  ],
+  "art": {
+    "guest-eye": {
+      "file": "guest-eye.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "418bda7594db394d565b885f4998b839d29b7d931f332d9833362446124df8dc"
+    },
+    "guest-eye-broken": {
+      "file": "guest-eye-broken.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": false,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "941438278d6ee1033636b71c0472aa2d6972ee9f74a4aa95605fead6147ad0ce"
+    },
+    "guest-eye-closed": {
+      "file": "guest-eye-closed.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        150
+      ],
+      "loop": false,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "5ee5343b57930af1faf5a934cacb76ef188a2b05f6a4dc43cdcb4a9aa31517d3"
+    },
+    "guest-mood-fx-enraged": {
+      "file": "guest-mood-fx-enraged.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "68fce45d73d91045f51c82ab410acc8e8e05577c41dc4c97e828a63fc29e862b"
+    },
+    "guest-mood-fx-exhausted": {
+      "file": "guest-mood-fx-exhausted.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "d93a0579628ff6d74f8ca9aae9be3817f8f1edc57684f4d15e1417b13cb80f8c"
+    },
+    "guest-eye-heart-layer": {
+      "file": "guest-eye-heart-layer.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "e3788c83cf2bb10e066a5e665645509973835d414d972ab2c8df63cf1f5b8df7"
+    },
+    "guest-eye-stare-layer": {
+      "file": "guest-eye-stare-layer.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "ad4ee90ba3c3cc469ca47deb00e4d8579025f76af350398b6da4659da22204cf"
+    },
+    "guest-eye-blink-layer": {
+      "file": "guest-eye-blink-layer.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": false,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "dc1ded3a4ca11802f1baaf22c8a00c660b78467e9ac54b78e96f9ebbe94c6521"
+    },
+    "guest-orbit-eye": {
+      "file": "guest-orbit-eye.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": true,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "b1ddf3e2a507ff425670ad08e862e858e4c306b7143e8a49c2b525092300c6c7"
+    },
+    "guest-sand-eye": {
+      "file": "guest-sand-eye.png",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 5,
+      "frame_ms": [
+        110,
+        110,
+        200,
+        120,
+        170
+      ],
+      "loop": false,
+      "pivot": [
+        8,
+        8
+      ],
+      "sha256": "6e8e29b749bfbd981d6b12809c226772f4e44a6996f4fd42c4b66cab3feb1ca3"
+    }
+  }
+}

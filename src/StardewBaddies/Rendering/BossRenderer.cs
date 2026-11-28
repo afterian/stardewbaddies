@@ -39,6 +39,7 @@ internal sealed class BossRenderer
         var v = maybe.Value;
         Patches.HitBoxPatch.Ensure(slime, v.Def);
         var art = arts.For(v.Def.Id);
+        currentSlime = slime;
         if (v.Marks.Count > 0)
             DrawMarks(b, art, v);
         if (art != null)
@@ -128,7 +129,7 @@ internal sealed class BossRenderer
 
     private static Color Darken(Color c, float f) => new((byte)(c.R * f), (byte)(c.G * f), (byte)(c.B * f), c.A);
 
-    private void DrawArt(GreenSlime slime, BossView v, ArtDef art, SpriteBatch b)
+    private void DrawArt(GreenSlime slime, BossView v, ArtDef art, SpriteBatch b, bool decoy = false)
     {
         string? stripName = null;
         double t = Now;
@@ -146,7 +147,7 @@ internal sealed class BossRenderer
                 t = v.Elapsed; span = v.Def.StaggerMs;
                 break;
             case BossState.Flinching:
-                stripName = art.States.GetValueOrDefault("Flinching");
+                stripName = art.Parts.FirstOrDefault(p => p.Id == v.FlinchPart)?.Flinch ?? art.States.GetValueOrDefault("Flinching");
                 t = v.Elapsed; span = v.FlinchMs;
                 break;
             case BossState.Attacking or BossState.Roaring when v.Attack != null && art.Attacks.TryGetValue(v.Attack.Id, out attackArt):
@@ -185,22 +186,23 @@ internal sealed class BossRenderer
         // Airborne belly-flop: the body hangs over the locked circle and comes down as it fills.
         Vector2 ground = Ground(slime);
         float lift = 0;
-        bool airborne = v.InAir && v.Zones.Count > 0 && v.Attack != null;
-        if (airborne)
+        bool diving = v.Attack is { Dive: true } && v.State == BossState.Attacking && v.Beat is Beat.Track or Beat.Hold;
+        if (v.InAir && !diving && v.Zones.Count > 0 && v.Attack != null)
         {
             Vector2 zone = new(v.Zones[0].X * Game1.tileSize + 32, v.Zones[0].Y * Game1.tileSize + 48);
-            if (attackArt?.AirStrip != null && art.Strips.TryGetValue(attackArt.AirStrip, out var air))
+            if (!decoy && attackArt?.AirStrip != null && art.Strips.TryGetValue(attackArt.AirStrip, out var air))
             {
                 // The mound or shadow that shows where it is.
                 arts.DrawFrame(b, air, ArtTiming.FrameAt(air, Now), Game1.GlobalToLocal(Game1.viewport, zone), art.Scale, Color.White, false, Math.Max(0f, zone.Y / 10000f) - 0.0002f);
             }
             if (attackArt is { Hidden: true } || (attackArt?.AirStrip != null && v.Beat == Beat.Track))
             {
-                DrawTiles(b, art, attackArt, v);
+                if (!decoy)
+                    DrawTiles(b, art, attackArt, v);
                 return; // underground, or too high up to see
             }
             ground = zone;
-            lift = v.Beat == Beat.Track ? AirHeight : (float)(AirHeight * (1 - AttackTimeline.ZoneFill(v.Attack!, v.Elapsed, v.HoldScale)));
+            lift = v.Beat == Beat.Track ? AirHeight : (float)(AirHeight * (1 - AttackTimeline.ZoneFill(v.Attack, v.Elapsed, v.HoldScale)));
         }
         else if (attackArt is { Lift: > 0 } && v.Beat == Beat.Hold)
         {
@@ -208,11 +210,21 @@ internal sealed class BossRenderer
             lift = attackArt.Lift * art.Scale * MathF.Sin(MathF.PI * (float)v.BeatProgress);
         }
 
-        DrawTiles(b, art, attackArt, v);
+        if (!decoy)
+            DrawTiles(b, art, attackArt, v);
 
         Vector2 local = Game1.GlobalToLocal(Game1.viewport, ground);
         float depth = Math.Max(0f, ground.Y / 10000f);
-        float shadow = Math.Max(1.5f, (v.Def.HitWidth > 0 && v.Def.Members.Count == 0 ? (float)v.Def.HitWidth * 1.8f : 4f) - lift / 160f);
+        float shadow = Math.Max(1.5f, (v.Def.HitWidth > 0 ? (float)v.Def.HitWidth * 1.8f : 4f) - lift / 160f);
+        // Reflections have no shadow: that's how you tell them apart. Multi-body bosses get one per body below.
+        if (!decoy && !diving && v.Def.Members.Count == 0)
+            b.Draw(Game1.shadowTexture, local, Game1.shadowTexture.Bounds, Color.White * 0.7f, 0f,
+                new Vector2(Game1.shadowTexture.Bounds.Center.X, Game1.shadowTexture.Bounds.Center.Y), shadow, SpriteEffects.None, depth - 0.0001f);
+
+        // Under the body during the windup and hold: the pull's swirl, the stare's glow.
+        if (!decoy && attackArt?.Aura != null && v.Beat is Beat.Windup or Beat.Hold && art.Strips.TryGetValue(attackArt.Aura, out var aura))
+            arts.DrawFrame(b, aura, ArtTiming.FrameAt(aura, Now), local + new Vector2(0, -24 * art.Scale), art.Scale, Color.White * 0.85f, false, depth - 0.00005f);
+
         // A short red flash when it takes a hit (vanilla monsters flash the same way).
         Color tint = slime.isInvincible() ? Color.Lerp(Color.White, Color.Red, 0.35f) : Color.White;
         float bodyDepth = lift > 0 ? 0.99f : depth;
@@ -225,26 +237,27 @@ internal sealed class BossRenderer
             {
                 bool acting = string.IsNullOrEmpty(v.Lead) || string.Equals(v.Lead, m.Id, StringComparison.OrdinalIgnoreCase);
                 string name = acting ? stripName : restName ?? stripName;
-                double mt = acting ? t : Now;
+                double mt = acting ? t : Now + m.Offset * 137;
                 double? mspan = acting ? span : null;
                 if (!PickStrip(art, art.Resolve(name, m.Id), facing, out var ms, out bool mflip))
                     continue;
                 Vector2 mat = at + new Vector2((float)(m.Offset * Game1.tileSize), 0);
                 b.Draw(Game1.shadowTexture, mat + new Vector2(0, lift), Game1.shadowTexture.Bounds, Color.White * 0.6f, 0f,
                     new Vector2(Game1.shadowTexture.Bounds.Center.X, Game1.shadowTexture.Bounds.Center.Y), Math.Max(1.5f, 3f - lift / 160f), SpriteEffects.None, depth - 0.0001f);
-                arts.DrawFrame(b, ms, ArtTiming.FrameAt(ms, mt + (acting ? 0 : m.Offset * 137), mspan), mat, art.Scale, tint, mflip, bodyDepth + (float)(m.Offset * 0.000001));
+                arts.DrawFrame(b, ms, ArtTiming.FrameAt(ms, mt, mspan), mat, art.Scale, tint, mflip, bodyDepth + (float)(m.Offset * 0.000001));
             }
         }
         else
         {
             if (!PickStrip(art, stripName, facing, out var strip, out bool flip))
                 return;
-            b.Draw(Game1.shadowTexture, local, Game1.shadowTexture.Bounds, Color.White * 0.7f, 0f,
-                new Vector2(Game1.shadowTexture.Bounds.Center.X, Game1.shadowTexture.Bounds.Center.Y), shadow, SpriteEffects.None, depth - 0.0001f);
             int frame = ArtTiming.FrameAt(strip, t, span);
             DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: true);
             arts.DrawFrame(b, strip, frame, at, art.Scale, tint, flip, bodyDepth);
             Vector2? alertAt = DrawParts(b, art, v, strip, frame, at, flip, tint, bodyDepth, behind: false);
+
+            if (!decoy)
+                DrawExtras(b, art, v, strip, frame, local, at, attackArt, bodyDepth, flip);
 
             // Gerald pops up with a "!" at the start of every attack while his nest is intact.
             if (alertAt is { } nestTop && art.Alert != null && v.State == BossState.Attacking && v.Beat == Beat.Windup
@@ -323,7 +336,14 @@ internal sealed class BossRenderer
     private Vector2? DrawParts(SpriteBatch b, ArtDef art, BossView v, StripDef body, int frame, Vector2 local, bool flip, Color tint, float depth, bool behind)
     {
         Vector2? alertAt = null;
-        if (art.Parts.Count == 0 || body.Head == null || frame >= body.Head.Length)
+        if (art.Parts.Count == 0)
+            return null;
+        if (body.Sockets != null)
+        {
+            DrawSocketParts(b, art, v, body, frame, local, flip, tint, depth, behind);
+            return null;
+        }
+        if (body.Head == null || frame >= body.Head.Length)
             return null;
         int[] head = body.Head[frame];
         bool side = body.File.EndsWith("-side", StringComparison.OrdinalIgnoreCase);
@@ -352,6 +372,220 @@ internal sealed class BossRenderer
         return alertAt;
     }
 
+    /// <summary>
+    /// Parts on named sockets (tentacles, the big eye, the sea star, the Guest's five eyes): each body frame says where
+    /// each one sits, which pose or expression it shows and whether it's in view.
+    /// </summary>
+    private void DrawSocketParts(SpriteBatch b, ArtDef art, BossView v, StripDef body, int frame, Vector2 local, bool flip, Color tint, float depth, bool behind)
+    {
+        int i = 0;
+        foreach (var part in art.Parts)
+        {
+            i++;
+            if (part.Behind != behind || part.Socket == null || body.Sockets == null
+                || !body.Sockets.TryGetValue(part.Socket, out var cels) || frame >= cels.Length)
+                continue;
+            var cel = cels[frame];
+            bool broken = v.Broken.Contains(part.Id);
+            if (!cel.Visible || broken && part.BrokenHidden)
+                continue;
+            string name = broken && part.Broken != null ? part.Broken
+                : part.States.TryGetValue(cel.State, out string? byState) ? byState : part.Strip;
+            if (!art.Strips.TryGetValue(name, out var ps))
+                continue;
+            int pf = part.Animate || ps.Frames != 4 ? ArtTiming.FrameAt(ps, Now + i * 211) : Math.Clamp(cel.Pose, 0, ps.Frames - 1);
+            float anchorX = flip ? body.FrameWidth - body.AnchorX : body.AnchorX;
+            float px = flip ? body.FrameWidth - cel.X : cel.X;
+            Vector2 pivot = local + new Vector2(px - anchorX, cel.Y - body.AnchorY) * art.Scale;
+            bool mirror = part.Mirror ^ flip;
+            float rotation = part.Rotation * MathF.PI / 180 * (flip ? -1 : 1);
+            var origin = new Vector2(mirror ? ps.FrameWidth - part.RootX : part.RootX, part.RootY);
+            var src = new Rectangle(pf * ps.FrameWidth, 0, ps.FrameWidth, ps.FrameHeight);
+            b.Draw(arts.Texture(ps), pivot, src, tint, rotation, origin, art.Scale * cel.Scale,
+                mirror ? SpriteEffects.FlipHorizontally : SpriteEffects.None, depth + (behind ? -0.00002f : 0.00002f) + i * 0.000001f);
+        }
+    }
+
+    /// <summary>Everything drawn with the boss that isn't the body: moods, bubbles, orbiting eyes, copies, a grabbed friend, the sea star hat.</summary>
+    private void DrawExtras(SpriteBatch b, ArtDef art, BossView v, StripDef body, int frame, Vector2 local, Vector2 at, AttackArt? attackArt, float depth, bool flip)
+    {
+        var location = Game1.currentLocation;
+        // Mood: a small loop over the head.
+        if (v.Phase > 0 && art.Mood.TryGetValue(v.Phase.ToString(), out string? moodName) && art.Strips.TryGetValue(moodName, out var mood)
+            && v.State is not (BossState.Dead or BossState.Asleep))
+        {
+            float top = body.Head != null && frame < body.Head.Length ? body.Head[frame][1] : body.AnchorY - body.FrameHeight + 8;
+            float headX = body.Head != null && frame < body.Head.Length ? (flip ? body.FrameWidth - body.Head[frame][0] : body.Head[frame][0]) : body.FrameWidth / 2f;
+            float ax = flip ? body.FrameWidth - body.AnchorX : body.AnchorX;
+            Vector2 over = at + new Vector2(headX - ax, top - body.AnchorY - 12) * art.Scale;
+            arts.DrawFrame(b, mood, ArtTiming.FrameAt(mood, Now), over, art.Scale * 0.75f, Color.White * 0.9f, false, depth + 0.0002f);
+        }
+
+        if (attackArt != null && v.Attack != null && v.State == BossState.Attacking)
+        {
+            // Where it will come up: bubbles on each zone centre during the hold.
+            if (attackArt.ZoneFx != null && v.Beat is Beat.Track or Beat.Hold && art.Strips.TryGetValue(attackArt.ZoneFx, out var zfx))
+                foreach (var z in v.Zones)
+                    arts.DrawFrame(b, zfx, ArtTiming.FrameAt(zfx, Now), Game1.GlobalToLocal(Game1.viewport, new Vector2(z.X * Game1.tileSize + 32, z.Y * Game1.tileSize + 48)),
+                        art.Scale, Color.White, false, Math.Max(0f, (z.Y * Game1.tileSize + 48) / 10000f));
+
+            // Orbiting eyes at the end of each ray.
+            if (attackArt.Ray != null && v.Attack.Zone.Shape == Core.Zones.ZoneShape.Rays && v.Beat <= Beat.Strike && art.Strips.TryGetValue(attackArt.Ray, out var rayStrip))
+            {
+                var zone = v.Attack.Zone;
+                int n = Math.Max(1, zone.Rays - v.Fewer(v.Attack));
+                double start = Core.Zones.ZoneDef.DirAngle(v.Dir) + zone.RayTurn;
+                double spin = v.Beat == Beat.Windup ? (1 - v.BeatProgress) * -40 : 0;
+                Vector2 c = Ground(currentSlime) + new Vector2(0, -24);
+                for (int k = 0; k < n; k++)
+                {
+                    double a = (start + spin + k * 360.0 / n) * Math.PI / 180;
+                    float r = (float)(Math.Min(3, zone.Length) * Game1.tileSize * (v.Beat == Beat.Windup ? v.BeatProgress : 1));
+                    Vector2 p = c + new Vector2((float)Math.Cos(a), (float)Math.Sin(a)) * r;
+                    arts.DrawFrame(b, rayStrip, ArtTiming.FrameAt(rayStrip, Now + k * 90), Game1.GlobalToLocal(Game1.viewport, p), art.Scale, Color.White, false, Math.Max(0f, p.Y / 10000f));
+                }
+            }
+
+            // A stare from behind: a faint copy floats behind each player.
+            if (attackArt.Ghost != null && v.Attack.GazeFromBehind && v.Beat is Beat.Windup or Beat.Hold && art.Strips.TryGetValue(attackArt.Ghost, out var ghost))
+                foreach (Farmer f in location.farmers)
+                {
+                    Vector2 spot = BossController.GhostSpot(f.getStandingPosition(), Ground(currentSlime) + new Vector2(0, -32));
+                    float alpha = 0.35f + 0.25f * (float)v.BeatProgress;
+                    arts.DrawFrame(b, ghost, ArtTiming.FrameAt(ghost, Now), Game1.GlobalToLocal(Game1.viewport, spot + new Vector2(0, 32)), art.Scale, Color.White * alpha, false, Math.Max(0f, spot.Y / 10000f));
+                }
+        }
+
+        // A tentacle round a grabbed friend.
+        if (v.Grabbed != 0 && art.Grab != null && art.Strips.TryGetValue(art.Grab, out var grab)
+            && location.farmers.FirstOrDefault(f => f.UniqueMultiplayerID == v.Grabbed) is { } held)
+        {
+            Vector2 feet = held.getStandingPosition() + new Vector2(0, 24);
+            arts.DrawFrame(b, grab, ArtTiming.FrameAt(grab, Now), Game1.GlobalToLocal(Game1.viewport, feet), art.Scale, Color.White, false, held.StandingPixel.Y / 10000f + 0.002f);
+        }
+
+        // The freed sea star rides on its rescuer's head.
+        if (v.Rider != 0 && art.Rider != null && art.Strips.TryGetValue(art.Rider, out var rider)
+            && location.farmers.FirstOrDefault(f => f.UniqueMultiplayerID == v.Rider) is { } wearer)
+        {
+            Vector2 head = wearer.getStandingPosition() + new Vector2(0, -100 + wearer.yJumpOffset);
+            arts.DrawFrame(b, rider, ArtTiming.FrameAt(rider, Now), Game1.GlobalToLocal(Game1.viewport, head), art.Scale * 0.75f, Color.White, false, wearer.StandingPixel.Y / 10000f + 0.003f);
+        }
+    }
+
+    private GreenSlime currentSlime = null!;
+
+    /// <summary>A reflection: the boss's idle look (with its eyes) and no shadow.</summary>
+    public bool DrawDecoy(GreenSlime slime, SpriteBatch b)
+    {
+        string? bossId = slime.modData.GetValueOrDefault(Ids.KeyDecoyOf);
+        var def = registry.Get(bossId);
+        var art = arts.For(bossId);
+        if (def == null || art == null)
+            return false;
+        Patches.HitBoxPatch.Ensure(slime, def);
+        var v = new BossView
+        {
+            Def = def,
+            State = BossState.Idle,
+            Phase = int.TryParse(slime.modData.GetValueOrDefault(Ids.KeyPhase), out int ph) ? ph : 0,
+            Broken = (slime.modData.GetValueOrDefault(Ids.KeyBroken) ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.OrdinalIgnoreCase),
+            Facing = slime.FacingDirection,
+            Dir = slime.FacingDirection,
+            Zones = new(),
+            Marks = new(),
+            ZoneSkip = new(),
+            Held = "",
+            FlinchPart = "",
+            HoldScale = 1,
+        };
+        currentSlime = slime;
+        DrawArt(slime, v, art, b, decoy: true);
+        return true;
+    }
+
+    /// <summary>The tide: a water line that creeps in and out across the arena, shimmering just before it turns.</summary>
+    public void DrawTide(GameLocation location, SpriteBatch b)
+    {
+        foreach (var npc in location.characters)
+        {
+            if (npc is not Monster m || !BossRegistry.IsBoss(m) || BossView.Read(m, registry) is not { HasTide: true } v || v.Def.Tide == null)
+                continue;
+            if (v.State is BossState.Asleep or BossState.Dead || arts.For(v.Def.Id) is not { TideLine: { } lineName } art || !art.Strips.TryGetValue(lineName, out var line))
+                continue;
+            // High tide: the water reaches past the boss; low tide: it pulls back a few tiles. It creeps in the last bit of each tide.
+            const float highRow = -1, lowRow = 5;
+            double cycle = Core.Bosses.TideClock.ForPhase(v.Def.Tide.CycleMs, v.Phase, 40000);
+            double length = cycle * (v.TideLow ? v.Def.Tide.LowShare : 1 - v.Def.Tide.LowShare);
+            double creepFrom = Math.Max(0, 1 - v.Def.Tide.WarnMs / Math.Max(1, length));
+            float t = (float)Math.Clamp((v.TideProgress - creepFrom) / Math.Max(0.01, 1 - creepFrom), 0, 1);
+            float row = v.TideLow ? MathHelper.Lerp(lowRow, highRow, t) : MathHelper.Lerp(highRow, lowRow, t);
+            float y = (v.TideHome.Y + row) * Game1.tileSize;
+            int half = (int)Math.Max(10, v.Def.ArenaRadius + 4);
+            float scale = Game1.tileSize / (float)line.FrameWidth;
+            StripDef? shimmer = v.TideWarn && art.TideShimmer != null && art.Strips.TryGetValue(art.TideShimmer, out var sh) ? sh : null;
+            for (int x = v.TideHome.X - half; x <= v.TideHome.X + half; x++)
+            {
+                Vector2 top = Game1.GlobalToLocal(Game1.viewport, new Vector2(x * Game1.tileSize, y));
+                var src = new Rectangle(ArtTiming.FrameAt(line, Now + x * 53) * line.FrameWidth, 0, line.FrameWidth, line.FrameHeight);
+                b.Draw(arts.Texture(line), top, src, Color.White * 0.9f, 0, Vector2.Zero, scale, SpriteEffects.None, 1.5E-05f);
+                // Shallow water below the line.
+                b.Draw(Game1.staminaRect, new Rectangle((int)top.X, (int)top.Y + Game1.tileSize, Game1.tileSize, Game1.tileSize * 3), null,
+                    new Color(70, 140, 130) * 0.22f, 0, Vector2.Zero, SpriteEffects.None, 1.4E-05f);
+                if (shimmer != null)
+                {
+                    var ssrc = new Rectangle(ArtTiming.FrameAt(shimmer, Now + x * 71) * shimmer.FrameWidth, 0, shimmer.FrameWidth, shimmer.FrameHeight);
+                    b.Draw(arts.Texture(shimmer), top + new Vector2(0, -Game1.tileSize / 2f), ssrc, Color.White, 0, Vector2.Zero, scale, SpriteEffects.None, 1.6E-05f);
+                }
+            }
+        }
+    }
+
+    private Texture2D? lightHole;
+
+    /// <summary>Deep Dark: the screen goes dark except for a circle of light round you (bigger with the sea star on your head).</summary>
+    public void DrawDark(SpriteBatch b)
+    {
+        var location = Game1.currentLocation;
+        if (location == null)
+            return;
+        BossView? dark = null;
+        foreach (var npc in location.characters)
+            if (npc is Monster m && BossRegistry.IsBoss(m) && m.Health > 0 && BossView.Read(m, registry) is { } v
+                && v.Phase > 0 && v.Phase <= v.Def.Phases.Count && v.Def.Phases[v.Phase - 1].Dark && v.State != BossState.Dead)
+                dark = v;
+        if (dark is not { } d)
+            return;
+        lightHole ??= MakeLightHole();
+        float radius = (d.Rider == Game1.player.UniqueMultiplayerID ? 5.5f : 3.5f) * Game1.tileSize;
+        Vector2 c = Game1.GlobalToLocal(Game1.viewport, Game1.player.getStandingPosition() + new Vector2(0, -32));
+        var hole = new Rectangle((int)(c.X - radius), (int)(c.Y - radius), (int)(radius * 2), (int)(radius * 2));
+        var screen = new Rectangle(0, 0, Game1.viewport.Width, Game1.viewport.Height);
+        Color shade = Color.Black * 0.82f;
+        b.Draw(Game1.staminaRect, new Rectangle(0, 0, screen.Width, Math.Max(0, hole.Top)), shade);
+        b.Draw(Game1.staminaRect, new Rectangle(0, hole.Bottom, screen.Width, Math.Max(0, screen.Height - hole.Bottom)), shade);
+        b.Draw(Game1.staminaRect, new Rectangle(0, hole.Top, Math.Max(0, hole.Left), hole.Height), shade);
+        b.Draw(Game1.staminaRect, new Rectangle(hole.Right, hole.Top, Math.Max(0, screen.Width - hole.Right), hole.Height), shade);
+        b.Draw(lightHole, hole, Color.White * 0.82f);
+    }
+
+    /// <summary>A black square with a soft round hole in the middle.</summary>
+    private static Texture2D MakeLightHole()
+    {
+        const int size = 128;
+        var tex = new Texture2D(Game1.graphics.GraphicsDevice, size, size);
+        var data = new Color[size * size];
+        for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(size / 2f)) / (size / 2f);
+                float a = Math.Clamp((d - 0.7f) / 0.3f, 0, 1);
+                data[y * size + x] = Color.Black * a;
+            }
+        tex.SetData(data);
+        return tex;
+    }
+
     /// <summary>Mud patches, snares and lures on the ground around a boss.</summary>
     private void DrawMarks(SpriteBatch b, ArtDef? art, BossView v)
     {
@@ -365,8 +599,17 @@ internal sealed class BossRenderer
                 owner = shared;
             if (strip == null || owner == null)
                 continue;
-            Vector2 local = Game1.GlobalToLocal(Game1.viewport, new Vector2(tile.X * Game1.tileSize + 32, tile.Y * Game1.tileSize + 48));
-            arts.DrawFrame(b, strip, ArtTiming.FrameAt(strip, Now + tile.X * 97 + tile.Y * 31), local, owner.Scale, Color.White, false, 0.0002f);
+            // Rocks sit between two tiles (across the lane), on the far edge of the near one.
+            Vector2 at = kind switch
+            {
+                "rock" => new Vector2(tile.X * Game1.tileSize + 64, tile.Y * Game1.tileSize + 56),
+                "rock-v" => new Vector2(tile.X * Game1.tileSize + 32, tile.Y * Game1.tileSize + 88),
+                _ => new Vector2(tile.X * Game1.tileSize + 32, tile.Y * Game1.tileSize + 48),
+            };
+            Vector2 local = Game1.GlobalToLocal(Game1.viewport, at);
+            bool standing = kind is "rock" or "rock-v";
+            float markDepth = standing ? Math.Max(0f, at.Y / 10000f) : 0.0002f;
+            arts.DrawFrame(b, strip, ArtTiming.FrameAt(strip, standing ? v.Elapsed : Now + tile.X * 97 + tile.Y * 31, standing ? 400 : null), local, owner.Scale, Color.White, false, markDepth);
         }
     }
 
@@ -405,11 +648,13 @@ internal sealed class BossRenderer
                 var p = entry.Split(',');
                 if (p.Length != 3 || !int.TryParse(p[0], out int x) || !int.TryParse(p[1], out int y) || !int.TryParse(p[2], out int kind))
                     continue;
-                (string name, int frame) = kind switch { 2 => ("clue-snapped-twigs", (x + y) & 1), 3 => ("clue-nibbled-bush", 0), _ => ("clue-hoofprints", kind) };
+                (string name, int frame) = art.Clues.Count > 0
+                    ? (art.Clues[kind % art.Clues.Count], x + y)
+                    : kind switch { 2 => ("clue-snapped-twigs", (x + y) & 1), 3 => ("clue-nibbled-bush", 0), _ => ("clue-hoofprints", kind) };
                 if (!art.Strips.TryGetValue(name, out var strip))
                     continue;
                 Vector2 local = Game1.GlobalToLocal(Game1.viewport, new Vector2(x * Game1.tileSize + 32, y * Game1.tileSize + 48));
-                arts.DrawFrame(b, strip, Math.Min(frame, strip.Frames - 1), local, art.Scale, Color.White * 0.9f, (x & 1) == 1, 0.0001f);
+                arts.DrawFrame(b, strip, art.Clues.Count > 0 ? frame % strip.Frames : Math.Min(frame, strip.Frames - 1), local, art.Scale, Color.White * 0.9f, (x & 1) == 1, 0.0001f);
             }
         }
     }

@@ -74,6 +74,14 @@ internal sealed class BossBar
         Vector2 nameSize = Game1.dialogueFont.MeasureString(v.Def.Name);
         Utility.drawTextWithShadow(b, v.Def.Name, Game1.dialogueFont, new Vector2(centerX - nameSize.X / 2, y - nameSize.Y - 4), Game1.textColor);
 
+        if (v.HasTide)
+        {
+            string tide = (v.TideLow ? "Low tide" : "High tide") + (v.TideWarn ? (v.TideLow ? " (coming in)" : " (going out)") : "");
+            Vector2 ts = Game1.smallFont.MeasureString(tide);
+            Utility.drawTextWithShadow(b, tide, Game1.smallFont, new Vector2(centerX - ts.X / 2, y + 16 * BarScale + 9 * BarScale + 6),
+                v.TideLow ? new Color(240, 210, 120) : new Color(150, 220, 230));
+        }
+
         double hp = Math.Clamp(m.Health / (double)Math.Max(1, v.MaxHealth), 0, 1);
         double poise = Math.Clamp(v.Poise, 0, 1);
         bool opening = v.Beat == Beat.Recovery || v.State is BossState.Staggered or BossState.Held;

@@ -49,6 +49,20 @@ internal sealed class BossController
     /// <summary>World bosses can be snared for this long, once per act.</summary>
     private const int SnareMs = 3000;
 
+    /// <summary>Hits from friends that free a grabbed player.</summary>
+    private const int FreeHits = 3;
+
+    /// <summary>Zone tiles that are safe this attack (behind a rock, in a safe ring).</summary>
+    private readonly HashSet<Point> zoneSkip = new();
+    private readonly TideClock? tide;
+    private Farmer? grabbed;
+    private int grabUntil, grabHits;
+    private Vector2 grabAt;
+    private long riderId;
+    private string flinchPart = "";
+    private readonly List<GreenSlime> decoys = new();
+    private int decoysUntil;
+
     public GreenSlime Monster { get; }
     public BossDef Def { get; }
     public BossBrain Brain { get; }
@@ -72,6 +86,11 @@ internal sealed class BossController
         Parts = new PartTracker(def.Parts);
         Brain.GroupBroken = Parts.GroupBroken;
         home = tile * Tile;
+        if (def.Tide != null)
+        {
+            tide = new TideClock(def.Tide);
+            Brain.Conditions.Add("high-tide");
+        }
 
         int players = Math.Max(1, location.farmers.Count);
         int health = difficulty.ScaleHealth(def.Health, players);
@@ -94,7 +113,20 @@ internal sealed class BossController
     }
 
     /// <summary>Damage multiplier for a hit landing now (0 = invulnerable).</summary>
-    public double DamageTakenMultiplier => InAir ? 0 : Brain.DamageTakenMultiplier;
+    public double DamageTakenMultiplier
+    {
+        get
+        {
+            if (InAir)
+                return 0; // up in the air or underground: nothing to hit
+            double m = Brain.DamageTakenMultiplier;
+            // High tide: the body is out of reach. Full damage only while it's open (a tentacle down after an attack).
+            bool open = Brain.State is BossState.Held or BossState.Staggered || Brain.Beat == Beat.Recovery;
+            if (tide is { IsLow: false } && !open)
+                m *= Def.Tide!.HighDamageTaken;
+            return m;
+        }
+    }
 
     /// <summary>A ring round the boss with a safe middle (the ice ring): standing next to it mustn't hurt.</summary>
     private bool SafeCentre => Brain.State == BossState.Attacking && Brain.Current is { Zone: { Shape: Core.Zones.ZoneShape.Ring, OnSelf: true, InnerRadius: > 0 } }
@@ -134,13 +166,19 @@ internal sealed class BossController
             Game1.Multiplayer.broadcastSprites(Location, new TemporaryAnimatedSprite(362, Monster.Position + new Vector2(0, -32), Color.Gold, 6) { interval = 50f, scale = 1.5f });
     }
 
-    public void OnHit()
+    public void OnHit(Farmer? who = null)
     {
+        if (grabbed != null && who != null && who != grabbed && ++grabHits >= FreeHits)
+            ReleaseGrab(freedBy: who);
         bool held = Brain.State == BossState.Held;
         var broke = Parts.Hit(held ? Brain.HeldKind : Brain.Current?.Id, held || Brain.Beat == Beat.Recovery);
         Brain.OnHit(1);
         if (broke != null)
+        {
+            if (Art is { RiderPart: { } rider } && rider == broke.Id && who != null)
+                riderId = who.UniqueMultiplayerID;
             BreakPart(broke);
+        }
         Write(force: true);
     }
 
@@ -158,14 +196,23 @@ internal sealed class BossController
         }
         if (!string.IsNullOrWhiteSpace(part.Drop))
             Game1.createItemDebris(ItemRegistry.Create(part.Drop), Monster.getStandingPosition(), random.Next(4), Location);
-        zoneCenters.Clear();
-        dashFrom = dashTo = null;
-        stuckAt = null;
+        ClearZones();
         Brain.Flinch(part.FlinchMs);
+        flinchPart = part.Id;
         Monster.modData[Ids.KeyFlinchMs] = part.FlinchMs.ToString();
-        Game1.addHUDMessage(new HUDMessage(Parts.GroupBroken(part.Group) && part.Group == "antlers"
-            ? $"{Def.Name}'s antlers are broken!" : $"You broke {Def.Name}'s {part.Id.Replace('-', ' ')}!") { noIcon = true });
+        Game1.addHUDMessage(new HUDMessage(BreakMessage(part)) { noIcon = true });
     }
+
+    private string BreakMessage(PartDef part) => part.Group switch
+    {
+        "antlers" when Parts.GroupBroken("antlers") => $"{Def.Name}'s antlers are broken!",
+        "sea-star" => $"The sea star is free! It hops onto your head. {ShortName} looks confused.",
+        "eyes" when Parts.GroupBroken("eyes") => $"All of {ShortName}'s eyes are shut. It looks very sleepy.",
+        "eyes" => $"You closed one of {ShortName}'s eyes for good.",
+        "tentacles" => $"A tentacle slinks back into the sea.",
+        "big-eye" => $"{ShortName}'s big eye squeezes shut. No more gaze beam!",
+        _ => $"You broke {Def.Name}'s {part.Id.Replace('-', ' ')}!",
+    };
 
     public void Update(int elapsedMs)
     {
@@ -173,8 +220,12 @@ internal sealed class BossController
             return;
 
         CheckAdds();
+        UpdateDecoys();
         if (Monster.Health <= 0 || !Location.characters.Contains(Monster))
         {
+            if (grabbed != null)
+                ReleaseGrab(null);
+            RemoveDecoys();
             Brain.Kill();
             if (Art is { } art && art.States.TryGetValue("Dead", out string? death))
             {
@@ -193,9 +244,11 @@ internal sealed class BossController
         foreach (var ev in Brain.Step(elapsedMs, target == null ? 999 : distance, health))
             Handle(ev, target);
 
+        UpdateTide(elapsedMs);
         UpdateMarks();
         UpdateLure(elapsedMs);
         CheckSnare();
+        UpdateGrab();
 
         if (Brain.ZoneTracking && target != null)
             AimZones(Brain.Current!, target, keepSpread: true);
@@ -232,16 +285,35 @@ internal sealed class BossController
                 break;
 
             case BrainEventKind.AttackStarted:
-                zoneCenters.Clear();
+                int lastDir = zoneDir;
+                ClearZones();
                 lead = PickLead(ev.Attack!);
                 if (ev.Attack!.Zone.OnSelf || target == null)
                 {
-                    if (target != null)
-                        Monster.FacingDirection = zoneDir = DirectionTo(target, ev.Attack);
+                    if (ev.Attack.Turn is { } turn)
+                        zoneDir = (lastDir + turn) % 4;
+                    else if (ev.Attack.AimRandom)
+                        zoneDir = random.Next(4);
+                    else if (target != null)
+                        zoneDir = DirectionTo(target, ev.Attack);
+                    if (target != null && !ev.Attack.AimRandom && ev.Attack.Turn == null)
+                        Monster.FacingDirection = zoneDir;
                     zoneCenters.Add(SelfTile());
                 }
                 else
                     AimZones(ev.Attack, target, keepSpread: false);
+                if (ev.Attack.Rocks > 0)
+                    RaiseRocks(ev.Attack);
+                if (ev.Attack.SafeSpots > 0)
+                    PlaceSafeSpots(ev.Attack);
+                if (ev.Attack.Gaze)
+                {
+                    Location.playSound("crystal", null, ev.Attack.GazeFromBehind ? 1800 : 1200);
+                    if (ev.Attack.FollowUpOnly)
+                        Game1.addHUDMessage(new HUDMessage($"Again! Turn round!") { noIcon = true });
+                    else
+                        Game1.addHUDMessage(new HUDMessage($"{ShortName}'s eyes glow... look away!") { noIcon = true });
+                }
                 // "!" over the head: a big move is coming. Gerald shouts it himself while his nest is intact.
                 if (Art is not { Alert: not null, AlertPart: { } alertPart } || Parts.IsBroken(alertPart))
                     Monster.doEmote(16);
@@ -254,6 +326,10 @@ internal sealed class BossController
                 Location.playSound("clank");
                 if (ev.Attack!.Patches > 0)
                     LeavePatches(ev.Attack);
+                if (ev.Attack.Pull > 0)
+                    StartPull(ev.Attack);
+                if (ev.Attack.Dive)
+                    Location.playSound("dropItemInWater");
                 break;
 
             case BrainEventKind.Strike:
@@ -261,14 +337,23 @@ internal sealed class BossController
                 break;
 
             case BrainEventKind.AttackEnded:
-                zoneCenters.Clear();
+                ClearZones();
                 lead = null;
-                dashFrom = dashTo = null;
-                stuckAt = null;
+                if (grabbed != null)
+                    ReleaseGrab(null);
                 break;
 
-            case BrainEventKind.HoldEnded when ev.HoldKind == Holds.Sniff && lureAt != null:
+            case BrainEventKind.HoldEnded when ev.HoldKind == Holds.Sniff && lureAt != null && Def.Lure is { Walk: true }:
                 Brain.Hold(Holds.LureWalk, 5000, Def.Lure?.DamageTaken ?? 1);
+                break;
+
+            case BrainEventKind.HoldEnded when ev.HoldKind == Holds.Sniff && lureAt != null && Def.Lure is { Walk: false } reach:
+                // A tentacle reaches out and grabs it where it lies, and stays put while it eats.
+                eatLure?.Invoke();
+                eatLure = null;
+                Brain.Hold(Holds.Eat, reach.EatMs, reach.DamageTaken);
+                Location.playSound("slosh");
+                nextCrunch = clockMs;
                 break;
 
             case BrainEventKind.HoldEnded:
@@ -284,9 +369,9 @@ internal sealed class BossController
                 break;
 
             case BrainEventKind.Staggered:
-                zoneCenters.Clear();
-                dashFrom = dashTo = null;
-                stuckAt = null;
+                ClearZones();
+                if (grabbed != null)
+                    ReleaseGrab(null);
                 lureAt = null;
                 eatLure = null;
                 Location.playSound("crit");
@@ -299,11 +384,20 @@ internal sealed class BossController
     private void AimZones(AttackDef attack, Farmer target, bool keepSpread)
     {
         Point center = target.TilePoint;
+        if (attack.Zone.Away > 0 && !keepSpread)
+        {
+            double a = random.NextDouble() * Math.PI * 2;
+            center = new Point(center.X + (int)Math.Round(Math.Cos(a) * attack.Zone.Away), center.Y + (int)Math.Round(Math.Sin(a) * attack.Zone.Away));
+            Vector2 c = Clamp(new Vector2(center.X, center.Y) * Tile);
+            center = new Point((int)(c.X / Tile), (int)(c.Y / Tile));
+        }
         if (!keepSpread || zoneCenters.Count == 0)
         {
             zoneCenters.Clear();
             zoneCenters.Add(center);
-            for (int i = 1; i < attack.Zone.Count; i++)
+            // Rays lose one per broken part; copies (bursts) do too, down to one.
+            int count = attack.Zone.Shape == Core.Zones.ZoneShape.Rays ? attack.Zone.Count : Math.Max(1, attack.Zone.Count - Fewer(attack));
+            for (int i = 1; i < count; i++)
                 zoneCenters.Add(new Point(
                     center.X + random.Next(-attack.Zone.Spread, attack.Zone.Spread + 1),
                     center.Y + random.Next(-attack.Zone.Spread, attack.Zone.Spread + 1)));
@@ -330,7 +424,7 @@ internal sealed class BossController
     /// <summary>The tile a self-centred zone starts from: the boss, or the member doing the attack.</summary>
     private Point SelfTile()
     {
-        Point t = TileOf(BossRenderer.Ground(Monster) - new Vector2(0, 8));
+        Point t = Monster.TilePoint;
         if (lead != null)
             t.X += (int)Math.Round(lead.Offset);
         return t;
@@ -357,6 +451,11 @@ internal sealed class BossController
 
     private void Strike(AttackDef attack)
     {
+        if (attack.Gaze)
+        {
+            GazeStrike(attack);
+            return;
+        }
         var tiles = ZoneTiles(attack).ToList();
         // A charge stops at the first tree in its lane: hiding behind the tree is safe.
         stuckAt = attack.Dash && Def.World != null && zoneCenters.Count > 0 && !Parts.GroupBroken("antlers") ? FirstObstacle(attack) : null;
@@ -366,15 +465,20 @@ internal sealed class BossController
             tiles.RemoveAll(t => Along(t) >= stop);
         }
         if (!attack.Dash && Art is { } art && art.Attacks.TryGetValue(attack.Id, out var attackArt) && attackArt.Impact != null)
+        {
+            float turn = attackArt.ImpactTurns ? (float)(Core.Zones.ZoneDef.DirAngle(zoneDir) * Math.PI / 180) : 0;
+            if (attack.MoveToZone)
+                arts.Broadcast(Location, art, attackArt.Impact, BossRenderer.Ground(Monster)); // where it was
             foreach (var c in zoneCenters)
-                arts.Broadcast(Location, art, attackArt.Impact, new Vector2(c.X * Tile + 32, c.Y * Tile + 48));
+                arts.Broadcast(Location, art, attackArt.Impact, new Vector2(c.X * Tile + 32, c.Y * Tile + 48), rotation: turn);
+        }
         bool hasArt = Art != null;
 
-        if (attack.Zone.Tracks && zoneCenters.Count > 0)
+        if ((attack.Zone.Tracks || attack.MoveToZone) && zoneCenters.Count > 0)
         {
-            // Belly-flop lands on the locked spot.
-            Monster.Position = new Vector2(zoneCenters[0].X * Tile, zoneCenters[0].Y * Tile);
-            Location.playSound("slimedead");
+            // Belly-flop lands on the locked spot; a dive surfaces there; a blink reappears there.
+            Monster.Position = Clamp(new Vector2(zoneCenters[0].X * Tile, zoneCenters[0].Y * Tile));
+            Location.playSound(attack.Dive ? "waterSlosh" : attack.MoveToZone ? "wand" : "slimedead");
             if (!hasArt)
                 Game1.Multiplayer.broadcastSprites(Location, new TemporaryAnimatedSprite(44, Monster.Position, Color.SaddleBrown, 10) { interval = 60f });
         }
@@ -396,7 +500,9 @@ internal sealed class BossController
                 continue;
             if (damage > 0)
                 f.takeDamage(damage, false, Monster);
-            if (attack.Knockback > 0 || damage <= 0)
+            if (attack.Grab && grabbed == null)
+                StartGrab(f, attack);
+            else if (attack.Knockback > 0 || damage <= 0)
                 PushAway(f, attack.Knockback > 0 ? attack.Knockback : 12);
             if (slows)
                 PlayerEffects.Slow(f, attack.SlowMs);
@@ -447,6 +553,9 @@ internal sealed class BossController
             dashTo = Clamp(Monster.Position + new Vector2(dx, dy) * length * Tile);
             lastTrailTile = -1;
         }
+
+        if (attack.Decoys > 0)
+            SpawnDecoys(attack);
 
         if (attack.SummonAdds > 0 && (attack.SummonNeedsPart == null || !Parts.IsBroken(attack.SummonNeedsPart)) && adds.Count < 3)
             SpawnAdds(attack.SummonAdds);
@@ -653,7 +762,9 @@ internal sealed class BossController
                 if (Art is { EatEffect: { } crunch } art)
                 {
                     var (dx, dy) = Dir(zoneDir);
-                    arts.Broadcast(Location, art, crunch, ground + new Vector2(dx * 1.5f, dy * 0.5f) * Tile);
+                    arts.Broadcast(Location, art, crunch, lure.Walk ? ground + new Vector2(dx * 1.5f, dy * 0.5f) * Tile : spot);
+                    if (!lure.Walk)
+                        nextCrunch = clockMs + (art.Strips.TryGetValue(crunch, out var st) ? Math.Max(400, st.DurationMs) : 700);
                 }
             }
             return;
@@ -671,7 +782,7 @@ internal sealed class BossController
         Vector2 toward = at - BossRenderer.Ground(Monster);
         Monster.FacingDirection = zoneDir = Math.Abs(toward.X) > Math.Abs(toward.Y) ? (toward.X > 0 ? 1 : 3) : (toward.Y > 0 ? 2 : 0);
         Location.playSound("cow");
-        Game1.addHUDMessage(new HUDMessage($"{ShortName} smells something tasty...") { noIcon = true });
+        Game1.addHUDMessage(new HUDMessage(string.Format(lure.Message, ShortName)) { noIcon = true });
     }
 
     private bool FindLure(Core.Bosses.LureDef lure, out Vector2 at, out Action consume)
@@ -708,6 +819,260 @@ internal sealed class BossController
         return false;
     }
 
+    /// <summary>Drops the zones, the safe tiles and whatever marked them (rocks, safe rings).</summary>
+    private void ClearZones()
+    {
+        zoneCenters.Clear();
+        dashFrom = dashTo = null;
+        stuckAt = null;
+        zoneSkip.Clear();
+        if (marks.RemoveAll(m => m.Kind is "rock" or "rock-v" or "safe") > 0)
+            marksDirty = true;
+    }
+
+    /// <summary>Tiles across the boss's facing, from the zone centre (left/right of the lane).</summary>
+    private int Across(Point t)
+    {
+        Point from = zoneCenters.Count > 0 ? zoneCenters[0] : Monster.TilePoint;
+        return zoneDir is 0 or 2 ? t.X - from.X : t.Y - from.Y;
+    }
+
+    /// <summary>The gaze beam's rocks: each blocks two columns of the lane, and everything behind it is safe.</summary>
+    private void RaiseRocks(AttackDef attack)
+    {
+        if (zoneCenters.Count == 0)
+            return;
+        var all = attack.Zone.Tiles(zoneDir).Select(o => new Point(zoneCenters[0].X + o.X, zoneCenters[0].Y + o.Y)).ToList();
+        int length = Math.Max(4, attack.Zone.Length + attack.Zone.Offset);
+        int half = attack.Zone.Width / 2;
+        var (dx, dy) = Dir(zoneDir);
+        for (int i = 0; i < attack.Rocks; i++)
+        {
+            int along = 3 + i * Math.Max(1, (length - 4) / attack.Rocks) + random.Next(2);
+            int a = random.Next(-half, Math.Max(-half, half - 1) + 1);
+            // The corner tile with the lower across value: rocks sit between two columns.
+            Point corner = zoneDir is 0 or 2
+                ? new Point(zoneCenters[0].X + a, zoneCenters[0].Y + dy * along)
+                : new Point(zoneCenters[0].X + dx * along, zoneCenters[0].Y + a);
+            marks.Add((zoneDir is 0 or 2 ? "rock" : "rock-v", corner, 0));
+            foreach (var t in all)
+                if (Along(t) >= along && Across(t) >= a && Across(t) <= a + 1)
+                    zoneSkip.Add(t);
+        }
+        marksDirty = true;
+        Location.playSound("boulderBreak");
+    }
+
+    /// <summary>The pull's safe rings: a tile and its four neighbours, spread round the boss.</summary>
+    private void PlaceSafeSpots(AttackDef attack)
+    {
+        Point c = Monster.TilePoint;
+        double start = random.NextDouble() * Math.PI * 2;
+        int r = Math.Max(2, attack.Zone.Radius - 2);
+        for (int i = 0; i < attack.SafeSpots; i++)
+        {
+            double a = start + i * Math.PI * 2 / attack.SafeSpots;
+            var spot = new Point(c.X + (int)Math.Round(Math.Cos(a) * r), c.Y + (int)Math.Round(Math.Sin(a) * r));
+            marks.Add(("safe", spot, 0));
+            foreach (var (ox, oy) in new[] { (0, 0), (1, 0), (-1, 0), (0, 1), (0, -1) })
+                zoneSkip.Add(new Point(spot.X + ox, spot.Y + oy));
+        }
+        marksDirty = true;
+    }
+
+    /// <summary>The pull: everyone near drifts toward the boss over the hold, unless they're in a safe ring.</summary>
+    private void StartPull(AttackDef attack)
+    {
+        int ms = AttackTimeline.StartOf(attack, Beat.Strike, Brain.HoldScale) - AttackTimeline.StartOf(attack, Beat.Hold, Brain.HoldScale);
+        Vector2 to = BossRenderer.Ground(Monster);
+        float range = (attack.Zone.Radius + 3) * Tile;
+        foreach (Farmer f in Location.farmers)
+            if (Vector2.Distance(f.getStandingPosition(), to) <= range)
+                PlayerEffects.Pull(f, to, ms, (float)attack.Pull, zoneSkip);
+    }
+
+    /// <summary>The stare: anyone in range looking at the eyes (or, from behind, at the copy) is frozen.</summary>
+    private void GazeStrike(AttackDef attack)
+    {
+        Location.playSound("crystal", null, attack.GazeFromBehind ? 2000 : 1500);
+        var tiles = ZoneTiles(attack).ToHashSet();
+        Vector2 eyes = BossRenderer.Ground(Monster) + new Vector2(0, -32);
+        foreach (Farmer f in Location.farmers)
+        {
+            if (!tiles.Contains(f.TilePoint))
+                continue;
+            Vector2 me = f.getStandingPosition();
+            Vector2 from = attack.GazeFromBehind ? GhostSpot(me, eyes) : eyes;
+            Vector2 to = from - me;
+            if (to.LengthSquared() < 1)
+                continue;
+            to.Normalize();
+            var (fx, fy) = Dir(f.FacingDirection);
+            if (fx * to.X + fy * to.Y <= 0.3f)
+                continue; // looking away: fine
+            PlayerEffects.Freeze(f, attack.FreezeMs);
+            if (Art is { Stared: { } stared } art)
+                for (int i = 0; i < 3; i++)
+                    arts.Broadcast(Location, art, stared, me + new Vector2(0, -112 - i * 4));
+            if (f.IsLocalPlayer)
+                Game1.addHUDMessage(new HUDMessage("You looked! It looked back.") { noIcon = true });
+        }
+    }
+
+    /// <summary>Where the copy floats for a stare from behind: three tiles behind the player, away from the boss.</summary>
+    public static Vector2 GhostSpot(Vector2 player, Vector2 boss)
+    {
+        Vector2 away = player - boss;
+        if (away.LengthSquared() < 1)
+            away = new Vector2(0, 1);
+        away.Normalize();
+        return player + away * 3 * Tile;
+    }
+
+    private void StartGrab(Farmer f, AttackDef attack)
+    {
+        grabbed = f;
+        grabHits = 0;
+        grabUntil = clockMs + attack.GrabMs;
+        grabAt = f.Position;
+        PlayerEffects.Grab(f, attack.GrabMs);
+        Location.playSound("slimeHit");
+        if (Location.farmers.Count > 1)
+            Game1.addHUDMessage(new HUDMessage($"{f.Name} is grabbed! Hit {ShortName} to free them.") { noIcon = true });
+    }
+
+    private void UpdateGrab()
+    {
+        if (grabbed is not { } f)
+            return;
+        if (!Location.farmers.Contains(f) || clockMs >= grabUntil || Brain.Current?.Grab != true)
+            ReleaseGrab(null);
+        else if (PlayerEffects.TakeWriggled(f))
+            ReleaseGrab(f);
+    }
+
+    private void ReleaseGrab(Farmer? freedBy)
+    {
+        if (grabbed is not { } f)
+            return;
+        grabbed = null;
+        PlayerEffects.Release(f);
+        if (Art is { GrabFree: { } free } art)
+            arts.Broadcast(Location, art, free, f.getStandingPosition() + new Vector2(0, 16));
+        if (freedBy != null)
+        {
+            Location.playSound("slosh");
+            if (freedBy != f)
+                Game1.addHUDMessage(new HUDMessage($"{freedBy.Name} freed {f.Name}!") { noIcon = true });
+        }
+        Write(force: true);
+    }
+
+    /// <summary>Reflections: the boss blinks to one of three spots round the target and copies fill the other two.</summary>
+    private void SpawnDecoys(AttackDef attack)
+    {
+        RemoveDecoys();
+        Farmer? target = NearestFarmer(out _);
+        Vector2 around = target?.getStandingPosition() ?? Monster.getStandingPosition();
+        double start = random.NextDouble() * Math.PI * 2;
+        int count = attack.Decoys + 1;
+        var spots = Enumerable.Range(0, count)
+            .Select(i => Clamp(around + new Vector2((float)Math.Cos(start + i * Math.PI * 2 / count), (float)Math.Sin(start + i * Math.PI * 2 / count)) * 4.5f * Tile - new Vector2(32, 32)))
+            .ToList();
+        int real = random.Next(count);
+        if (Art is { DecoyPop: { } pop } art)
+            arts.Broadcast(Location, art, pop, BossRenderer.Ground(Monster));
+        Monster.Position = spots[real];
+        for (int i = 0; i < count; i++)
+        {
+            if (i == real)
+                continue;
+            var copy = new GreenSlime(spots[i], ParseTint(Def.Tint))
+            {
+                Health = 1,
+                MaxHealth = 1,
+                DamageToFarmer = 0,
+                ExperienceGained = 0,
+                Scale = Monster.Scale,
+                FacingDirection = Monster.FacingDirection,
+            };
+            copy.objectsToDrop.Clear();
+            copy.modData[Ids.KeyDecoyOf] = Def.Id;
+            copy.modData[Ids.KeyPhase] = Brain.Phase.ToString();
+            copy.modData[Ids.KeyBroken] = Parts.BrokenList;
+            Patches.HitBoxPatch.Ensure(copy, Def);
+            Location.characters.Add(copy);
+            decoys.Add(copy);
+        }
+        decoysUntil = clockMs + 12000;
+        Location.playSound("wand");
+    }
+
+    /// <summary>Copies pop when hit, and fade after a while.</summary>
+    private void UpdateDecoys()
+    {
+        if (decoys.Count == 0)
+            return;
+        bool expired = clockMs >= decoysUntil;
+        for (int i = decoys.Count - 1; i >= 0; i--)
+        {
+            var d = decoys[i];
+            bool gone = d.Health <= 0 || !Location.characters.Contains(d);
+            if (!gone && !expired)
+                continue;
+            decoys.RemoveAt(i);
+            Location.characters.Remove(d);
+            if (Art is { DecoyPop: { } pop } art)
+                arts.Broadcast(Location, art, pop, BossRenderer.Ground(d));
+            if (gone)
+                Location.playSound("fishSlap");
+        }
+    }
+
+    private void RemoveDecoys()
+    {
+        foreach (var d in decoys)
+            Location.characters.Remove(d);
+        decoys.Clear();
+    }
+
+    /// <summary>The tide: announced ahead, stranded on the sand at low tide, out of reach at high tide.</summary>
+    private void UpdateTide(int elapsedMs)
+    {
+        if (tide == null || Brain.State is BossState.Asleep or BossState.Waking or BossState.Dead)
+            return;
+        var tideDef = Def.Tide!;
+        switch (tide.Step(elapsedMs, Brain.Phase))
+        {
+            case TideEvent.WarnLow:
+                Location.playSound("waterSlosh");
+                Game1.addHUDMessage(new HUDMessage("The tide is going out...") { noIcon = true });
+                break;
+            case TideEvent.WarnHigh:
+                Location.playSound("waterSlosh");
+                Game1.addHUDMessage(new HUDMessage("The tide is coming in...") { noIcon = true });
+                break;
+            case TideEvent.Low:
+                Brain.Conditions.Remove("high-tide");
+                Brain.Conditions.Add("low-tide");
+                Location.playSound("dropItemInWater");
+                if (Brain.State is BossState.Idle or BossState.Attacking && Brain.Hold(Holds.Stranded, TideClock.ForPhase(tideDef.StrandMs, Brain.Phase, 2500), tideDef.StrandDamageTaken))
+                {
+                    ClearZones();
+                    if (grabbed != null)
+                        ReleaseGrab(null);
+                    Game1.addHUDMessage(new HUDMessage($"Low tide! {ShortName} is stranded on the sand.") { noIcon = true });
+                }
+                break;
+            case TideEvent.High:
+                Brain.Conditions.Remove("low-tide");
+                Brain.Conditions.Add("high-tide");
+                Location.playSound("waterSlosh");
+                Game1.addHUDMessage(new HUDMessage($"High tide! Only {ShortName}'s tentacles reach the shore.") { noIcon = true });
+                break;
+        }
+    }
+
     /// <summary>Keeps a boss with an arena within reach of where it spawned.</summary>
     private Vector2 Clamp(Vector2 position)
     {
@@ -720,11 +1085,19 @@ internal sealed class BossController
 
     private IEnumerable<Point> ZoneTiles(AttackDef attack)
     {
-        var offsets = attack.Zone.Tiles(zoneDir);
+        var offsets = attack.Zone.Tiles(zoneDir, Fewer(attack));
         foreach (var c in zoneCenters)
             foreach (var (x, y) in offsets)
-                yield return new Point(c.X + x, c.Y + y);
+            {
+                var t = new Point(c.X + x, c.Y + y);
+                if (!zoneSkip.Contains(t))
+                    yield return t;
+            }
     }
+
+    /// <summary>Rays lost to broken parts (one line per open eye).</summary>
+    private int Fewer(AttackDef attack)
+        => attack.FewerWith == null ? 0 : Parts.Parts.Count(p => string.Equals(p.Group, attack.FewerWith, StringComparison.OrdinalIgnoreCase) && Parts.IsBroken(p.Id));
 
     private void PushAway(Farmer f, int strength)
     {
@@ -741,8 +1114,8 @@ internal sealed class BossController
             var add = new GreenSlime(Monster.Position + new Vector2(random.Next(-96, 97), random.Next(-96, 97)), ParseTint(Def.Tint))
             {
                 Scale = 0.7f,
-                Health = 24,
-                MaxHealth = 24,
+                Health = Def.AddHealth,
+                MaxHealth = Def.AddHealth,
             };
             add.modData[Ids.KeyAddOf] = Def.Id;
             add.setTrajectory(random.Next(-10, 11), random.Next(-10, 11));
@@ -870,6 +1243,12 @@ internal sealed class BossController
         data[Ids.KeyHeld] = Brain.State == BossState.Held ? Brain.HeldKind : "";
         data[Ids.KeyLead] = lead?.Id ?? "";
         data[Ids.KeyHeldMs] = Brain.HeldMs.ToString();
+        if (tide != null)
+            data[Ids.KeyTide] = FormattableString.Invariant($"{(tide.IsLow ? "low" : "high")},{(tide.Warning ? "warn" : "")},{(int)(tide.Progress(Brain.Phase) * 100)},{(int)(home.X / Tile)},{(int)(home.Y / Tile)}");
+        data[Ids.KeyZoneSkip] = string.Join(";", zoneSkip.Select(t => $"{t.X},{t.Y}"));
+        data[Ids.KeyGrab] = grabbed?.UniqueMultiplayerID.ToString() ?? "";
+        data[Ids.KeyRider] = riderId != 0 ? riderId.ToString() : "";
+        data[Ids.KeyFlinchPart] = flinchPart;
         if (marksDirty || force)
         {
             marksDirty = false;

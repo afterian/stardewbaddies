@@ -1,0 +1,1126 @@
+{
+  "boss": "tidebeast",
+  "brief_commit": "f8ad9e3392c4d47e87ad62c857552e5d92b470ba",
+  "runtime_note": "The staged artwork does not implement boss encounters. Use the adjacent body/part/FX metadata for wiring.",
+  "assets": {
+    "tidebeast-graze.png": {
+      "row": "19.1",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-graze.png",
+      "sha256": "5b51ec8701c140dc772b67ff2cfd47d88d963f38a6d928b72df2e849a0690f9e"
+    },
+    "tidebeast-graze-side.png": {
+      "row": "19.1",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-graze-side.png",
+      "sha256": "63668f01feb09b01e95f58fa6f97f83970596906f88c0f53723c941f5d506842"
+    },
+    "tidebeast-startled.png": {
+      "row": "19.2",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "body/tidebeast-startled.png",
+      "sha256": "613f8ab26828e3de801adeee4b2e2f6d4456d5da5121a5d84a932a891406859e"
+    },
+    "tidebeast-idle.png": {
+      "row": "19.3",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-idle.png",
+      "sha256": "1f81bf873bbafaeb25d4500dfa644f39fd39ea2bb72918403995ad1b5e11a937"
+    },
+    "tidebeast-idle-side.png": {
+      "row": "19.3",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-idle-side.png",
+      "sha256": "327791775c77db5cf92876a37f28e44a4a1df481a2ab7e041fa48feba4b87e31"
+    },
+    "tidebeast-walk.png": {
+      "row": "19.4",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/tidebeast-walk.png",
+      "sha256": "104d324dc35601cef3fc94bf4b437239cb4e0aec7316b5a1ccfdbd36858d8c84"
+    },
+    "tidebeast-walk-side.png": {
+      "row": "19.4",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/tidebeast-walk-side.png",
+      "sha256": "a6d2e34df8effc50ccf44d51f7975abf656c66bae136b311f460232ff6fc3b05"
+    },
+    "tidebeast-hurt.png": {
+      "row": "19.5",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-hurt.png",
+      "sha256": "ce275d38f9fc3073d4f077278da76c48aaf730d74e914a6ef2072fd2af28e90f"
+    },
+    "tidebeast-flinch.png": {
+      "row": "19.6",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-flinch.png",
+      "sha256": "d39ad9072000115e6e32bc298bddaeadcf3f300b7005196a06c7d9e22eae8198"
+    },
+    "tidebeast-stagger.png": {
+      "row": "19.7",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-stagger.png",
+      "sha256": "5d9c09379758f60b123a4c6b166e37ad5c4d6e146c370357d5cd24e38c610e3b"
+    },
+    "tidebeast-phase-roar.png": {
+      "row": "19.8",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/tidebeast-phase-roar.png",
+      "sha256": "83692f65f27b1f4defc28828eb83367b7f45e959bf5d9bc45a3b349a747cf852"
+    },
+    "tidebeast-relocate.png": {
+      "row": "19.9",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/tidebeast-relocate.png",
+      "sha256": "5345fd8b96cc64d92a178c65366c296886008bf6510f7345969f4ac868974272"
+    },
+    "tidebeast-death.png": {
+      "row": "19.10",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 8,
+      "layout": "horizontal",
+      "file": "body/tidebeast-death.png",
+      "sha256": "fccbc0dbc7945d9256d4c1fb89eefca96e7c550ee7ae9dae13f9bae9c85843d8"
+    },
+    "tidebeast-enraged-idle.png": {
+      "row": "19.11",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-enraged-idle.png",
+      "sha256": "9156f4ebb5639b22dfc9a9e13afc93f045b3e664d6b0befb240e3ffc85393592"
+    },
+    "tidebeast-enraged-idle-side.png": {
+      "row": "19.11",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-enraged-idle-side.png",
+      "sha256": "007c490a1dc43f141b1cf90969835b70dfb15dce3490d79a05e271afaf0e734d"
+    },
+    "tidebeast-enraged-walk.png": {
+      "row": "19.12",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/tidebeast-enraged-walk.png",
+      "sha256": "18a8cb45230c6d44a5122f9d7455fed119471a5ad90088c1155ea6ca3bf9db23"
+    },
+    "tidebeast-enraged-walk-side.png": {
+      "row": "19.12",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/tidebeast-enraged-walk-side.png",
+      "sha256": "3b026f5d89f7551e669a9ba5b5ee23fb4839aa169cd9f0eb2e84bb7f4285bf0a"
+    },
+    "tidebeast-exhausted-idle.png": {
+      "row": "19.13",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-exhausted-idle.png",
+      "sha256": "d811385ac655f75ed9d11b5a614806a28af32ba9ab9833ae2064853681cbc527"
+    },
+    "tidebeast-exhausted-idle-side.png": {
+      "row": "19.13",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-exhausted-idle-side.png",
+      "sha256": "c3810095d12d45b5cb08efe10f7afdc72c2dce00b5911c22dbfb3a9f977eaf7d"
+    },
+    "tidebeast-exhausted-walk.png": {
+      "row": "19.14",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/tidebeast-exhausted-walk.png",
+      "sha256": "5617cf2a0188de4ea80c871bd58b39d6fbc13ee2a96161fa7fe0a9ebe64e8bfb"
+    },
+    "tidebeast-exhausted-walk-side.png": {
+      "row": "19.14",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "body/tidebeast-exhausted-walk-side.png",
+      "sha256": "d7ed4d8c667c1bafdfc0bc5579e4e1d396d95b38f4eb39087aa91d95c6d0903e"
+    },
+    "tidebeast-tentacle-burst-windup.png": {
+      "row": "19.15",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-burst-windup.png",
+      "sha256": "0fdbc2ce5e3cc0c6b5a2d89a03e40d69f0a9e9fa596d3b8db4d7339d61e1e25c"
+    },
+    "tidebeast-tentacle-burst-windup-side.png": {
+      "row": "19.15",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-burst-windup-side.png",
+      "sha256": "b1c83c28f73d1e80692df2343f5b6bb4ff0b2fa42288f00e4280af1a3eba1b82"
+    },
+    "tidebeast-tentacle-burst-hold.png": {
+      "row": "19.16",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-burst-hold.png",
+      "sha256": "0ff5b7a0c32dddaba3e184f568d02b12eafb6f3d1d818e569ea0cdfc2bcf8d0b"
+    },
+    "tidebeast-tentacle-burst-hold-side.png": {
+      "row": "19.16",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-burst-hold-side.png",
+      "sha256": "c1289d83e7fa39c7e5636cace9a9ca5e69f3375921a30b0c2f99832a93535593"
+    },
+    "tidebeast-tentacle-burst-strike.png": {
+      "row": "19.17",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-burst-strike.png",
+      "sha256": "567b1e06704277b70b0bfa7216186b4b06a49f3d1a636031caa2ce7c2425b2f0"
+    },
+    "tidebeast-tentacle-burst-strike-side.png": {
+      "row": "19.17",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-burst-strike-side.png",
+      "sha256": "fc83afc0c6f1a834fb66f9860f7dd175cabe358abbb5ae013945a61b487be89f"
+    },
+    "tidebeast-tentacle-burst.png": {
+      "row": "19.18",
+      "cell": [
+        16,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-tentacle-burst.png",
+      "sha256": "2a6bfce6eef9addab7bfadd8b3ae80db15519eed20358451986f89d244b9f640"
+    },
+    "tidebeast-sand-spray.png": {
+      "row": "19.19",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-sand-spray.png",
+      "sha256": "cdb4167e9702482d56453723117126a2c3a33b75b9b836ae96e202a7489281d8"
+    },
+    "tidebeast-gaze-beam-windup.png": {
+      "row": "19.20",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-gaze-beam-windup.png",
+      "sha256": "445776c3a6a8a89d7c532dbac9fb617581fe91ac9016bfcd130de133c52395dd"
+    },
+    "tidebeast-gaze-beam-windup-side.png": {
+      "row": "19.20",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-gaze-beam-windup-side.png",
+      "sha256": "8f3932282481b4fa8bee2c285cad50dadbd3db3ffacdfb493d515971dc4ca28d"
+    },
+    "tidebeast-gaze-beam-hold.png": {
+      "row": "19.21",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-gaze-beam-hold.png",
+      "sha256": "60eb65be331fea5f4069f9ff7fffd9e99dffb06df18020bdeee19d653ec17c88"
+    },
+    "tidebeast-gaze-beam-hold-side.png": {
+      "row": "19.21",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-gaze-beam-hold-side.png",
+      "sha256": "679f9781a06c676ad22f45af39f2e38a774a2fe8eee4e1f97c46db723cd88530"
+    },
+    "tidebeast-gaze-beam-strike.png": {
+      "row": "19.22",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-gaze-beam-strike.png",
+      "sha256": "2be8ffbce8662fc2602f957555a5d8d36e10601954624595fc1d23ffc2c2ea6c"
+    },
+    "tidebeast-gaze-beam-strike-side.png": {
+      "row": "19.22",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-gaze-beam-strike-side.png",
+      "sha256": "4dfbc4e6875580878f0320578f3fb77e11449ed377eb2c17529546318d28fa7b"
+    },
+    "tidebeast-gaze-beam.png": {
+      "row": "19.23",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-gaze-beam.png",
+      "sha256": "9afd6a07da3316575a05f2f4db263a6e573a0d0a07691e59dcffe31c028f0447"
+    },
+    "tidebeast-rock.png": {
+      "row": "19.24",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-rock.png",
+      "sha256": "7c95dd7d984197ae4ecd8eb1582205e8ff0b6cf035ff92ec6a6479a43c95327a"
+    },
+    "tidebeast-ink-ring-windup.png": {
+      "row": "19.25",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-ring-windup.png",
+      "sha256": "3f7ebf5d8206a8480962d25a078234305ad04d2307dca6781b4a2b7391e34d6b"
+    },
+    "tidebeast-ink-ring-windup-side.png": {
+      "row": "19.25",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-ring-windup-side.png",
+      "sha256": "3342ea76d8425ccb6e038a35287a11fa0b2e46dfcf5aab4b7599a2d45dcaae1f"
+    },
+    "tidebeast-ink-ring-hold.png": {
+      "row": "19.26",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-ring-hold.png",
+      "sha256": "3e0648ceabba7628e433117d1aca95e00e96ecb61013d2f561d3b8113d0399c8"
+    },
+    "tidebeast-ink-ring-hold-side.png": {
+      "row": "19.26",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-ring-hold-side.png",
+      "sha256": "1fc63cecade50ef9e32bdbd833facae3049529e8a2bfcfd57193f806ea7c34c0"
+    },
+    "tidebeast-ink-ring-strike.png": {
+      "row": "19.27",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-ring-strike.png",
+      "sha256": "640c2b047ae58a06cc2d118ed498d405cc247ca1694203b7513fee6d2ca3a7d6"
+    },
+    "tidebeast-ink-ring-strike-side.png": {
+      "row": "19.27",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-ring-strike-side.png",
+      "sha256": "d9ab53fc44f577f6fc7da47df7ed3ee064a8dcaaa893f81966f5a0aa4e0ac49b"
+    },
+    "tidebeast-ink-ring.png": {
+      "row": "19.28",
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-ink-ring.png",
+      "sha256": "4a7a770b7a04d8db1a4f15cbd5df049c2e4c40197cc3c1d7fc009a5ab969eeb6"
+    },
+    "tidebeast-dive-windup.png": {
+      "row": "19.29",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-dive-windup.png",
+      "sha256": "8ecf9936737d73db09c083f2a06a5c2b361ad29922ee983e16ac4c75d8b3836e"
+    },
+    "tidebeast-dive-windup-side.png": {
+      "row": "19.29",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-dive-windup-side.png",
+      "sha256": "72b0e04723212c839d32441ddc1f524eb6d44eb5d6b431fae1868b8c5d637236"
+    },
+    "tidebeast-dive-hold.png": {
+      "row": "19.30",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-dive-hold.png",
+      "sha256": "668b81ead43749d587ba7148f53b7677fcd233bb4a0e293005c923c9fb462c89",
+      "intentional_submerged_cels": [
+        0,
+        1
+      ]
+    },
+    "tidebeast-dive-hold-side.png": {
+      "row": "19.30",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-dive-hold-side.png",
+      "sha256": "668b81ead43749d587ba7148f53b7677fcd233bb4a0e293005c923c9fb462c89",
+      "intentional_submerged_cels": [
+        0,
+        1
+      ]
+    },
+    "tidebeast-dive-strike.png": {
+      "row": "19.31",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-dive-strike.png",
+      "sha256": "2d6c6419146b0248a5d487ae769b2f7fb4b80ec06abc46d360ce4b053bf93ad2"
+    },
+    "tidebeast-dive-strike-side.png": {
+      "row": "19.31",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-dive-strike-side.png",
+      "sha256": "787218fff9a86880b586a9b4aaba8385db2bd6a4e62f881d0873db1d512f676a"
+    },
+    "tidebeast-bubbles.png": {
+      "row": "19.32",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-bubbles.png",
+      "sha256": "3129a58304166a0fec424e106a525639b1efea14bb308b8943a731b0d664b8c3"
+    },
+    "tidebeast-splash.png": {
+      "row": "19.33",
+      "cell": [
+        64,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-splash.png",
+      "sha256": "42b12b1fd6d72ce48b9324bc5b8c4ad89e8b8b1f3a22cc68e86e05409aca9449"
+    },
+    "tidebeast-tentacle-sweep-windup.png": {
+      "row": "19.34",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-sweep-windup.png",
+      "sha256": "d94a55bc780bfac1150382b93fe6939c9fb8ae608582f524910e98a75f780f44"
+    },
+    "tidebeast-tentacle-sweep-windup-side.png": {
+      "row": "19.34",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-sweep-windup-side.png",
+      "sha256": "5179f66ab4b04a4205c7b68eeca9dc3fc4f14c3304dfafc390b18e0fff35df73"
+    },
+    "tidebeast-tentacle-sweep-hold.png": {
+      "row": "19.35",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-sweep-hold.png",
+      "sha256": "047d6c64ea3f39f1ba6f0bb8a05eff417743328d2d254851b67ea640f52c480a"
+    },
+    "tidebeast-tentacle-sweep-hold-side.png": {
+      "row": "19.35",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-sweep-hold-side.png",
+      "sha256": "a02099ee009dff51feaf924a33e0d0a8319d0de80853701c97c00234b273de47"
+    },
+    "tidebeast-tentacle-sweep-strike.png": {
+      "row": "19.36",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-sweep-strike.png",
+      "sha256": "67e7c883a006e304cff8574abb8a8f9f7e7127bc5dcfc5fd3bdbdca9ecdc33aa"
+    },
+    "tidebeast-tentacle-sweep-strike-side.png": {
+      "row": "19.36",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-tentacle-sweep-strike-side.png",
+      "sha256": "7ac30fd4beb5cb0157b9299207f6a850e995ff40feb27e262c1421591d02da52"
+    },
+    "tidebeast-tentacle-sweep.png": {
+      "row": "19.37",
+      "cell": [
+        48,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-tentacle-sweep.png",
+      "sha256": "242e82483c65cc7776b4c49db92a6c7d1a51f0eddb889b2f2f4b4bad9baeba4c"
+    },
+    "tidebeast-grab-windup.png": {
+      "row": "19.38",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-grab-windup.png",
+      "sha256": "8dc381a0785804eb8ae860ebbaf3b02b272cd486af31c819592b10662c9cd845"
+    },
+    "tidebeast-grab-windup-side.png": {
+      "row": "19.38",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-grab-windup-side.png",
+      "sha256": "68340976729beae2286de64f5f59310b2f08a8a31bf7e6dec390a34df0d5d3e0"
+    },
+    "tidebeast-grab-hold.png": {
+      "row": "19.39",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-grab-hold.png",
+      "sha256": "c8c8496ed524d9ddeaf64a181c7c801a666000d464b852b96a4ffed489163bfe"
+    },
+    "tidebeast-grab-hold-side.png": {
+      "row": "19.39",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-grab-hold-side.png",
+      "sha256": "55c04d626293ed1bc0f7795ca8aabcba59878d70a4feaf3e7d84796a36550345"
+    },
+    "tidebeast-grab-strike.png": {
+      "row": "19.40",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-grab-strike.png",
+      "sha256": "aa6dabffa1ccc1844b3671f1c9066bdbed6d5dd98e85a212853318ee6eef3ad1"
+    },
+    "tidebeast-grab-strike-side.png": {
+      "row": "19.40",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-grab-strike-side.png",
+      "sha256": "4058e42114c0455737d9b905b0a18fd25b36ff10cb873d776afa71002fd1dc96"
+    },
+    "tidebeast-grab.png": {
+      "row": "19.41",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-grab.png",
+      "sha256": "c7dd867062d7597d9c99b6f5c749ec4ee7450b5a1affdd6b32a42dbd5ac43133"
+    },
+    "tidebeast-grab-free.png": {
+      "row": "19.42",
+      "cell": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-grab-free.png",
+      "sha256": "386793d1cfa79295e9d4e4d885bdacc3d9487d2b7b010ca6a5ceb8fecf866aba"
+    },
+    "tidebeast-ink-wave-windup.png": {
+      "row": "19.43",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-wave-windup.png",
+      "sha256": "82ee55fff2c62b25bd2c960d96b3473d52ea917b764fdb9a0ff4bf91027b1306"
+    },
+    "tidebeast-ink-wave-windup-side.png": {
+      "row": "19.43",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-wave-windup-side.png",
+      "sha256": "4483b6bf6ee2d0c1b9bbe84afa87325a52cf07de85aede1bd032f35276006576"
+    },
+    "tidebeast-ink-wave-hold.png": {
+      "row": "19.44",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-wave-hold.png",
+      "sha256": "fbdc2710cbe20846bb4f269fb17b66d053a6e0b3f3f3911f0a62820b6ad4ccf8"
+    },
+    "tidebeast-ink-wave-hold-side.png": {
+      "row": "19.44",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-wave-hold-side.png",
+      "sha256": "8c7910f3d5a3ddd92f4de03b2111c68c781bf2e773897f77d1d5cfcbca5fe8e3"
+    },
+    "tidebeast-ink-wave-strike.png": {
+      "row": "19.45",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-wave-strike.png",
+      "sha256": "dfe3c65d67316d78febe29d0a75f02ac8744b0fc2673b8538de83ee605f72a73"
+    },
+    "tidebeast-ink-wave-strike-side.png": {
+      "row": "19.45",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "body/tidebeast-ink-wave-strike-side.png",
+      "sha256": "862b2b2b36863843ccd4b9508a781ec640a0d04d4d54ed635d0b3c99934c832d"
+    },
+    "tidebeast-ink-wave.png": {
+      "row": "19.46",
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-ink-wave.png",
+      "sha256": "1212e36485238b0d50449752720375fc7ae335eb31be941f9f253aa1c34a2318"
+    },
+    "tidebeast-tide-line.png": {
+      "row": "19.47",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-tide-line.png",
+      "sha256": "1bb48b4774410d883ba5a37063a0cf58662968f6d03005d3634b4e7d20473573"
+    },
+    "tidebeast-tide-shimmer.png": {
+      "row": "19.48",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-tide-shimmer.png",
+      "sha256": "34ce94833140e39c2680f24d1770dbf03a405a676996ea02997bb9f093008ba5"
+    },
+    "tidebeast-stranded.png": {
+      "row": "19.49",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-stranded.png",
+      "sha256": "4d210ec3c97a620dc85acdb96693e729ba4db5341bbf883c0eb1406cc3694b78"
+    },
+    "tidebeast-confused.png": {
+      "row": "19.50",
+      "cell": [
+        96,
+        64
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "body/tidebeast-confused.png",
+      "sha256": "a004e8e3b96f8d996f4f1ad3cd3dd894726cafff5cd585c357b5e964649e0c0b"
+    },
+    "tidebeast-fish-grab.png": {
+      "row": "19.51",
+      "cell": [
+        16,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-fish-grab.png",
+      "sha256": "b6e3fa8d0cdaa9143aad954d0bfdafad130f63034d04ccf0babb6d9ff4721990"
+    },
+    "sea-star-point.png": {
+      "row": "19.52",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/sea-star-point.png",
+      "sha256": "5fd74b2dd743abf3419b49a400091daa0397cef0738bec86eaffbd2fd42738ae"
+    },
+    "sea-star-free.png": {
+      "row": "19.53",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 6,
+      "layout": "horizontal",
+      "file": "parts/sea-star-free.png",
+      "sha256": "03f5571e94fa94c4627fade50982485766463a11b69e6acda1bfa00f9798942a"
+    },
+    "sea-star-head.png": {
+      "row": "19.54",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/sea-star-head.png",
+      "sha256": "b2a3b4d1eb48d1f4a976d2d450c33fb405e3327cbfbed746bd02108f12550802"
+    },
+    "tidebeast-tentacle.png": {
+      "row": "19.55",
+      "cell": [
+        16,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/tidebeast-tentacle.png",
+      "sha256": "82fbbbd5fb0b0db5eb74950a0d1efa101cdc30aa64e9f0d5f45bc9f8af247216"
+    },
+    "tidebeast-tentacle-broken.png": {
+      "row": "19.56",
+      "cell": [
+        16,
+        48
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/tidebeast-tentacle-broken.png",
+      "sha256": "b23bc97f6bfaab6233f6abd6ab38fe5003e5a4e8bacda068ac9a0fd622d1f954"
+    },
+    "tidebeast-big-eye.png": {
+      "row": "19.57",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/tidebeast-big-eye.png",
+      "sha256": "8ec6777ff737254ea951b10482ed0e047dabc782715dbc3af88b548ea8146c5e"
+    },
+    "tidebeast-big-eye-broken.png": {
+      "row": "19.58",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "parts/tidebeast-big-eye-broken.png",
+      "sha256": "35514ef1ff9338353a5cbea01951b9f87fa8cc8043a1502993cc226cd0516d17"
+    },
+    "tidebeast-part-break.png": {
+      "row": "19.59",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-part-break.png",
+      "sha256": "e472b1610bd4ca81e143521ffcb4bf0fb6530b9d2583f6087becdeb0dbf76d1a"
+    },
+    "tidebeast-eyeball-move.png": {
+      "row": "19.60",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-eyeball-move.png",
+      "sha256": "550b18478753b999c1c5e889620b25fa6cc09d8f5321c1ca3980d011c80beab0"
+    },
+    "tidebeast-eyeball-poof.png": {
+      "row": "19.61",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-eyeball-poof.png",
+      "sha256": "eabc8045d13dfea6f118d91189ca72de4048b988fd4beb17a536bf367b34491c"
+    },
+    "clue-wet-slime.png": {
+      "row": "19.62",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "layout": "horizontal",
+      "file": "fx/clue-wet-slime.png",
+      "sha256": "04287b16a8dcf39f4dc1e3bb7fcf7dfb1fa16854c76de1a7066fa05dc4f55779"
+    },
+    "clue-sea-star.png": {
+      "row": "19.63",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "fx/clue-sea-star.png",
+      "sha256": "9d594b3a4f1abeed9b2cbc4fc9905ca3d7330fa534b1c0a3eaf305fedae318ad"
+    },
+    "tidebeast-mood-fx-enraged.png": {
+      "row": "19.64",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-mood-fx-enraged.png",
+      "sha256": "3382402494f83997cea0609426cbbc51ba37386bcf096eef2745656da688f802"
+    },
+    "tidebeast-mood-fx-exhausted.png": {
+      "row": "19.64",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "layout": "horizontal",
+      "file": "fx/tidebeast-mood-fx-exhausted.png",
+      "sha256": "2d1cf613038ac2f09e0a76cdb3dbec713f24b766ce5304d57c568b4f4a3113f9"
+    },
+    "wanted-tidebeast.png": {
+      "row": "19.65",
+      "cell": [
+        64,
+        48
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/wanted-tidebeast.png",
+      "sha256": "08c51d18ec9fd4caffdfea6c607624f9a2c1388bc4c68ea23cefeea9ab5bc6c8"
+    },
+    "trophy-tidebeast.png": {
+      "row": "19.66",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/trophy-tidebeast.png",
+      "sha256": "01407858e548856142468f6da88e3feb6a0f8d523c6f330371d67ff48cecad71"
+    },
+    "part-tidebeast-tentacle.png": {
+      "row": "19.67",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/part-tidebeast-tentacle.png",
+      "sha256": "780767b88f431b5483a1c111caa12ca26dad79f21a72968d4ac08d501b23403b"
+    },
+    "part-tidebeast-lens.png": {
+      "row": "19.68",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/part-tidebeast-lens.png",
+      "sha256": "9341cbdba5e582d066b11c403d97a2a45995f0ff34c50fc06d15c65568feae51"
+    },
+    "weapon-abyssal-trident.png": {
+      "row": "19.69",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/weapon-abyssal-trident.png",
+      "sha256": "7e75cfdde29b315eb86422a0cae1563b0939af689be0411fdcb6c5050fbe0219"
+    },
+    "boots-tidewalker-boots.png": {
+      "row": "19.70",
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/boots-tidewalker-boots.png",
+      "sha256": "71128372d65a291b022fd6aad19370a5be40c61f6eec75132fc91924e1a696b4"
+    },
+    "hat-sea-star-hat.png": {
+      "row": "19.71",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "layout": "vertical",
+      "file": "rewards/hat-sea-star-hat.png",
+      "sha256": "3c82eefa780832c6ecf5d1629fdb0aba1ec18fefc49ff28931a714f74cf3f886"
+    },
+    "wall-trophy-tidebeast.png": {
+      "row": "19.72",
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "layout": "horizontal",
+      "file": "rewards/wall-trophy-tidebeast.png",
+      "sha256": "f156b8bc8d450787d785e19357be58097fb91557de55060ea1a93b3e2ae5a8dc"
+    }
+  }
+}

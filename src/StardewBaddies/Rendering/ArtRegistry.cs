@@ -60,6 +60,16 @@ internal sealed class ArtRegistry
 
     public Texture2D Texture(StripDef strip) => Game1.content.Load<Texture2D>(AssetName(strip));
 
+    /// <summary>A sprite from assets/sprites by file name (no ".png"), or null when the file isn't there.</summary>
+    public Texture2D? TryTexture(string file)
+    {
+        if (!sheetCache.TryGetValue(file, out bool exists))
+            sheetCache[file] = exists = File.Exists(SpritePath(file));
+        return exists ? Game1.content.Load<Texture2D>(AssetPrefix + file) : null;
+    }
+
+    private readonly Dictionary<string, bool> sheetCache = new();
+
     /// <summary>Draws one frame with its anchor at <paramref name="local"/> (screen position).</summary>
     public void DrawFrame(SpriteBatch b, StripDef strip, int frame, Vector2 local, float scale, Color color, bool flip, float depth, float rotation = 0, Vector2? stretch = null)
     {

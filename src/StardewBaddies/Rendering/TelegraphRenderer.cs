@@ -10,19 +10,26 @@ using StardewValley.Monsters;
 namespace StardewBaddies.Rendering;
 
 /// <summary>
-/// Draws danger zones on the floor, under characters. While a zone is tracking it shows a pulsing outline; once
-/// locked it fills from faint to solid until the strike. Until zone-danger.png exists the tiles are drawn as plain rectangles.
+/// Draws danger zones on the floor, under characters. While a zone is tracking it shows a pulsing dotted outline;
+/// once locked it fills from faint to solid until the strike. Borders come from the zone atlases in assets/sprites
+/// (16 tiles each, one per edge mask: N=1, E=2, S=4, W=8), drawn over a plain fill that shows the hold's progress.
+/// If an atlas is missing, plain coloured edges are drawn instead.
 /// </summary>
 internal sealed class TelegraphRenderer
 {
+    private const int Tile = 64;
+    private const int ArtTile = 16;
+
     private readonly BossRegistry registry;
+    private readonly ArtRegistry arts;
     private readonly Func<ModConfig> config;
 
     public bool Debug { get; set; }
 
-    public TelegraphRenderer(BossRegistry registry, Func<ModConfig> config)
+    public TelegraphRenderer(BossRegistry registry, ArtRegistry arts, Func<ModConfig> config)
     {
         this.registry = registry;
+        this.arts = arts;
         this.config = config;
     }
 
@@ -57,27 +64,46 @@ internal sealed class TelegraphRenderer
         var offsets = zone.Tiles(dir);
         var tiles = centers.SelectMany(c => offsets.Select(o => (c.X + o.X, c.Y + o.Y))).ToList();
         var masks = ZoneDef.EdgeMasks(tiles);
+        bool colorBlind = config().ColorBlindZones;
+
+        // Border atlas for the phase. Knockback-only zones (no damage) always use the warm double rail.
+        string atlasName = knockbackOnly ? "zone-knockback" : striking ? "zone-strike" : tracking ? "zone-tracking" : "zone-danger";
+        Texture2D? atlas = arts.TryTexture(atlasName);
+        Texture2D? hatch = colorBlind && !knockbackOnly ? arts.TryTexture("zone-accessible") : null;
 
         Color baseColor = knockbackOnly ? new Color(255, 230, 120)
-            : config().ColorBlindZones ? new Color(220, 0, 200) : new Color(255, 80, 40);
+            : colorBlind ? new Color(220, 0, 200) : new Color(255, 80, 40);
         float pulse = 0.5f + 0.5f * MathF.Sin((float)Game1.currentGameTime.TotalGameTime.TotalMilliseconds / 90f);
-        float fillAlpha = striking ? 0.75f : tracking ? 0.08f + 0.05f * pulse : 0.12f + 0.5f * (float)fill;
-        float edgeAlpha = tracking ? 0.45f + 0.35f * pulse : 0.9f;
-        int stripe = 0;
+        float fillAlpha = striking ? 0.6f : tracking ? 0.06f + 0.04f * pulse : 0.1f + 0.4f * (float)fill;
+        float edgeAlpha = tracking ? 0.55f + 0.45f * pulse : 1f;
 
         foreach (var (pos, mask) in masks)
         {
-            Vector2 local = Game1.GlobalToLocal(Game1.viewport, new Vector2(pos.X * 64, pos.Y * 64));
-            var rect = new Rectangle((int)local.X, (int)local.Y, 64, 64);
+            Vector2 local = Game1.GlobalToLocal(Game1.viewport, new Vector2(pos.X * Tile, pos.Y * Tile));
+            var rect = new Rectangle((int)local.X, (int)local.Y, Tile, Tile);
+
+            // Fill: shows how close the strike is.
             b.Draw(Game1.staminaRect, rect, null, baseColor * fillAlpha, 0, Vector2.Zero, SpriteEffects.None, 1E-05f);
-            if (config().ColorBlindZones && ((pos.X + pos.Y + stripe) & 1) == 0)
-                b.Draw(Game1.staminaRect, new Rectangle(rect.X, rect.Y + 24, 64, 16), null, Color.White * (fillAlpha * 0.6f), 0, Vector2.Zero, SpriteEffects.None, 1.1E-05f);
-            Color edge = baseColor * edgeAlpha;
-            const int w = 4;
-            if ((mask & 1) != 0) b.Draw(Game1.staminaRect, new Rectangle(rect.X, rect.Y, 64, w), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.2E-05f);
-            if ((mask & 2) != 0) b.Draw(Game1.staminaRect, new Rectangle(rect.Right - w, rect.Y, w, 64), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.2E-05f);
-            if ((mask & 4) != 0) b.Draw(Game1.staminaRect, new Rectangle(rect.X, rect.Bottom - w, 64, w), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.2E-05f);
-            if ((mask & 8) != 0) b.Draw(Game1.staminaRect, new Rectangle(rect.X, rect.Y, w, 64), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.2E-05f);
+
+            // Colour-blind mode: pink hatching under the phase border, so the zone reads without colour.
+            if (hatch != null)
+                b.Draw(hatch, rect, new Rectangle(mask * ArtTile, 0, ArtTile, ArtTile), Color.White * (tracking ? edgeAlpha : 0.9f), 0, Vector2.Zero, SpriteEffects.None, 1.1E-05f);
+            else if (colorBlind && ((pos.X + pos.Y) & 1) == 0)
+                b.Draw(Game1.staminaRect, new Rectangle(rect.X, rect.Y + 24, Tile, 16), null, Color.White * (fillAlpha * 0.6f), 0, Vector2.Zero, SpriteEffects.None, 1.1E-05f);
+
+            if (atlas != null)
+                b.Draw(atlas, rect, new Rectangle(mask * ArtTile, 0, ArtTile, ArtTile), Color.White * edgeAlpha, 0, Vector2.Zero, SpriteEffects.None, 1.2E-05f);
+            else
+                DrawPlainEdges(b, rect, mask, baseColor * edgeAlpha);
         }
+    }
+
+    private static void DrawPlainEdges(SpriteBatch b, Rectangle rect, int mask, Color edge)
+    {
+        const int w = 4;
+        if ((mask & 1) != 0) b.Draw(Game1.staminaRect, new Rectangle(rect.X, rect.Y, Tile, w), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.2E-05f);
+        if ((mask & 2) != 0) b.Draw(Game1.staminaRect, new Rectangle(rect.Right - w, rect.Y, w, Tile), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.2E-05f);
+        if ((mask & 4) != 0) b.Draw(Game1.staminaRect, new Rectangle(rect.X, rect.Bottom - w, Tile, w), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.2E-05f);
+        if ((mask & 8) != 0) b.Draw(Game1.staminaRect, new Rectangle(rect.X, rect.Y, w, Tile), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.2E-05f);
     }
 }

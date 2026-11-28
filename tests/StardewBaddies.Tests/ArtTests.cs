@@ -37,6 +37,19 @@ public class ArtTests
         }
     }
 
+    [Theory]
+    [InlineData("zone-tracking")]
+    [InlineData("zone-danger")]
+    [InlineData("zone-strike")]
+    [InlineData("zone-knockback")]
+    [InlineData("zone-accessible")]
+    public void Zone_atlas_has_one_16px_tile_per_edge_mask(string name)
+    {
+        string png = Path.Combine(Exports, name + ".png");
+        Assert.True(File.Exists(png), $"missing {png}");
+        Assert.Equal((16 * 16, 16), PngSize(png));
+    }
+
     [Fact]
     public void Looping_strip_wraps_at_authored_speed()
     {

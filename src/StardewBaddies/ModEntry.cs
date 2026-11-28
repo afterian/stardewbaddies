@@ -30,7 +30,7 @@ public sealed class ModEntry : Mod
         arts.Load(helper, Monitor, registry);
         manager = new BossManager(Monitor, () => config, registry, arts);
         var renderer = new BossRenderer(registry, arts);
-        var telegraphs = new TelegraphRenderer(registry, () => config);
+        var telegraphs = new TelegraphRenderer(registry, arts, () => config);
         bossBar = new BossBar(registry);
 
         SlimePatches.Apply(new Harmony(ModManifest.UniqueID), Monitor, manager, renderer, telegraphs);

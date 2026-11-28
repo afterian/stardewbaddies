@@ -15,6 +15,7 @@ Confirmed decisions log. Status and next steps are in `docs/HANDOFF.md`.
 - First build target: the framework plus one teaching boss on floor 10 (Mudmaw) (2026-11-28).
 - Technical (Proposed, 2026-11-28): bosses are tagged vanilla monsters driven by Harmony patches, host-authoritative, state synced through `modData`.
 - Mine bosses 20-120 (2026-11-28): multi-body bosses (Frozen Choir, Ember Twins) are one tagged monster drawn as several bodies with one shared health bar, so multiplayer sync and saves stay as simple as for one boss. Normal health 1500 (floor 20) to 8000 (floor 120).
+- Boss testing ground (2026-11-28): Baddies owns the boss rules and exposes test hooks through its mod API; Mod Master owns the trial runner and builds each boss's trials from its boss data, so a new boss file gets trials without new test code. Trials play at Normal difficulty, where the file's numbers are the real ones.
 
 ## Open
 

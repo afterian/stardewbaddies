@@ -37,21 +37,33 @@ internal sealed class HuntersKit
     {
         if (!Context.IsPlayerFree || !(e.Button.IsUseToolButton() || e.Button.IsActionButton()))
             return;
-        string? kind = Game1.player.ActiveObject?.QualifiedItemId switch
-        {
-            Ids.SnareItem => "snare",
-            Ids.LureItem => "lure",
-            _ => null,
-        };
-        if (kind == null)
+        if (KindInHand() == null)
             return;
         helper.Input.Suppress(e.Button);
+        TryUse();
+    }
 
+    private static string? KindInHand() => Game1.player.ActiveObject?.QualifiedItemId switch
+    {
+        Ids.SnareItem => "snare",
+        Ids.LureItem => "lure",
+        _ => null,
+    };
+
+    /// <summary>
+    /// Uses the Snare or Smelly Lure in the player's hand: it goes down on the tile in front of them, if a world boss
+    /// is around. What the button does; the play-tester's boss trials call it too. True when one was put down.
+    /// </summary>
+    public bool TryUse()
+    {
+        string? kind = KindInHand();
+        if (kind == null)
+            return false;
         GameLocation location = Game1.currentLocation;
         if (!location.characters.Any(c => c is Monster m && registry.DefOf(m)?.World != null))
         {
             Game1.showRedMessage(kind == "snare" ? "Save it for something big." : "Nothing big around to lure.");
-            return;
+            return false;
         }
         Point tile = Game1.player.TilePoint + Game1.player.FacingDirection switch
         {
@@ -67,6 +79,7 @@ internal sealed class HuntersKit
         else
             helper.Multiplayer.SendMessage(new KitMessage(location.NameOrUniqueName, kind, tile.X, tile.Y), MessageType,
                 new[] { Ids.Prefix }, new[] { Game1.MasterPlayer.UniqueMultiplayerID });
+        return true;
     }
 
     private void OnMessage(object? sender, ModMessageReceivedEventArgs e)

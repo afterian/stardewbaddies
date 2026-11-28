@@ -30,6 +30,16 @@ public sealed class BossBrain
     private int attacksSinceRest;
     private readonly HashSet<string> forcedUsed = new(StringComparer.OrdinalIgnoreCase);
     private double heldDamage = 1;
+    private string? forcedNext;
+
+    /// <summary>
+    /// Test hook (the play-tester's boss trials): while true the boss starts no attack and no phase roar; it still
+    /// moves, notices lures, walks into snares and finishes what it's doing.
+    /// </summary>
+    public bool Calm { get; set; }
+
+    /// <summary>Test hook: the attack the next free moment starts, whatever its phase, range or parts (null = none).</summary>
+    public string? ForcedNext => forcedNext;
 
     /// <summary>Answers "is every part of this group broken?" (set by the game, which tracks the parts).</summary>
     public Func<string, bool> GroupBroken { get; set; } = _ => false;
@@ -186,6 +196,8 @@ public sealed class BossBrain
                 break;
 
             case BossState.Idle:
+                if (Calm)
+                    break;
                 if (pendingPhase > 0)
                     StartRoar();
                 else if (Elapsed >= def.GapMs * PaceScale)
@@ -238,6 +250,22 @@ public sealed class BossBrain
         events.Add(new(BrainEventKind.AttackStarted, Current));
     }
 
+    /// <summary>
+    /// Test hook: makes <paramref name="attackId"/> the next attack, ignoring its phase, range and parts (follow-up-only
+    /// attacks too). An idle boss skips the rest of its gap, so it starts on the next step (unless calm); a pending phase
+    /// roar still comes first. False when the boss has no such attack.
+    /// </summary>
+    public bool ForceNext(string attackId)
+    {
+        var a = def.Attacks.FirstOrDefault(x => string.Equals(x.Id, attackId, StringComparison.OrdinalIgnoreCase));
+        if (a == null)
+            return false;
+        forcedNext = a.Id;
+        if (State == BossState.Idle)
+            Elapsed = Math.Max(Elapsed, def.GapMs * PaceScale);
+        return true;
+    }
+
     /// <summary>True when the attack may be used now: right phase, and any part it needs is still there.</summary>
     public bool Available(AttackDef a)
         => Phase >= a.FromPhase && Phase <= a.UntilPhase
@@ -247,6 +275,17 @@ public sealed class BossBrain
 
     private void StartAttack(double distanceTiles)
     {
+        if (forcedNext != null && def.Attacks.FirstOrDefault(a => a.Id == forcedNext) is { } chosen)
+        {
+            forcedNext = null;
+            sameAttackRuns = chosen.Id == lastAttack ? sameAttackRuns + 1 : 1;
+            lastAttack = chosen.Id;
+            if (chosen.ForceAtHealth > 0)
+                forcedUsed.Add(chosen.Id);
+            Begin(chosen);
+            return;
+        }
+
         // A finisher at low health comes first, once.
         var forced = def.Attacks.FirstOrDefault(a => a.ForceAtHealth > 0 && health <= a.ForceAtHealth && !forcedUsed.Contains(a.Id) && Available(a));
         if (forced != null)

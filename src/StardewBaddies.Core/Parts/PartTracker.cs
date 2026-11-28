@@ -19,6 +19,9 @@ public sealed class PartTracker
 
     public bool IsBroken(string partId) => hitsLeft.TryGetValue(partId, out int left) && left <= 0;
 
+    /// <summary>Hits a part still needs to break (0 = broken, -1 = no such part).</summary>
+    public int HitsLeft(string partId) => hitsLeft.TryGetValue(partId, out int left) ? Math.Max(0, left) : -1;
+
     /// <summary>True when the group has parts and every one of them is broken.</summary>
     public bool GroupBroken(string group)
     {

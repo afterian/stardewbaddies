@@ -36,7 +36,7 @@ internal sealed class DebugCommands
                 monitor.Log($"Usage: baddies_floor <floor>. Boss floors: {string.Join(", ", registry.All.Where(b => b.MineLevel > 0).OrderBy(b => b.MineLevel).Select(b => $"{b.MineLevel} ({b.Id})"))}", LogLevel.Info);
         });
         c.Add("baddies_spawn", "Spawns a boss next to you. Usage: baddies_spawn <boss id, e.g. mudmaw>", (_, args) => Spawn(args));
-        c.Add("baddies_boss", "Changes the nearest live boss. Usage: baddies_boss hp <n> | baddies_boss reset [boss id]", (_, args) => Boss(args));
+        c.Add("baddies_boss", "Changes the nearest live boss. Usage: baddies_boss hp <n> | attack <attack id> | freeze | calm | reset [boss id]", (_, args) => Boss(args));
         c.Add("baddies_zones", "Toggles labels on danger zones (attack, beat, time).", (_, _) =>
         {
             telegraphs.Debug = !telegraphs.Debug;
@@ -86,6 +86,24 @@ internal sealed class DebugCommands
         var live = manager.Live.Where(b => b.Location == Game1.currentLocation)
             .OrderBy(b => Vector2.Distance(b.Monster.Position, Game1.player.Position)).FirstOrDefault();
         if (live == null) { monitor.Log("No live boss here.", LogLevel.Warn); return; }
+        if (args.Length >= 2 && args[0] == "attack")
+        {
+            bool ok = live.Brain.ForceNext(args[1]);
+            monitor.Log(ok ? $"{live.Def.Name} uses {args[1]} next." : $"{live.Def.Name} has no attack '{args[1]}'. Its attacks: {string.Join(", ", live.Def.Attacks.Select(a => a.Id))}", ok ? LogLevel.Info : LogLevel.Warn);
+            return;
+        }
+        if (args.Length >= 1 && args[0] == "freeze")
+        {
+            live.Frozen = !live.Frozen;
+            monitor.Log($"{live.Def.Name} {(live.Frozen ? "frozen" : "moving again")}.", LogLevel.Info);
+            return;
+        }
+        if (args.Length >= 1 && args[0] == "calm")
+        {
+            live.Brain.Calm = !live.Brain.Calm;
+            monitor.Log($"{live.Def.Name} {(live.Brain.Calm ? "won't attack" : "attacks again")}.", LogLevel.Info);
+            return;
+        }
         if (args.Length >= 2 && args[0] == "hp" && int.TryParse(args[1], out int hp))
         {
             live.Monster.Health = Math.Clamp(hp, 1, live.Monster.MaxHealth);

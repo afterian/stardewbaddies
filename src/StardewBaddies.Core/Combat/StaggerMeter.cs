@@ -37,6 +37,13 @@ public sealed class StaggerMeter
         return true;
     }
 
+    /// <summary>Empties the bar (test hook: the play-tester's hits shouldn't add up to a stagger it didn't ask for).</summary>
+    public void Reset()
+    {
+        Value = 0;
+        sinceHitMs = 0;
+    }
+
     public void Update(int elapsedMs)
     {
         if (StaggerLeftMs > 0)

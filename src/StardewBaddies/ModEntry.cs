@@ -21,6 +21,10 @@ public sealed class ModEntry : Mod
     private BossManager manager = null!;
     private BossBar bossBar = null!;
     private WorldBossManager worldBosses = null!;
+    private BaddiesApi api = null!;
+
+    /// <summary>The test hooks other mods use (Mod Master's boss trials): see <see cref="IStardewBaddiesApi"/>.</summary>
+    public override object GetApi() => api;
 
     public override void Entry(IModHelper helper)
     {
@@ -54,7 +58,9 @@ public sealed class ModEntry : Mod
         // After the clear above, so today's world boss survives it.
         worldBosses = new WorldBossManager(helper, Monitor, () => config, registry, manager);
         worldBosses.Register();
-        new HuntersKit(helper, registry, manager).Register();
+        var kit = new HuntersKit(helper, registry, manager);
+        kit.Register();
+        api = new BaddiesApi(() => config, registry, manager, worldBosses, rewards, kit);
         PlayerEffects.Register(helper);
         helper.Events.GameLoop.ReturnedToTitle += (_, _) => { manager.Clear(); WeaponPatches.Clear(); };
         helper.Events.GameLoop.Saving += OnSaving;

@@ -153,7 +153,7 @@
     },
     "pair-warden-embertwins": {
       "Beats": {
-        "Windup": "echo-warden",
+        "Windup": "echo-embertwins",
         "Track": "echo-hold",
         "Hold": "echo-hold",
         "Strike": "echo-strike",
@@ -173,7 +173,7 @@
     },
     "pair-rimeback-glasswing": {
       "Beats": {
-        "Windup": "echo-rimeback",
+        "Windup": "echo-glasswing",
         "Track": "echo-hold",
         "Hold": "echo-hold",
         "Strike": "echo-strike",
@@ -193,7 +193,7 @@
     },
     "pair-mudmaw-rootmother": {
       "Beats": {
-        "Windup": "echo-mudmaw",
+        "Windup": "echo-rootmother",
         "Track": "echo-hold",
         "Hold": "echo-hold",
         "Strike": "echo-strike",
@@ -213,7 +213,7 @@
     },
     "pair-cindershell-choir": {
       "Beats": {
-        "Windup": "echo-cindershell",
+        "Windup": "echo-choir",
         "Track": "echo-hold",
         "Hold": "echo-hold",
         "Strike": "echo-strike",
@@ -232,10 +232,10 @@
   "Strips": {
     "sleep": {
       "File": "deepheart-sleep",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         440,
         540
@@ -244,10 +244,10 @@
     },
     "wake": {
       "File": "deepheart-wake",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         140,
         140,
@@ -258,10 +258,10 @@
     },
     "idle-side": {
       "File": "deepheart-idle-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         160,
         110,
@@ -272,10 +272,10 @@
     },
     "idle": {
       "File": "deepheart-idle",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         160,
         110,
@@ -287,10 +287,10 @@
     },
     "move-side": {
       "File": "deepheart-move-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         110,
         110,
@@ -301,10 +301,10 @@
     },
     "move": {
       "File": "deepheart-move",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         110,
         110,
@@ -316,10 +316,10 @@
     },
     "stagger": {
       "File": "deepheart-stagger",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         140,
         140,
@@ -329,10 +329,10 @@
     },
     "death": {
       "File": "deepheart-death",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         140,
         140,
@@ -345,10 +345,10 @@
     },
     "hurt": {
       "File": "deepheart-hurt",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         85,
         130
@@ -357,10 +357,10 @@
     },
     "recovery": {
       "File": "deepheart-recovery",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         220,
         115,
@@ -370,10 +370,10 @@
     },
     "phase-roar": {
       "File": "deepheart-phase-roar",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         125,
         125,
@@ -384,10 +384,10 @@
     },
     "pulse-windup-side": {
       "File": "deepheart-pulse-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         130,
         130,
@@ -397,10 +397,10 @@
     },
     "pulse-windup": {
       "File": "deepheart-pulse-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         130,
         130,
@@ -411,10 +411,10 @@
     },
     "pulse-hold-side": {
       "File": "deepheart-pulse-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         160,
         160
@@ -423,10 +423,10 @@
     },
     "pulse-hold": {
       "File": "deepheart-pulse-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         160,
         160
@@ -436,10 +436,10 @@
     },
     "pulse-strike-side": {
       "File": "deepheart-pulse-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         120,
         120,
@@ -449,10 +449,10 @@
     },
     "pulse-strike": {
       "File": "deepheart-pulse-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         120,
         120,
@@ -477,10 +477,10 @@
     },
     "echo-windup-side": {
       "File": "deepheart-echo-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         130,
         130,
@@ -490,10 +490,10 @@
     },
     "echo-windup": {
       "File": "deepheart-echo-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         130,
         130,
@@ -504,10 +504,10 @@
     },
     "echo-hold-side": {
       "File": "deepheart-echo-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         155,
         155
@@ -516,10 +516,10 @@
     },
     "echo-hold": {
       "File": "deepheart-echo-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         155,
         155
@@ -529,10 +529,10 @@
     },
     "echo-strike-side": {
       "File": "deepheart-echo-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         105,
@@ -542,10 +542,10 @@
     },
     "echo-strike": {
       "File": "deepheart-echo-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         105,
@@ -750,10 +750,10 @@
     },
     "echo-mudmaw": {
       "File": "deepheart-echo-mudmaw",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -763,10 +763,10 @@
     },
     "echo-rootmother": {
       "File": "deepheart-echo-rootmother",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -776,10 +776,10 @@
     },
     "echo-rustvow": {
       "File": "deepheart-echo-rustvow",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -789,10 +789,10 @@
     },
     "echo-rimeback": {
       "File": "deepheart-echo-rimeback",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -802,10 +802,10 @@
     },
     "echo-glasswing": {
       "File": "deepheart-echo-glasswing",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -815,10 +815,10 @@
     },
     "echo-choir": {
       "File": "deepheart-echo-choir",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -828,10 +828,10 @@
     },
     "echo-grindstone": {
       "File": "deepheart-echo-grindstone",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -841,10 +841,10 @@
     },
     "echo-cindershell": {
       "File": "deepheart-echo-cindershell",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -854,10 +854,10 @@
     },
     "echo-embertwins": {
       "File": "deepheart-echo-embertwins",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -867,10 +867,10 @@
     },
     "echo-wyrmling": {
       "File": "deepheart-echo-wyrmling",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,
@@ -880,10 +880,10 @@
     },
     "echo-warden": {
       "File": "deepheart-echo-warden",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "AnchorX": 40,
+      "AnchorY": 80,
       "FrameMs": [
         105,
         125,

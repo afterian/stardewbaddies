@@ -1,0 +1,676 @@
+{
+  "wyrmling-idle.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 4,
+    "layout": "horizontal",
+    "sha256": "cad8b609258d6e56a489a0e86010ae58eeab4b16acbe499d2c48b0f8524d7232",
+    "frame_ms": [
+      190,
+      190,
+      190,
+      190
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-idle-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 4,
+    "layout": "horizontal",
+    "sha256": "82f9455af83c9e8e530a4acc6477c8e6ad5516ad375bc99109feafcf9414ba81",
+    "frame_ms": [
+      190,
+      190,
+      190,
+      190
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-move.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 4,
+    "layout": "horizontal",
+    "sha256": "9bfd91c1e03d1ef8eaf0d6bcc074fbaccfc77d3dc67a8ec989e661913ff2b674",
+    "frame_ms": [
+      155,
+      155,
+      155,
+      155
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-move-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 4,
+    "layout": "horizontal",
+    "sha256": "3ba8ea16adad26d5429462a364acfefea6830e9c28b461d48bb2883f61705f68",
+    "frame_ms": [
+      155,
+      155,
+      155,
+      155
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-sleep.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 2,
+    "layout": "horizontal",
+    "sha256": "a7d0188c70a80bd0a7a583f1bf22364d0402dc7dfc5682f8835a89032f4451c1",
+    "frame_ms": [
+      500,
+      500
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-wake.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 4,
+    "layout": "horizontal",
+    "sha256": "f95c566d21feab4bec0550f84f13421269ead7b57a2f2ce409a76f9801442de0",
+    "frame_ms": [
+      312,
+      312,
+      312,
+      314
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-hurt.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 2,
+    "layout": "horizontal",
+    "sha256": "778db3f5711c39295debb232ab2f232cb798e014d1c76eb8c43591462c4fbb58",
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-recovery.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "312354509f05d39a8f0e6af8d15541a7e35fc331ff08bb1f8eee57ac6b142266",
+    "frame_ms": [
+      213,
+      213,
+      214
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-stagger.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "3ec5d5651972362bb72672cb968dbc1aa7ded38a561fe5fda71624f1456c67e9",
+    "frame_ms": [
+      270,
+      270,
+      270
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-phase-roar.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 4,
+    "layout": "horizontal",
+    "sha256": "8f549088a1751fb95bc582106226570dd439d2565cdd47f42cc492d7aba28b6d",
+    "frame_ms": [
+      275,
+      275,
+      275,
+      275
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-death.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 6,
+    "layout": "horizontal",
+    "sha256": "641754818c5788b38cb56e91e2c25be0bd5863b73564d27632e1e72bb3df6603",
+    "frame_ms": [
+      313,
+      313,
+      313,
+      313,
+      313,
+      315
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-breath-cone-windup.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "33b128d672fa78209248fe650bffa2f91f47c82f17fad6715704625000304f38",
+    "frame_ms": [
+      213,
+      213,
+      214
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-breath-cone-hold.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 2,
+    "layout": "horizontal",
+    "sha256": "7992962317675214177f26244cdf533262bb317d28c500d40f9422fba876a2da",
+    "frame_ms": [
+      190,
+      190
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-breath-cone-strike.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "59a66bed5163aeb01722fdc86a3e56af6b0d3f82b976c63990b291c39f460ab4",
+    "frame_ms": [
+      180,
+      180,
+      180
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-breath-cone-windup-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "d4bf8fea2a8f5d48aae88818f2242462fccede3593df27a611181ac961812862",
+    "frame_ms": [
+      213,
+      213,
+      214
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-breath-cone-hold-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 2,
+    "layout": "horizontal",
+    "sha256": "0c02d693419b95b30c79b8b237219500583dfecacdf00caf20992b2880889f32",
+    "frame_ms": [
+      190,
+      190
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-breath-cone-strike-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "102b4b30b26c91a2478eaceb635d9aed08c6ef01ab91cc07197ab85e135da274",
+    "frame_ms": [
+      180,
+      180,
+      180
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-tail-sweep-windup.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "836e99ea74eca354a642dcd37bf85515ea37ce50611e81c21b8c90d24c9974a7",
+    "frame_ms": [
+      213,
+      213,
+      214
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-tail-sweep-hold.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 2,
+    "layout": "horizontal",
+    "sha256": "1901174291630d2382949707d103eddd14710d9c8623f671be4ec77901c8e9de",
+    "frame_ms": [
+      170,
+      170
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-tail-sweep-strike.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "c3b8069a80aa05525fcac4ebef376b1ed9ff4e1fba676b34402fd109ae05926b",
+    "frame_ms": [
+      153,
+      153,
+      154
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-tail-sweep-windup-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "8a9dd26a7091d52bb6628f3da214fb8fedce149d085862dafc90dad4fd1a2be2",
+    "frame_ms": [
+      213,
+      213,
+      214
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-tail-sweep-hold-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 2,
+    "layout": "horizontal",
+    "sha256": "bcfa50c472bdbdd895a0b384faffdbe5b2172c456c603c91228ef0e9c60b9189",
+    "frame_ms": [
+      170,
+      170
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-tail-sweep-strike-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "1fff5582aa88a9a27c9b98a1bdebac53aca46408b34a7fae91bb731c7ef59d35",
+    "frame_ms": [
+      153,
+      153,
+      154
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-fly-land-windup.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "e7f27e9e9d3b85a11b618d3d6d388e247c724bacd370115737f35429371359f3",
+    "frame_ms": [
+      200,
+      200,
+      200
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-fly-land-strike.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "62796ad3ab2a53e5ac1a6349e1415fe705deb9130539026bc803e834fc6deab3",
+    "frame_ms": [
+      180,
+      180,
+      180
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-fly-land-hold.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 2,
+    "layout": "horizontal",
+    "sha256": "5846f10123eab6f102af38b93fa381bbeda8245690df017b3502471ba7e91054",
+    "frame_ms": [
+      190,
+      190
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-fly-land-windup-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "82cd26da8241e31a988da5378090f8cb794ec9483cb3fe1d44164f3bd84d1bf6",
+    "frame_ms": [
+      200,
+      200,
+      200
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-fly-land-strike-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "8138f7da0f43eb69bdb765c44fbc497180c6c0263187d53f5866c8576f49be57",
+    "frame_ms": [
+      180,
+      180,
+      180
+    ],
+    "loop": false,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-fly-land-hold-side.png": {
+    "cell": [
+      76,
+      64
+    ],
+    "frames": 2,
+    "layout": "horizontal",
+    "sha256": "5846f10123eab6f102af38b93fa381bbeda8245690df017b3502471ba7e91054",
+    "frame_ms": [
+      190,
+      190
+    ],
+    "loop": true,
+    "origin": [
+      38,
+      59
+    ]
+  },
+  "wyrmling-breath-cone.png": {
+    "cell": [
+      64,
+      48
+    ],
+    "frames": 4,
+    "layout": "horizontal",
+    "sha256": "01320200f464549a95b5b0a39ff27eb79e67c14264369d40684c8846307c4254",
+    "frame_ms": [
+      110,
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "origin": [
+      0,
+      24
+    ]
+  },
+  "wyrmling-tail-arc.png": {
+    "cell": [
+      64,
+      32
+    ],
+    "frames": 3,
+    "layout": "horizontal",
+    "sha256": "41b524377d44e153e7747e145448ec7eda774858f1e987621fa2cdfbc4ecf9c2",
+    "frame_ms": [
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "origin": [
+      32,
+      16
+    ]
+  },
+  "wyrmling-land-burst.png": {
+    "cell": [
+      64,
+      64
+    ],
+    "frames": 4,
+    "layout": "horizontal",
+    "sha256": "e9f7be64230f600ce918d21e12998aca82cc49a1714528add5ded3999a42ffb6",
+    "frame_ms": [
+      110,
+      110,
+      110,
+      110
+    ],
+    "loop": false,
+    "origin": [
+      32,
+      36
+    ]
+  },
+  "wyrmling-landing-shadow.png": {
+    "cell": [
+      48,
+      24
+    ],
+    "frames": 2,
+    "layout": "horizontal",
+    "sha256": "e0ac51e05b9b290b652986e5db99e91d39ed775a7116791c98e75c36105ae594",
+    "frame_ms": [
+      110,
+      110
+    ],
+    "loop": true,
+    "origin": [
+      24,
+      16
+    ]
+  },
+  "trophy-wyrmling.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "layout": "horizontal",
+    "sha256": "43f658bb2e22fbc7d3802f3c307894c7e95cf9d016e9072ea4a2f593ca32af56"
+  },
+  "weapon-wyrmfang-glaive.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "layout": "horizontal",
+    "sha256": "5c2d9c91c21489702c08d79dee1ec289ed49b0183d71dab4ff818eae54643d5d"
+  },
+  "boots-drakescale-boots.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "layout": "horizontal",
+    "sha256": "5306841d15a90d9120688eb8f0c9ef01c5d628ef6b4a106709a02576f2459425"
+  },
+  "wall-trophy-wyrmling.png": {
+    "cell": [
+      48,
+      32
+    ],
+    "frames": 1,
+    "layout": "horizontal",
+    "sha256": "1b65d79e060b7623d36116ba4c2d52d25444a7e5070000fa92b932c40a14a3e3"
+  },
+  "hat-wyrmling-horns.png": {
+    "cell": [
+      20,
+      20
+    ],
+    "frames": 4,
+    "layout": "vertical",
+    "sha256": "4b3fe3733e85bb4185a83037f26c6bfcfa99f41cd64eaeaa4cbae29d8dfe1ef3"
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "deepheart-idle.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 4,
+    "sha256": "1c4e280c99c8092ddeffcb4bec81d13646648001490a78b9958de6877429b34c",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-idle-side.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 4,
+    "sha256": "b97bcec57b462edea408f62b60c917fd1b8b68badab6b4f903c84d67fb27ce2c",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-move.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 4,
+    "sha256": "12d0872c45cc4d10d8e7184bb9978f9b871f07a8102082349b8605f9305a49e9",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-move-side.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 4,
+    "sha256": "539b49e5edec02becc1c453885f957936fb4e27eef9a016a58338624079a33dc",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-sleep.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 2,
+    "sha256": "eef76cbec5d4e7d6e86074d2f25d414d8ecb2675799c688d5461eef90d506ef0",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-wake.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 4,
+    "sha256": "bff4afb1d46d60637613414148bb5b78d6edbaa323253b5b6f1831842585c04c",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-hurt.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 2,
+    "sha256": "ad74c91a8e35b19406e611d80179eecd750c6fbe3701057a0a2c817730bb1072",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-recovery.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "25e9fccc10341dedb3349c4414362d55b004f9d59ead76d0251ba5b15b4e22be",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-stagger.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "7ec66b1f8d570596da09f4028fceac931d8471cc29bad03dde8689e7d022e2b1",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-phase-roar.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 4,
+    "sha256": "e6a13b5c10fed0db254ef5613795b7362edc3540dac50605d2f957f935af710c",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-death.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 6,
+    "sha256": "5dd0c5185826f171737f216faedad83d9260be7a3a0a9d4e78afd8ba0d8945ba",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-pulse-windup.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "9d84f5862a7ac19f5e68846e63532aa3bdcf6778b625bd78fca71c9376a3b2d9",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-pulse-hold.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 2,
+    "sha256": "5ce3a45cc22c03fe891d18f0064791c8594f2198c4928939f80177e9d1624482",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-pulse-strike.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "56fd6c5cefe6e06615b0e4f333be84f04ca5005496e1fc59b5858cd9459998a6",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-pulse-windup-side.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "47d69bd829b2eb92cff3756221ca2c93068287e53eb370321d1d1a9e6d29d08f",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-pulse-hold-side.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 2,
+    "sha256": "1b6113ee596371be0e4b3b026744844b82f6d0be35d7db54f273346b9a78167e",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-pulse-strike-side.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "44c55a2638d9097024e33941feef5099b348e094c8ab5beccb444e0fccdd0820",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-windup.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "fe455cbeecb491122c5ff294415f34e0590d56d9b34317401343a1002e258e96",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-hold.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 2,
+    "sha256": "3cbfdba955e92a832e0f89c3e3a87c1be1885128e6c4209e4f66a615ca546918",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-strike.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "449d3198176b88274e7b016277d3ddddc0a971dc056cb0af4e1fe49a1e4a4358",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-windup-side.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "c10e53bbfaa2ef5e44a16cf09affe7119c013000bc21e391fcc366de37fe4bbf",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-hold-side.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 2,
+    "sha256": "c5b5f9e0fb0bca06efdfe059265563e2f2757a7d6e675df7ba655d7a721e2feb",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-strike-side.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "072ee677b679a1a71b62c67231087cb610d67fc00e81d1935bba220efc2717da",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-mudmaw.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "a9422285ba497b55382c3dd76abf877063b024c6f9a44d5c39f5ecec5c965eda",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-rootmother.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "50a9229aa59e95aac443b823f5966c99eeeb42564376d1d258de8fec48388c6f",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-rustvow.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "c0f6e3abdd49c670ce4877f8a6b365bb4e67adcb2691d6f1804a57061fc2f8b1",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-rimeback.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "ba61b1ef7a13bbf95ea628181a1e384643d65de3938db2a97a58ecfa8585a7c5",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-glasswing.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "3f9ee5acbbb6550bc2f1454e85686e0dbaea01b8e9e61a2d3e0c0e624f44e7d9",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-choir.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "fdc0fa7824607bd2ae08fd88fc4ecabce338dddede6524cd054a174d8cd38bcc",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-grindstone.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "252b3fd8e68b80fd6a91b53e8baa6435865f43ca194f89cf2b0415b3859dc411",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-cindershell.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "5768d33bb5cee040ba266e9f3664f2a0eb9b923342c16d36162eb3e2a1aa2a16",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-embertwins.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "9619227fd01a26824b1ef3177983f5f737264d76a33c7a6455abf65f51085d8b",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-wyrmling.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "7b27cad44901cebe1f85c49ac9b7f35a1be8905e945c43f48f5cee45b9ee8dd7",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-echo-warden.png": {
+    "cell": [
+      80,
+      88
+    ],
+    "frames": 3,
+    "sha256": "cc4733c79c07286106a76f8dc068406fde2e98616dc8fa5bff41cc6f69dfa2b4",
+    "origin": [
+      40,
+      80
+    ]
+  },
+  "deepheart-pulse-ring.png": {
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 4,
+    "sha256": "db71069d69cf9db05a16fedb93ed1efcc4bbcbd3a155bdefda3fe0cbd5d38d16",
+    "origin": null
+  },
+  "crystal-shard-move.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "sha256": "36b2bb7a02618d7e7a0a4e40728893c4fb6464c0fc676eb2a46d493e4dfd2e3a",
+    "origin": null
+  },
+  "crystal-shard-poof.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "sha256": "c312b9cea7dd15376984f83fc8bb14ca6218ed00f2c008d0507ecb0fcaa861e6",
+    "origin": null
+  },
+  "trophy-deepheart.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "sha256": "0aeff27a07011e538460e1b78cf93164025ad29c46038a34c17262d7b2447c65",
+    "origin": null
+  },
+  "weapon-heartroot-blade.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "sha256": "8c0965735ad049a9ab42ff990f0a41eaa454d79226b554e0f417e1d6fbeea56e",
+    "origin": null
+  },
+  "boots-heartroot-boots.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "sha256": "28d3b66baf98ddc56e132a095ab1831dcb2f1506fde3dcad91293c5a04ba918a",
+    "origin": null
+  },
+  "wall-trophy-deepheart.png": {
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 1,
+    "sha256": "b8dc1ca5c6b0462fda506ae067460caf3eff646a634347b02de4bfb960e64b8e",
+    "origin": null
+  },
+  "hat-crystal-circlet.png": {
+    "cell": [
+      20,
+      20
+    ],
+    "frames": 4,
+    "sha256": "ae0d77e7f44d3a77991c237cc1f76ba767e720f37dfbac2db9563747d38da38a",
+    "origin": null
+  }
+}

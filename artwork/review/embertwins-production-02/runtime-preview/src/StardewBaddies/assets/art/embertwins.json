@@ -1,0 +1,910 @@
+// Candidate Floor 90 visuals, no gameplay changes.
+{
+  "Boss": "EmberTwins",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    },
+    "mirror-dash": {
+      "Beats": {
+        "Windup": "mirror-dash-windup",
+        "Track": "mirror-dash-hold",
+        "Hold": "mirror-dash-hold",
+        "Strike": "mirror-dash-strike",
+        "Recovery": "recovery"
+      },
+      "Trail": "ember-twins-dash-trail"
+    },
+    "dash-then-cross": {
+      "Beats": {
+        "Windup": "mirror-dash-windup",
+        "Track": "mirror-dash-hold",
+        "Hold": "mirror-dash-hold",
+        "Strike": "mirror-dash-strike",
+        "Recovery": "recovery"
+      },
+      "Trail": "ember-twins-dash-trail"
+    },
+    "fire-cross": {
+      "Beats": {
+        "Windup": "fire-cross-windup",
+        "Track": "fire-cross-hold",
+        "Hold": "fire-cross-hold",
+        "Strike": "fire-cross-strike",
+        "Recovery": "recovery"
+      },
+      "StrikeTiles": "ember-twins-fire-tile"
+    },
+    "fire-cross-follow": {
+      "Beats": {
+        "Windup": "fire-cross-windup",
+        "Track": "fire-cross-hold",
+        "Hold": "fire-cross-hold",
+        "Strike": "fire-cross-strike",
+        "Recovery": "recovery"
+      },
+      "StrikeTiles": "ember-twins-fire-tile"
+    },
+    "swap": {
+      "Beats": {
+        "Windup": "swap-windup",
+        "Track": "swap-hold",
+        "Hold": "swap-hold",
+        "Strike": "swap-strike",
+        "Recovery": "recovery"
+      },
+      "Impact": "ember-twins-swap-puff"
+    }
+  },
+  "Hurt": "hurt",
+  "Strips": {
+    "sleep-fen": {
+      "File": "embertwins-sleep-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        550,
+        550
+      ],
+      "Loop": true
+    },
+    "sleep-pip": {
+      "File": "embertwins-sleep-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        550,
+        550
+      ],
+      "Loop": true
+    },
+    "wake-fen": {
+      "File": "embertwins-wake-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "wake-pip": {
+      "File": "embertwins-wake-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "idle-fen-side": {
+      "File": "embertwins-idle-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "Loop": true
+    },
+    "idle-fen": {
+      "File": "embertwins-idle-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "Loop": true,
+      "Side": "idle-fen-side"
+    },
+    "idle-pip-side": {
+      "File": "embertwins-idle-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "Loop": true
+    },
+    "idle-pip": {
+      "File": "embertwins-idle-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "Loop": true,
+      "Side": "idle-pip-side"
+    },
+    "move-fen-side": {
+      "File": "embertwins-move-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "Loop": true
+    },
+    "move-fen": {
+      "File": "embertwins-move-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "Loop": true,
+      "Side": "move-fen-side"
+    },
+    "move-pip-side": {
+      "File": "embertwins-move-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "Loop": true
+    },
+    "move-pip": {
+      "File": "embertwins-move-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "Loop": true,
+      "Side": "move-pip-side"
+    },
+    "stagger-fen": {
+      "File": "embertwins-stagger-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        140,
+        140,
+        140
+      ],
+      "Loop": true
+    },
+    "stagger-pip": {
+      "File": "embertwins-stagger-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        140,
+        140,
+        140
+      ],
+      "Loop": true
+    },
+    "death-fen": {
+      "File": "embertwins-death-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        125,
+        125,
+        125,
+        125,
+        125,
+        185
+      ],
+      "Loop": false
+    },
+    "death-pip": {
+      "File": "embertwins-death-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        125,
+        125,
+        125,
+        125,
+        125,
+        185
+      ],
+      "Loop": false
+    },
+    "hurt-fen": {
+      "File": "embertwins-hurt-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "hurt-pip": {
+      "File": "embertwins-hurt-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "recovery-fen": {
+      "File": "embertwins-recovery-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        180,
+        180,
+        180
+      ],
+      "Loop": true
+    },
+    "recovery-pip": {
+      "File": "embertwins-recovery-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        180,
+        180,
+        180
+      ],
+      "Loop": true
+    },
+    "phase-roar-fen": {
+      "File": "embertwins-phase-roar-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "phase-roar-pip": {
+      "File": "embertwins-phase-roar-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "mirror-dash-windup-fen-side": {
+      "File": "embertwins-mirror-dash-windup-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "mirror-dash-windup-fen": {
+      "File": "embertwins-mirror-dash-windup-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "mirror-dash-windup-fen-side"
+    },
+    "mirror-dash-windup-pip-side": {
+      "File": "embertwins-mirror-dash-windup-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "mirror-dash-windup-pip": {
+      "File": "embertwins-mirror-dash-windup-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "mirror-dash-windup-pip-side"
+    },
+    "mirror-dash-hold-fen-side": {
+      "File": "embertwins-mirror-dash-hold-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true
+    },
+    "mirror-dash-hold-fen": {
+      "File": "embertwins-mirror-dash-hold-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true,
+      "Side": "mirror-dash-hold-fen-side"
+    },
+    "mirror-dash-hold-pip-side": {
+      "File": "embertwins-mirror-dash-hold-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true
+    },
+    "mirror-dash-hold-pip": {
+      "File": "embertwins-mirror-dash-hold-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true,
+      "Side": "mirror-dash-hold-pip-side"
+    },
+    "mirror-dash-strike-fen-side": {
+      "File": "embertwins-mirror-dash-strike-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "mirror-dash-strike-fen": {
+      "File": "embertwins-mirror-dash-strike-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "mirror-dash-strike-fen-side"
+    },
+    "mirror-dash-strike-pip-side": {
+      "File": "embertwins-mirror-dash-strike-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "mirror-dash-strike-pip": {
+      "File": "embertwins-mirror-dash-strike-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "mirror-dash-strike-pip-side"
+    },
+    "ember-twins-dash-trail": {
+      "File": "ember-twins-dash-trail",
+      "FrameWidth": 32,
+      "FrameHeight": 16,
+      "AnchorX": 16,
+      "AnchorY": 13,
+      "FrameMs": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "fire-cross-windup-fen-side": {
+      "File": "embertwins-fire-cross-windup-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "fire-cross-windup-fen": {
+      "File": "embertwins-fire-cross-windup-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "fire-cross-windup-fen-side"
+    },
+    "fire-cross-windup-pip-side": {
+      "File": "embertwins-fire-cross-windup-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "fire-cross-windup-pip": {
+      "File": "embertwins-fire-cross-windup-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "fire-cross-windup-pip-side"
+    },
+    "fire-cross-hold-fen-side": {
+      "File": "embertwins-fire-cross-hold-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true
+    },
+    "fire-cross-hold-fen": {
+      "File": "embertwins-fire-cross-hold-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true,
+      "Side": "fire-cross-hold-fen-side"
+    },
+    "fire-cross-hold-pip-side": {
+      "File": "embertwins-fire-cross-hold-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true
+    },
+    "fire-cross-hold-pip": {
+      "File": "embertwins-fire-cross-hold-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true,
+      "Side": "fire-cross-hold-pip-side"
+    },
+    "fire-cross-strike-fen-side": {
+      "File": "embertwins-fire-cross-strike-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "fire-cross-strike-fen": {
+      "File": "embertwins-fire-cross-strike-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "fire-cross-strike-fen-side"
+    },
+    "fire-cross-strike-pip-side": {
+      "File": "embertwins-fire-cross-strike-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "fire-cross-strike-pip": {
+      "File": "embertwins-fire-cross-strike-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "fire-cross-strike-pip-side"
+    },
+    "ember-twins-fire-tile": {
+      "File": "ember-twins-fire-tile",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "swap-windup-fen-side": {
+      "File": "embertwins-swap-windup-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "swap-windup-fen": {
+      "File": "embertwins-swap-windup-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "swap-windup-fen-side"
+    },
+    "swap-windup-pip-side": {
+      "File": "embertwins-swap-windup-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "swap-windup-pip": {
+      "File": "embertwins-swap-windup-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "swap-windup-pip-side"
+    },
+    "swap-hold-fen-side": {
+      "File": "embertwins-swap-hold-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true
+    },
+    "swap-hold-fen": {
+      "File": "embertwins-swap-hold-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true,
+      "Side": "swap-hold-fen-side"
+    },
+    "swap-hold-pip-side": {
+      "File": "embertwins-swap-hold-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true
+    },
+    "swap-hold-pip": {
+      "File": "embertwins-swap-hold-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": true,
+      "Side": "swap-hold-pip-side"
+    },
+    "swap-strike-fen-side": {
+      "File": "embertwins-swap-strike-fen-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "swap-strike-fen": {
+      "File": "embertwins-swap-strike-fen",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "swap-strike-fen-side"
+    },
+    "swap-strike-pip-side": {
+      "File": "embertwins-swap-strike-pip-side",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "swap-strike-pip": {
+      "File": "embertwins-swap-strike-pip",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
+      "FrameMs": [
+        75,
+        75,
+        135
+      ],
+      "Loop": false,
+      "Side": "swap-strike-pip-side"
+    },
+    "ember-twins-swap-puff": {
+      "File": "ember-twins-swap-puff",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 29,
+      "FrameMs": [
+        75,
+        75,
+        75,
+        135
+      ],
+      "Loop": false
+    },
+    "ember-twins-tether": {
+      "File": "ember-twins-tether",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "Loop": true
+    }
+  }
+}

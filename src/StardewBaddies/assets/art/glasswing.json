@@ -61,10 +61,10 @@
   "Strips": {
     "sleep": {
       "File": "glasswing-sleep",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         600,
         650
@@ -73,10 +73,10 @@
     },
     "wake": {
       "File": "glasswing-wake",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         230,
         250,
@@ -87,10 +87,10 @@
     },
     "idle-side": {
       "File": "glasswing-idle-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         170,
         170,
@@ -101,10 +101,10 @@
     },
     "idle": {
       "File": "glasswing-idle",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         170,
         170,
@@ -116,10 +116,10 @@
     },
     "move-side": {
       "File": "glasswing-move-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         105,
         100,
@@ -130,10 +130,10 @@
     },
     "move": {
       "File": "glasswing-move",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         105,
         100,
@@ -145,10 +145,10 @@
     },
     "stagger": {
       "File": "glasswing-stagger",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         245,
         240,
@@ -158,10 +158,10 @@
     },
     "death": {
       "File": "glasswing-death",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         150,
         160,
@@ -174,10 +174,10 @@
     },
     "hurt": {
       "File": "glasswing-hurt",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         110,
         160
@@ -186,10 +186,10 @@
     },
     "recovery": {
       "File": "glasswing-recovery",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         390,
         380,
@@ -199,10 +199,10 @@
     },
     "phase-roar": {
       "File": "glasswing-phase-roar",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         240,
         280,
@@ -213,10 +213,10 @@
     },
     "dive-cross-windup-side": {
       "File": "glasswing-dive-cross-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         140,
         160,
@@ -226,10 +226,10 @@
     },
     "dive-cross-windup": {
       "File": "glasswing-dive-cross-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         140,
         160,
@@ -240,10 +240,10 @@
     },
     "dive-cross-hold-side": {
       "File": "glasswing-dive-cross-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         245,
         275
@@ -252,10 +252,10 @@
     },
     "dive-cross-hold": {
       "File": "glasswing-dive-cross-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         245,
         275
@@ -265,10 +265,10 @@
     },
     "dive-cross-strike-side": {
       "File": "glasswing-dive-cross-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         95,
         100,
@@ -278,10 +278,10 @@
     },
     "dive-cross-strike": {
       "File": "glasswing-dive-cross-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         95,
         100,
@@ -304,10 +304,10 @@
     },
     "dust-cone-windup-side": {
       "File": "glasswing-dust-cone-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         140,
         160,
@@ -317,10 +317,10 @@
     },
     "dust-cone-windup": {
       "File": "glasswing-dust-cone-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         140,
         160,
@@ -331,10 +331,10 @@
     },
     "dust-cone-hold-side": {
       "File": "glasswing-dust-cone-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         245,
         275
@@ -343,10 +343,10 @@
     },
     "dust-cone-hold": {
       "File": "glasswing-dust-cone-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         245,
         275
@@ -356,10 +356,10 @@
     },
     "dust-cone-strike-side": {
       "File": "glasswing-dust-cone-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         95,
         100,
@@ -369,10 +369,10 @@
     },
     "dust-cone-strike": {
       "File": "glasswing-dust-cone-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         95,
         100,
@@ -397,10 +397,10 @@
     },
     "wing-shield-windup-side": {
       "File": "glasswing-wing-shield-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         140,
         160,
@@ -410,10 +410,10 @@
     },
     "wing-shield-windup": {
       "File": "glasswing-wing-shield-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         140,
         160,
@@ -424,10 +424,10 @@
     },
     "wing-shield-hold-side": {
       "File": "glasswing-wing-shield-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         245,
         275
@@ -436,10 +436,10 @@
     },
     "wing-shield-hold": {
       "File": "glasswing-wing-shield-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         245,
         275
@@ -449,10 +449,10 @@
     },
     "wing-shield-strike-side": {
       "File": "glasswing-wing-shield-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         95,
         100,
@@ -462,10 +462,10 @@
     },
     "wing-shield-strike": {
       "File": "glasswing-wing-shield-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
       "FrameMs": [
         95,
         100,

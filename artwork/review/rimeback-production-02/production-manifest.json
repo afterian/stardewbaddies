@@ -1,0 +1,643 @@
+{
+  "rimeback-idle": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      230,
+      240,
+      200,
+      260
+    ],
+    "loop": true,
+    "sha256": "aae6cdf394bf005e750908f00a17c8eccaff80b585e8b7100f6fb0335625fda0",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-idle-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      230,
+      240,
+      200,
+      260
+    ],
+    "loop": true,
+    "sha256": "4c6fc6e9fabf70f25bb81dc269aba5cce2917fefd553f1f9386f613df865ec50",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-move": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      105,
+      105,
+      110,
+      110
+    ],
+    "loop": true,
+    "sha256": "75daaa44f67845b0960c56f6cdf4843c8c1c5dd40cdeeca945f7bffec9ddfa68",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-move-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      105,
+      105,
+      110,
+      110
+    ],
+    "loop": true,
+    "sha256": "2873187496f262cb9423e8147ccb7a3111c95b74601d05b1fe36bcb2be9b688c",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-sleep": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      620,
+      660
+    ],
+    "loop": true,
+    "sha256": "c38e5192dfbd669faaa5731d3549cf7ba6c5e76408ae25c70b8aecf45fb62a45",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-wake": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      230,
+      260,
+      290,
+      260
+    ],
+    "loop": false,
+    "sha256": "810a4f8b12a90b7b109065f45d46425668a53d2ea45c34af661c76a2f0a2b670",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-hurt": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      125,
+      150
+    ],
+    "loop": false,
+    "sha256": "3ea7f528f35b4acd7030db677256e5478f1de609b69e53c029c1d1bdb9678fa2",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-recovery": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      420,
+      330,
+      360
+    ],
+    "loop": true,
+    "sha256": "579b79c2fe0af9e7855dd98e5f813ad0d1fd08f4c86054f8ddb63cb10b9a0c68",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-stagger": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      250,
+      230,
+      240
+    ],
+    "loop": true,
+    "sha256": "16eff6e406c15f27356b4a7efebc2fbfc47624c46362c753b14b4c3d4c066679",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-phase-roar": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 4,
+    "frame_ms": [
+      240,
+      320,
+      440,
+      350
+    ],
+    "loop": false,
+    "sha256": "1366c1147e43d5148a13ff1a53a31dde460498668ddbbe0f72ae66b34f0c1e0c",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-death": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 6,
+    "frame_ms": [
+      160,
+      160,
+      155,
+      180,
+      240,
+      390
+    ],
+    "loop": false,
+    "sha256": "e3e9363a6040fe768f3ffa238bf165d983497efa154023a0554d77150039f65c",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-ice-ring-windup": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      140,
+      160,
+      185
+    ],
+    "loop": false,
+    "sha256": "3c735b9c78ff5122c36186fc0bc02e60660eec42e45f9e2c67833ce4167b95de",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-ice-ring-hold": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      245,
+      275
+    ],
+    "loop": true,
+    "sha256": "989fcec5283cd734c966c83b33ce2f14524e45cafc0d9541c88f40c7ffa61a17",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-ice-ring-strike": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      95,
+      100,
+      145
+    ],
+    "loop": false,
+    "sha256": "c0c13900f5ef0af8b29d89cfd8320e6937040c69429352e53c9c8ddf2bc5e6b3",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-ice-ring-windup-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      140,
+      160,
+      185
+    ],
+    "loop": false,
+    "sha256": "b864bd0a32e2eab907192c47e8f87fe481a2896f367121866b1d3ed5dcdd3909",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-ice-ring-hold-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      245,
+      275
+    ],
+    "loop": true,
+    "sha256": "189b90ea8a3234f9ad5562d9ed608167d6885504a86740f66e795796d001718a",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-ice-ring-strike-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      95,
+      100,
+      145
+    ],
+    "loop": false,
+    "sha256": "5cd63308d06455c02e35ffefdb5e9ad4a14e8779f90aaf5db4ebb5686994008e",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-charge-windup": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      140,
+      160,
+      185
+    ],
+    "loop": false,
+    "sha256": "9ee64f8fa14ac0f80bc25f464275544af4c34248e15ea37778f7d132dc67bb64",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-charge-hold": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      245,
+      275
+    ],
+    "loop": true,
+    "sha256": "bda9585355e3ad95449e3ddcabba70ccd3d15a3be375f187b8c5c20d3845b6da",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-charge-strike": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      95,
+      100,
+      145
+    ],
+    "loop": false,
+    "sha256": "f281f686a646964bab04c65797f5963f85b23c654250aa8d835cfee03d03672c",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-charge-windup-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      140,
+      160,
+      185
+    ],
+    "loop": false,
+    "sha256": "7bd51222ad9b1e81ccab99514351ae794d5a9b59e7a8d184ab8878923fbef7b6",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-charge-hold-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      245,
+      275
+    ],
+    "loop": true,
+    "sha256": "51f74bf0be05a3eaab16d4f019faca99d1615427d27f673b058cda0fb336a209",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-charge-strike-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      95,
+      100,
+      145
+    ],
+    "loop": false,
+    "sha256": "dcfd05d9758b2a2e4892589b540b733693a26a58abd7a7a20e1169396c6d464a",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-back-shake-windup": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      140,
+      160,
+      185
+    ],
+    "loop": false,
+    "sha256": "5dbbf70445808e2c037b55570d2340b18a0d57f6c2b3cb40a890656569a8497e",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-back-shake-hold": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      245,
+      275
+    ],
+    "loop": true,
+    "sha256": "ccaea5d128510ef200bc40d00dcf56fa704491733682c1086726fb797798a68f",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-back-shake-strike": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      95,
+      100,
+      145
+    ],
+    "loop": false,
+    "sha256": "020c2fdfd60a16e398a42318cc991aaf44c4946d02d536bb0c466dfe43e69cc6",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-back-shake-windup-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      140,
+      160,
+      185
+    ],
+    "loop": false,
+    "sha256": "0057021bdd0688bc97d9c4b13484e121f8b69478f9d81da7c761dfe5bc68aa63",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-back-shake-hold-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 2,
+    "frame_ms": [
+      245,
+      275
+    ],
+    "loop": true,
+    "sha256": "3c0b770f6d00c28f3c2f8667c28fce0234319bd8122e1c8645a915a379c17d35",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-back-shake-strike-side": {
+    "cell": [
+      72,
+      56
+    ],
+    "frames": 3,
+    "frame_ms": [
+      95,
+      100,
+      145
+    ],
+    "loop": false,
+    "sha256": "591768e9594b0209bfb110e14943d12fdec28bb643472618488792112aca67b3",
+    "origin": [
+      36,
+      53
+    ]
+  },
+  "rimeback-ice-ring": {
+    "cell": [
+      80,
+      80
+    ],
+    "frames": 4,
+    "frame_ms": [
+      105,
+      105,
+      105,
+      105
+    ],
+    "loop": false,
+    "sha256": "09d6a9b3439dafd69035e043609644077dd942850f6f1ca4e9c7a623c73a9506"
+  },
+  "rimeback-frost-trail": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 3,
+    "frame_ms": [
+      105,
+      105,
+      105
+    ],
+    "loop": false,
+    "sha256": "f840a529b0204b3d30a02b87dd07844cd422f047e7d68d422f67261c3628c5af"
+  },
+  "ice-shard": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "frame_ms": [
+      105,
+      105,
+      105,
+      105
+    ],
+    "loop": true,
+    "sha256": "d9a75508a6df6223c2e595694a21d588fc1d42b95cf9fd5de49888489975b207"
+  },
+  "ice-shard-shatter": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 3,
+    "frame_ms": [
+      105,
+      105,
+      105
+    ],
+    "loop": false,
+    "sha256": "0db17d1e5f398f1ac8781066fecac17e573d0111091b90f01230c1e7f32b1615"
+  },
+  "trophy-rimeback": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "frame_ms": [
+      0
+    ],
+    "loop": false,
+    "sha256": "c45e533df0ea5f78f7a040fc957fbd5e82bee94ef619025abc618788380bb82a"
+  },
+  "weapon-rimefang-dagger": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "frame_ms": [
+      0
+    ],
+    "loop": false,
+    "sha256": "b3ff6b5181cf451bf56c5dc6da3aae009c629b4736b1c29f2b563e422eef4ead"
+  },
+  "boots-snowpaw-boots": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "frame_ms": [
+      0
+    ],
+    "loop": false,
+    "sha256": "e81a04b3704cc298f05c22ab32cd8ae41e16cf60811bb51df7d212fd548bd93b"
+  },
+  "wall-trophy-rimeback": {
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 1,
+    "frame_ms": [
+      0
+    ],
+    "loop": false,
+    "sha256": "0aac31ea858badb4f58517b4a6ad151687d8c8931deab033a4d699d00512e95d"
+  },
+  "hat-rimeback-earmuff-hood": {
+    "cell": [
+      20,
+      80
+    ],
+    "frames": 1,
+    "frame_ms": [
+      0
+    ],
+    "loop": false,
+    "sha256": "9c9a13429a332c4a1176654bad04a0bef40acdebd61d143614f622a0852a0949"
+  }
+}

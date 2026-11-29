@@ -61,7 +61,8 @@
       "Zone": {
         "Shape": "Circle",
         "Radius": 2,
-        "Tracks": true
+        "Tracks": true,
+        "Pinned": true
       },
       "Damage": 34,
       "Knockback": 10,

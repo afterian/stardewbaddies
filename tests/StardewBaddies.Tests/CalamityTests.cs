@@ -102,7 +102,7 @@ public class CalamityTests
     {
         foreach (var a in Calamity.Attacks)
             foreach (var d in new[] { Difficulty.Relaxed, Difficulty.Normal, Difficulty.Souls })
-                Assert.True(a.ScaledHold(d.HoldScale) + (a.Zone.Tracks ? 0 : a.WindupMs + a.ScaledTrack(d.HoldScale)) >= FairnessRule.RequiredMs(a.Zone.EscapeTiles) || a.Damage <= 0,
+                Assert.True(a.ScaledHold(d.HoldScale) + (a.Zone.Follows ? 0 : a.WindupMs + a.ScaledTrack(d.HoldScale)) >= FairnessRule.RequiredMs(a.Zone.EscapeTiles) || a.Damage <= 0,
                     $"{a.Id} at {d}");
     }
 }

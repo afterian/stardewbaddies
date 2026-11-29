@@ -29,7 +29,8 @@
         "Shape": "Cross",
         "Length": 4,
         "Width": 1,
-        "Tracks": true
+        "Tracks": true,
+        "Pinned": true
       },
       "Damage": 30,
       "MinRange": 2,

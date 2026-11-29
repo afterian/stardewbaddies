@@ -755,6 +755,11 @@ internal sealed class BossRenderer
                 owner = art;
             else if (arts.Shared is { } shared && shared.Strips.TryGetValue(kind + "-placed", out strip))
                 owner = shared;
+            if (kind == "add-spawn" && (strip == null || owner == null))
+            {
+                DrawAddWarning(b, tile);
+                continue;
+            }
             if (strip == null || owner == null)
                 continue;
             // Rocks sit between two tiles (across the lane), on the far edge of the near one.
@@ -769,6 +774,40 @@ internal sealed class BossRenderer
             bool upright = standing || kind is "bush" or "bush-s" or "cover";
             float markDepth = upright ? Math.Max(0f, at.Y / 10000f) : 0.0002f;
             arts.DrawFrame(b, strip, ArtTiming.FrameAt(strip, standing ? v.Elapsed : Now + tile.X * 97 + tile.Y * 31, standing ? 400 : null), local, owner.Scale, Color.White, false, markDepth);
+        }
+    }
+
+    /// <summary>
+    /// Where a phase-change add is about to come up: a pulsing red patch with a ring closing in, and a bouncing "!" above.
+    /// </summary>
+    private static void DrawAddWarning(SpriteBatch b, Point tile)
+    {
+        double now = Now + tile.X * 131 + tile.Y * 71;
+        float pulse = 0.5f + 0.5f * MathF.Sin((float)(now / 110.0));
+        Vector2 centre = Game1.GlobalToLocal(Game1.viewport, new Vector2(tile.X * Game1.tileSize + 32, tile.Y * Game1.tileSize + 32));
+        var warn = new Color(255, 70, 40);
+
+        int size = (int)(40 + 16 * pulse);
+        b.Draw(Game1.staminaRect, new Rectangle((int)centre.X - size / 2, (int)centre.Y - size / 2, size, size), null, warn * (0.25f + 0.3f * pulse), 0, Vector2.Zero, SpriteEffects.None, 1.5E-05f);
+
+        // A square ring shrinking onto the spot, over and over.
+        float closing = 1 - (float)(now % 700 / 700.0);
+        int ring = (int)(24 + 56 * closing);
+        const int w = 3;
+        var r = new Rectangle((int)centre.X - ring / 2, (int)centre.Y - ring / 2, ring, ring);
+        Color edge = warn * (0.4f + 0.6f * (1 - closing));
+        b.Draw(Game1.staminaRect, new Rectangle(r.X, r.Y, r.Width, w), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.6E-05f);
+        b.Draw(Game1.staminaRect, new Rectangle(r.X, r.Bottom - w, r.Width, w), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.6E-05f);
+        b.Draw(Game1.staminaRect, new Rectangle(r.X, r.Y, w, r.Height), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.6E-05f);
+        b.Draw(Game1.staminaRect, new Rectangle(r.Right - w, r.Y, w, r.Height), null, edge, 0, Vector2.Zero, SpriteEffects.None, 1.6E-05f);
+
+        // The game's own "!" emote, bobbing over the spot.
+        if (Game1.emoteSpriteSheet != null)
+        {
+            int index = 16 + (int)(now / 120) % 4;
+            var src = new Rectangle(index * 16 % Game1.emoteSpriteSheet.Width, index * 16 / Game1.emoteSpriteSheet.Width * 16, 16, 16);
+            float bob = 6 * MathF.Abs(MathF.Sin((float)(now / 180.0)));
+            b.Draw(Game1.emoteSpriteSheet, centre + new Vector2(-32, -88 - bob), src, Color.White, 0, Vector2.Zero, 4f, SpriteEffects.None, 0.99f);
         }
     }
 

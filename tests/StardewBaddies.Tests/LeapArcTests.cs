@@ -47,4 +47,30 @@ public class LeapArcTests
         Assert.True(flop.Zone.Tracks);
         Assert.True(flop.WindupMs >= 1000);
     }
+
+    [Theory]
+    [InlineData("Mudmaw", "belly-flop")]
+    [InlineData("Rootmother", "burrow")]
+    public void Leap_and_burrow_pin_the_spot_when_the_move_starts(string boss, string attack)
+    {
+        var def = TestBosses.Load(boss);
+        def.Attacks.RemoveAll(a => a.Id != attack);
+        var a = def.Attacks.Single();
+        Assert.True(a.Zone.Tracks && a.Zone.Pinned && !a.Zone.Follows);
+        var b = new StardewBaddies.Core.Bosses.BossBrain(def, StardewBaddies.Core.Scaling.Difficulty.Normal, 1);
+        b.Wake();
+        var events = new List<StardewBaddies.Core.Bosses.BrainEvent>();
+        for (int t = 0; t < 6000 && b.Current == null; t += 16)
+            events.AddRange(b.Step(16, a.MinRange + 1, 1));
+        Assert.Equal(attack, b.Current!.Id);
+        // Locked straight away, never following the player.
+        Assert.Contains(events, e => e.Kind == StardewBaddies.Core.Bosses.BrainEventKind.ZoneLocked);
+        for (int t = 0; t < a.WindupMs + a.TrackMs; t += 16)
+        {
+            Assert.False(b.ZoneTracking);
+            b.Step(16, a.MinRange + 1, 1);
+        }
+        // The whole move counts as warning time, so the timing stays fair without the follow.
+        Assert.Equal(a.WindupMs + a.TrackMs + a.HoldMs, StardewBaddies.Core.Combat.FairnessRule.GivenMs(a));
+    }
 }

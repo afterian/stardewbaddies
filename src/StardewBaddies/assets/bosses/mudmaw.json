@@ -23,7 +23,7 @@
       "HoldMs": 1000,
       "StrikeMs": 200,
       "RecoveryMs": 1500,
-      "Zone": { "Shape": "Circle", "Radius": 1, "Tracks": true },
+      "Zone": { "Shape": "Circle", "Radius": 1, "Tracks": true, "Pinned": true },
       "Damage": 20,
       "MaxRange": 6,
       "Weight": 2,

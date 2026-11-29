@@ -209,8 +209,9 @@ internal sealed class BossRenderer
             Vector2 zone = new(v.Zones[0].X * Game1.tileSize + 32, v.Zones[0].Y * Game1.tileSize + 48);
             if (!decoy && attackArt?.AirStrip != null && art.Strips.TryGetValue(attackArt.AirStrip, out var air))
             {
-                // The mound or shadow that shows where it is.
-                arts.DrawFrame(b, air, ArtTiming.FrameAt(air, Now), Game1.GlobalToLocal(Game1.viewport, zone), art.Scale, Color.White, false, Math.Max(0f, zone.Y / 10000f) - 0.0002f);
+                // The mound or shadow that shows where it is. A burrowing boss's mound tunnels from where it dug in.
+                Vector2 marker = attackArt.Hidden ? Vector2.Lerp(ground, zone, (float)v.Leap.Travel) : zone;
+                arts.DrawFrame(b, air, ArtTiming.FrameAt(air, Now), Game1.GlobalToLocal(Game1.viewport, marker), art.Scale, Color.White, false, Math.Max(0f, marker.Y / 10000f) - 0.0002f);
             }
             if (attackArt is { Hidden: true } || (attackArt?.AirStrip != null && v.Beat == Beat.Track))
             {

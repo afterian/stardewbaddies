@@ -47,7 +47,7 @@ internal sealed class TelegraphRenderer
             if (beat >= Beat.Recovery)
                 continue;
 
-            bool tracking = v.Attack.Zone.Tracks && beat is Beat.Windup or Beat.Track;
+            bool tracking = v.Attack.Zone.Follows && beat is Beat.Windup or Beat.Track;
             double fill = tracking ? 0 : AttackTimeline.ZoneFill(v.Attack, v.Elapsed, v.HoldScale);
             bool knockbackOnly = v.Attack.Damage <= 0;
             var tiles = Tiles(v);

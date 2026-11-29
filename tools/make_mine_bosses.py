@@ -32,7 +32,7 @@ C=lambda **k: {'Shape':'Circle',**k}
 boss('Rootmother',"Rootmother, the Beetle Queen",20,1500,7,1.6,12,False,
  ["Rootmother, the floor 20 boss. Normal values; Relaxed (default) and Souls scale them. Times in ms, distances in tiles.",
   "Teaches: watch the ground move (burrow), step off the line (acid). Phase 2 at 50%: three beetle grubs."],
- [atk('burrow',600,1100,250,1600,C(Radius=1,Tracks=True),22,track=1300,Knockback=8,MinRange=2,Weight=2,RecoveryDamageTaken=1.3),
+ [atk('burrow',600,1100,250,1600,C(Radius=1,Tracks=True,Pinned=True),22,track=1300,Knockback=8,MinRange=2,Weight=2,RecoveryDamageTaken=1.3),
   atk('acid-line',500,900,300,1100,{'Shape':'Line','Length':7,'Width':1,'Offset':1,'OnSelf':True},14,MaxRange=9,Weight=2)],
  [roar(adds=3,msg='{0} rears up and calls her grubs!')],
  drops('RootmotherCrown',[(684,4,8,1),(420,1,3,0.5)]),tint='120,90,50')
@@ -131,7 +131,7 @@ boss('Warden',"The Obsidian Warden",110,7000,16,1.5,20,True,
 
 # The Deep Heart: echoes of every earlier boss.
 L=lambda **k:{'Shape':'Line','OnSelf':True,**k}
-echo=[('mudmaw',dict(track=900,zone=C(Radius=1,Tracks=True),dmg=26,kw=dict(MinRange=2))),
+echo=[('mudmaw',dict(track=900,zone=C(Radius=1,Tracks=True,Pinned=True),dmg=26,kw=dict(MinRange=2))),
       ('rootmother',dict(zone=L(Length=7,Width=1,Offset=1),dmg=24,kw=dict(MaxRange=9))),
       ('rustvow',dict(zone={'Shape':'Cone','Length':3,'Width':5,'Offset':1,'OnSelf':True},dmg=28,kw=dict(MaxRange=4))),
       ('rimeback',dict(zone={'Shape':'Ring','Radius':4,'InnerRadius':2,'OnSelf':True},dmg=28,kw=dict(MaxRange=5))),

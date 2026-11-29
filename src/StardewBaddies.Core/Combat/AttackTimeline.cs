@@ -35,7 +35,7 @@ public static class AttackTimeline
     /// <summary>0..1 progress of the zone fill, from when the zone is fixed until the strike.</summary>
     public static double ZoneFill(AttackDef a, double elapsedMs, double holdScale = 1.0)
     {
-        int from = a.Zone.Tracks ? StartOf(a, Beat.Hold, holdScale) : 0;
+        int from = a.Zone.Follows ? StartOf(a, Beat.Hold, holdScale) : 0;
         int to = StartOf(a, Beat.Strike, holdScale);
         if (to <= from) return 1;
         return Math.Clamp((elapsedMs - from) / (to - from), 0, 1);

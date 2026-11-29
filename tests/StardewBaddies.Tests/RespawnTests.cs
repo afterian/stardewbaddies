@@ -9,12 +9,14 @@ public class RespawnTests
     [InlineData(BossRespawn.Daily)]
     [InlineData(BossRespawn.Weekly)]
     [InlineData(BossRespawn.Never)]
+    [InlineData(BossRespawn.Seasonal)]
     public void Never_beaten_means_it_is_there(BossRespawn mode) => Assert.True(RespawnRule.IsDue(null, 10, mode));
 
     [Theory]
     [InlineData(BossRespawn.Daily)]
     [InlineData(BossRespawn.Weekly)]
     [InlineData(BossRespawn.Never)]
+    [InlineData(BossRespawn.Seasonal)]
     public void Never_back_on_the_day_it_was_beaten(BossRespawn mode) => Assert.False(RespawnRule.IsDue(10, 10, mode));
 
     [Fact]
@@ -29,4 +31,11 @@ public class RespawnTests
 
     [Fact]
     public void Never_stays_gone() => Assert.False(RespawnRule.IsDue(10, 500, BossRespawn.Never));
+
+    [Fact]
+    public void Seasonal_stays_beaten_for_28_days()
+    {
+        Assert.False(RespawnRule.IsDue(10, 37, BossRespawn.Seasonal));
+        Assert.True(RespawnRule.IsDue(10, 38, BossRespawn.Seasonal));
+    }
 }

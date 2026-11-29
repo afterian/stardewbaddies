@@ -14,8 +14,28 @@ public sealed class ModConfig
     /// <summary>A boss guards mine floor 10 (later 20 ... 120) and seals its treasure chest.</summary>
     public bool MineBosses { get; set; } = true;
 
-    /// <summary>When a beaten mine boss comes back: Daily (every new day, the play-test default), Weekly, or Never.</summary>
-    public BossRespawn BossRespawn { get; set; } = BossRespawn.Daily;
+    /// <summary>When a beaten mine boss comes back: Seasonal (28 days after it was beaten, the default), Weekly, Daily (every new day, for play-testing) or Never.</summary>
+    public BossRespawn BossRespawn { get; set; } = BossRespawn.Seasonal;
+
+    /// <summary>Which config layout this file was written with, so old defaults can be moved on (don't edit).</summary>
+    public int ConfigVersion { get; set; }
+
+    /// <summary>The current config layout.</summary>
+    public const int CurrentVersion = 2;
+
+    /// <summary>
+    /// Moves an older config file on to the current defaults. Version 2: mine bosses stay beaten for a season; the old
+    /// play-test default (Daily) made you fight the boss again every day you passed its floor.
+    /// </summary>
+    public bool Upgrade()
+    {
+        if (ConfigVersion >= CurrentVersion)
+            return false;
+        if (ConfigVersion < 2 && BossRespawn == BossRespawn.Daily)
+            BossRespawn = BossRespawn.Seasonal;
+        ConfigVersion = CurrentVersion;
+        return true;
+    }
 
     /// <summary>Big, weird world bosses (Bartholomew the moose ...) show up for a day, announced by a morning letter.</summary>
     public bool WorldBosses { get; set; } = true;

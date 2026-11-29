@@ -58,6 +58,15 @@ internal sealed class ItemInjector
 
     private static string Texture(RewardItem item) => TexturePrefix + item.Sprite;
 
+    /// <summary>
+    /// The texture asset name for the boots, hats and furniture data, which the game stores as one line split on '/':
+    /// a name with '/' in it would be cut down to "Mods". SMAPI treats '\' and '/' the same in asset names.
+    /// </summary>
+    public static string SlashFreeTexture(RewardItem item) => Texture(item).Replace('/', '\\');
+
+    /// <summary>A text field for the '/'-separated data (boots, hats, furniture, recipes): a '/' would shift every later field.</summary>
+    private static string Field(string text) => text.Replace('/', '∕');
+
     private string Name(RewardItem item, string field, string fallback)
     {
         var t = helper.Translation.Get($"item.{item.Key}.{field}");
@@ -124,8 +133,8 @@ internal sealed class ItemInjector
                 var data = asset.AsDictionary<string, string>().Data;
                 foreach (var i in rewards.Items.Where(i => i.Kind == RewardKind.Boots))
                     data[RewardRegistry.ItemId(i)] = string.Join("/",
-                        i.Name, Name(i, "description", i.Description), i.Price, i.Defense, i.Immunity, i.BootsColor,
-                        Name(i, "name", i.Name), @"Characters\Farmer\shoeColors", 0, Texture(i));
+                        Field(i.Name), Field(Name(i, "description", i.Description)), i.Price, i.Defense, i.Immunity, i.BootsColor,
+                        Field(Name(i, "name", i.Name)), @"Characters\Farmer\shoeColors", 0, SlashFreeTexture(i));
             });
         else if (name.IsEquivalentTo("Data/Hats"))
             e.Edit(asset =>
@@ -133,7 +142,7 @@ internal sealed class ItemInjector
                 var data = asset.AsDictionary<string, string>().Data;
                 foreach (var i in rewards.Items.Where(i => i.Kind == RewardKind.Hat))
                     data[RewardRegistry.ItemId(i)] = string.Join("/",
-                        i.Name, Name(i, "description", i.Description), "false", "false", "", Name(i, "name", i.Name), 0, Texture(i));
+                        Field(i.Name), Field(Name(i, "description", i.Description)), "false", "false", "", Field(Name(i, "name", i.Name)), 0, SlashFreeTexture(i));
             });
         else if (name.IsEquivalentTo("Data/Furniture"))
             e.Edit(asset =>
@@ -141,8 +150,8 @@ internal sealed class ItemInjector
                 var data = asset.AsDictionary<string, string>().Data;
                 foreach (var i in rewards.Items.Where(i => i.Kind == RewardKind.Furniture))
                     data[RewardRegistry.ItemId(i)] = string.Join("/",
-                        i.Name, "painting", $"{i.Width} {i.Height}", $"{i.Width} {i.Height}", 1, i.Price, -1,
-                        Name(i, "name", i.Name), 0, Texture(i), "true");
+                        Field(i.Name), "painting", $"{i.Width} {i.Height}", $"{i.Width} {i.Height}", 1, i.Price, -1,
+                        Field(Name(i, "name", i.Name)), 0, SlashFreeTexture(i), "true");
             });
         else if (name.IsEquivalentTo("Data/CraftingRecipes"))
             e.Edit(asset =>
@@ -151,7 +160,7 @@ internal sealed class ItemInjector
                 foreach (var i in rewards.Items.Where(i => i.Recipe.Count > 0))
                     data[RewardRegistry.RecipeKey(i)] = string.Join("/",
                         RewardLoader.IngredientString(i, rewards.Keys, Ids.Prefix), "Home", RewardRegistry.QualifiedId(i) + " 1",
-                        "false", "none", Name(i, "name", i.Name));
+                        "false", "none", Field(Name(i, "name", i.Name)));
             });
         else if (name.IsEquivalentTo("Data/Mail"))
             e.Edit(asset =>

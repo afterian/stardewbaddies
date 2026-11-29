@@ -25,6 +25,8 @@ public sealed class ModEntry : Mod
     public override void Entry(IModHelper helper)
     {
         config = helper.ReadConfig<ModConfig>();
+        if (config.Upgrade())
+            helper.WriteConfig(config);
 
         registry = new BossRegistry();
         registry.Load(helper, Monitor);

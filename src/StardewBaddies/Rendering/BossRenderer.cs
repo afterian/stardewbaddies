@@ -85,11 +85,14 @@ internal sealed class BossRenderer
                     case Beat.Hold:
                         if (v.InAir && v.Zones.Count > 0)
                         {
-                            // Airborne: hangs over the marked circle and drops as the zone fills.
-                            double fill = AttackTimeline.ZoneFill(v.Attack, v.Elapsed, v.HoldScale);
-                            ground = new Vector2(v.Zones[0].X * Game1.tileSize + 32, v.Zones[0].Y * Game1.tileSize + 32);
-                            lift = v.Beat == Beat.Track ? AirHeight : (float)(AirHeight * (1 - fill));
-                            sx = 0.9f; sy = 1.1f;
+                            // Airborne: up from where it stood, a hang over the marked circle, then the slam.
+                            var (travel, height) = v.Leap;
+                            Vector2 over = new(v.Zones[0].X * Game1.tileSize + 32, v.Zones[0].Y * Game1.tileSize + 32);
+                            ground = Vector2.Lerp(ground, over, (float)travel);
+                            lift = (float)(AirHeight * height);
+                            // Stretched on the way up and the way down, round while it hangs.
+                            bool hanging = v.Beat == Beat.Hold && height > 0.9;
+                            sx = hanging ? 1f : 0.85f; sy = hanging ? 1f : 1.2f;
                         }
                         else
                         {
@@ -215,8 +218,10 @@ internal sealed class BossRenderer
                     DrawTiles(b, art, attackArt, v);
                 return; // underground, or too high up to see
             }
-            ground = zone;
-            lift = v.Beat == Beat.Track ? AirHeight : (float)(AirHeight * (1 - AttackTimeline.ZoneFill(v.Attack, v.Elapsed, v.HoldScale)));
+            // Up from where it stood, a hang over the circle, then the slam (LeapArc).
+            var (travel, height) = v.Leap;
+            ground = Vector2.Lerp(ground, zone, (float)travel);
+            lift = (float)(AirHeight * height);
         }
         else if (attackArt is { Lift: > 0 } && v.Beat == Beat.Hold)
         {
@@ -546,7 +551,7 @@ internal sealed class BossRenderer
             {
                 name = Own(pick.Strip); t = pick.T; span = pick.SpanMs; facing = v.Dir;
                 if (v.Attack.Zone.Tracks && v.Beat is Beat.Track or Beat.Hold)
-                    lift = v.Beat == Beat.Track ? AirHeight * 0.5f : (float)(AirHeight * 0.5f * (1 - AttackTimeline.ZoneFill(v.Attack, v.Elapsed, v.HoldScale)));
+                    lift = (float)(AirHeight * 0.5f * v.Leap.Height);
             }
             else if (state == "asleep")
                 name = Own(art.States.GetValueOrDefault("Asleep"));

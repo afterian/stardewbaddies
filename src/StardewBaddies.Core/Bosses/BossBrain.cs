@@ -81,7 +81,7 @@ public sealed class BossBrain
     public bool CanMove => State == BossState.Idle;
 
     /// <summary>True while the zone should follow the target.</summary>
-    public bool ZoneTracking => State == BossState.Attacking && Current!.Zone.Tracks && Beat is Beat.Windup or Beat.Track;
+    public bool ZoneTracking => State == BossState.Attacking && Current!.Zone.Follows && Beat is Beat.Windup or Beat.Track;
 
     /// <summary>Multiplier on damage the boss takes right now (0 = invulnerable).</summary>
     public double DamageTakenMultiplier => State switch
@@ -303,7 +303,7 @@ public sealed class BossBrain
         lockedSent = strikeSent = false;
         Enter(BossState.Attacking);
         events.Add(new(BrainEventKind.AttackStarted, pick));
-        if (!pick.Zone.Tracks)
+        if (!pick.Zone.Follows)
         {
             lockedSent = true;
             events.Add(new(BrainEventKind.ZoneLocked, pick));

@@ -29,8 +29,17 @@ public sealed class ZoneDef
     /// <summary>Lines, crosses and bars: this many tiles down the middle are safe (two lanes side by side).</summary>
     public int Gap { get; set; }
 
-    /// <summary>The zone follows the target until the hold starts, then locks.</summary>
+    /// <summary>The zone follows the target until the hold starts, then locks. The boss leaps or burrows onto it.</summary>
     public bool Tracks { get; set; }
+
+    /// <summary>
+    /// With <see cref="Tracks"/>: the boss still leaps or burrows onto the zone, but the zone is pinned where the target
+    /// stood when the attack started and never follows them (the belly-flop, the burrow).
+    /// </summary>
+    public bool Pinned { get; set; }
+
+    /// <summary>The zone follows the target during the windup and track.</summary>
+    public bool Follows => Tracks && !Pinned;
 
     /// <summary>How many copies of the zone (spit volleys); the first is on the target, the rest nearby.</summary>
     public int Count { get; set; } = 1;

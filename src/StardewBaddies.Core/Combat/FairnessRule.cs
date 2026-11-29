@@ -31,7 +31,7 @@ public static class FairnessRule
     public static int GivenMs(AttackDef attack, double holdScale = 1.0)
     {
         int hold = (int)Math.Round(attack.HoldMs * holdScale);
-        return attack.Zone.Tracks ? hold : attack.WindupMs + attack.ScaledTrack(holdScale) + hold;
+        return attack.Zone.Follows ? hold : attack.WindupMs + attack.ScaledTrack(holdScale) + hold;
     }
 
     public static bool IsFair(AttackDef attack, double holdScale = 1.0)
@@ -43,6 +43,6 @@ public static class FairnessRule
         if (attack.Damage <= 0)
             return 0;
         int need = RequiredMs(attack.Zone.EscapeTiles);
-        return attack.Zone.Tracks ? need : Math.Max(0, need - attack.WindupMs - attack.ScaledTrack(holdScale));
+        return attack.Zone.Follows ? need : Math.Max(0, need - attack.WindupMs - attack.ScaledTrack(holdScale));
     }
 }

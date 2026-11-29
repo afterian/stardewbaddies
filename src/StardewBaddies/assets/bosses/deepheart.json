@@ -45,7 +45,8 @@
       "Zone": {
         "Shape": "Circle",
         "Radius": 1,
-        "Tracks": true
+        "Tracks": true,
+        "Pinned": true
       },
       "Damage": 26,
       "Weight": 1,
@@ -290,7 +291,8 @@
       "Zone": {
         "Shape": "Circle",
         "Radius": 1,
-        "Tracks": true
+        "Tracks": true,
+        "Pinned": true
       },
       "Damage": 26,
       "Weight": 2,

@@ -48,7 +48,7 @@ public class FairnessTests
             double scale = Difficulty.For(level).HoldScale;
             foreach (var a in boss.Attacks.Where(a => a.Damage > 0))
             {
-                int given = a.Zone.Tracks
+                int given = a.Zone.Follows
                     ? a.ScaledHold(scale)
                     : a.WindupMs + a.ScaledTrack(scale) + a.ScaledHold(scale);
                 Assert.True(given >= FairnessRule.RequiredMs(a.Zone.EscapeTiles), $"{boss.Id}/{a.Id} at {level}: {given} ms");
@@ -59,7 +59,9 @@ public class FairnessTests
     [Fact]
     public void SoulsHoldIsClampedToTheRule()
     {
+        // A circle that follows the player only counts its locked hold, so Souls' short hold is clamped up to the rule.
         var flop = TestBosses.Load("Mudmaw").Attacks.Single(a => a.Id == "belly-flop");
+        flop.Zone.Pinned = false;
         Assert.Equal(800, (int)Math.Round(flop.HoldMs * Difficulty.Souls.HoldScale));
         Assert.Equal(FairnessRule.RequiredMs(flop.Zone.EscapeTiles), flop.ScaledHold(Difficulty.Souls.HoldScale));
         Assert.Equal(1500, flop.ScaledHold(Difficulty.Relaxed.HoldScale));

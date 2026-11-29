@@ -1,0 +1,1210 @@
+{
+  "embertwins-idle-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      350,
+      350,
+      350,
+      350
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "755c18848be0e8069f7d8bed6493d308a593e856cfae14852afb046bc81d2879"
+  },
+  "embertwins-idle-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      350,
+      350,
+      350,
+      350
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "cab6790ea0875d2d04ab89390641be0869c86dfdff68e3a26f6e24934d73ec8b"
+  },
+  "embertwins-idle-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      350,
+      350,
+      350,
+      350
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "83f088d2fbd3141e61d9e60f9808457338d52a9be23e4584c55fbfae4fbca994"
+  },
+  "embertwins-idle-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      350,
+      350,
+      350,
+      350
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "b9a8fd1aa27264cbe6da89c80494572fd7010b5b7d493987a7cf622ccfdd7e4e"
+  },
+  "embertwins-move-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      170,
+      170,
+      170,
+      170
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "2dd91cb08e21c4121cb07fb566ce67be4df697e4a62dbdae855656ba3bbe2b21"
+  },
+  "embertwins-move-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      170,
+      170,
+      170,
+      170
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "c28facc63e287d8e0e2b88bd325e7cfbe31494be2c9746c7b42f97d7cf8543fb"
+  },
+  "embertwins-move-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      170,
+      170,
+      170,
+      170
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "e3863499bdc9e450bdd0c844706ea0a2cda3206c9ae5626c49f265b921dcc887"
+  },
+  "embertwins-move-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      170,
+      170,
+      170,
+      170
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "3ece2328565fcc9c9f89c60c78a6ede907c4cd0ef816f5a494cd47558d04b6ef"
+  },
+  "embertwins-sleep-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      550,
+      550
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "08d095ca2952476fbdcb648cad4bc175be8d2ab81f7f5c05a1fd7bdbcb8463b0"
+  },
+  "embertwins-sleep-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      550,
+      550
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "02b6557d08c3147e7727c35818de214f12d21bd944c649994299658c60f57725"
+  },
+  "embertwins-wake-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      75,
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "081b27b6c9f8d3a9b08cb7ef5abf3bae5b416b1c6b9306facbe39dcd24ff7a87"
+  },
+  "embertwins-wake-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      75,
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "6f713b7dfb158661b88c46b722ed94939a433fe6d1c25c42b348127413758159"
+  },
+  "embertwins-hurt-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "9a56d0f50183aad016b507a369bef0db7c2b29921ac05e563a6b79309b38c5f3"
+  },
+  "embertwins-hurt-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "af00b2f15e8d0a0e1834d7435f14075ae68eb44c6fc1538a48201e67bac7e708"
+  },
+  "embertwins-recovery-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      180,
+      180,
+      180
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "a4ca00be2f1b9b869cebc59629ddd5f47bc91287de66f6ff1b880b930f89e945"
+  },
+  "embertwins-recovery-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      180,
+      180,
+      180
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "2b7fe9e354446090b93d52469ca906e3bb52f95fc62c60030d70cab4352b819e"
+  },
+  "embertwins-stagger-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      140,
+      140,
+      140
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "4efeb7274d1679010d2d8e2ca5389c2749ee55e590ba4ddbf68b2f8148f044a3"
+  },
+  "embertwins-stagger-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      140,
+      140,
+      140
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "439d3046c2cc31d496bc227eb62a481a26599a782e57dbf1c4bb4b3079f8730d"
+  },
+  "embertwins-phase-roar-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      75,
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "6f5a8baf076e07a4be13e449e9987a24f040cc01351405952a8e6f1f016b8bc9"
+  },
+  "embertwins-phase-roar-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 4,
+    "frame_ms": [
+      75,
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "024562f1a54bc6a494e0519a1c01c48cf6a1c1ac01f0f39224b3c2499bf490db"
+  },
+  "embertwins-death-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 6,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125,
+      125,
+      185
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "9eec6c1dcc0c7f40592e51b5ea808778ac8a52682bc57f4a27c873c2b2251de6"
+  },
+  "embertwins-death-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 6,
+    "frame_ms": [
+      125,
+      125,
+      125,
+      125,
+      125,
+      185
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "adbc42ebea2b4c486a20aa11e5c1937508c340acb245188d30a58e03b6a0164b"
+  },
+  "embertwins-mirror-dash-windup-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "91692f07d467bc8e7361d4deb1b71064a427536056b0268bbfda6f8dde06d5cf"
+  },
+  "embertwins-mirror-dash-windup-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "3fb4d1ad5082ae8ccab0a19003a52be02dea2d286707c9ae9cfdf144a94f47c1"
+  },
+  "embertwins-mirror-dash-hold-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "1b02b7704f32de9dd7b798e3f8106dac8fb5d6615f3d1eeefe310b22b14dee8f"
+  },
+  "embertwins-mirror-dash-hold-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "7d33425f5b3a4aff37a95189cda564ee69ba9016ad7f38adb2c9dbc7c2a4b309"
+  },
+  "embertwins-mirror-dash-strike-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "871b6c068d13bf3eb7bb089de4c74c675c4ac31ef70a3477e6c61a79eb8b98c1"
+  },
+  "embertwins-mirror-dash-strike-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "fc7575b099d3e0f7a04797b8eee40e33c1519376c5e1eb68c32894bafadbdd25"
+  },
+  "embertwins-mirror-dash-windup-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "a3d1b7fa8e4b095542f908a9995a4dcf82d5fb4eb488ea1791ce6ba8a9420d64"
+  },
+  "embertwins-mirror-dash-windup-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "679e3edb8e3035d38b77499a78838bf84daac7c660c8aca053e13ef8ea59f8af"
+  },
+  "embertwins-mirror-dash-hold-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "fc8d49ce38c135d66dd18a5c8a4fbed2497e9a71e0cce0b150d05ac62d07dda6"
+  },
+  "embertwins-mirror-dash-hold-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "360cc4e7e59b2f3f38178dbb9276d172371842bddae82e7139f5173a706f07e5"
+  },
+  "embertwins-mirror-dash-strike-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "9f00d8b7f388466ea99358ab32e00bceb994811aa0433f4685db8b15b239c6dc"
+  },
+  "embertwins-mirror-dash-strike-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "cda2d771be5fb0b3d86bceb9961791b2f4d2088970ed82e9c25835de9a892944"
+  },
+  "embertwins-fire-cross-windup-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "08625710cf3e4ea6c223e9ff56c3ba85fce149d0f8e165003ffa7b91b6a2ff09"
+  },
+  "embertwins-fire-cross-windup-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "8b5ec476e3b9c9dcb27e1ccf6496962c44390a95355baefd303bdfee1eb248c2"
+  },
+  "embertwins-fire-cross-hold-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "6a7e887f407e3376032968108b75475cfa7495335db9ced6aff1b5d66b7ace47"
+  },
+  "embertwins-fire-cross-hold-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "1a9ef0adfeb0c554ba77550e536ad4608dcb57038a65c550314e9dd35fdfd96e"
+  },
+  "embertwins-fire-cross-strike-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "823c64ff75ad7192499a7426370fc989c4b8d2fecc0cc1aa136f26ea184ccbd7"
+  },
+  "embertwins-fire-cross-strike-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "13f1d4d3f7b207b6871cc2e9b1ce52c4e7b9009b74635cce77c14030c3dc1b5b"
+  },
+  "embertwins-fire-cross-windup-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "cc9c9edac2d07022a2089a1127d057667dc4e956ef6ab9c38e51364953c9f658"
+  },
+  "embertwins-fire-cross-windup-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "1aa0206f1a3b229881c7b420c9f6be2324adb18de7be78a3e63831d8a77f1183"
+  },
+  "embertwins-fire-cross-hold-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "0036b7fa57378ba478f9a9930c09c4c9db920a5924547f561e36706645e4cc5c"
+  },
+  "embertwins-fire-cross-hold-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "68491bbd6ec6e971fc18edc41ddd35dba49d9b511728d8210a07fd7f89594301"
+  },
+  "embertwins-fire-cross-strike-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "baf2fa1fe7eb6c364b643751a5582b8fcaf8b3cbe5f32d7a242732b4c35c4c3c"
+  },
+  "embertwins-fire-cross-strike-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "7e276109b475ebe857836bb5d2262539de66d7550c0b7fe9bcf3debbc55df678"
+  },
+  "embertwins-swap-windup-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "dda4f1827e83ee7c2ddd7859ea995c5a86ccfe69ae898e21fea5fc2158c9cfc0"
+  },
+  "embertwins-swap-windup-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "afd52ff97f584d39c0e72d0ac6db5bfc693380faffd8b43c729ff64a39f1afc0"
+  },
+  "embertwins-swap-hold-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "661611c19ed0f1441a8d0844abc99dd9e9c767eb378cd32b23fe350dfd637fd6"
+  },
+  "embertwins-swap-hold-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "553423362e97d3188e6f93926a06ffa120fb78022a6525ec9e3f8eba2c6c06e5"
+  },
+  "embertwins-swap-strike-fen.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "8045e1cc04aeae933e34d6ff6b8735dce396ab5f532027414312abdc97965f6e"
+  },
+  "embertwins-swap-strike-pip.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "646d33492d3d3c6cfbca7c5ef648fe982f0e0a20f9b85ab4b481a961a1548007"
+  },
+  "embertwins-swap-windup-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "bde9493fed29c5a541d8344181e0acfc84016504c1c67cd605347650fa285b39"
+  },
+  "embertwins-swap-windup-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "c846989f0b1153728546542a7eb1f9bef2a7d4585bf7f47e3c8439d50bd5d9e3"
+  },
+  "embertwins-swap-hold-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "d692c89677170c8f4f5b0dceca70b1f91cb8bdd12311aa1c0cbdc2436cbb8671"
+  },
+  "embertwins-swap-hold-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 2,
+    "frame_ms": [
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "40ce262fae445a842cffe8b925b7977bb56c5d1856f106d7cabde779852b6322"
+  },
+  "embertwins-swap-strike-fen-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "0d9ce784b98f28daa5c1ed1ddb570f3491bcd6c2c05b77ebf0bdb8024305b97d"
+  },
+  "embertwins-swap-strike-pip-side.png": {
+    "cell": [
+      56,
+      48
+    ],
+    "frames": 3,
+    "frame_ms": [
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      28,
+      45
+    ],
+    "sha256": "d23b30db4b052edebf668a6ae01f0e620f436fff7e7fd41ec4e7e4b89fc5b538"
+  },
+  "ember-twins-dash-trail.png": {
+    "cell": [
+      32,
+      16
+    ],
+    "frames": 4,
+    "frame_ms": [
+      75,
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      16,
+      12
+    ],
+    "sha256": "5092efefe6283c5375a147c7a4545552d1757aa51002168603a7541035c5815a"
+  },
+  "ember-twins-fire-tile.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "frame_ms": [
+      75,
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      8,
+      12
+    ],
+    "sha256": "87eeb8efd74892a988a44ead758c24da3cb708a47354cb05b02aa4cc0d4a511c"
+  },
+  "ember-twins-swap-puff.png": {
+    "cell": [
+      32,
+      32
+    ],
+    "frames": 4,
+    "frame_ms": [
+      75,
+      75,
+      75,
+      135
+    ],
+    "loop": false,
+    "origin": [
+      16,
+      28
+    ],
+    "sha256": "672cf6168d5333ab1dcd848c3bb4a10764418da4dac32adb8ca61eb83a562f3a"
+  },
+  "ember-twins-tether.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "frame_ms": [
+      120,
+      120,
+      120,
+      120
+    ],
+    "loop": true,
+    "origin": [
+      8,
+      8
+    ],
+    "sha256": "bd3626e6a10e529f65d78e6c6a1c9806f87dbc1bb3bb10b8a96d008c5c6573c2"
+  },
+  "trophy-embertwins.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "frame_ms": [
+      75
+    ],
+    "loop": false,
+    "origin": [
+      8,
+      8
+    ],
+    "sha256": "050230ec49a9860d9007fa9214eb4d91a3c0f989a9fe2c30bd73f52e836ec32d"
+  },
+  "weapon-twinflame-daggers.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "frame_ms": [
+      75
+    ],
+    "loop": false,
+    "origin": [
+      8,
+      8
+    ],
+    "sha256": "925f06926de3ebca9868b65786c271e093d4ae72491aa50d41ff1fdee11d8edd"
+  },
+  "boots-twinstep-boots.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "frame_ms": [
+      75
+    ],
+    "loop": false,
+    "origin": [
+      8,
+      8
+    ],
+    "sha256": "572ab28c4ca758bb46cb50850df6687d0d92b47190ddb11d0278081cefd6ec66"
+  },
+  "wall-trophy-embertwins.png": {
+    "cell": [
+      48,
+      32
+    ],
+    "frames": 1,
+    "frame_ms": [
+      75
+    ],
+    "loop": false,
+    "origin": [
+      24,
+      16
+    ],
+    "sha256": "ed137ae4cac7c85c873cad063670512df6575409b96e9fbdd81de9239ce60c0e"
+  },
+  "hat-imp-horns.png": {
+    "cell": [
+      20,
+      80
+    ],
+    "frames": 1,
+    "frame_ms": [
+      75
+    ],
+    "loop": false,
+    "origin": [
+      10,
+      40
+    ],
+    "sha256": "453a98395c1d1e5cc422c0343ba8b70289bf051bbee2a381966f150878c6d834",
+    "facings": [
+      "down",
+      "right",
+      "left",
+      "up"
+    ]
+  }
+}

@@ -61,10 +61,10 @@
   "Strips": {
     "sleep": {
       "File": "cindershell-sleep",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         550,
         550
@@ -73,10 +73,10 @@
     },
     "wake": {
       "File": "cindershell-wake",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -87,10 +87,10 @@
     },
     "idle-side": {
       "File": "cindershell-idle-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         350,
         350,
@@ -101,10 +101,10 @@
     },
     "idle": {
       "File": "cindershell-idle",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         350,
         350,
@@ -116,10 +116,10 @@
     },
     "move-side": {
       "File": "cindershell-move-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         170,
         170,
@@ -130,10 +130,10 @@
     },
     "move": {
       "File": "cindershell-move",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         170,
         170,
@@ -145,11 +145,12 @@
     },
     "stagger": {
       "File": "cindershell-stagger",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
+        140,
         140,
         140,
         140
@@ -158,10 +159,10 @@
     },
     "death": {
       "File": "cindershell-death",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         125,
         125,
@@ -174,10 +175,10 @@
     },
     "hurt": {
       "File": "cindershell-hurt",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         135
@@ -186,10 +187,10 @@
     },
     "recovery": {
       "File": "cindershell-recovery",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         180,
         180,
@@ -199,10 +200,10 @@
     },
     "phase-roar": {
       "File": "cindershell-phase-roar",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -213,10 +214,10 @@
     },
     "fireball-volley-windup-side": {
       "File": "cindershell-fireball-volley-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -226,10 +227,10 @@
     },
     "fireball-volley-windup": {
       "File": "cindershell-fireball-volley-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -240,10 +241,10 @@
     },
     "fireball-volley-hold-side": {
       "File": "cindershell-fireball-volley-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         120,
         120
@@ -252,10 +253,10 @@
     },
     "fireball-volley-hold": {
       "File": "cindershell-fireball-volley-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         120,
         120
@@ -265,10 +266,10 @@
     },
     "fireball-volley-strike-side": {
       "File": "cindershell-fireball-volley-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -278,10 +279,10 @@
     },
     "fireball-volley-strike": {
       "File": "cindershell-fireball-volley-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -320,10 +321,10 @@
     },
     "shell-spin-windup-side": {
       "File": "cindershell-shell-spin-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -333,10 +334,10 @@
     },
     "shell-spin-windup": {
       "File": "cindershell-shell-spin-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -347,10 +348,10 @@
     },
     "shell-spin-hold-side": {
       "File": "cindershell-shell-spin-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         120,
         120
@@ -359,10 +360,10 @@
     },
     "shell-spin-hold": {
       "File": "cindershell-shell-spin-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         120,
         120
@@ -372,10 +373,10 @@
     },
     "shell-spin-strike-side": {
       "File": "cindershell-shell-spin-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -385,10 +386,10 @@
     },
     "shell-spin-strike": {
       "File": "cindershell-shell-spin-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -413,10 +414,10 @@
     },
     "eruption-windup-side": {
       "File": "cindershell-eruption-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -426,10 +427,10 @@
     },
     "eruption-windup": {
       "File": "cindershell-eruption-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -440,10 +441,10 @@
     },
     "eruption-hold-side": {
       "File": "cindershell-eruption-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         120,
         120
@@ -452,10 +453,10 @@
     },
     "eruption-hold": {
       "File": "cindershell-eruption-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         120,
         120
@@ -465,10 +466,10 @@
     },
     "eruption-strike-side": {
       "File": "cindershell-eruption-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,
@@ -478,10 +479,10 @@
     },
     "eruption-strike": {
       "File": "cindershell-eruption-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 64,
+      "FrameHeight": 56,
+      "AnchorX": 32,
+      "AnchorY": 53,
       "FrameMs": [
         75,
         75,

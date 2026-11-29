@@ -56,10 +56,10 @@
   "Strips": {
     "sleep": {
       "File": "rimeback-sleep",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         620,
         660
@@ -68,10 +68,10 @@
     },
     "wake": {
       "File": "rimeback-wake",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         230,
         260,
@@ -82,10 +82,10 @@
     },
     "idle-side": {
       "File": "rimeback-idle-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         230,
         240,
@@ -96,10 +96,10 @@
     },
     "idle": {
       "File": "rimeback-idle",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         230,
         240,
@@ -111,10 +111,10 @@
     },
     "move-side": {
       "File": "rimeback-move-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         105,
         105,
@@ -125,10 +125,10 @@
     },
     "move": {
       "File": "rimeback-move",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         105,
         105,
@@ -140,10 +140,10 @@
     },
     "stagger": {
       "File": "rimeback-stagger",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         250,
         230,
@@ -153,10 +153,10 @@
     },
     "death": {
       "File": "rimeback-death",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         160,
         160,
@@ -169,10 +169,10 @@
     },
     "hurt": {
       "File": "rimeback-hurt",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         125,
         150
@@ -181,10 +181,10 @@
     },
     "recovery": {
       "File": "rimeback-recovery",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         420,
         330,
@@ -194,10 +194,10 @@
     },
     "phase-roar": {
       "File": "rimeback-phase-roar",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         240,
         320,
@@ -208,10 +208,10 @@
     },
     "ice-ring-windup-side": {
       "File": "rimeback-ice-ring-windup-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         140,
         160,
@@ -221,10 +221,10 @@
     },
     "ice-ring-windup": {
       "File": "rimeback-ice-ring-windup",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         140,
         160,
@@ -235,10 +235,10 @@
     },
     "ice-ring-hold-side": {
       "File": "rimeback-ice-ring-hold-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         245,
         275
@@ -247,10 +247,10 @@
     },
     "ice-ring-hold": {
       "File": "rimeback-ice-ring-hold",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         245,
         275
@@ -260,10 +260,10 @@
     },
     "ice-ring-strike-side": {
       "File": "rimeback-ice-ring-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         95,
         100,
@@ -273,10 +273,10 @@
     },
     "ice-ring-strike": {
       "File": "rimeback-ice-ring-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         95,
         100,
@@ -301,10 +301,10 @@
     },
     "charge-windup-side": {
       "File": "rimeback-charge-windup-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         140,
         160,
@@ -314,10 +314,10 @@
     },
     "charge-windup": {
       "File": "rimeback-charge-windup",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         140,
         160,
@@ -328,10 +328,10 @@
     },
     "charge-hold-side": {
       "File": "rimeback-charge-hold-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         245,
         275
@@ -340,10 +340,10 @@
     },
     "charge-hold": {
       "File": "rimeback-charge-hold",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         245,
         275
@@ -353,10 +353,10 @@
     },
     "charge-strike-side": {
       "File": "rimeback-charge-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         95,
         100,
@@ -366,10 +366,10 @@
     },
     "charge-strike": {
       "File": "rimeback-charge-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         95,
         100,
@@ -393,10 +393,10 @@
     },
     "back-shake-windup-side": {
       "File": "rimeback-back-shake-windup-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         140,
         160,
@@ -406,10 +406,10 @@
     },
     "back-shake-windup": {
       "File": "rimeback-back-shake-windup",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         140,
         160,
@@ -420,10 +420,10 @@
     },
     "back-shake-hold-side": {
       "File": "rimeback-back-shake-hold-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         245,
         275
@@ -432,10 +432,10 @@
     },
     "back-shake-hold": {
       "File": "rimeback-back-shake-hold",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         245,
         275
@@ -445,10 +445,10 @@
     },
     "back-shake-strike-side": {
       "File": "rimeback-back-shake-strike-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         95,
         100,
@@ -458,10 +458,10 @@
     },
     "back-shake-strike": {
       "File": "rimeback-back-shake-strike",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 72,
+      "FrameHeight": 56,
+      "AnchorX": 36,
+      "AnchorY": 53,
       "FrameMs": [
         95,
         100,

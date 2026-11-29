@@ -1,0 +1,1815 @@
+{
+  "choir-idle-low.png": {
+    "times_ms": [
+      150,
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "1f0f504dcd5b91b4717e7d8bf1fb4901c77fe8b26af84dceb44fdeecc79e1fc3"
+  },
+  "choir-sing-windup-low-side.png": {
+    "times_ms": [
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "238c8a744ebc2baecc33b2d5a550b054e694f311db99c51a358333d9789dadd5"
+  },
+  "choir-sing-hold-low-side.png": {
+    "times_ms": [
+      180,
+      180
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "7e4fbfd3e4447c7bd6a2cbb7621077c9f7e63aa50d2a481edce0aa5b3721a873"
+  },
+  "choir-sing-strike-low-side.png": {
+    "times_ms": [
+      110,
+      110,
+      110
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "82656c2e4a325aed04a12692e73f1898133c59fb1e94a8372fa613f509f8eb06"
+  },
+  "choir-sing-hold-low.png": {
+    "times_ms": [
+      180,
+      180
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "3a08da704aceba591fe9a3520612b97a6d819c5b10fe6f6731568db1414e7992"
+  },
+  "choir-sing-strike-low.png": {
+    "times_ms": [
+      110,
+      110,
+      110
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "175732e3aa999ac9b466a7c5544226321fc35d50a2bc294aa2ad48929376c647"
+  },
+  "choir-idle-low-side.png": {
+    "times_ms": [
+      150,
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "d6dc5dada714f7ea59e0834eab1355f0a00a93ff2b4437b9aeaf593dd8a897e7"
+  },
+  "choir-move-low.png": {
+    "times_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "da9a2a511e5b137db80ac5d8dfd9d78be171a4e623035a5d3e099de92866322b"
+  },
+  "choir-move-low-side.png": {
+    "times_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "e9b21671bb638540bdcd8f9d31dd3de6139a98bacbe4e15d25292684d365a5ea"
+  },
+  "choir-sleep-low.png": {
+    "times_ms": [
+      400,
+      400
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "16e7b3db09b3c22798a144ecdbce25283ea1f408fceee48a90d0b5edbd1a3c87"
+  },
+  "choir-wake-low.png": {
+    "times_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "b663b2054178d2aad7ee7489d837e6f12abb18a89f6f7de433735ba3d9659d30"
+  },
+  "choir-hurt-low.png": {
+    "times_ms": [
+      115,
+      115
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "a137ef92a915b6d76d6402905e670316631ff7efa8d07738580ba49091db10c0"
+  },
+  "choir-recovery-low.png": {
+    "times_ms": [
+      200,
+      200,
+      200
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "55692d2b7dc8eb0ed25f688daed1dc5eab5c550652cb8c6bcbabf9af84290be3"
+  },
+  "choir-stagger-low.png": {
+    "times_ms": [
+      135,
+      135,
+      135
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "fbe619ecdf36f6fd2f978b9affe73a9dde6ba46e46cb91314a62dc40aef4c608"
+  },
+  "choir-phase-roar-low.png": {
+    "times_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "8ff5707170e98edee9398aa3e64bfe22463d8989fba50dfdab2a781cf45ead5a"
+  },
+  "choir-death-low.png": {
+    "times_ms": [
+      170,
+      170,
+      170,
+      170,
+      170,
+      170
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 6,
+    "sha256": "5ebad1e29c8671a9d268db89cd127c0b65041d81de65bc7b661d1c28dc386666"
+  },
+  "choir-sing-windup-low.png": {
+    "times_ms": [
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "0717a75e787e283ae5d26c8a996aa8c3cd59031f1610b4fad45a9d87cdcb957d"
+  },
+  "choir-beam-link-windup-low.png": {
+    "times_ms": [
+      135,
+      135,
+      135
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "3d77a8bacf8d0b1532e2a950d56980b7443b35951e30ca0ed6bd51089622212c"
+  },
+  "choir-beam-link-hold-low.png": {
+    "times_ms": [
+      170,
+      170
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "9c12153c094600a06545efe1ccad381fdd7887de66532b3fff5773716c33a276"
+  },
+  "choir-beam-link-strike-low.png": {
+    "times_ms": [
+      115,
+      115,
+      115
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "d88a2e96a77fc1ea875f1e10fa87ff497fe704d1b1d000cceb9122b003c2fbcb"
+  },
+  "choir-beam-link-windup-low-side.png": {
+    "times_ms": [
+      135,
+      135,
+      135
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "e50214ec20b8c0ed4a70823f131c897b3208eb4b25ae992498d0d28c8c146d94"
+  },
+  "choir-beam-link-hold-low-side.png": {
+    "times_ms": [
+      170,
+      170
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "7d8739aa4201819e4baadc71eeb5d64d5bed8f4a9a30903d58a1988be6f30114"
+  },
+  "choir-beam-link-strike-low-side.png": {
+    "times_ms": [
+      115,
+      115,
+      115
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "9148d443edb9fc16ca059842a950cd27a37d380200e2aa805817f590f54e451d"
+  },
+  "choir-solo-swoop-windup-low.png": {
+    "times_ms": [
+      140,
+      140,
+      140
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "d7517e7f9cf83e5ea7b9b5402e1528db9cf082b7f303b4527d28c32523cc89f6"
+  },
+  "choir-solo-swoop-hold-low.png": {
+    "times_ms": [
+      160,
+      160
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "e5c89eb9494a4d209c108f13ff0de8fd98fde86f8327039c7445d8021eab9f68"
+  },
+  "choir-solo-swoop-strike-low.png": {
+    "times_ms": [
+      105,
+      105,
+      105
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "c8c770e24acaf1573df4303e750f7fd99ad9225ef52bd3a104e812d9ef7f976d"
+  },
+  "choir-solo-swoop-windup-low-side.png": {
+    "times_ms": [
+      140,
+      140,
+      140
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "f07c08c6fc55f3b25ae9b53914d652102b1137a2b67d2e6a2b0713e33a4db466"
+  },
+  "choir-solo-swoop-hold-low-side.png": {
+    "times_ms": [
+      160,
+      160
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "edbc2acd45192cf17b9957f1b04384b97436d8307d4949025287683883056672"
+  },
+  "choir-solo-swoop-strike-low-side.png": {
+    "times_ms": [
+      105,
+      105,
+      105
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "low",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "6088884acb3f3df983c4d6039dff61a35fac12606a2dc1c9c427208b63e7ad0e"
+  },
+  "choir-idle-mid.png": {
+    "times_ms": [
+      150,
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "94a9eadcc635be2321ca8c792d55a7c9385c41f4df7ad6715e32442cd5692025"
+  },
+  "choir-sing-windup-mid-side.png": {
+    "times_ms": [
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "f6421b99c2ebc4722097364c18cc3da1aa0a7a635c0c6a014ed9d9170b5b9fb8"
+  },
+  "choir-sing-hold-mid-side.png": {
+    "times_ms": [
+      180,
+      180
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "b8e256905c71796ab070fe319ffa3f4f87456330457a5cf4afc0b13fccce9d4d"
+  },
+  "choir-sing-strike-mid-side.png": {
+    "times_ms": [
+      110,
+      110,
+      110
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "1de3cfd7625a7670a853bbb88c34dc0178d333f8d13dbc1a694d6b713c43c823"
+  },
+  "choir-sing-hold-mid.png": {
+    "times_ms": [
+      180,
+      180
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "c0699e61766f95ea3228fc68c5b1f6763c6b51bb6eee89af973ea1ecf0a8eab3"
+  },
+  "choir-sing-strike-mid.png": {
+    "times_ms": [
+      110,
+      110,
+      110
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "5a1a582109c3999722354a8523b3057a0db16b5c70186d44c46e71bf1b435cb5"
+  },
+  "choir-idle-mid-side.png": {
+    "times_ms": [
+      150,
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "7b56b76d8b6fef345bc936caedacf31d4ea1ac52bb24aa2aff73eed3b5a05bf7"
+  },
+  "choir-move-mid.png": {
+    "times_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "fbab275d14557247a01d7c5a8a45c9f0d84a001b7098b887737cc1fa9133aaf0"
+  },
+  "choir-move-mid-side.png": {
+    "times_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "13e0a8a6e5e74ab52fd95e8989ffa79ea383aee1699c69d0a725817629413760"
+  },
+  "choir-sleep-mid.png": {
+    "times_ms": [
+      400,
+      400
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "175bfb6b889d3a061eadf1163e3d39fa0dd01c9fc51118cf9f0b63065a2526ad"
+  },
+  "choir-wake-mid.png": {
+    "times_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "5716b12608a0c30e42ff503d6e9d88932180964935e9cebc8f5c27a7ebbf7a73"
+  },
+  "choir-hurt-mid.png": {
+    "times_ms": [
+      115,
+      115
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "391754f33e4a8175ab5747327e6e0e08be52493fd0bd5d50724e713028baf45e"
+  },
+  "choir-recovery-mid.png": {
+    "times_ms": [
+      200,
+      200,
+      200
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "937a83fb08f224874249656dd57955fdb4a11438d39a4183608be55997ec09ea"
+  },
+  "choir-stagger-mid.png": {
+    "times_ms": [
+      135,
+      135,
+      135
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "fedcec9e8a2a844c9e2e331a4bf160e9d1f234a7f9fbdf63d4821383cf81e3ef"
+  },
+  "choir-phase-roar-mid.png": {
+    "times_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "217074c95d1abf359d6d7de37032d33ce15b752914d0c62a9c672d0a1148027a"
+  },
+  "choir-death-mid.png": {
+    "times_ms": [
+      170,
+      170,
+      170,
+      170,
+      170,
+      170
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 6,
+    "sha256": "d1e60fd1851ba668c6299a6ab01a1f8331e6d11de09d72cde13f2ed7742cec9c"
+  },
+  "choir-sing-windup-mid.png": {
+    "times_ms": [
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "aa0bbfd70cb8f3533e715b3fdaa53a99150cad24b97c3ea8f2761b6e1abf369f"
+  },
+  "choir-beam-link-windup-mid.png": {
+    "times_ms": [
+      135,
+      135,
+      135
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "d4e60ada3b6bfe8a6ce0f3706014b1fcdccd304002d64d149a720d9b960e40b8"
+  },
+  "choir-beam-link-hold-mid.png": {
+    "times_ms": [
+      170,
+      170
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "47215800d34454d67022249817b1d6ea60a56ee697736e6729451f4dedb7894d"
+  },
+  "choir-beam-link-strike-mid.png": {
+    "times_ms": [
+      115,
+      115,
+      115
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "314585bdfe5fb438d20b7164e21bc64c919cf9eb9d1f78e648cdb1edce79812d"
+  },
+  "choir-beam-link-windup-mid-side.png": {
+    "times_ms": [
+      135,
+      135,
+      135
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "bf653a167dcfde8e4e48c67d22292699820c7c3ba4e0a305ffc7ce398844423f"
+  },
+  "choir-beam-link-hold-mid-side.png": {
+    "times_ms": [
+      170,
+      170
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "4e5e27b14a5490f6562e9fe87044bb673aca56e130d2c5bddc5ff683ece8a806"
+  },
+  "choir-beam-link-strike-mid-side.png": {
+    "times_ms": [
+      115,
+      115,
+      115
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "34f6513160130a32c72cd9f9747450669677f3e198df6bacc6c9798eea36a386"
+  },
+  "choir-solo-swoop-windup-mid.png": {
+    "times_ms": [
+      140,
+      140,
+      140
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "63c4cff889354eed65af6fde5f0616bb6e4d97329eac1f2fa38e4a09e5c7a412"
+  },
+  "choir-solo-swoop-hold-mid.png": {
+    "times_ms": [
+      160,
+      160
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "da36f3b3d896a2addd828b8fb8e3cfc648e8635f6bcb661e20f3ffbba20722cd"
+  },
+  "choir-solo-swoop-strike-mid.png": {
+    "times_ms": [
+      105,
+      105,
+      105
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "735c19d919109991d845ea1469ccdb5ade943c453ee2565603ff33e1082b6a25"
+  },
+  "choir-solo-swoop-windup-mid-side.png": {
+    "times_ms": [
+      140,
+      140,
+      140
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "0f2342117cb18be874da11323815ffd0db1df693777a787f1b984ee48ba6d42d"
+  },
+  "choir-solo-swoop-hold-mid-side.png": {
+    "times_ms": [
+      160,
+      160
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "2d0c704f48d03dbc61b003d9157da902b7da82cf85e86d85598c89548306b182"
+  },
+  "choir-solo-swoop-strike-mid-side.png": {
+    "times_ms": [
+      105,
+      105,
+      105
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "mid",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "049aed1cebaf6f9034a0063ff111e10b23bd507ee91dd2a2e62fc42690b2995d"
+  },
+  "choir-idle-high.png": {
+    "times_ms": [
+      150,
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "f88a52d6cee827dd584179f6e2ab515cf99818e9df4706c3b166660a7c2aa736"
+  },
+  "choir-sing-windup-high-side.png": {
+    "times_ms": [
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "0e9048d975f65ec83833699572b18a13fa0ebc1490562399c41d2a964002256f"
+  },
+  "choir-sing-hold-high-side.png": {
+    "times_ms": [
+      180,
+      180
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "b13850eb8da6e69e8649f9ae33c76d08274f8cc977184793571ca7fddac0c43e"
+  },
+  "choir-sing-strike-high-side.png": {
+    "times_ms": [
+      110,
+      110,
+      110
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "d4f7a901a0dc4253ffb3365cfe719c1a841f9534eafe8e02f5205615d37d72d6"
+  },
+  "choir-sing-hold-high.png": {
+    "times_ms": [
+      180,
+      180
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "4cadb72bac8351ece268c80a6a7be12609fc2b3b4b51738ddb32d72d9f615bbb"
+  },
+  "choir-sing-strike-high.png": {
+    "times_ms": [
+      110,
+      110,
+      110
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "0f21af210bd21df907e7ea7919205fb27db74ea518ef81add2e9dd220ff56a8a"
+  },
+  "choir-idle-high-side.png": {
+    "times_ms": [
+      150,
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "b073e51111ead2bcd6cc3ec3d92fff7a692da7cd3e613699bb271c7a58cc801f"
+  },
+  "choir-move-high.png": {
+    "times_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "10f2f1b79d5440f63a588d22b08ee129b1ab1db9ff9551cb7e34b5563d8efcc6"
+  },
+  "choir-move-high-side.png": {
+    "times_ms": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "0eea97e583b223b5e003dfd49a691ee2f61cbf80d0ed9520909e5c5fdb036774"
+  },
+  "choir-sleep-high.png": {
+    "times_ms": [
+      400,
+      400
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "5753fc80aa6e89dce54aa3c496812d8170cd5ea413c7f0e01e76ddc72af22a83"
+  },
+  "choir-wake-high.png": {
+    "times_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "63de74e06278971a1a1226a7dbc80700df7f3f2120e28a3715de78bb9c1d529c"
+  },
+  "choir-hurt-high.png": {
+    "times_ms": [
+      115,
+      115
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "5a4af10e62e418895b91af5e327ecbe557cdff530d16f0b732f0c12edc0007ce"
+  },
+  "choir-recovery-high.png": {
+    "times_ms": [
+      200,
+      200,
+      200
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "548490afea3a8c61796677e11399c4a2f9273509eed3c035f3bb1de2bce0f764"
+  },
+  "choir-stagger-high.png": {
+    "times_ms": [
+      135,
+      135,
+      135
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "593716a351a33c2485c614d9a938618926a5b89b1b7b3b89253841f83d99bc5b"
+  },
+  "choir-phase-roar-high.png": {
+    "times_ms": [
+      145,
+      145,
+      145,
+      145
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "b0dcc82008fac08ca93b666775121587d3b5d53ce97c771cabf7512abfb1f6a9"
+  },
+  "choir-death-high.png": {
+    "times_ms": [
+      170,
+      170,
+      170,
+      170,
+      170,
+      170
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 6,
+    "sha256": "a62d4eb8cc531c2a862d7253f6d2eacefdf955d52ac88704ac6a9701e69f27b6"
+  },
+  "choir-sing-windup-high.png": {
+    "times_ms": [
+      150,
+      150,
+      150
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "24a35a17f415583c562c560f84a4d39ee4d23a0cb348c9248a7fb39d865635e1"
+  },
+  "choir-beam-link-windup-high.png": {
+    "times_ms": [
+      135,
+      135,
+      135
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "fde2fe36292244a1605e1555b1b5ffa2a80ccc47ef48c567f7187f17a58471d3"
+  },
+  "choir-beam-link-hold-high.png": {
+    "times_ms": [
+      170,
+      170
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "8c72b88d91f6d751aa2c1a93fa09d2409cec9d23631d399fdaa776d9cf48f2f1"
+  },
+  "choir-beam-link-strike-high.png": {
+    "times_ms": [
+      115,
+      115,
+      115
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "316e90bd7079e6ace171820277bfe5ef1c4555998bf7e6c5cc295b70df7d0edc"
+  },
+  "choir-beam-link-windup-high-side.png": {
+    "times_ms": [
+      135,
+      135,
+      135
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "d0144843bbe4ecb8ddddc6a3e8f73b9b30f15cbe66e4cc2e37c2a41b5cc042b7"
+  },
+  "choir-beam-link-hold-high-side.png": {
+    "times_ms": [
+      170,
+      170
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "eab7df9a2d09b4b9db3643d81f28f6e20619668747d1c7bf176d643c8a010448"
+  },
+  "choir-beam-link-strike-high-side.png": {
+    "times_ms": [
+      115,
+      115,
+      115
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "2836210aff829c8a722189fe4c3e82ae3fc4c244954bed2a50cedbab1f79d5ed"
+  },
+  "choir-solo-swoop-windup-high.png": {
+    "times_ms": [
+      140,
+      140,
+      140
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "915ceee9cf7a2b91e81adf04c0bc07204d1e6cc9d28615003126883fd100212c"
+  },
+  "choir-solo-swoop-hold-high.png": {
+    "times_ms": [
+      160,
+      160
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "d7144a837c89a0f0c0c2b022014fd01c97b0af51b79ba1ec2c045b843f518d50"
+  },
+  "choir-solo-swoop-strike-high.png": {
+    "times_ms": [
+      105,
+      105,
+      105
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "down",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "89dc4f1ef93f796e158ac653d96cd96a8b65c9bde5266361f02ca24b25a20043"
+  },
+  "choir-solo-swoop-windup-high-side.png": {
+    "times_ms": [
+      140,
+      140,
+      140
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "285bba987144c59cf286a516a5d34285861d90ec4c0611f8d94dc4a3a7c4bdd9"
+  },
+  "choir-solo-swoop-hold-high-side.png": {
+    "times_ms": [
+      160,
+      160
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": true,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 2,
+    "sha256": "3d82d551d550744f3254aa3299fed2730b09c7153efc94141c28d5af2473ecd4"
+  },
+  "choir-solo-swoop-strike-high-side.png": {
+    "times_ms": [
+      105,
+      105,
+      105
+    ],
+    "origin": [
+      24,
+      45
+    ],
+    "facing": "right",
+    "pitch": "high",
+    "loop": false,
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 3,
+    "sha256": "c603e7842ef46dea01a12dce8ca055288aa252ce0ac151d8177fde8b72628bed"
+  },
+  "choir-note-ring.png": {
+    "cell": [
+      48,
+      48
+    ],
+    "frames": 4,
+    "sha256": "e8aa499faba5ebe9545ab862e3a4d03297d089ca34cb12bd479b467f1af46d69"
+  },
+  "choir-beam.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 4,
+    "sha256": "d9cc550488c68b16f64605cdb34ed4721c65d42b5704aa5c6f9f61830e42a32f"
+  },
+  "choir-note-trail.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 3,
+    "sha256": "d78dfd1a87e2fda93677a7586933d03546020991831e87b4c7e2a954dd3b8a0a"
+  },
+  "trophy-choir.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "sha256": "3cc7fbb020f8646bbb860d22dfa63dc6e4e40ce8ff4c74ada9a048c500da85a7"
+  },
+  "weapon-hymnal-halberd.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "sha256": "23911fbe38b1e04604019e5352e73006fdb435dbea61c7bfb4037c43a380627a"
+  },
+  "boots-choirstep-boots.png": {
+    "cell": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "sha256": "576338b69a5c2a30cc4d92172050555a22132d0a1fc6be897b13a4a8b78760ec"
+  },
+  "wall-trophy-choir.png": {
+    "cell": [
+      48,
+      32
+    ],
+    "frames": 1,
+    "sha256": "5cd7d51d742e3462d0b77944bf28ec4a79df818c04f6444dc030c650b084bdff"
+  },
+  "hat-candle-crown.png": {
+    "facings": [
+      "down",
+      "right",
+      "left",
+      "up"
+    ],
+    "cell": [
+      20,
+      80
+    ],
+    "frames": 1,
+    "sha256": "2e4ed28cb1463062be8f7228326f0b28fa44074eb71e1b684fbf79153499b5ed"
+  }
+}

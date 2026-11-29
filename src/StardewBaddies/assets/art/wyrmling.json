@@ -56,10 +56,10 @@
   "Strips": {
     "sleep": {
       "File": "wyrmling-sleep",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         500,
         500
@@ -68,10 +68,10 @@
     },
     "wake": {
       "File": "wyrmling-wake",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         312,
         312,
@@ -82,10 +82,10 @@
     },
     "idle-side": {
       "File": "wyrmling-idle-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         190,
         190,
@@ -96,10 +96,10 @@
     },
     "idle": {
       "File": "wyrmling-idle",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         190,
         190,
@@ -111,10 +111,10 @@
     },
     "move-side": {
       "File": "wyrmling-move-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         155,
         155,
@@ -125,10 +125,10 @@
     },
     "move": {
       "File": "wyrmling-move",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         155,
         155,
@@ -140,10 +140,10 @@
     },
     "stagger": {
       "File": "wyrmling-stagger",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         270,
         270,
@@ -153,10 +153,10 @@
     },
     "death": {
       "File": "wyrmling-death",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         313,
         313,
@@ -169,10 +169,10 @@
     },
     "hurt": {
       "File": "wyrmling-hurt",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         120,
         120
@@ -181,10 +181,10 @@
     },
     "recovery": {
       "File": "wyrmling-recovery",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         213,
         213,
@@ -194,10 +194,10 @@
     },
     "phase-roar": {
       "File": "wyrmling-phase-roar",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         275,
         275,
@@ -208,10 +208,10 @@
     },
     "breath-cone-windup-side": {
       "File": "wyrmling-breath-cone-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         213,
         213,
@@ -221,10 +221,10 @@
     },
     "breath-cone-windup": {
       "File": "wyrmling-breath-cone-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         213,
         213,
@@ -235,10 +235,10 @@
     },
     "breath-cone-hold-side": {
       "File": "wyrmling-breath-cone-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         190,
         190
@@ -247,10 +247,10 @@
     },
     "breath-cone-hold": {
       "File": "wyrmling-breath-cone-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         190,
         190
@@ -260,10 +260,10 @@
     },
     "breath-cone-strike-side": {
       "File": "wyrmling-breath-cone-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         180,
         180,
@@ -273,10 +273,10 @@
     },
     "breath-cone-strike": {
       "File": "wyrmling-breath-cone-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         180,
         180,
@@ -301,10 +301,10 @@
     },
     "tail-sweep-windup-side": {
       "File": "wyrmling-tail-sweep-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         213,
         213,
@@ -314,10 +314,10 @@
     },
     "tail-sweep-windup": {
       "File": "wyrmling-tail-sweep-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         213,
         213,
@@ -328,10 +328,10 @@
     },
     "tail-sweep-hold-side": {
       "File": "wyrmling-tail-sweep-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         170,
         170
@@ -340,10 +340,10 @@
     },
     "tail-sweep-hold": {
       "File": "wyrmling-tail-sweep-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         170,
         170
@@ -353,10 +353,10 @@
     },
     "tail-sweep-strike-side": {
       "File": "wyrmling-tail-sweep-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         153,
         153,
@@ -366,10 +366,10 @@
     },
     "tail-sweep-strike": {
       "File": "wyrmling-tail-sweep-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         153,
         153,
@@ -393,10 +393,10 @@
     },
     "fly-land-windup-side": {
       "File": "wyrmling-fly-land-windup-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         200,
         200,
@@ -406,10 +406,10 @@
     },
     "fly-land-windup": {
       "File": "wyrmling-fly-land-windup",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         200,
         200,
@@ -420,10 +420,10 @@
     },
     "fly-land-hold-side": {
       "File": "wyrmling-fly-land-hold-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         190,
         190
@@ -432,10 +432,10 @@
     },
     "fly-land-hold": {
       "File": "wyrmling-fly-land-hold",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         190,
         190
@@ -445,10 +445,10 @@
     },
     "fly-land-strike-side": {
       "File": "wyrmling-fly-land-strike-side",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         180,
         180,
@@ -458,10 +458,10 @@
     },
     "fly-land-strike": {
       "File": "wyrmling-fly-land-strike",
-      "FrameWidth": 48,
-      "FrameHeight": 48,
-      "AnchorX": 24,
-      "AnchorY": 48,
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
       "FrameMs": [
         180,
         180,

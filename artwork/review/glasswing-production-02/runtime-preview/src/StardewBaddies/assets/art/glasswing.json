@@ -1,0 +1,518 @@
+// Glasswing Floor 50 candidate. Mapped to full-body redraw and native origins.
+{
+  "Boss": "Glasswing",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    },
+    "dive-cross": {
+      "Beats": {
+        "Windup": "dive-cross-windup",
+        "Track": "dive-cross-hold",
+        "Hold": "dive-cross-hold",
+        "Strike": "dive-cross-strike",
+        "Recovery": "recovery"
+      },
+      "AirStrip": "shadow"
+    },
+    "dust-cone": {
+      "Beats": {
+        "Windup": "dust-cone-windup",
+        "Track": "dust-cone-hold",
+        "Hold": "dust-cone-hold",
+        "Strike": "dust-cone-strike",
+        "Recovery": "recovery"
+      },
+      "Cast": "frost-dust"
+    },
+    "wing-shield": {
+      "Beats": {
+        "Windup": "wing-shield-windup",
+        "Track": "wing-shield-hold",
+        "Hold": "wing-shield-hold",
+        "Strike": "wing-shield-strike",
+        "Recovery": "recovery"
+      }
+    }
+  },
+  "Hurt": "hurt",
+  "Adds": {
+    "Idle": "mothling-fly",
+    "Hop": "mothling-fly",
+    "Vanish": "mothling-poof",
+    "Hover": 12
+  },
+  "ShieldGlint": "shield-glint",
+  "Strips": {
+    "sleep": {
+      "File": "glasswing-sleep",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        600,
+        650
+      ],
+      "Loop": true
+    },
+    "wake": {
+      "File": "glasswing-wake",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        230,
+        250,
+        300,
+        270
+      ],
+      "Loop": false
+    },
+    "idle-side": {
+      "File": "glasswing-idle-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        180
+      ],
+      "Loop": true
+    },
+    "idle": {
+      "File": "glasswing-idle",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        180
+      ],
+      "Loop": true,
+      "Side": "idle-side"
+    },
+    "move-side": {
+      "File": "glasswing-move-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        105,
+        100,
+        110,
+        115
+      ],
+      "Loop": true
+    },
+    "move": {
+      "File": "glasswing-move",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        105,
+        100,
+        110,
+        115
+      ],
+      "Loop": true,
+      "Side": "move-side"
+    },
+    "stagger": {
+      "File": "glasswing-stagger",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        245,
+        240,
+        260
+      ],
+      "Loop": true
+    },
+    "death": {
+      "File": "glasswing-death",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        150,
+        160,
+        190,
+        200,
+        270,
+        415
+      ],
+      "Loop": false
+    },
+    "hurt": {
+      "File": "glasswing-hurt",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        110,
+        160
+      ],
+      "Loop": false
+    },
+    "recovery": {
+      "File": "glasswing-recovery",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        390,
+        380,
+        410
+      ],
+      "Loop": true
+    },
+    "phase-roar": {
+      "File": "glasswing-phase-roar",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        240,
+        280,
+        430,
+        400
+      ],
+      "Loop": false
+    },
+    "dive-cross-windup-side": {
+      "File": "glasswing-dive-cross-windup-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false
+    },
+    "dive-cross-windup": {
+      "File": "glasswing-dive-cross-windup",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false,
+      "Side": "dive-cross-windup-side"
+    },
+    "dive-cross-hold-side": {
+      "File": "glasswing-dive-cross-hold-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true
+    },
+    "dive-cross-hold": {
+      "File": "glasswing-dive-cross-hold",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true,
+      "Side": "dive-cross-hold-side"
+    },
+    "dive-cross-strike-side": {
+      "File": "glasswing-dive-cross-strike-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false
+    },
+    "dive-cross-strike": {
+      "File": "glasswing-dive-cross-strike",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false,
+      "Side": "dive-cross-strike-side"
+    },
+    "shadow": {
+      "File": "glasswing-shadow",
+      "FrameWidth": 48,
+      "FrameHeight": 24,
+      "AnchorX": 24,
+      "AnchorY": 16,
+      "FrameMs": [
+        105,
+        105
+      ],
+      "Loop": true
+    },
+    "dust-cone-windup-side": {
+      "File": "glasswing-dust-cone-windup-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false
+    },
+    "dust-cone-windup": {
+      "File": "glasswing-dust-cone-windup",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false,
+      "Side": "dust-cone-windup-side"
+    },
+    "dust-cone-hold-side": {
+      "File": "glasswing-dust-cone-hold-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true
+    },
+    "dust-cone-hold": {
+      "File": "glasswing-dust-cone-hold",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true,
+      "Side": "dust-cone-hold-side"
+    },
+    "dust-cone-strike-side": {
+      "File": "glasswing-dust-cone-strike-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false
+    },
+    "dust-cone-strike": {
+      "File": "glasswing-dust-cone-strike",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false,
+      "Side": "dust-cone-strike-side"
+    },
+    "frost-dust": {
+      "File": "glasswing-frost-dust",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 0,
+      "AnchorY": 24,
+      "FrameMs": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    },
+    "wing-shield-windup-side": {
+      "File": "glasswing-wing-shield-windup-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false
+    },
+    "wing-shield-windup": {
+      "File": "glasswing-wing-shield-windup",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        140,
+        160,
+        185
+      ],
+      "Loop": false,
+      "Side": "wing-shield-windup-side"
+    },
+    "wing-shield-hold-side": {
+      "File": "glasswing-wing-shield-hold-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true
+    },
+    "wing-shield-hold": {
+      "File": "glasswing-wing-shield-hold",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        245,
+        275
+      ],
+      "Loop": true,
+      "Side": "wing-shield-hold-side"
+    },
+    "wing-shield-strike-side": {
+      "File": "glasswing-wing-shield-strike-side",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false
+    },
+    "wing-shield-strike": {
+      "File": "glasswing-wing-shield-strike",
+      "FrameWidth": 72,
+      "FrameHeight": 64,
+      "AnchorX": 36,
+      "AnchorY": 58,
+      "FrameMs": [
+        95,
+        100,
+        145
+      ],
+      "Loop": false,
+      "Side": "wing-shield-strike-side"
+    },
+    "mothling-fly": {
+      "File": "mothling-fly",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 13,
+      "FrameMs": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "Loop": true
+    },
+    "mothling-poof": {
+      "File": "mothling-poof",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 13,
+      "FrameMs": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    },
+    "shield-glint": {
+      "File": "glasswing-shield-glint",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "AnchorX": 16,
+      "AnchorY": 16,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    }
+  }
+}

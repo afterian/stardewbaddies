@@ -1,0 +1,9 @@
+# Floor 60: the Frozen Choir
+
+Isolated redraw candidate; project active assets untouched. The navy bass, mint tenor and pink soprano approach are based on the approved roster concept, not cutouts from old sprites. Each singer is independently generated from the role-specific brief. Warm candle and white snowflake stole are continuity marks. The floating line is shared, and the visible target sizes are bass 34, tenor 28, soprano 23 pixels versus the 27-pixel farmer proxy tested in the Rootmother study.
+
+Body strips are 48x48 at (24,45), unchanged 4x draw scale, separate per pitch/facing. Config preserves all clip durations, mirrored side behavior, member and lead assignment and the relative sort/attack routing. The game places notes, beam tiles and swoop trails independently. Preserve that runtime behavior; do not add cosmetic art to collision. Gear texture dimensions and four hat facing order remain unchanged. Crown is ordered down/right/left/up. Sheets and config must be staged together; do not use 48x48 textures with the old 32x32 configuration. Rebuild from the indexed source boards through pack_choir.py. Do not repack the previous production folder silently as it points to obsolete dimensions.
+
+No installation, push or gameplay test. Visually check choir onset, shared harmony seam and lead/pitch switches in a disposable Floor 60 session before adoption.
+
+Art QA: initial supplemental pink frames were rejected for drifting toward humanoid designs. Re-generated the three soprano boards using the accepted signature art itself and explicit rounded ghost anatomy. Two bass-front and tenor-profile animation transitions were additionally corrected using freshly drawn matching frames after inspecting the exact facing breaks. These corrections do not reuse previous runtime textures. The final GIF and the 1x contact sheet show the staged pack; the scale image shows its actual silhouettes against the measured farmer height.

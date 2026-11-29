@@ -1,0 +1,499 @@
+// Floor 100 candidate: runtime timing unchanged.
+{
+  "Boss": "Wyrmling",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    },
+    "breath-cone": {
+      "Beats": {
+        "Windup": "breath-cone-windup",
+        "Track": "breath-cone-hold",
+        "Hold": "breath-cone-hold",
+        "Strike": "breath-cone-strike",
+        "Recovery": "recovery"
+      },
+      "Cast": "breath-cone"
+    },
+    "tail-sweep": {
+      "Beats": {
+        "Windup": "tail-sweep-windup",
+        "Track": "tail-sweep-hold",
+        "Hold": "tail-sweep-hold",
+        "Strike": "tail-sweep-strike",
+        "Recovery": "recovery"
+      },
+      "Sweep": "tail-arc"
+    },
+    "fly-land": {
+      "Beats": {
+        "Windup": "fly-land-windup",
+        "Track": "fly-land-hold",
+        "Hold": "fly-land-hold",
+        "Strike": "fly-land-strike",
+        "Recovery": "recovery"
+      },
+      "AirStrip": "landing-shadow",
+      "Impact": "land-burst"
+    }
+  },
+  "Hurt": "hurt",
+  "Strips": {
+    "sleep": {
+      "File": "wyrmling-sleep",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        500,
+        500
+      ],
+      "Loop": true
+    },
+    "wake": {
+      "File": "wyrmling-wake",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        312,
+        312,
+        312,
+        314
+      ],
+      "Loop": false
+    },
+    "idle-side": {
+      "File": "wyrmling-idle-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        190,
+        190,
+        190,
+        190
+      ],
+      "Loop": true
+    },
+    "idle": {
+      "File": "wyrmling-idle",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        190,
+        190,
+        190,
+        190
+      ],
+      "Loop": true,
+      "Side": "idle-side"
+    },
+    "move-side": {
+      "File": "wyrmling-move-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        155,
+        155,
+        155,
+        155
+      ],
+      "Loop": true
+    },
+    "move": {
+      "File": "wyrmling-move",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        155,
+        155,
+        155,
+        155
+      ],
+      "Loop": true,
+      "Side": "move-side"
+    },
+    "stagger": {
+      "File": "wyrmling-stagger",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        270,
+        270,
+        270
+      ],
+      "Loop": true
+    },
+    "death": {
+      "File": "wyrmling-death",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        313,
+        313,
+        313,
+        313,
+        313,
+        315
+      ],
+      "Loop": false
+    },
+    "hurt": {
+      "File": "wyrmling-hurt",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        120,
+        120
+      ],
+      "Loop": false
+    },
+    "recovery": {
+      "File": "wyrmling-recovery",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        213,
+        213,
+        214
+      ],
+      "Loop": true
+    },
+    "phase-roar": {
+      "File": "wyrmling-phase-roar",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        275,
+        275,
+        275,
+        275
+      ],
+      "Loop": false
+    },
+    "breath-cone-windup-side": {
+      "File": "wyrmling-breath-cone-windup-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        213,
+        213,
+        214
+      ],
+      "Loop": false
+    },
+    "breath-cone-windup": {
+      "File": "wyrmling-breath-cone-windup",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        213,
+        213,
+        214
+      ],
+      "Loop": false,
+      "Side": "breath-cone-windup-side"
+    },
+    "breath-cone-hold-side": {
+      "File": "wyrmling-breath-cone-hold-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        190,
+        190
+      ],
+      "Loop": true
+    },
+    "breath-cone-hold": {
+      "File": "wyrmling-breath-cone-hold",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        190,
+        190
+      ],
+      "Loop": true,
+      "Side": "breath-cone-hold-side"
+    },
+    "breath-cone-strike-side": {
+      "File": "wyrmling-breath-cone-strike-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        180,
+        180,
+        180
+      ],
+      "Loop": false
+    },
+    "breath-cone-strike": {
+      "File": "wyrmling-breath-cone-strike",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        180,
+        180,
+        180
+      ],
+      "Loop": false,
+      "Side": "breath-cone-strike-side"
+    },
+    "breath-cone": {
+      "File": "wyrmling-breath-cone",
+      "FrameWidth": 64,
+      "FrameHeight": 48,
+      "AnchorX": 0,
+      "AnchorY": 24,
+      "FrameMs": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "tail-sweep-windup-side": {
+      "File": "wyrmling-tail-sweep-windup-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        213,
+        213,
+        214
+      ],
+      "Loop": false
+    },
+    "tail-sweep-windup": {
+      "File": "wyrmling-tail-sweep-windup",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        213,
+        213,
+        214
+      ],
+      "Loop": false,
+      "Side": "tail-sweep-windup-side"
+    },
+    "tail-sweep-hold-side": {
+      "File": "wyrmling-tail-sweep-hold-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        170,
+        170
+      ],
+      "Loop": true
+    },
+    "tail-sweep-hold": {
+      "File": "wyrmling-tail-sweep-hold",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        170,
+        170
+      ],
+      "Loop": true,
+      "Side": "tail-sweep-hold-side"
+    },
+    "tail-sweep-strike-side": {
+      "File": "wyrmling-tail-sweep-strike-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        153,
+        153,
+        154
+      ],
+      "Loop": false
+    },
+    "tail-sweep-strike": {
+      "File": "wyrmling-tail-sweep-strike",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        153,
+        153,
+        154
+      ],
+      "Loop": false,
+      "Side": "tail-sweep-strike-side"
+    },
+    "tail-arc": {
+      "File": "wyrmling-tail-arc",
+      "FrameWidth": 64,
+      "FrameHeight": 32,
+      "AnchorX": 32,
+      "AnchorY": 16,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "fly-land-windup-side": {
+      "File": "wyrmling-fly-land-windup-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        200,
+        200,
+        200
+      ],
+      "Loop": false
+    },
+    "fly-land-windup": {
+      "File": "wyrmling-fly-land-windup",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        200,
+        200,
+        200
+      ],
+      "Loop": false,
+      "Side": "fly-land-windup-side"
+    },
+    "fly-land-hold-side": {
+      "File": "wyrmling-fly-land-hold-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        190,
+        190
+      ],
+      "Loop": true
+    },
+    "fly-land-hold": {
+      "File": "wyrmling-fly-land-hold",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        190,
+        190
+      ],
+      "Loop": true,
+      "Side": "fly-land-hold-side"
+    },
+    "fly-land-strike-side": {
+      "File": "wyrmling-fly-land-strike-side",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        180,
+        180,
+        180
+      ],
+      "Loop": false
+    },
+    "fly-land-strike": {
+      "File": "wyrmling-fly-land-strike",
+      "FrameWidth": 76,
+      "FrameHeight": 64,
+      "AnchorX": 38,
+      "AnchorY": 59,
+      "FrameMs": [
+        180,
+        180,
+        180
+      ],
+      "Loop": false,
+      "Side": "fly-land-strike-side"
+    },
+    "landing-shadow": {
+      "File": "wyrmling-landing-shadow",
+      "FrameWidth": 48,
+      "FrameHeight": 24,
+      "AnchorX": 24,
+      "AnchorY": 16,
+      "FrameMs": [
+        110,
+        110
+      ],
+      "Loop": true
+    },
+    "land-burst": {
+      "File": "wyrmling-land-burst",
+      "FrameWidth": 64,
+      "FrameHeight": 64,
+      "AnchorX": 32,
+      "AnchorY": 36,
+      "FrameMs": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    }
+  }
+}

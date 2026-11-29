@@ -61,28 +61,47 @@ def production_folders():
     return [d for _, d in sorted(found)]
 
 
-def is_production_manifest(d):
-    """The flat manifest the art packer writes: one entry per PNG with cell, origin, frames and timing."""
-    return isinstance(d, dict) and d and all(k.endswith(".png") and isinstance(v, dict) and "cell" in v for k, v in d.items())
+def staged_art_maps(folder):
+    """The art map an artist staged with a round (runtime-preview/ or candidate/ src/StardewBaddies/assets/art/*.json)."""
+    for sub in ("runtime-preview", "candidate"):
+        for f in sorted(glob.glob(os.path.join(folder, sub, "src", "StardewBaddies", "assets", "art", "*.json"))):
+            with open(f, encoding="utf-8-sig") as fh:
+                text = "\n".join(line for line in fh.read().splitlines() if not line.lstrip().startswith("//"))
+            yield json.loads(text)
+
+
+def as_pair(v):
+    return tuple(v) if isinstance(v, (list, tuple)) and len(v) == 2 and all(isinstance(i, (int, float)) for i in v) else None
 
 
 for folder in production_folders():
     c, t, l, o = {}, {}, {}, {}
+    # 1. The staged art map is the frame contract the artist checked: frame size, ground anchor, timing, loop.
+    for art in staged_art_maps(folder):
+        for s in art.get("Strips", {}).values():
+            name = base(s["File"])
+            c.setdefault(name, ((s["FrameWidth"], s["FrameHeight"]), len(s["FrameMs"])))
+            o.setdefault(name, (s["AnchorX"], s["AnchorY"]))
+            if "Start" not in s:  # a slice of a longer strip carries only part of the timing
+                t.setdefault(name, list(s["FrameMs"]))
+                l.setdefault(name, bool(s.get("Loop", False)))
+    # 2. The manifests fill in anything the art map doesn't cover.
     for f in sorted(glob.glob(os.path.join(folder, "*.json"))):
         with open(f, encoding="utf-8") as fh:
             d = json.load(fh)
         if "verified" in f:
             for k, v in d["assets"].items():
-                c[base(k)] = (tuple(v["cell"]), v["frames"])
-        elif os.path.basename(f) == "production-manifest.json" and is_production_manifest(d):
-            for k, v in d.items():
                 c.setdefault(base(k), (tuple(v["cell"]), v["frames"]))
-                if "origin" in v:
-                    o.setdefault(base(k), tuple(v["origin"]))
-                if "frame_ms" in v:
-                    t.setdefault(base(k), [int(i) for i in v["frame_ms"]])
+        elif os.path.basename(f) == "production-manifest.json" and isinstance(d, dict):
+            for k, v in d.items():
+                if not (isinstance(v, dict) and as_pair(v.get("cell")) and isinstance(v.get("frames"), int)):
+                    continue
+                c.setdefault(base(k), (as_pair(v["cell"]), v["frames"]))
+                if as_pair(v.get("origin")):
+                    o.setdefault(base(k), as_pair(v["origin"]))
                 if isinstance(v.get("loop"), bool):
                     l.setdefault(base(k), v["loop"])
+            walk(d, t, l)
         else:
             walk(d, t, l)
     cells.update(c)
@@ -306,14 +325,18 @@ for a, b2 in (("warden", "embertwins"), ("rimeback", "glasswing"), ("mudmaw", "r
     heart[f"pair-{a}-{b2}"] = {k: (v[0] if isinstance(v, tuple) else v) for k, v in heart["echo-" + b2].items()}
 
 
+def echo_of(attack):
+    """Whose echo an attack plays: echo-<b>, pair-<a> (first of a pair) or pair-<a>-<b> (second of a pair)."""
+    return attack.split("-")[-1]
+
+
 def heart_build():
     # Echo windups use the per-boss echo strip ("deepheart-echo-<boss>"), the hold and strike are shared.
     specs = {}
     for attack, spec in heart.items():
         spec = dict(spec)
         if attack.startswith("echo-") or attack.startswith("pair-"):
-            who = attack.split("-")[1]
-            spec["windup"] = f"echo-{who}"
+            spec["windup"] = f"echo-{echo_of(attack)}"
         specs[attack] = spec
     return specs
 
@@ -328,6 +351,6 @@ with open(os.path.join(OUT, "deepheart.json"), encoding="utf-8") as f:
 heart_art = json.loads("{" + body_json)
 for attack in heart_art["Attacks"]:
     if attack.startswith(("echo-", "pair-")):
-        heart_art["Attacks"][attack]["Beats"]["Windup"] = "echo-" + attack.split("-")[1]
+        heart_art["Attacks"][attack]["Beats"]["Windup"] = "echo-" + echo_of(attack)
 with open(os.path.join(OUT, "deepheart.json"), "w", encoding="utf-8", newline="\n") as f:
     f.write(head + "\n" + json.dumps(heart_art, indent=2) + "\n")

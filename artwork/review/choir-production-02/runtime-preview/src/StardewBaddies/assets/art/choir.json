@@ -1,0 +1,1264 @@
+// Floor 60 isolated review candidate; stage with the corresponding replacement PNGs.
+{
+  "Boss": "Choir",
+  "Scale": 4,
+  "States": {
+    "Asleep": "sleep",
+    "Waking": "wake",
+    "Idle": "idle",
+    "Moving": "move",
+    "Staggered": "stagger",
+    "Dead": "death"
+  },
+  "Attacks": {
+    "phase-roar": {
+      "Beats": {
+        "Windup": "phase-roar",
+        "Hold": "phase-roar",
+        "Strike": "phase-roar",
+        "Recovery": "phase-roar"
+      }
+    },
+    "solo-note": {
+      "Beats": {
+        "Windup": "sing-windup",
+        "Track": "sing-hold",
+        "Hold": "sing-hold",
+        "Strike": "sing-strike",
+        "Recovery": "recovery"
+      },
+      "Impact": "note-ring"
+    },
+    "harmony-beam": {
+      "Beats": {
+        "Windup": "beam-link-windup",
+        "Track": "beam-link-hold",
+        "Hold": "beam-link-hold",
+        "Strike": "beam-link-strike",
+        "Recovery": "recovery"
+      },
+      "HoldTiles": "beam"
+    },
+    "solo-swoop": {
+      "Beats": {
+        "Windup": "solo-swoop-windup",
+        "Track": "solo-swoop-hold",
+        "Hold": "solo-swoop-hold",
+        "Strike": "solo-swoop-strike",
+        "Recovery": "recovery"
+      },
+      "Trail": "note-trail"
+    }
+  },
+  "Hurt": "hurt",
+  "Strips": {
+    "sleep-low": {
+      "File": "choir-sleep-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        400,
+        400
+      ],
+      "Loop": true
+    },
+    "sleep-mid": {
+      "File": "choir-sleep-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        400,
+        400
+      ],
+      "Loop": true
+    },
+    "sleep-high": {
+      "File": "choir-sleep-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        400,
+        400
+      ],
+      "Loop": true
+    },
+    "wake-low": {
+      "File": "choir-wake-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": false
+    },
+    "wake-mid": {
+      "File": "choir-wake-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": false
+    },
+    "wake-high": {
+      "File": "choir-wake-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": false
+    },
+    "idle-low-side": {
+      "File": "choir-idle-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "Loop": true
+    },
+    "idle-low": {
+      "File": "choir-idle-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "Loop": true,
+      "Side": "idle-low-side"
+    },
+    "idle-mid-side": {
+      "File": "choir-idle-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "Loop": true
+    },
+    "idle-mid": {
+      "File": "choir-idle-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "Loop": true,
+      "Side": "idle-mid-side"
+    },
+    "idle-high-side": {
+      "File": "choir-idle-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "Loop": true
+    },
+    "idle-high": {
+      "File": "choir-idle-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "Loop": true,
+      "Side": "idle-high-side"
+    },
+    "move-low-side": {
+      "File": "choir-move-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "move-low": {
+      "File": "choir-move-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true,
+      "Side": "move-low-side"
+    },
+    "move-mid-side": {
+      "File": "choir-move-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "move-mid": {
+      "File": "choir-move-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true,
+      "Side": "move-mid-side"
+    },
+    "move-high-side": {
+      "File": "choir-move-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true
+    },
+    "move-high": {
+      "File": "choir-move-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "Loop": true,
+      "Side": "move-high-side"
+    },
+    "stagger-low": {
+      "File": "choir-stagger-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        135,
+        135,
+        135
+      ],
+      "Loop": true
+    },
+    "stagger-mid": {
+      "File": "choir-stagger-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        135,
+        135,
+        135
+      ],
+      "Loop": true
+    },
+    "stagger-high": {
+      "File": "choir-stagger-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        135,
+        135,
+        135
+      ],
+      "Loop": true
+    },
+    "death-low": {
+      "File": "choir-death-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        170,
+        170,
+        170
+      ],
+      "Loop": false
+    },
+    "death-mid": {
+      "File": "choir-death-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        170,
+        170,
+        170
+      ],
+      "Loop": false
+    },
+    "death-high": {
+      "File": "choir-death-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170,
+        170,
+        170,
+        170,
+        170
+      ],
+      "Loop": false
+    },
+    "hurt-low": {
+      "File": "choir-hurt-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        115,
+        115
+      ],
+      "Loop": false
+    },
+    "hurt-mid": {
+      "File": "choir-hurt-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        115,
+        115
+      ],
+      "Loop": false
+    },
+    "hurt-high": {
+      "File": "choir-hurt-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        115,
+        115
+      ],
+      "Loop": false
+    },
+    "recovery-low": {
+      "File": "choir-recovery-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        200,
+        200,
+        200
+      ],
+      "Loop": true
+    },
+    "recovery-mid": {
+      "File": "choir-recovery-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        200,
+        200,
+        200
+      ],
+      "Loop": true
+    },
+    "recovery-high": {
+      "File": "choir-recovery-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        200,
+        200,
+        200
+      ],
+      "Loop": true
+    },
+    "phase-roar-low": {
+      "File": "choir-phase-roar-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": false
+    },
+    "phase-roar-mid": {
+      "File": "choir-phase-roar-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": false
+    },
+    "phase-roar-high": {
+      "File": "choir-phase-roar-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "Loop": false
+    },
+    "sing-windup-low-side": {
+      "File": "choir-sing-windup-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150
+      ],
+      "Loop": false
+    },
+    "sing-windup-low": {
+      "File": "choir-sing-windup-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150
+      ],
+      "Loop": false,
+      "Side": "sing-windup-low-side"
+    },
+    "sing-windup-mid-side": {
+      "File": "choir-sing-windup-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150
+      ],
+      "Loop": false
+    },
+    "sing-windup-mid": {
+      "File": "choir-sing-windup-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150
+      ],
+      "Loop": false,
+      "Side": "sing-windup-mid-side"
+    },
+    "sing-windup-high-side": {
+      "File": "choir-sing-windup-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150
+      ],
+      "Loop": false
+    },
+    "sing-windup-high": {
+      "File": "choir-sing-windup-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        150,
+        150,
+        150
+      ],
+      "Loop": false,
+      "Side": "sing-windup-high-side"
+    },
+    "sing-hold-low-side": {
+      "File": "choir-sing-hold-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        180,
+        180
+      ],
+      "Loop": true
+    },
+    "sing-hold-low": {
+      "File": "choir-sing-hold-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        180,
+        180
+      ],
+      "Loop": true,
+      "Side": "sing-hold-low-side"
+    },
+    "sing-hold-mid-side": {
+      "File": "choir-sing-hold-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        180,
+        180
+      ],
+      "Loop": true
+    },
+    "sing-hold-mid": {
+      "File": "choir-sing-hold-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        180,
+        180
+      ],
+      "Loop": true,
+      "Side": "sing-hold-mid-side"
+    },
+    "sing-hold-high-side": {
+      "File": "choir-sing-hold-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        180,
+        180
+      ],
+      "Loop": true
+    },
+    "sing-hold-high": {
+      "File": "choir-sing-hold-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        180,
+        180
+      ],
+      "Loop": true,
+      "Side": "sing-hold-high-side"
+    },
+    "sing-strike-low-side": {
+      "File": "choir-sing-strike-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "sing-strike-low": {
+      "File": "choir-sing-strike-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Side": "sing-strike-low-side"
+    },
+    "sing-strike-mid-side": {
+      "File": "choir-sing-strike-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "sing-strike-mid": {
+      "File": "choir-sing-strike-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Side": "sing-strike-mid-side"
+    },
+    "sing-strike-high-side": {
+      "File": "choir-sing-strike-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false
+    },
+    "sing-strike-high": {
+      "File": "choir-sing-strike-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        110,
+        110,
+        110
+      ],
+      "Loop": false,
+      "Side": "sing-strike-high-side"
+    },
+    "note-ring": {
+      "File": "choir-note-ring",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 28,
+      "FrameMs": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    },
+    "beam-link-windup-low-side": {
+      "File": "choir-beam-link-windup-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        135,
+        135,
+        135
+      ],
+      "Loop": false
+    },
+    "beam-link-windup-low": {
+      "File": "choir-beam-link-windup-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        135,
+        135,
+        135
+      ],
+      "Loop": false,
+      "Side": "beam-link-windup-low-side"
+    },
+    "beam-link-windup-mid-side": {
+      "File": "choir-beam-link-windup-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        135,
+        135,
+        135
+      ],
+      "Loop": false
+    },
+    "beam-link-windup-mid": {
+      "File": "choir-beam-link-windup-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        135,
+        135,
+        135
+      ],
+      "Loop": false,
+      "Side": "beam-link-windup-mid-side"
+    },
+    "beam-link-windup-high-side": {
+      "File": "choir-beam-link-windup-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        135,
+        135,
+        135
+      ],
+      "Loop": false
+    },
+    "beam-link-windup-high": {
+      "File": "choir-beam-link-windup-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        135,
+        135,
+        135
+      ],
+      "Loop": false,
+      "Side": "beam-link-windup-high-side"
+    },
+    "beam-link-hold-low-side": {
+      "File": "choir-beam-link-hold-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170
+      ],
+      "Loop": true
+    },
+    "beam-link-hold-low": {
+      "File": "choir-beam-link-hold-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170
+      ],
+      "Loop": true,
+      "Side": "beam-link-hold-low-side"
+    },
+    "beam-link-hold-mid-side": {
+      "File": "choir-beam-link-hold-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170
+      ],
+      "Loop": true
+    },
+    "beam-link-hold-mid": {
+      "File": "choir-beam-link-hold-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170
+      ],
+      "Loop": true,
+      "Side": "beam-link-hold-mid-side"
+    },
+    "beam-link-hold-high-side": {
+      "File": "choir-beam-link-hold-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170
+      ],
+      "Loop": true
+    },
+    "beam-link-hold-high": {
+      "File": "choir-beam-link-hold-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        170,
+        170
+      ],
+      "Loop": true,
+      "Side": "beam-link-hold-high-side"
+    },
+    "beam-link-strike-low-side": {
+      "File": "choir-beam-link-strike-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        115,
+        115,
+        115
+      ],
+      "Loop": false
+    },
+    "beam-link-strike-low": {
+      "File": "choir-beam-link-strike-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        115,
+        115,
+        115
+      ],
+      "Loop": false,
+      "Side": "beam-link-strike-low-side"
+    },
+    "beam-link-strike-mid-side": {
+      "File": "choir-beam-link-strike-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        115,
+        115,
+        115
+      ],
+      "Loop": false
+    },
+    "beam-link-strike-mid": {
+      "File": "choir-beam-link-strike-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        115,
+        115,
+        115
+      ],
+      "Loop": false,
+      "Side": "beam-link-strike-mid-side"
+    },
+    "beam-link-strike-high-side": {
+      "File": "choir-beam-link-strike-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        115,
+        115,
+        115
+      ],
+      "Loop": false
+    },
+    "beam-link-strike-high": {
+      "File": "choir-beam-link-strike-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        115,
+        115,
+        115
+      ],
+      "Loop": false,
+      "Side": "beam-link-strike-high-side"
+    },
+    "beam": {
+      "File": "choir-beam",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "Loop": true
+    },
+    "solo-swoop-windup-low-side": {
+      "File": "choir-solo-swoop-windup-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        140,
+        140,
+        140
+      ],
+      "Loop": false
+    },
+    "solo-swoop-windup-low": {
+      "File": "choir-solo-swoop-windup-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        140,
+        140,
+        140
+      ],
+      "Loop": false,
+      "Side": "solo-swoop-windup-low-side"
+    },
+    "solo-swoop-windup-mid-side": {
+      "File": "choir-solo-swoop-windup-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        140,
+        140,
+        140
+      ],
+      "Loop": false
+    },
+    "solo-swoop-windup-mid": {
+      "File": "choir-solo-swoop-windup-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        140,
+        140,
+        140
+      ],
+      "Loop": false,
+      "Side": "solo-swoop-windup-mid-side"
+    },
+    "solo-swoop-windup-high-side": {
+      "File": "choir-solo-swoop-windup-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        140,
+        140,
+        140
+      ],
+      "Loop": false
+    },
+    "solo-swoop-windup-high": {
+      "File": "choir-solo-swoop-windup-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        140,
+        140,
+        140
+      ],
+      "Loop": false,
+      "Side": "solo-swoop-windup-high-side"
+    },
+    "solo-swoop-hold-low-side": {
+      "File": "choir-solo-swoop-hold-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        160,
+        160
+      ],
+      "Loop": true
+    },
+    "solo-swoop-hold-low": {
+      "File": "choir-solo-swoop-hold-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        160,
+        160
+      ],
+      "Loop": true,
+      "Side": "solo-swoop-hold-low-side"
+    },
+    "solo-swoop-hold-mid-side": {
+      "File": "choir-solo-swoop-hold-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        160,
+        160
+      ],
+      "Loop": true
+    },
+    "solo-swoop-hold-mid": {
+      "File": "choir-solo-swoop-hold-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        160,
+        160
+      ],
+      "Loop": true,
+      "Side": "solo-swoop-hold-mid-side"
+    },
+    "solo-swoop-hold-high-side": {
+      "File": "choir-solo-swoop-hold-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        160,
+        160
+      ],
+      "Loop": true
+    },
+    "solo-swoop-hold-high": {
+      "File": "choir-solo-swoop-hold-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        160,
+        160
+      ],
+      "Loop": true,
+      "Side": "solo-swoop-hold-high-side"
+    },
+    "solo-swoop-strike-low-side": {
+      "File": "choir-solo-swoop-strike-low-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    },
+    "solo-swoop-strike-low": {
+      "File": "choir-solo-swoop-strike-low",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false,
+      "Side": "solo-swoop-strike-low-side"
+    },
+    "solo-swoop-strike-mid-side": {
+      "File": "choir-solo-swoop-strike-mid-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    },
+    "solo-swoop-strike-mid": {
+      "File": "choir-solo-swoop-strike-mid",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false,
+      "Side": "solo-swoop-strike-mid-side"
+    },
+    "solo-swoop-strike-high-side": {
+      "File": "choir-solo-swoop-strike-high-side",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    },
+    "solo-swoop-strike-high": {
+      "File": "choir-solo-swoop-strike-high",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "AnchorX": 24,
+      "AnchorY": 45,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false,
+      "Side": "solo-swoop-strike-high-side"
+    },
+    "note-trail": {
+      "File": "choir-note-trail",
+      "FrameWidth": 16,
+      "FrameHeight": 16,
+      "AnchorX": 8,
+      "AnchorY": 12,
+      "FrameMs": [
+        105,
+        105,
+        105
+      ],
+      "Loop": false
+    }
+  }
+}

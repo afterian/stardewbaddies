@@ -1,0 +1,695 @@
+{
+  "body_cell": [
+    72,
+    64
+  ],
+  "body_origin": [
+    36,
+    60
+  ],
+  "idle_opaque": [
+    56,
+    45
+  ],
+  "reference_farmer_drawn_height": 27,
+  "runtime_entries": 33,
+  "files": {
+    "grindstone-idle.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "b7f0931738c0a399e66f5f5789f3646798f95ca659965c5638755dd9f69eefd1"
+    },
+    "grindstone-idle-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "1d1fbcb425950ac774269789c73b459b79a8fd14159aee75b3cbabef6a6f406e"
+    },
+    "grindstone-move.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "ee0feebf087f0819baa443bc43867f03ac9057b2892373b10d8348e56d59f782"
+    },
+    "grindstone-move-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "8583f7b191641dabec362aec3451077f2ce034f83f27a1360d96f5ff4d4c8cf1"
+    },
+    "grindstone-sleep.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        170,
+        195
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "3c1bebbfb6604a0b9e514050f10595e55e2dff7fcf589b8d9c4c8e2f592ab2c1"
+    },
+    "grindstone-wake.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "078fb91bad3f2715c34381d6eacccb9a7b01e297f4140d9e0ee96fad408ca160"
+    },
+    "grindstone-hurt.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        170,
+        195
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "6de687629d37a5411aa9238f1123f53462b9fdad91d253bee62ee9ba13a1d483"
+    },
+    "grindstone-recovery.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "d0858766f3c04a12a8b59d7dc611001b02c6521d3bfdf707cf563a5e50145381"
+    },
+    "grindstone-stagger.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "5ef4cd9840d68ef4f5a918e04cbde0f256519bd2fd854ab046f7ebe8578fedc9"
+    },
+    "grindstone-phase-roar.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "290ec3f9ae89c4ad008a43861e6e4476ac07e484a9f9bb59a63979462c81edb8"
+    },
+    "grindstone-death.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 6,
+      "frame_ms": [
+        170,
+        195,
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "67527c6c45d0250f6688bb418861da51213ce73eb23574a2bdfa32cbd931fb76"
+    },
+    "grindstone-slam-windup.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "6a42d221a291fa75a4458777cb37118ef841cc218230b8c02120327591de0d34"
+    },
+    "grindstone-slam-hold.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        500,
+        500
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "fa6708e3970fa10c08572d2c59c38ed5cd724fdf30334430d8cabd18f94997d3"
+    },
+    "grindstone-slam-strike.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "374cab404bdfafbc66b74dd490e4204506e3f2f7c250104b7d0147d6a99c5010"
+    },
+    "grindstone-slam-windup-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "de75cfeab530817aeb2cedbfce08f367a235aea3e7d8ad592aa82d3ec0daee75"
+    },
+    "grindstone-slam-hold-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        500,
+        500
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "106058302bd8d1990fd6decbe9bd81511dbf6052d72e44b85c92d0b191e60fb5"
+    },
+    "grindstone-slam-strike-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "645293ef7f03be6cd57fb794f6d84fe35fc0cddbf022beb1c6159a7930e6e45c"
+    },
+    "grindstone-roll-windup.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "52d0a9a94a4412e3e14304bbd81fe341a2abc5bbcf9de30f2a0ba5938308699c"
+    },
+    "grindstone-roll-hold.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        500,
+        500
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "21d216b62e99553642a9dd458e2d1b4b39ab72d7ff63f343587cc7ffed4b18f9"
+    },
+    "grindstone-roll-strike.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "2d43f3ec55bafdd241e35e05bf2da32a45140795e9b3c50221726777c72478d4"
+    },
+    "grindstone-roll-windup-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "8648504d7a294ffcc3edee9fa7260beb164a6e8398ec18798c5822a6215ae068"
+    },
+    "grindstone-roll-hold-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        500,
+        500
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "bc49236d914d32d618a786cabfa62cca66f296a33dbd5ed6dbd3a893a25d8700"
+    },
+    "grindstone-roll-strike-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "372f186d878f62f8cf66bed563f46ae61d4606d348190242ff32cc3b0b3cbe1a"
+    },
+    "grindstone-pebble-toss-windup.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "48ec5e032b877afb4a68ada116e13fd48efa5f1673d2cf3cc77e5c0ee857c07f"
+    },
+    "grindstone-pebble-toss-hold.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        500,
+        500
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "90e81675df91a0ec2156917026cbf0341e15373726b31d2c399404b111e63ef3"
+    },
+    "grindstone-pebble-toss-strike.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "afeff3290a03d396ecc4db7edb154039ca7384a8b3807dbfc2de6d23c01a50b2"
+    },
+    "grindstone-pebble-toss-windup-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "1d67c69230273f88fb85286fc5a36d986db9c4ae7805137c47e59b31db24de67"
+    },
+    "grindstone-pebble-toss-hold-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 2,
+      "frame_ms": [
+        500,
+        500
+      ],
+      "loop": true,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "69d6c51b804c30b524e273b7d667c573380547ebd3e73ebef92549d7543ae772"
+    },
+    "grindstone-pebble-toss-strike-side.png": {
+      "cell": [
+        72,
+        64
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        36,
+        60
+      ],
+      "sha256": "21960792a2c00e385ce9ac4e006bc6e213d2527f72e98721af3fccd172b5b598"
+    },
+    "grindstone-rock-ring.png": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": false,
+      "origin": [
+        48,
+        48
+      ],
+      "sha256": "03910ccedff034d553af0ed4bc1792662be2cfdabb92e4549191e96c9031f1c0"
+    },
+    "grindstone-roll-dust.png": {
+      "cell": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": false,
+      "origin": [
+        16,
+        8
+      ],
+      "sha256": "cb9152ab65d4d1a422bb1d8ccb8bd5ecccf9cb30ed20505eb5c0e30a46075144"
+    },
+    "grindstone-pebble.png": {
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "frame_ms": [
+        120,
+        145,
+        170,
+        195
+      ],
+      "loop": true,
+      "origin": [
+        8,
+        8
+      ],
+      "sha256": "5bf2902ed4ca26259bb6af3bf7c51a68a5362414f8543a82bc6ff13a080fa7a8"
+    },
+    "grindstone-pebble-land.png": {
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "frame_ms": [
+        195,
+        120,
+        145
+      ],
+      "loop": false,
+      "origin": [
+        8,
+        8
+      ],
+      "sha256": "63024598c3b66e28a0ecdb59c4bc295a1c26698fa0b6624b230181965a822c0f"
+    },
+    "trophy-grindstone.png": {
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        500
+      ],
+      "loop": false,
+      "origin": [
+        8,
+        8
+      ],
+      "sha256": "20cb757104c108359adc573ee9c4040e02bb2121637378c2bc66bf572718571f"
+    },
+    "weapon-millstone-maul.png": {
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        500
+      ],
+      "loop": false,
+      "origin": [
+        8,
+        8
+      ],
+      "sha256": "95902ddc4847aaa5bf8c052ea78d98d89c44d56c3e627270a81aeb88b310938c"
+    },
+    "boots-gravel-treads.png": {
+      "cell": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "frame_ms": [
+        500
+      ],
+      "loop": false,
+      "origin": [
+        8,
+        8
+      ],
+      "sha256": "8306c93639866925d5c75f59cbbc4c2872b0f401e5c3dda65c2682df1ce12b86"
+    },
+    "wall-trophy-grindstone.png": {
+      "cell": [
+        48,
+        32
+      ],
+      "frames": 1,
+      "frame_ms": [
+        500
+      ],
+      "loop": false,
+      "origin": [
+        24,
+        16
+      ],
+      "sha256": "25de132a400ecfb85765bf60cd0b6c73b630109b9292b3c22b425a7de83bfc97"
+    },
+    "hat-mossy-brow-cap.png": {
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 4,
+      "frame_ms": [],
+      "loop": false,
+      "origin": [
+        10,
+        40
+      ],
+      "sha256": "d5eb60cbaf14c8e20457cc69dad977ba20b55dfdabbb03805c987a4d72972b72",
+      "layout": "vertical down/right/left/up"
+    }
+  }
+}

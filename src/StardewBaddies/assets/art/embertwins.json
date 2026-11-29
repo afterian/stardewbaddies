@@ -75,10 +75,10 @@
   "Strips": {
     "sleep-fen": {
       "File": "embertwins-sleep-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         550,
         550
@@ -87,10 +87,10 @@
     },
     "sleep-pip": {
       "File": "embertwins-sleep-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         550,
         550
@@ -99,10 +99,10 @@
     },
     "wake-fen": {
       "File": "embertwins-wake-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -113,10 +113,10 @@
     },
     "wake-pip": {
       "File": "embertwins-wake-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -127,10 +127,10 @@
     },
     "idle-fen-side": {
       "File": "embertwins-idle-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         350,
         350,
@@ -141,10 +141,10 @@
     },
     "idle-fen": {
       "File": "embertwins-idle-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         350,
         350,
@@ -156,10 +156,10 @@
     },
     "idle-pip-side": {
       "File": "embertwins-idle-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         350,
         350,
@@ -170,10 +170,10 @@
     },
     "idle-pip": {
       "File": "embertwins-idle-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         350,
         350,
@@ -185,10 +185,10 @@
     },
     "move-fen-side": {
       "File": "embertwins-move-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         170,
         170,
@@ -199,10 +199,10 @@
     },
     "move-fen": {
       "File": "embertwins-move-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         170,
         170,
@@ -214,10 +214,10 @@
     },
     "move-pip-side": {
       "File": "embertwins-move-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         170,
         170,
@@ -228,10 +228,10 @@
     },
     "move-pip": {
       "File": "embertwins-move-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         170,
         170,
@@ -243,10 +243,10 @@
     },
     "stagger-fen": {
       "File": "embertwins-stagger-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         140,
         140,
@@ -256,10 +256,10 @@
     },
     "stagger-pip": {
       "File": "embertwins-stagger-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         140,
         140,
@@ -269,10 +269,10 @@
     },
     "death-fen": {
       "File": "embertwins-death-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         125,
         125,
@@ -285,10 +285,10 @@
     },
     "death-pip": {
       "File": "embertwins-death-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         125,
         125,
@@ -301,10 +301,10 @@
     },
     "hurt-fen": {
       "File": "embertwins-hurt-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         135
@@ -313,10 +313,10 @@
     },
     "hurt-pip": {
       "File": "embertwins-hurt-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         135
@@ -325,10 +325,10 @@
     },
     "recovery-fen": {
       "File": "embertwins-recovery-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         180,
         180,
@@ -338,10 +338,10 @@
     },
     "recovery-pip": {
       "File": "embertwins-recovery-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         180,
         180,
@@ -351,10 +351,10 @@
     },
     "phase-roar-fen": {
       "File": "embertwins-phase-roar-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -365,10 +365,10 @@
     },
     "phase-roar-pip": {
       "File": "embertwins-phase-roar-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -379,10 +379,10 @@
     },
     "mirror-dash-windup-fen-side": {
       "File": "embertwins-mirror-dash-windup-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -392,10 +392,10 @@
     },
     "mirror-dash-windup-fen": {
       "File": "embertwins-mirror-dash-windup-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -406,10 +406,10 @@
     },
     "mirror-dash-windup-pip-side": {
       "File": "embertwins-mirror-dash-windup-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -419,10 +419,10 @@
     },
     "mirror-dash-windup-pip": {
       "File": "embertwins-mirror-dash-windup-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -433,10 +433,10 @@
     },
     "mirror-dash-hold-fen-side": {
       "File": "embertwins-mirror-dash-hold-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -445,10 +445,10 @@
     },
     "mirror-dash-hold-fen": {
       "File": "embertwins-mirror-dash-hold-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -458,10 +458,10 @@
     },
     "mirror-dash-hold-pip-side": {
       "File": "embertwins-mirror-dash-hold-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -470,10 +470,10 @@
     },
     "mirror-dash-hold-pip": {
       "File": "embertwins-mirror-dash-hold-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -483,10 +483,10 @@
     },
     "mirror-dash-strike-fen-side": {
       "File": "embertwins-mirror-dash-strike-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -496,10 +496,10 @@
     },
     "mirror-dash-strike-fen": {
       "File": "embertwins-mirror-dash-strike-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -510,10 +510,10 @@
     },
     "mirror-dash-strike-pip-side": {
       "File": "embertwins-mirror-dash-strike-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -523,10 +523,10 @@
     },
     "mirror-dash-strike-pip": {
       "File": "embertwins-mirror-dash-strike-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -551,10 +551,10 @@
     },
     "fire-cross-windup-fen-side": {
       "File": "embertwins-fire-cross-windup-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -564,10 +564,10 @@
     },
     "fire-cross-windup-fen": {
       "File": "embertwins-fire-cross-windup-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -578,10 +578,10 @@
     },
     "fire-cross-windup-pip-side": {
       "File": "embertwins-fire-cross-windup-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -591,10 +591,10 @@
     },
     "fire-cross-windup-pip": {
       "File": "embertwins-fire-cross-windup-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -605,10 +605,10 @@
     },
     "fire-cross-hold-fen-side": {
       "File": "embertwins-fire-cross-hold-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -617,10 +617,10 @@
     },
     "fire-cross-hold-fen": {
       "File": "embertwins-fire-cross-hold-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -630,10 +630,10 @@
     },
     "fire-cross-hold-pip-side": {
       "File": "embertwins-fire-cross-hold-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -642,10 +642,10 @@
     },
     "fire-cross-hold-pip": {
       "File": "embertwins-fire-cross-hold-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -655,10 +655,10 @@
     },
     "fire-cross-strike-fen-side": {
       "File": "embertwins-fire-cross-strike-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -668,10 +668,10 @@
     },
     "fire-cross-strike-fen": {
       "File": "embertwins-fire-cross-strike-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -682,10 +682,10 @@
     },
     "fire-cross-strike-pip-side": {
       "File": "embertwins-fire-cross-strike-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -695,10 +695,10 @@
     },
     "fire-cross-strike-pip": {
       "File": "embertwins-fire-cross-strike-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -723,10 +723,10 @@
     },
     "swap-windup-fen-side": {
       "File": "embertwins-swap-windup-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -736,10 +736,10 @@
     },
     "swap-windup-fen": {
       "File": "embertwins-swap-windup-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -750,10 +750,10 @@
     },
     "swap-windup-pip-side": {
       "File": "embertwins-swap-windup-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -763,10 +763,10 @@
     },
     "swap-windup-pip": {
       "File": "embertwins-swap-windup-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -777,10 +777,10 @@
     },
     "swap-hold-fen-side": {
       "File": "embertwins-swap-hold-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -789,10 +789,10 @@
     },
     "swap-hold-fen": {
       "File": "embertwins-swap-hold-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -802,10 +802,10 @@
     },
     "swap-hold-pip-side": {
       "File": "embertwins-swap-hold-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -814,10 +814,10 @@
     },
     "swap-hold-pip": {
       "File": "embertwins-swap-hold-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         120,
         120
@@ -827,10 +827,10 @@
     },
     "swap-strike-fen-side": {
       "File": "embertwins-swap-strike-fen-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -840,10 +840,10 @@
     },
     "swap-strike-fen": {
       "File": "embertwins-swap-strike-fen",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -854,10 +854,10 @@
     },
     "swap-strike-pip-side": {
       "File": "embertwins-swap-strike-pip-side",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,
@@ -867,10 +867,10 @@
     },
     "swap-strike-pip": {
       "File": "embertwins-swap-strike-pip",
-      "FrameWidth": 32,
-      "FrameHeight": 32,
-      "AnchorX": 16,
-      "AnchorY": 32,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "AnchorX": 28,
+      "AnchorY": 45,
       "FrameMs": [
         75,
         75,

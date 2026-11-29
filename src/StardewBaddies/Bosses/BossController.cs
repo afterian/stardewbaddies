@@ -343,8 +343,9 @@ internal sealed partial class BossController
 
         UpdateDash();
         bool dashing = dashFrom != null;
-        // Openings (stuck, resting, eating, snared) are safe to stand next to.
-        Monster.DamageToFarmer = Brain.State is BossState.Asleep or BossState.Waking or BossState.Held || InAir || dashing || SafeCentre || engineDown ? 0 : contactDamage;
+        // Only a boss walking into you hurts on touch (ContactRule); openings (stuck, resting, eating, snared) never do.
+        bool bumps = Core.Combat.ContactRule.Hurts(Brain.State, moving) && !InAir && !dashing && !SafeCentre && !engineDown;
+        Monster.DamageToFarmer = bumps ? contactDamage : 0;
 
         bool wasMoving = moving;
         double reach = Def.HitWidth > 0 ? Def.HitWidth / 2 + 0.5 : 1.5;

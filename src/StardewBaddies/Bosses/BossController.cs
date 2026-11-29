@@ -27,7 +27,8 @@ internal sealed partial class BossController
     private bool moving;
     private readonly List<Point> zoneCenters = new();
     private int zoneDir = 2;
-    private int contactDamage;
+    /// <summary>Where the phase-change adds will appear when the roar ends (marked on the ground until then).</summary>
+    private readonly List<Point> addSpots = new();
     private int lastWrittenElapsed = -1000;
     private readonly Vector2 home;
     private Vector2? dashFrom, dashTo;
@@ -123,7 +124,6 @@ internal sealed partial class BossController
 
         int players = Math.Max(1, location.farmers.Count);
         int health = difficulty.ScaleHealth(def.Health, players);
-        contactDamage = difficulty.ScaleDamage(def.ContactDamage);
 
         Monster = new GreenSlime(tile * Tile, ParseTint(def.Tint))
         {
@@ -342,10 +342,8 @@ internal sealed partial class BossController
             AimZones(Brain.Current!, target, keepSpread: true);
 
         UpdateDash();
-        bool dashing = dashFrom != null;
-        // Only a boss walking into you hurts on touch (ContactRule); openings (stuck, resting, eating, snared) never do.
-        bool bumps = Core.Combat.ContactRule.Hurts(Brain.State, moving) && !InAir && !dashing && !SafeCentre && !engineDown;
-        Monster.DamageToFarmer = bumps ? contactDamage : 0;
+        // Touching a boss never hurts: every hit comes from an attack marked on the ground.
+        Monster.DamageToFarmer = 0;
 
         bool wasMoving = moving;
         double reach = Def.HitWidth > 0 ? Def.HitWidth / 2 + 0.5 : 1.5;
@@ -444,9 +442,11 @@ internal sealed partial class BossController
 
             case BrainEventKind.Strike:
                 Strike(ev.Attack!);
+                ReleaseAdds();
                 break;
 
             case BrainEventKind.AttackEnded:
+                ReleaseAdds();
                 ClearZones();
                 lead = null;
                 partnerLed = false;
@@ -491,7 +491,7 @@ internal sealed partial class BossController
                 Location.playSound("slimeHit");
                 string message = Def.Phases[ev.Phase - 1].Message;
                 Game1.addHUDMessage(new HUDMessage(string.IsNullOrWhiteSpace(message) ? $"{Def.Name} is furious!" : string.Format(message, ShortName)) { noIcon = true });
-                SpawnAdds(Def.Phases[ev.Phase - 1].Adds);
+                WarnAdds(Def.Phases[ev.Phase - 1].Adds);
                 break;
 
             case BrainEventKind.Staggered:
@@ -1704,11 +1704,59 @@ internal sealed partial class BossController
         f.setTrajectory((int)(d.X * strength), (int)(-d.Y * strength));
     }
 
-    private void SpawnAdds(int count)
+    /// <summary>
+    /// A phase change's adds: marks the spots they will come up on, with a call for help and a glow, and holds them
+    /// back until the roar ends (<see cref="Core.Combat.AddWarning"/>).
+    /// </summary>
+    private void WarnAdds(int count)
+    {
+        ReleaseAdds();
+        if (count <= 0)
+            return;
+        Point home = Monster.TilePoint;
+        for (int tries = 0; addSpots.Count < count && tries < 60; tries++)
+        {
+            double angle = random.NextDouble() * Math.PI * 2;
+            double reach = 2 + random.NextDouble() * 1.5;
+            var spot = new Point(home.X + (int)Math.Round(Math.Cos(angle) * reach), home.Y + (int)Math.Round(Math.Sin(angle) * reach));
+            var tile = new Vector2(spot.X, spot.Y);
+            if (addSpots.Contains(spot) || !Location.isTileOnMap(tile) || !Location.CanSpawnCharacterHere(tile))
+                continue;
+            addSpots.Add(spot);
+        }
+        while (addSpots.Count < count)
+            addSpots.Add(home);
+        foreach (var spot in addSpots.Distinct())
+            marks.Add(("add-spawn", spot, 0));
+        marksDirty = true;
+        Location.playSound("shadowpeep");
+        Game1.screenGlowOnce(new Color(255, 90, 40), false, 0.008f, 0.35f);
+        Game1.addHUDMessage(new HUDMessage(count == 1 ? $"{ShortName} calls for help. Something is coming!" : $"{ShortName} calls for help. {count} adds are coming!") { noIcon = true });
+    }
+
+    /// <summary>The marked adds come up now (the roar has ended, or the boss was interrupted).</summary>
+    private void ReleaseAdds()
+    {
+        if (addSpots.Count == 0)
+            return;
+        var spots = addSpots.ToList();
+        addSpots.Clear();
+        if (marks.RemoveAll(m => m.Kind == "add-spawn") > 0)
+            marksDirty = true;
+        if (Monster.Health > 0)
+        {
+            Location.playSound("slimeHit");
+            SpawnAdds(spots.Count, spots);
+        }
+    }
+
+    private void SpawnAdds(int count, List<Point>? at = null)
     {
         for (int i = 0; i < count; i++)
         {
-            var add = new GreenSlime(Monster.Position + new Vector2(random.Next(-96, 97), random.Next(-96, 97)), ParseTint(Def.Tint))
+            Vector2 where = at != null && i < at.Count ? new Vector2(at[i].X * Game1.tileSize, at[i].Y * Game1.tileSize)
+                : Monster.Position + new Vector2(random.Next(-96, 97), random.Next(-96, 97));
+            var add = new GreenSlime(where, ParseTint(Def.Tint))
             {
                 Scale = 0.7f,
                 Health = Def.AddHealth,

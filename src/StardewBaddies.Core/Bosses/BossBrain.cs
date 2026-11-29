@@ -67,6 +67,7 @@ public sealed class BossBrain
     {
         this.def = def;
         this.difficulty = difficulty;
+        Combat.AddWarning.Apply(def);
         random = new Random(seed);
         phases = new PhaseTable(def.Phases.Select(p => p.AtHealth));
         Stagger = new StaggerMeter(def.Poise, def.StaggerMs);

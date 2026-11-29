@@ -98,6 +98,30 @@ internal readonly struct BossView
         }
     }
 
+    /// <summary>Milliseconds into the current beat, and how long the beat lasts.</summary>
+    public (double Into, double Length) BeatTime
+    {
+        get
+        {
+            if (Attack == null) return (0, 0);
+            var beat = Beat;
+            if (beat == Beat.Done) return (0, 0);
+            int start = AttackTimeline.StartOf(Attack, beat, HoldScale);
+            int end = AttackTimeline.StartOf(Attack, beat + 1, HoldScale);
+            return (Elapsed - start, end - start);
+        }
+    }
+
+    /// <summary>The leap's travel (0 take-off .. 1 over the circle) and height (0 .. 1), see <see cref="LeapArc"/>.</summary>
+    public (double Travel, double Height) Leap
+    {
+        get
+        {
+            var (into, length) = BeatTime;
+            return LeapArc.At(Beat, into, length);
+        }
+    }
+
     private static Vector2? ParseVector(string? raw)
     {
         var xy = (raw ?? "").Split(',');

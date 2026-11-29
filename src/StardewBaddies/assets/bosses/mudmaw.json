@@ -18,7 +18,7 @@
   "Attacks": [
     {
       "Id": "belly-flop",
-      "WindupMs": 500,
+      "WindupMs": 1000,
       "TrackMs": 800,
       "HoldMs": 1000,
       "StrikeMs": 200,

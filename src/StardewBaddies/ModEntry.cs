@@ -2,6 +2,7 @@ using HarmonyLib;
 using StardewBaddies.Bosses;
 using StardewBaddies.Content;
 using StardewBaddies.Core;
+using StardewBaddies.Elites;
 using StardewBaddies.Patches;
 using StardewBaddies.Rendering;
 using StardewBaddies.UI;
@@ -21,6 +22,7 @@ public sealed class ModEntry : Mod
     private BossManager manager = null!;
     private BossBar bossBar = null!;
     private WorldBossManager worldBosses = null!;
+    private EliteManager elites = null!;
 
     public override void Entry(IModHelper helper)
     {
@@ -43,11 +45,19 @@ public sealed class ModEntry : Mod
         rewardService.Register();
         manager.Killed += c => rewardService.OnBossKilled(c.Def.Id, c.Location);
 
+        var eliteRegistry = new EliteRegistry();
+        eliteRegistry.Load(helper, Monitor);
+        elites = new EliteManager(Monitor, () => config, eliteRegistry, registry);
+        var eliteRenderer = new EliteRenderer(helper, Monitor, eliteRegistry, arts, telegraphs);
+        eliteRenderer.Register();
+
         var harmony = new Harmony(ModManifest.UniqueID);
         SlimePatches.Apply(harmony, Monitor, manager, renderer, telegraphs);
         WeaponPatches.Apply(harmony, Monitor, arts, rewards, manager);
         HitBoxPatch.Apply(harmony, Monitor);
         CraftingPagePatches.Apply(harmony, Monitor);
+        ElitePatches.Apply(harmony, Monitor, eliteRegistry, eliteRenderer);
+        new EliteCommands(helper, Monitor, elites).Register();
         var items = new ItemInjector(helper, rewards);
         items.Register();
         helper.Events.GameLoop.SaveLoaded += (_, _) => items.CheckArt(Monitor);
@@ -55,15 +65,25 @@ public sealed class ModEntry : Mod
 
         helper.Events.GameLoop.GameLaunched += (_, _) => Monitor.Log(Helper.Translation.Get("loaded", new { version = ModManifest.Version.ToString() }), LogLevel.Info);
         helper.Events.GameLoop.UpdateTicked += OnUpdateTicked;
-        helper.Events.GameLoop.DayStarted += (_, _) => manager.Clear();
+        helper.Events.GameLoop.DayStarted += (_, _) => { manager.Clear(); elites.Clear(); };
         // After the clear above, so today's world boss survives it.
         worldBosses = new WorldBossManager(helper, Monitor, () => config, registry, manager);
         worldBosses.Register();
         new HuntersKit(helper, registry, manager).Register();
         PlayerEffects.Register(helper);
-        helper.Events.GameLoop.ReturnedToTitle += (_, _) => { manager.Clear(); WeaponPatches.Clear(); };
+        helper.Events.GameLoop.ReturnedToTitle += (_, _) => { manager.Clear(); elites.Clear(); WeaponPatches.Clear(); };
         helper.Events.GameLoop.Saving += OnSaving;
-        helper.Events.Display.RenderedWorld += (_, e) => { if (config.Enabled) renderer.DrawDark(e.SpriteBatch); };
+        helper.Events.Display.RenderedWorld += (_, e) =>
+        {
+            if (!config.Enabled)
+                return;
+            renderer.DrawDark(e.SpriteBatch);
+            if (Game1.currentLocation is { } here)
+            {
+                eliteRenderer.DrawBolts(here, e.SpriteBatch);
+                eliteRenderer.DrawOverlays(here, e.SpriteBatch);
+            }
+        };
         helper.Events.Display.RenderedHud += (_, e) => { if (config.Enabled) bossBar.Draw(e.SpriteBatch); };
         helper.ConsoleCommands.Add("baddies_world", "Brings a world boss out today and warps you near it. Usage: baddies_world [boss id] [tomorrow]", (_, args) => WorldCommand(args));
         helper.ConsoleCommands.Add("baddies_rewards", "Learns a boss's recipes and gives you all its reward items. Usage: baddies_rewards [boss id, e.g. mudmaw]", (_, args) =>
@@ -89,6 +109,7 @@ public sealed class ModEntry : Mod
         if (Game1.shouldTimePass())
         {
             manager.Update(Math.Clamp(ms, 1, 100));
+            elites.Update(Math.Clamp(ms, 1, 100));
             WeaponPatches.Update(Math.Clamp(ms, 1, 100));
         }
     }

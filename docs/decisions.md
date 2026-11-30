@@ -16,6 +16,8 @@ Confirmed decisions log. Status and next steps are in `docs/HANDOFF.md`.
 - Technical (Proposed, 2026-11-28): bosses are tagged vanilla monsters driven by Harmony patches, host-authoritative, state synced through `modData`.
 - Mine bosses 20-120 (2026-11-28): multi-body bosses (Frozen Choir, Ember Twins) are one tagged monster drawn as several bodies with one shared health bar, so multiplayer sync and saves stay as simple as for one boss. Normal health 1500 (floor 20) to 8000 (floor 120).
 
+- Elites (2026-11-30, afterian): retints of the vanilla monsters with code-drawn effects (static, embers, frost ...), no new monster art. Affixes roll at random so mixes can be weird and swingy, trivial to brutal; no banned pairs by default. A few in the regular mines from floor 80, mostly a Skull Cavern and Volcano feature. Touching an elite never hurts; every elite attack is marked on the ground (same rules as bosses). Vanilla projectiles stay vanilla.
+
 ## Open
 
 See the open questions at the end of the living design plan.

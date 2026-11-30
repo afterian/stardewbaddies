@@ -43,6 +43,15 @@ public sealed class ModConfig
     /// <summary>Rare (about once a season), Normal (about twice), Frequent (about four times). Each unlocks with mine depth.</summary>
     public Bosses.WorldBossFrequency WorldBossFrequency { get; set; } = Bosses.WorldBossFrequency.Normal;
 
+    /// <summary>Elite monsters (tinted, with random affixes) in the deep mines, Skull Cavern and the Volcano.</summary>
+    public bool Elites { get; set; } = true;
+
+    /// <summary>Multiplies how often elites show up (1 = as designed, 0.5 = half as often, 2 = twice).</summary>
+    public double EliteChance { get; set; } = 1.0;
+
+    /// <summary>Affixes that never roll, by id (volatile, bulwark, brutal, swift, molten, frost, vampiric, splitter, warded, summoner).</summary>
+    public List<string> DisabledAffixes { get; set; } = new();
+
     /// <summary>Danger zones in magenta stripes instead of red.</summary>
     public bool ColorBlindZones { get; set; } = false;
 

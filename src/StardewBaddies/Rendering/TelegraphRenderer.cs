@@ -82,7 +82,7 @@ internal sealed class TelegraphRenderer
         return v.Zones.SelectMany(c => offsets.Select(o => (c.X + o.X, c.Y + o.Y))).Where(t => !skip.Contains(new Point(t.Item1, t.Item2))).Distinct().ToList();
     }
 
-    private void DrawZone(SpriteBatch b, List<(int X, int Y)> tiles, double fill, bool tracking, bool striking, bool knockbackOnly)
+    internal void DrawZone(SpriteBatch b, List<(int X, int Y)> tiles, double fill, bool tracking, bool striking, bool knockbackOnly)
     {
         var masks = ZoneDef.EdgeMasks(tiles);
         bool colorBlind = config().ColorBlindZones;

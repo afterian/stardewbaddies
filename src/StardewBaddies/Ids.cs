@@ -89,6 +89,24 @@ internal static class Ids
     public const string KeyZoneTiles = Prefix + "/ZoneTiles";
     public const string KeyBeat = Prefix + "/Beat";
 
+    // Elites (host writes, everyone reads).
+    /// <summary>On a monster: "" = rolled normal, else the elite roll ("volatile,frost|Name").</summary>
+    public const string KeyElite = Prefix + "/Elite";
+
+    /// <summary>On a monster our code made (a split copy, a summoned friend): never rolls as an elite.</summary>
+    public const string KeyEliteSpawned = Prefix + "/EliteSpawned";
+
+    /// <summary>On a warded elite: "1" while its bubble is up.</summary>
+    public const string KeyEliteWard = Prefix + "/EliteWard";
+
+    /// <summary>On a volatile elite: "1" while it charges a bolt.</summary>
+    public const string KeyEliteCharge = Prefix + "/EliteCharge";
+
+    /// <summary>On a location: its elite hazards (see Core.Elites.Hazard.SerializeAll).</summary>
+    public const string KeyEliteHazards = Prefix + "/EliteHazards";
+
+    public const string EliteEssence = "(O)" + Prefix + "_EliteEssence";
+
     /// <summary>Hunter's kit items.</summary>
     public const string SnareItem = "(O)" + Prefix + "_Snare";
     public const string LureItem = "(O)" + Prefix + "_SmellyLure";

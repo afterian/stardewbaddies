@@ -1,0 +1,70 @@
+// Elite affixes. A new monster in the deep mines, Skull Cavern or the Volcano may roll one or more of these at random,
+// so any mix can show up: some trivial, some brutal. Touching an elite never hurts; every hit is marked on the ground
+// first (the tests check every ability against the fairness rule at every difficulty).
+// Damage is a percentage of the elite's base damage. Icon is the index in artwork/exports/ui-elite-icons.png.
+[
+  {
+    "Id": "volatile", "Name": "Volatile", "Epithet": "the Crackling", "Color": "#4FB8FF", "Icon": 0, "Weight": 12,
+    "Description": "Crackles with static, then lightning strikes the marked tiles under you and nearby.",
+    "Abilities": [
+      { "Kind": "Bolt", "EveryMs": 6000, "Range": 5, "Chains": 2, "ChainSpread": 3,
+        "Attack": { "WindupMs": 400, "HoldMs": 800, "Damage": 90, "Zone": { "Shape": "Circle", "Radius": 1 } } }
+    ]
+  },
+  {
+    "Id": "bulwark", "Name": "Bulwark", "Epithet": "the Unmoved", "Color": "#9AA3AD", "Icon": 1, "Weight": 10,
+    "Description": "Much more health, tougher hide, and hits don't push it back.",
+    "HealthMult": 2.5, "Defense": 3, "NoKnockback": true
+  },
+  {
+    "Id": "brutal", "Name": "Brutal", "Epithet": "the Mean", "Color": "#E0483C", "Icon": 2, "Weight": 10,
+    "Description": "Hits much harder.",
+    "DamageMult": 1.75
+  },
+  {
+    "Id": "swift", "Name": "Swift", "Epithet": "the Swift", "Color": "#F2D04B", "Icon": 3, "Weight": 10,
+    "Description": "Moves a lot faster.",
+    "Speed": 2
+  },
+  {
+    "Id": "molten", "Name": "Molten", "Epithet": "the Smouldering", "Color": "#FF8A2A", "Icon": 4, "Weight": 10,
+    "Description": "Leaves burning tiles behind it, and bursts in a ring when it dies.",
+    "Abilities": [
+      { "Kind": "Trail", "EveryMs": 450, "LingerMs": 3000, "TickMs": 700, "LingerDamage": 30,
+        "Attack": { "WindupMs": 0, "HoldMs": 800, "Damage": 0, "Zone": { "Shape": "Circle", "Radius": 0 } } },
+      { "Kind": "DeathBlast",
+        "Attack": { "WindupMs": 0, "HoldMs": 1400, "Damage": 120, "Zone": { "Shape": "Circle", "Radius": 2 } } }
+    ]
+  },
+  {
+    "Id": "frost", "Name": "Frost", "Epithet": "the Chilly", "Color": "#9EE8F0", "Icon": 5, "Weight": 10,
+    "Description": "Its hits slow you for a moment.",
+    "HealthMult": 1.2, "SlowMs": 2000
+  },
+  {
+    "Id": "vampiric", "Name": "Vampiric", "Epithet": "the Thirsty", "Color": "#B0213A", "Icon": 6, "Weight": 9,
+    "Description": "Heals whenever it hits you.",
+    "HealOnHit": 0.15
+  },
+  {
+    "Id": "splitter", "Name": "Splitter", "Epithet": "the Many", "Color": "#6FBF5A", "Icon": 7, "Weight": 9,
+    "Description": "Splits into two small copies when it dies.",
+    "Abilities": [
+      { "Kind": "Split", "Count": 2,
+        "Attack": { "WindupMs": 0, "HoldMs": 900, "Damage": 0, "Zone": { "Shape": "Circle", "Radius": 0 } } }
+    ]
+  },
+  {
+    "Id": "warded", "Name": "Warded", "Epithet": "the Guarded", "Color": "#A77BE0", "Icon": 8, "Weight": 9,
+    "Description": "A bubble blocks one hit; it comes back after 5 seconds without being hit.",
+    "WardRefreshMs": 5000
+  },
+  {
+    "Id": "summoner", "Name": "Summoner", "Epithet": "the Loud", "Color": "#2E8B85", "Icon": 9, "Weight": 8,
+    "Description": "At half health, calls two friends up from marked runes.",
+    "Abilities": [
+      { "Kind": "Summon", "Count": 2, "AtHealth": 0.5,
+        "Attack": { "WindupMs": 0, "HoldMs": 1200, "Damage": 0, "Zone": { "Shape": "Circle", "Radius": 0 } } }
+    ]
+  }
+]

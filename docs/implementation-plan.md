@@ -79,8 +79,8 @@ Each milestone ends with a build you can play. Art batches run in parallel; code
 | **M0 Framework core** (now) | Core: attack timeline, fairness rule, stagger meter, phases, difficulty, zone shapes, boss brain, Mudmaw data; tests | Tests pass in CI; every attack passes the fairness test | None |
 | **M1 Mudmaw playable** (now) | Floor 10 spawn, sealed chest, host AI, danger zones, boss bar, slimelets, trophy drop, chest restore, debug commands | You beat Mudmaw on the PC with placeholders | None (placeholders) |
 | **M2 Mudmaw finished** | Real sprites, Bogslosh Mace and recipe letter, Elite Essence, weekly respawn, settings menu | Fight with real art on PC and Decks | Batch 1 (45 files) |
-| **M3 Elites** | Affix framework, first 6 affixes (Volatile, Bulwark, Brutal, Swift, Molten, Frost), tints and icons, depth tables | Elites appear at the listed rates | Shared art from batch 1 |
-| **M4 Elite packs** | Rares with names, champion packs, name bars, banned combos, remaining affixes | A pack fight feels distinct from a lone elite | Remaining affix effects |
+| **M3 Elites** (built 2026-11-30) | Affix framework, 10 affixes (Volatile, Bulwark, Brutal, Swift, Molten, Frost, Vampiric, Splitter, Warded, Summoner), retints, effects, icons, depth tables, rares with names and minions | Elites appear at the listed rates | [elite-art-list.md](elite-art-list.md) |
+| **M4 Elite packs** | Champion packs, remaining affixes (Rockwall, Pinning, Lobber, Lantern, Blight, Mirror), Danger levels | A pack fight feels distinct from a lone elite | Remaining affix effects |
 | **M5 Mine bosses 20-40** | Rootmother, Rustvow, Rimeback; combos and delayed strikes | Each boss passes fairness tests and a play test | Boss batches 2-4 |
 | **M6 World boss framework** | Warning mail, clues, breakable parts, moods, relocation, day-end cleanup; Bartholomew first | Bartholomew fight in Cindersap, save stays clean | Bartholomew batch |
 | **M7 The rest** | Mine bosses 50-120, other world bosses, Skull Cavern ideas, Danger levels | Content complete | Remaining batches |

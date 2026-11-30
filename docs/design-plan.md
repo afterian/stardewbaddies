@@ -66,15 +66,25 @@ Any vanilla mine monster can roll an affix when it spawns. Elites are tinted in 
 | Warded | Purple | A shield that blocks one hit, refreshes after 5 s out of combat | Two quick hits |
 | Summoner | Dark teal | Calls 2 normal monsters of its kind once, at 50% health, with a 1 s rune telegraph | Kill it fast or clear the adds |
 
-**Spawn rates (starting values, all settings)**
+**Spawn rates (updated 2026-11-30; data in `assets/elites/spawns.json`)**
 
-| Depth | Elite chance per monster | Champion chance | Stat multiplier |
+Elites stay out of the early game. They show up rarely in the regular mines from floor 80 and are a main feature of Skull Cavern and the Volcano. Affixes roll at random, so the mix can be trivial (a Swift bat) or brutal (a Bulwark + Vampiric + Volatile golem): that swing is the point.
+
+| Depth | Elite chance per monster | Affix count weights (1 / 2 / 3 / 4) | Health / damage |
 | --- | --- | --- | --- |
-| Mines 1-39 | 4% | 0% | x1.0 |
-| Mines 40-79 | 7% | 1% | x1.2 |
-| Mines 80-120 | 10% | 2% | x1.4 |
-| Skull Cavern 1-50 | 12% | 3% | x1.6 |
-| Skull Cavern 51+ | 15% | 5% | x1.6 + 1% per 10 floors |
+| Mines 1-79 | 0% | none | none |
+| Mines 80-99 | 1.5% rising to 2.5% | 92 / 8 | x1.3 / x1.1 |
+| Mines 100-120 | 3% rising to 4% | 85 / 14 / 1 | x1.4 / x1.15 |
+| Dangerous mines (Qi) 1-120 | 6% rising to 11% | 70 / 25 / 5 | x1.5 / x1.25 |
+| Skull Cavern 1-24 | 10% rising to 12% | 70 / 25 / 5 | x1.5 / x1.2 |
+| Skull Cavern 25-74 | 13% rising to 17% | 55 / 32 / 11 / 2 | x1.7 / x1.3 |
+| Skull Cavern 75+ | 17% rising to 30% (cap) | 45 / 35 / 16 / 4 | x1.9 / x1.4 |
+| Volcano 1-4 | 12% rising to 15% | 60 / 30 / 9 / 1 | x1.6 / x1.25 |
+| Volcano 6-9 | 18% rising to 21% | 45 / 35 / 16 / 4 | x1.8 / x1.35 |
+
+Difficulty scales the chance (Relaxed x0.8, Normal x1, Souls x1.3), and the `EliteChance` setting multiplies it again. Two affixes make a Champion (gold outline); three or more make a named Rare that brings 1-2 nearby monsters along as minions, each sharing one of its affixes.
+
+**Touch never hurts.** Like the bosses, an elite's body is harmless. Every elite has a basic slam (it braces for a moment, then hits the 3x3 tiles around it, marked on the ground), and every affix attack is marked too. Vanilla projectiles (skeleton bones, shaman bolts) are unchanged.
 
 Elites drop one extra roll from their monster's loot table and a small chance of **Elite Essence**, a crafting material for weapon upgrades.
 

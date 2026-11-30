@@ -1,0 +1,28 @@
+// Where elites show up. Rare in the regular mines from floor 80, a main feature of Skull Cavern and the Volcano.
+// Chance is per new monster. Affixes = weights for rolling 1, 2, 3, 4 affixes (2 = Champion, 3+ = a named Rare).
+// Depth: mine floor (Mines, DangerousMines), Skull Cavern floor (1 = the first), Volcano level.
+{
+  "Bands": [
+    { "Where": "Mines", "From": 80, "To": 99, "Chance": 0.015, "ChancePerFloor": 0.0005, "Affixes": [92, 8], "Health": 1.3, "Damage": 1.1 },
+    { "Where": "Mines", "From": 100, "To": 120, "Chance": 0.03, "ChancePerFloor": 0.0005, "Affixes": [85, 14, 1], "Health": 1.4, "Damage": 1.15 },
+    { "Where": "DangerousMines", "From": 1, "To": 120, "Chance": 0.06, "ChancePerFloor": 0.0004, "Affixes": [70, 25, 5], "Health": 1.5, "Damage": 1.25 },
+    { "Where": "SkullCavern", "From": 1, "To": 24, "Chance": 0.10, "ChancePerFloor": 0.001, "Affixes": [70, 25, 5], "Health": 1.5, "Damage": 1.2 },
+    { "Where": "SkullCavern", "From": 25, "To": 74, "Chance": 0.13, "ChancePerFloor": 0.0008, "Affixes": [55, 32, 11, 2], "Health": 1.7, "Damage": 1.3 },
+    { "Where": "SkullCavern", "From": 75, "Chance": 0.17, "ChancePerFloor": 0.0006, "MaxChance": 0.30, "Affixes": [45, 35, 16, 4], "Health": 1.9, "Damage": 1.4 },
+    { "Where": "Volcano", "From": 1, "To": 4, "Chance": 0.12, "ChancePerFloor": 0.01, "Affixes": [60, 30, 9, 1], "Health": 1.6, "Damage": 1.25 },
+    { "Where": "Volcano", "From": 6, "To": 9, "Chance": 0.18, "ChancePerFloor": 0.01, "Affixes": [45, 35, 16, 4], "Health": 1.8, "Damage": 1.35 }
+  ],
+
+  // Pairs that never roll together. Empty on purpose: weird mixes are the fun. Example: [["vampiric", "warded"]].
+  "Banned": [],
+
+  // Every elite's own attack: it braces and slams the tiles around it. Touching it never hurts.
+  "Smack": { "Kind": "Smack", "EveryMs": 2600, "Range": 1.6,
+    "Attack": { "WindupMs": 300, "HoldMs": 750, "Damage": 100, "Zone": { "Shape": "Circle", "Radius": 1, "OnSelf": true } } },
+
+  "DifficultyChance": { "Relaxed": 0.8, "Normal": 1.0, "Souls": 1.3 },
+  "Essence": { "Elite": 0.25, "Champion": 0.5, "Rare": 1.0 },
+  "ExtraLoot": { "Elite": 1, "Champion": 1, "Rare": 2 },
+  "Minions": [1, 2],
+  "MinionRange": 7
+}

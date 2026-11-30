@@ -11,7 +11,7 @@ Every asset must read as native Stardew Valley pixel art: cosy, a little silly, 
 - **Pixels.** Hard pixels, no anti-aliasing or blur, a dark coloured outline (never pure black), light from the upper left. Draw at 1x; the game scales by 4.
 - **Readable poses.** Every attack has a wind-up pose that is obvious in silhouette alone: arms up, body squashed, head pulled back. The hold frame exaggerates it. A player should know "something big is coming" without seeing the ground marker.
 - **Telegraph colour language.** Danger zones are warm red-orange (outline, then a fill that grows). Safe spots are soft mint green. Boss-only effects use the boss's own accent colour so two effects never look alike. A colour-blind variant swaps red for a striped magenta.
-- **Elite tints.** Elites reuse vanilla monster sprites with a runtime tint, so no per-monster elite art. Only the affix icons and the gold champion outline are drawn.
+- **Elite tints.** Elites reuse vanilla monster sprites with a runtime tint, so no per-monster elite art. Only the affix icons and small effects are drawn; the gold champion outline is drawn by code. The elite effect list is in [elite-art-list.md](elite-art-list.md).
 - **States are readable.** Recovery = slumped, panting, dimmer. Stagger = dizzy stars. Enraged = glowing eyes and steam. Exhausted = drooping and drool.
 - **Originals only.** No sprites, shapes or names from other games or vanilla bosses. The superhero pair is a parody of the genre, not of a real hero.
 
@@ -126,7 +126,7 @@ Every boss and elite uses these, so they ship with Mudmaw.
 | 31 | `stagger-stars.png` | 16 x 8 | 4 | Circling stars over a staggered boss |
 | 32 | `shockwave-ring.png` | 64 x 64 | 4 | Generic push-back ring for phase roars |
 | 33 | `hit-spark-big.png` | 16 x 16 | 3 | Extra-big hit flash for recovery-window hits |
-| 34 | `elite-icons.png` | 9 x 9 | 16 | One icon per affix: Volatile bolt, Bulwark shield, Brutal fist, Swift wing, Molten flame, Frost flake, Vampiric fang, Splitter split-blob, Warded rune, Summoner horn, Rockwall brick, Pinning nail, Lobber rock, Lantern lamp, Blight drop, Mirror pane |
+| 34 | `elite-icons.png` (delivered as `ui-elite-icons.png`, 16 x 16, 10 icons; see [elite-art-list.md](elite-art-list.md)) | 9 x 9 | 16 | One icon per affix: Volatile bolt, Bulwark shield, Brutal fist, Swift wing, Molten flame, Frost flake, Vampiric fang, Splitter split-blob, Warded rune, Summoner horn, Rockwall brick, Pinning nail, Lobber rock, Lantern lamp, Blight drop, Mirror pane |
 | 35 | `elite-crown.png` | 9 x 9 | 2 | Gold crown for a Rare pack leader, glints on frame 2 |
 | 36 | `champion-outline.png` | n/a | n/a | No file: drawn by code as a 1 px gold outline |
 | 37 | `chain-lightning.png` | 16 x 16 | 4 | Lightning segment tiles for Volatile chains, flickering |
